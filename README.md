@@ -150,9 +150,12 @@ When I am not working on formal research or competition builds, I run hands-on h
 
 ## Core Areas & Skills
 
-* **Embedded & Hardware:** Arduino, Raspberry Pi, ESP microcontrollers, sensors (ultrasonic, LiDAR, biomedical), WLED, power systems/PSUs/transformers, robotics, drones.
-* **Diagnostics & Repair:** PCs/desktops, laptops, PlayStation (PS3, PS4, PS5), Nintendo hardware, electromechanical troubleshooting.
-* **Research & Innovation:** Problem scoping, rapid prototyping, systems integration, technical documentation, and research publication.
+- **Embedded & Microcontrollers:** Hands-on development across multiple microcontroller families and SBCs (Arduino, ESP8266/ESP32, Raspberry Pi, and related platforms), sensors (ultrasonic, LiDAR, biomedical), WLED firmware, robotics, and custom power systems/PSUs/transformers.
+- **Circuit Design & PCB Tools:** Schematic capture, circuit simulation, custom PCB layout/prototyping, soldering, and hardware bring-up.
+- **UAVs & Aerial Systems:** Custom multi-rotor drones, VTOL (Vertical Take-Off and Landing) aircraft design & builds, flight controller integration, and aerial payload systems.
+- **3D Design, Slicing & Rapid Fabrication:** 3D modeling, mechanical enclosures, and structural prototyping using Tinkercad, AutoCAD, Blender, and related CAD tools, paired with end-to-end 3D printing and slicing workflows.
+- **Diagnostics & Repair:** PCs/desktops, laptops, PlayStation (PS3, PS4, PS5), Nintendo hardware, component-level and electromechanical troubleshooting.
+- **Research & Innovation:** Problem scoping, rapid prototyping, end-to-end systems integration, technical documentation, and research publication.
 
 ---
 
