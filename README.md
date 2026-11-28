@@ -50,6 +50,16 @@ Alongside formal research and national competitions, I spend a lot of time in th
 ### 2. AEROPATH — Drone Medical Logistics
 * **Role:** Author (with Abhishek and Suchita)
 * **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
+* **The Story Behind AEROPATH – Delivering Hope When Every Second Counts:**
+  A disaster can destroy more than buildings and infrastructure; it can also cut people off from the medical assistance they desperately need. In such situations, even a few minutes of delay can cost lives.
+
+  That made me think: What if medical supplies could reach people even when roads are destroyed, areas are inaccessible, and conventional transportation fails?
+
+  This thought became AEROPATH — an autonomous, drone-based emergency medical delivery system designed to transform how medical assistance reaches disaster-stricken areas.
+
+  The vision behind AEROPATH was to bring together aerial robotics, automation, real-time mapping and intelligent coordination to create a system capable of surveying disaster zones and delivering essential medical   supplies with minimal human intervention.
+
+  Because sometimes, the greatest innovation isn't about moving machines forward; it's about moving human lives forward.
 * **Publication:** *IRJET* (Vol. 11, Issue 11, Nov 2024) — [*"AEROPATH"*](https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf)
 * **Overview:** An unmanned aerial system designed to deliver medical supplies during natural disasters when ground routes are damaged or inaccessible.
 * **Designed Capabilities:**
