@@ -5,13 +5,13 @@ THE KSHITIJ — My personal portfolio, documenting my journey, innovations, achi
 **Innovator • Researcher • Hardware & Embedded Systems Builder**  
 📍 Varanasi, India
 
-Building practical, high-impact hardware, autonomous systems, and assistive technologies—from medically smart wheelchairs and disaster-response drones to concealed safety wearables, robotics, and board-level electronics repair.
+Building practical, high-impact hardware, autonomous systems, and assistive technologies—from smart wheelchairs and disaster-response drones to safety wearables, robotics, and board-level electronics repair.
 
 ---
 
 ## About Me
 
-I am an innovator and researcher focused on turning complex real-world problems into working prototypes and published research. My work spans assistive mobility, autonomous aerial logistics, wearable safety systems, robotics competitions, and low-level hardware engineering.
+I am an innovator and researcher focused on turning complex real-world problems into working prototypes and research publications. My work spans assistive mobility, autonomous aerial logistics, wearable safety systems, robotics competitions, and low-level hardware engineering.
 
 Alongside formal research and national competitions, I spend a lot of time in the workshop and lab—experimenting with microcontrollers, power supplies, custom lighting, drones, robots, and hands-on diagnostics and repair across laptops, desktops, and gaming consoles.
 
@@ -19,38 +19,59 @@ Alongside formal research and national competitions, I spend a lot of time in th
 
 ## Flagship Innovations & Research
 
-### 1. Manzil — Medically Advanced Smart Wheelchair
-* **Role:** Author & Lead Innovator
-* **Publication:** *IRJET* (Vol. 9, Issue 12, Dec 2022) — *"Manzil" The Wheelchair*
-* **Overview:** An affordable, modular, voice-driven smart electric wheelchair designed to make intelligent assistive mobility accessible beyond high-cost commercial systems.
-* **Key Capabilities:**
-  * Multi-modal mobility control via joystick, Bluetooth remote, and gesture navigation.
-  * Real-time health and posture monitoring with emergency health alerts, AI-assisted diagnostics, and emotional support frameworks.
-  * Obstacle detection and navigation using ultrasonic and LiDAR sensors.
-* **Stack & Platforms:** Arduino, Raspberry Pi, ultrasonic & LiDAR sensors, health/posture sensing, AI-assisted monitoring.
+### 1. Manzil — Smart Wheelchair
+* **Authors:** Syed Rayaan Alam and Kshitij Kumar Singh
+* **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
+* **The Story Behind MANZIL – More Than Just a Wheelchair:**
 
-### 2. AEROPATH — Autonomous Drone Medical Logistics
+  MANZIL was born from a simple thought: Why should someone lose their independence just because their body cannot move the way they want it to?
+
+  I wanted to create something that could make a real difference in people's lives. I didn't see a wheelchair as just a machine to help someone move; I saw an opportunity to restore independence, dignity, confidence, and freedom.
+
+  That thought became MANZIL — a medically advanced wheelchair designed with a bigger purpose than mobility. I wanted to bring technology and innovation together to make life easier for people with physical disabilities and those who need medical assistance.
+
+  For me, this was never just about building a wheelchair. It was about challenging limitations, questioning what already exists, and proving that innovation can solve real human problems.
+
+  I named it MANZIL because every person deserves a destination, and no physical limitation should decide how far someone can go.
+
+  MANZIL is not just my invention. It represents my belief that technology should serve humanity.
+
+  Because sometimes, the greatest innovation isn't about moving machines forward; it's about moving human lives forward.
+
+* **Publication:** *IRJET* (Vol. 9, Issue 12, Dec 2022) — [*"Manzil" The Smart Wheelchair*](https://issuu.com/irjet/docs/irjet-v9i12218)
+* **Overview:** A modular smart electric wheelchair project aimed at more affordable assistive mobility.
+* **Features:**
+  * Mobility control via joystick, Bluetooth remote and gestures.
+  * Health and posture monitoring with emergency alerts.
+  * AI-assisted diagnostics and emotional support (proposed).
+  * Obstacle detection and navigation using ultrasonic and LiDAR sensors.
+* **Platforms Used:** Arduino, Raspberry Pi, ultrasonic and LiDAR sensors, health/posture sensing, AI-assisted monitoring.
+
+### 2. AEROPATH — Drone Medical Logistics
 * **Role:** Author (with Abhishek and Suchita)
-* **Publication:** *IRJET* (Vol. 11, Issue 11, Nov 2024) — *IRJET AEROPATH*
-* **Overview:** An unmanned aerial system engineered to deliver lifesaving medical supplies during natural disasters when ground infrastructure is damaged or inaccessible.
-* **Key Capabilities:**
-  * **Quadcopter:** Autonomously surveys disaster zones to assess damage and generate 3D maps.
-  * **VTOL Aircraft:** Rapidly transports prioritized medical payloads to affected locations.
-  * **Central Base Station:** Processes SOS signals, manages medical inventory, and computes optimized delivery routes from live mapping data.
+* **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
+* **Publication:** *IRJET* (Vol. 11, Issue 11, Nov 2024) — *IRJET AEROPATH* [ADD: paper link]
+* **Overview:** An unmanned aerial system designed to deliver medical supplies during natural disasters when ground routes are damaged or inaccessible.
+* **Designed Capabilities:**
+  * **Quadcopter:** Surveys disaster zones autonomously to assess damage and generate 3D maps.
+  * **VTOL Aircraft:** Transports prioritized medical payloads to affected locations.
+  * **Central Base Station:** Processes SOS signals, manages medical inventory and plans delivery routes from mapping data.
 
 ### 3. NeuroCom (Neuro Assistive Communication)
 * **Role:** Author / Innovator
-* **Recognition:** *IRIS National Fair (2024)* — Public Choice Project 2024
-* **Overview:** An assistive communication solution built to support communication and accessibility, recognized on a national innovation stage.
+* **Status:** Concept
+* **Award:** *IRIS National Fair (2024)* — Public Choice Project 2024, chosen through public review for NeuroCom
+* **Overview:** An assistive communication project. [ADD: who it helps and how]
 
-### 4. SHAKTI — Concealed Women's Safety Wearable System
-* **Role:** Hardware Lead & Co-Ideator (worked closely with Vedansh Pandey, Navya Mishra, and Shreyansh Gupta—managed all hardware architecture/integration and collaborated end-to-end on concept design, decisions, and ideas)
-* **Publication:** *IRJET*
-* **Overview:** A discreet safety architecture disguised within everyday wearables and accessories so users can carry protection without drawing attention or sacrificing usability.
-* **Key Capabilities:**
-  * **GPS-enabled jewelry/necklaces** to help authorities locate victims and preserve critical evidence.
-  * **Heart-rate-aware bracelet & SOS framework** that detects stress spikes or a sudden drop to zero heart rate and dispatches distress alerts to emergency contacts.
-  * **Concealed self-defense taser & hidden voice recorder** integrated into everyday accessories/clothing to aid defense and capture vocal evidence.
+### 4. SHAKTI — Women's Safety Wearable System
+* **Role:** Hardware Lead & Co-Ideator. Managed hardware architecture and integration, and collaborated on concept design and decisions with Vedansh Pandey, Navya Mishra and Shreyansh Gupta.
+* **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
+* **Publication:** *IRJET* (Vol. 11, Issue 10, Oct 2024) — [*SHAKTI-Women Safety Device*](https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf)
+* **Overview:** A discreet safety system designed around everyday wearables and accessories.
+* **Designed Features:**
+  * GPS-enabled jewellery intended to help locate the wearer.
+  * Heart-rate bracelet and SOS system intended to alert emergency contacts about unusual readings.
+  * Self-defence and hidden audio recording concepts.
 
 ---
 
@@ -71,16 +92,16 @@ When I am not working on formal research or competition builds, I run hands-on h
 
 ### National Competitions & Innovation Programs
 * **INSPIRE MANAK Awards** *(Ministry of Science & Technology, Govt. of India)* — **3 Consecutive Years**
-  * **2025–26:** Selected (Class 11, Delhi Public School Kashi, Varanasi) — ₹10,000 award.
-  * **2024–25:** Selected (Class 10, Sunbeam School Varuna, Varanasi) — ₹10,000 award.
-  * **2023–24:** Selected (Class 9, Sunbeam School Varuna, Varanasi) — ₹10,000 award for District Level Exhibition & Project Competitions (DLEPCs).
+  * **2025–26:** Selected — ₹10,000 award.
+  * **2024–25:** Selected — ₹10,000 award.
+  * **2023–24:** Selected — ₹10,000 award for District Level Exhibition & Project Competitions (DLEPCs).
 * **Youth Ideathon 2023** *(IIT Delhi — Nov 19, 2023)*
   * **Top 100 Selection:** Certificate of Excellence.
 * **IRIS National Fair (2024)** *(Jan 28–30, 2024)*
-  * **Public Choice Project 2024:** Certificate of Participation for *Neuro Assistive Communication*.
+  * **Public Choice Project 2024 Award:** Won by *NeuroCom (Neuro Assistive Communication)*, chosen through public review.
 * **CBSE National Science Exhibition (2022–23)**
   * **Certificate of Merit:** CBSE National Science Exhibition at Lotus Valley International School, Gurugram (Feb 7–9, 2023).
-  * **Regional Participant:** Representing Sunbeam School, Varanasi at Lucknow Public School (Dec 9–10, 2022).
+  * **Regional Participant:** At Lucknow Public School (Dec 9–10, 2022).
 * **AFS Effect+ Program (2023)** *(Jul 03, 2023)*
   * **Sir Cyril Taylor Young Leader Award Winner** for a UN SDG-aligned social impact project idea.
 
@@ -91,18 +112,16 @@ When I am not working on formal research or competition builds, I run hands-on h
   * **1st Prize Winner:** Robotics Jr. (Team 2).
 
 ### Research Publications
-* **IRJET (Vol. 9, Issue 12, Dec 2022):** *"Manzil" The Wheelchair*
 * **IRJET (Vol. 11, Issue 11, Nov 2024):** *IRJET AEROPATH*
-* **IRJET (Vol. 11, Issue: 11, Nov 2024):** *"SHAKTI" – Women Safety Device*
+* **IRJET (Vol. 9, Issue 12, Dec 2022):** [*"Manzil" The Smart Wheelchair*](https://issuu.com/irjet/docs/irjet-v9i12218)
+* **IRJET (Vol. 11, Issue 10, Oct 2024):** [*SHAKTI-Women Safety Device*](https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf)
 
 ### Academic, School & Other Honors
 * **Pragyan '25** *(BHU, Varanasi — Aug 23–24, 2025):* Certificate of Participation.
 * **School Student Council (2024):** Selected under the **Technowares** portfolio (May 01, 2024).
-* **Most Innovative Child:** Citation of Appreciation for Class IX (Feb 20, 2024) and Class VIII (Feb 10, 2023) at Sunbeam School Varuna.
-* **Peer Educator Program (2023–24):** Completed one-year program (Class IX-G).
-* **Impetus Competitions:** 1st Position in Model Making (Impetus 2022, Nov 16, 2022); Book Dissemination participation (Impetus 2023, May 10, 2023).
+* **Most Innovative Child:** Citation of Appreciation (Feb 20, 2024 and Feb 10, 2023).
+* **Impetus 2022:** 1st Position in Model Making (Nov 16, 2022).
 * **National Children's Science Congress (NCSC 2022 — Nov 09, 2022):** Awarded **"District Child Scientist" (Jila Bal Vigyani)** for Varanasi district participation.
-* **Sports & Academics (2022–2023):** Highest Marks in Computer Science (Class VIII-D, Apr 11, 2022), Ardent Reader Award (Sep 10, 2022), and 2nd Position in Boys' Relay Race (Feb 10, 2023).
 
 ---
 
@@ -110,13 +129,12 @@ When I am not working on formal research or competition builds, I run hands-on h
 
 * **Embedded & Hardware:** Arduino, Raspberry Pi, ESP microcontrollers, sensors (ultrasonic, LiDAR, biomedical), WLED, power systems/PSUs/transformers, robotics, drones.
 * **Diagnostics & Repair:** PCs/desktops, laptops, PlayStation (PS3, PS4, PS5), Nintendo hardware, electromechanical troubleshooting.
-* **Research & Innovation:** Problem scoping, rapid prototyping, systems integration, technical documentation, and peer-reviewed/journal publishing.
+* **Research & Innovation:** Problem scoping, rapid prototyping, systems integration, technical documentation, and research publication.
 
 ---
 
 ## Links & Contact
 
-* **GitHub:** [https://github.com/KSHITIJ1314](https://github.com/KSHITIJ1314)
 * **LinkedIn:** [https://www.linkedin.com/in/kshitij-kumar-singh1314](https://www.linkedin.com/in/kshitij-kumar-singh1314)
 * **Instagram:** [https://www.instagram.com/kshitij.1314?bqrl=MTJqNG9uMGx5Yjdidg==](https://www.instagram.com/kshitij.1314?bqrl=MTJqNG9uMGx5Yjdidg==)
 * **Email:** `kshitijsinghrajputji@gmail.com`
