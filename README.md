@@ -77,9 +77,8 @@ Alongside formal research and national competitions, I spend a lot of time in th
 ### 4. SHAKTI — Women's Safety Wearable System
 * **Role:** Hardware Lead & Co-Ideator. Managed hardware architecture and integration, and collaborated on concept design and decisions with Vedansh Pandey, Navya Mishra and Shreyansh Gupta.
 * **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
-* **The Story Behind MANZIL – More Than Just a Wheelchair:**
+* **The Story Behind SHAKTI – An Idea Driven by the Need for Safety:**
 
-  The Story Behind SHAKTI – An Idea Driven by the Need for Safety
   Every project begins with a problem worth solving. SHAKTI began with a question: What if technology could help someone get access to safety and assistance at the very moment they needed it most?
 
   The idea was to develop a women's safety system that went beyond conventional safety gadgets. We wanted to explore how hardware and technology could work together to provide discreet emergency assistance, location tracking and a way to preserve crucial evidence.
