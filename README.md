@@ -136,16 +136,16 @@ When I am not working on formal research or competition builds, I run hands-on h
 * **IRJET (Vol. 11, Issue 10, Oct 2024):** [*SHAKTI-Women Safety Device*](https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf)
 
 ### Academic, School & Other Honors
-* **Pragyan '25** *(BHU, Varanasi — Aug 23–24, 2025):* Certificate of Participation.
-* **Sunbeam School Varuna Student Council:** Selected under the **Technowares** as **Vice President** (May 01, 2024).
-* **Most Innovative Child:** Citation of Appreciation (Feb 20, 2024 and Feb 10, 2023).
-* **Impetus '22:** 1st Position in Model Making (Nov 16, 2022).
-* **Impetus '23:** Participation in The Smell of My Book(Book Dissemination) (May 10, 2023).
-* **National Children's Science Congress (NCSC 2022 — Nov 09, 2022):** Awarded **"District Child Scientist" (Jila Bal Vigyani)** for Varanasi district participation.
-* **Peer Educator Program:** Successfully completed one-year program (Feb 10, 2023).
-* **Computer Science Excellence:** Certificate of Academics & Citation of Excellence for securing Highest Marks in Computer Science (Class VIII-D — Apr 11, 2022).
-* **Sports Honour '25:** 2nd Position in Relay Race (Boys) (Feb 10, 2023).
-* **Ardent Reader:** Certificate of Appreciation for Being an Ardent Reader (Sep 10, 2022).
+- **Pragyan '25** *(BHU, Varanasi — Aug 23–24, 2025):* **Certificate of Participation**.
+- **Sunbeam School Varuna Student Council** *(May 01, 2024):* Selected under the **Technowares** portfolio as **Vice President**.
+- **Most Innovative Child** *(Feb 20, 2024 & Feb 10, 2023):* **Citation of Appreciation**.
+- **Impetus '23** *(May 10, 2023):* **Certificate of Participation** in *The Smell of My Book* (Book Dissemination).
+- **Peer Educator Program** *(Feb 10, 2023):* Successfully completed **one-year program**.
+- **Sports Honour '25** *(Feb 10, 2023):* **2nd Position** in Relay Race (Boys).
+- **Impetus '22** *(Nov 16, 2022):* **1st Position** in Model Making.
+- **National Children's Science Congress (NCSC 2022)** *(Varanasi District — Nov 09, 2022):* Awarded **"District Child Scientist" (Jila Bal Vigyani)** for district-level participation.
+- **Ardent Reader** *(Sep 10, 2022):* **Certificate of Appreciation** for being an Ardent Reader.
+- **Computer Science Excellence** *(Class VIII-D — Apr 11, 2022):* **Certificate of Academics & Citation of Excellence** for securing **Highest Marks in Computer Science**.
 ---
 
 ## Core Areas & Skills
