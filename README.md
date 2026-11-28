@@ -38,7 +38,7 @@ Alongside formal research and national competitions, I spend a lot of time in th
 
   Because sometimes, the greatest innovation isn't about moving machines forward; it's about moving human lives forward.
 
-* **Publication:** *IRJET* (Vol. 9, Issue 12, Dec 2022) — [*"Manzil" The Smart Wheelchair*]((https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf))
+* **Publication:** *IRJET* (Vol. 9, Issue 12, Dec 2022) — [*"Manzil" The Smart Wheelchair*](https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf)
 * **Overview:** A modular smart electric wheelchair project aimed at more affordable assistive mobility.
 * **Features:**
   * Mobility control via joystick, Bluetooth remote and gestures.
@@ -50,7 +50,7 @@ Alongside formal research and national competitions, I spend a lot of time in th
 ### 2. AEROPATH — Drone Medical Logistics
 * **Role:** Author (with Abhishek and Suchita)
 * **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
-* **Publication:** *IRJET* (Vol. 11, Issue 11, Nov 2024) — [*"AEROPATH"*]((https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf))
+* **Publication:** *IRJET* (Vol. 11, Issue 11, Nov 2024) — [*"AEROPATH"*](https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf)
 * **Overview:** An unmanned aerial system designed to deliver medical supplies during natural disasters when ground routes are damaged or inaccessible.
 * **Designed Capabilities:**
   * **Quadcopter:** Surveys disaster zones autonomously to assess damage and generate 3D maps.
