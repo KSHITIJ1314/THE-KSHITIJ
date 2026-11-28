@@ -76,7 +76,6 @@ When I am not working on formal research or competition builds, I run hands-on h
   * **2023–24:** Selected (Class 9, Sunbeam School Varuna, Varanasi) — ₹10,000 award for District Level Exhibition & Project Competitions (DLEPCs).
 * **Youth Ideathon 2023** *(IIT Delhi — Nov 19, 2023)*
   * **Top 100 Selection:** Certificate of Excellence.
-  * **Top 1000 Selection:** Certificate of Excellence.
 * **IRIS National Fair (2024)** *(Jan 28–30, 2024)*
   * **Public Choice Project 2024:** Certificate of Participation for *Neuro Assistive Communication*.
 * **CBSE National Science Exhibition (2022–23)**
