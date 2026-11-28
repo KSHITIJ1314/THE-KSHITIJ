@@ -51,6 +51,7 @@ Alongside formal research and national competitions, I spend a lot of time in th
 * **Role:** Author (with Abhishek and Suchita)
 * **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
 * **The Story Behind AEROPATH – Delivering Hope When Every Second Counts:**
+  
   A disaster can destroy more than buildings and infrastructure; it can also cut people off from the medical assistance they desperately need. In such situations, even a few minutes of delay can cost lives.
 
   That made me think: What if medical supplies could reach people even when roads are destroyed, areas are inaccessible, and conventional transportation fails?
