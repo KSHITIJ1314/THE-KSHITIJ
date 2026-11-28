@@ -92,9 +92,9 @@ When I am not working on formal research or competition builds, I run hands-on h
   * **1st Prize Winner:** Robotics Jr. (Team 2).
 
 ### Research Publications
-* **IRJET (Vol. 11, Issue 11, Nov 2024):** *IRJET AEROPATH*
 * **IRJET (Vol. 9, Issue 12, Dec 2022):** *"Manzil" The Wheelchair*
-* **IRJET:** *SHAKTI – Women Safety Device*
+* **IRJET (Vol. 11, Issue 11, Nov 2024):** *IRJET AEROPATH*
+* **IRJET (Vol. 11, Issue: 11, Nov 2024):** *"SHAKTI" – Women Safety Device*
 
 ### Academic, School & Other Honors
 * **Pragyan '25** *(BHU, Varanasi — Aug 23–24, 2025):* Certificate of Participation.
