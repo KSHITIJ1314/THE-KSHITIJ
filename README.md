@@ -66,14 +66,14 @@ Alongside formal research and national competitions, I spend a lot of time in th
 ### 4. SHAKTI — Women's Safety Wearable System
 * **Role:** Hardware Lead & Co-Ideator. Managed hardware architecture and integration, and collaborated on concept design and decisions with Vedansh Pandey, Navya Mishra and Shreyansh Gupta.
 * **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
-* * **The Story Behind MANZIL – More Than Just a Wheelchair:**
+* **The Story Behind MANZIL – More Than Just a Wheelchair:**
 
   The Story Behind SHAKTI – An Idea Driven by the Need for Safety
-Every project begins with a problem worth solving. SHAKTI began with a question: What if technology could help someone get access to safety and assistance at the very moment they needed it most?
+  Every project begins with a problem worth solving. SHAKTI began with a question: What if technology could help someone get access to safety and assistance at the very moment they needed it most?
 
-The idea was to develop a women's safety system that went beyond conventional safety gadgets. We wanted to explore how hardware and technology could work together to provide discreet emergency assistance, location tracking and a way to preserve crucial evidence.
+  The idea was to develop a women's safety system that went beyond conventional safety gadgets. We wanted to explore how hardware and technology could work together to provide discreet emergency assistance, location tracking and a way to preserve crucial evidence.
 
-I was involved in initiating the idea and helping shape the project from its early stages. As the Hardware Lead & Co-Ideator, I contributed to the development and making of hardware components and took responsibility for designing the project's suitcase.
+  I was involved in initiating the idea and helping shape the project from its early stages. As the Hardware Lead & Co-Ideator, I contributed to the development and making of hardware components and took responsibility for designing the project's suitcase.
 * **Publication:** *IRJET* (Vol. 11, Issue 10, Oct 2024) — [*SHAKTI-Women Safety Device*](https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf)
 * **Overview:** A discreet safety system designed around everyday wearables and accessories.
 * **Designed Features:**
