@@ -98,7 +98,6 @@ When I am not working on formal research or competition builds, I run hands-on h
 
 ### Academic, School & Other Honors
 * **Pragyan '25** *(BHU, Varanasi — Aug 23–24, 2025):* Certificate of Participation.
-* **CBSE Class X Board Examination (2025):** Scored 90 in Information Technology, 78 in Social Science, 77 in Hindi, 74 in English, and 70 in Mathematics.
 * **School Student Council (2024):** Selected under the **Technowares** portfolio (May 01, 2024).
 * **Most Innovative Child:** Citation of Appreciation for Class IX (Feb 20, 2024) and Class VIII (Feb 10, 2023) at Sunbeam School Varuna.
 * **Peer Educator Program (2023–24):** Completed one-year program (Class IX-G).
