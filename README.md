@@ -24,7 +24,7 @@ Alongside formal research and national competitions, I spend a lot of time in th
 ## Flagship Innovations & Research
 
 ### 1. Manzil — Smart Wheelchair
-* **Authors:** Syed Rayaan Alam and Kshitij Kumar Singh
+* **Authors:** Kshitij Kumar Singh and Syed Rayaan Alam
 * **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
 * **The Story Behind MANZIL – More Than Just a Wheelchair:**
 
@@ -46,7 +46,6 @@ Alongside formal research and national competitions, I spend a lot of time in th
 * **In the News:**
   * **Live Hindustan, Varanasi:** [Smart wheelchair at the district science exhibition](https://www.livehindustan.com/uttar-pradesh/varanasi/story-smart-wheelchair-sting-in-district-science-exhibition-7305309.html)
   * **Hindi newspaper feature:** "Wheelchair will keep an eye on the pulse" (on the school Media Recognition & Laureates wall).
-  * **India Book of Records 2023:** record for the *youngest duo to publish a peer-reviewed research paper on Engineering and Technology*; featured in the **2024** edition as an **IBR Achiever**.
 * **Exhibited at:** CBSE Regional Science Exhibition (Lucknow, 2022-23 and 2023), CBSE National Science Exhibition 2022-23 (Lotus Valley, Gurugram) and 2023-24 (Mayoor School, Noida), IIC Regional Meet (BHU), IRIS National Fair 2024, CBSE Regional Science Exhibition 2024 (DPS Gomti Nagar, Lucknow).
 * **Photos:**
 
@@ -61,7 +60,7 @@ Alongside formal research and national competitions, I spend a lot of time in th
 * **Platforms Used:** Arduino, Raspberry Pi, ultrasonic and LiDAR sensors, health/posture sensing, AI-assisted monitoring.
 
 ### 2. AEROPATH — Drone Medical Logistics
-* **Role:** Author (with Abhishek and Suchita)
+* **Authors:** Kshitij Kumar Singh, Abhishek and Suchita
 * **Status:** Prototype built and successfully tested. Presented at multiple national and international exhibitions.
 * **The Story Behind AEROPATH – Delivering Hope When Every Second Counts:**
   
@@ -160,7 +159,6 @@ When I am not working on formal research or competition builds, I run hands-on h
 * **IIC Regional Meet** *(Institution's Innovation Council, BHU Varanasi, Feb 7, 2024)*
   * **2nd position** in the innovation exhibition stall, with a certificate for special contribution.
 * **IRIS National Fair 2024 (Jan 28-30, 2024):** Finalist badge, Public Choice Project certificate and Most Public View Award 2024.
-* **India Book of Records:** 2023 record (youngest duo to publish a peer-reviewed research paper on Engineering and Technology) and 2024 IBR Achiever feature.
 * **CBSE Science Exhibitions:** National 2023-24 (Mayoor School, Noida); Regional 2023 (Amity International School, Gomti Nagar, Lucknow, culmination ceremony Dec 3, 2023); Regional 2024 (DPS Gomti Nagar, Lucknow, Nov 13-14, 2024).
 * **Amrita Vishwa Vidyapeetham Sustainable Innovators Season 2** *(Faridabad campus)*
   * Participation, with AEROPATH.
