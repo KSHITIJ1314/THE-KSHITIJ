@@ -77,12 +77,12 @@ MANZIL was born from a simple question: *Why should someone lose their independe
 </td>
 <td width="32%" valign="top" align="center">
 
-<img src="images/full/manzil-gen2-lab.jpg" alt="Manzil Gen 2 in the lab" width="210"><br>
+<img src="images/thumb/m-qr.jpg" alt="Manzil Gen 2 in the lab" width="210"><br>
 <sub><em>Gen 2 — Lab build</em></sub>
 
 <br><br>
 
-<img src="images/full/manzil-gen2-outdoor.jpg" alt="Manzil Gen 2 at outdoor exhibition" width="210"><br>
+<img src="images/thumb/m-side.jpg" alt="Manzil Gen 2 at outdoor exhibition" width="210"><br>
 <sub><em>Gen 2 — Outdoor exhibition</em></sub>
 
 </td>
@@ -95,8 +95,6 @@ MANZIL was born from a simple question: *Why should someone lose their independe
 <p>
   <img src="images/thumb/m-wc2.jpg" height="130" alt="Early Manzil prototype">
   <img src="images/thumb/m-front.jpg" height="130" alt="Manzil front view">
-  <img src="images/thumb/m-side.jpg" height="130" alt="Manzil rebuild side view">
-  <img src="images/thumb/m-qr.jpg" height="130" alt="Manzil rebuild with QR">
   <img src="images/thumb/m-later.jpg" height="130" alt="Later Manzil build">
   <img src="images/thumb/stall-sv.jpg" height="130" alt="Sunbeam School Varuna stall">
   <img src="images/thumb/m-stall2.jpg" height="130" alt="Manzil prototype with team">
@@ -175,16 +173,17 @@ An autonomous, drone-based emergency medical delivery system designed to get cri
 <tr>
 <td width="68%" valign="top">
 
-**Status:** Concept & research design · **Team:** Kshitij Kumar Singh & Syed Rayaan Alam (TMED-02)
+**Status:** Research proposal & system design · **Authors:** Kshitij Kumar Singh & Syed Rayaan Alam (TMED-02)
 
-A non-invasive Brain-Computer Interface (BCI) communication system for individuals with **Locked-In Syndrome (LIS)**, designed to decode neural activity into fluent, context-aware language that preserves emotional expression — going beyond slow eye-tracking or head pointers.
+A non-invasive Brain-Computer Interface (BCI) communication system for individuals with **Locked-In Syndrome (LIS)**, combining scalp EEG, neural decoding, and language-model assistance with user-confirmed authorship and deliberate emotional tone selection.
 
-- **Non-Invasive EEG Pipeline:** Scalp-electrode EEG capture (no surgery) → noise/artifact preprocessing → low-effort user-adapted BCI.
-- **ML & NLP Decoding:** CNN/RNN models classify intended words or actions in real time, paired with rule-based and semantic NLP to generate natural, emotionally expressive sentences.
-- **Ethics & Iteration:** Built around caregiver/clinician feedback loops, accessible informed consent, neural data privacy, and transparent reporting of system limits.
+- **Signal & Decoding:** Multichannel scalp EEG (≥250 Hz) with a visual **P300** speller (RSVP fallback), 0.5–30 Hz band-pass filtering, and artifact checks; **LDA** baseline compared against **EEGNet** (compact CNN).
+- **EEG + Language Fusion & Authorship:** Probabilistic Bayesian fusion combines EEG evidence with language-model probabilities; word suggestions appear separately and **nothing is spoken until the user confirms**.
+- **Deliberate Emotional Expression:** Users explicitly choose a tone (neutral, warm, happy, sad, frustrated, urgent; neutral default) — the system never guesses emotion from brain signals.
+- **Staged Evaluation & Ethics:** 4-stage protocol (Offline P300 datasets → Feasibility → Supervised LIS pilot → Home study) aligned with **ICMR (2017)** and **UNESCO (Nov 2025)** neurotechnology ethics guidelines, with no claim of effectiveness in complete LIS.
 - **Recognition:** Won **Public Choice Project 2024** at **IRIS National Fair 2024** (Delhi; DST Govt. of India & Broadcom) under Translational Medical Science, and **Most Public View Award 2024**.
 
-**Stack:** `Non-Invasive EEG` `Signal Processing` `CNNs / RNNs` `Semantic NLP` `Ethics-First BCI Design`
+**Stack:** `Scalp EEG (P300 / RSVP)` `LDA & EEGNet` `Bayesian EEG–LM Fusion` `User-Confirmed Authorship` `ICMR & UNESCO Ethics`
 
 </td>
 <td width="32%" valign="top" align="center">
@@ -270,7 +269,7 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 | 2 | *SHAKTI-Women Safety Device* | Vedansh Pandey, Navya Mishra, Shreyansh Gupta | IRJET Vol. 11, Issue 10 | Oct 2024 | [PDF](https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf) |
 | 3 | *AEROPATH* | Kshitij Kumar Singh, Abhishek, Suchita | IRJET Vol. 11, Issue 11 | Nov 2024 | [PDF](https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf) |
 | 4 | *Manzil: A Medically Advanced Voice-Driven Smart Wheelchair for Affordable Assistive Mobility* | Kshitij Kumar Singh, Navya Mishra | Preprint (unpublished, 10 pp.) | 2024 | [PDF](papers/Manzil-Advanced-Research-Paper.pdf) |
-| 5 | *NeuroComm: Neuro-Interactive Assistive Communication System* | Kshitij Kumar Singh | Preprint (unpublished, 18 pp.) | 2024 | [PDF](papers/NeuroComm-Research-Paper.pdf) |
+| 5 | *NeuroComm: A Non-Invasive Brain-Computer Interface System for Communication and Emotional Expression in Locked-In Syndrome* | Kshitij Kumar Singh, Syed Rayaan Alam | Preprint (unpublished, 11 pp.) | 2024 | [PDF](papers/NeuroComm-Research-Paper.pdf) |
 
 ---
 
