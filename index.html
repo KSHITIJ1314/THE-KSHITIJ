@@ -256,13 +256,32 @@ main,footer,.bar{position:relative;z-index:1}
 details summary:after{color:#fff}
 .ct a.row:hover{color:#fff}
 a{color:#dfe6f5}
+
+/* mobile nav + back to top + copy email + scroll reveal */
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid #ffffff2b;color:#fff;border-radius:8px;padding:6px 11px;font-size:1.15rem;line-height:1;cursor:pointer}
+.top-btn{position:fixed;right:22px;bottom:22px;z-index:35;width:44px;height:44px;border-radius:999px;border:1px solid #ffffff2e;background:#0d1017e6;color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s,background .2s;backdrop-filter:blur(8px)}
+.top-btn.on{opacity:1;pointer-events:auto;transform:none}
+.top-btn:hover{background:#fff;color:#08090c}
+.copy-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.copy-btn{font:600 .88rem var(--sans);padding:8px 16px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.copy-btn:hover{background:#fff;color:#08090c}
+.sr{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.sr.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .bar nav{display:none;position:fixed;top:56px;left:0;right:0;background:#08090cf5;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1a;flex-direction:column;padding:16px 24px 20px;gap:14px;max-height:calc(100svh - 56px);overflow-y:auto}
+  .bar nav.open{display:flex}
+  .bar nav a{font-size:1rem;padding:4px 0}
+}
+@media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 
 <header class="bar"><div class="wrap">
 <b>Kshitij Kumar Singh</b>
-<nav aria-label="Chapters"><a href="#story">The story</a><a href="#manzil">Manzil</a><a href="#aeropath">AEROPATH</a><a href="#neurocom">NeuroCom</a><a href="#shakti">SHAKTI</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#journey">Journey</a><a href="#gallery">Gallery</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+<nav id="mainNav" aria-label="Chapters"><a href="#story">The story</a><a href="#manzil">Manzil</a><a href="#aeropath">AEROPATH</a><a href="#neurocom">NeuroCom</a><a href="#shakti">SHAKTI</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#journey">Journey</a><a href="#gallery">Gallery</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
 </div><div id="prog"></div></header>
 
 <main>
@@ -659,7 +678,8 @@ a{color:#dfe6f5}
 <div class="cn">Contact</div>
 <h2>Let's build something that moves lives forward</h2>
 <p class="lede">Working on assistive technology, drones or research? Reach out.</p>
-<div style="margin-top:40px">
+<div class="copy-wrap"><button class="copy-btn" id="copyEmail" type="button">Copy email address</button></div>
+<div style="margin-top:28px">
 <a class="row" href="mailto:kshitijsinghrajputji@gmail.com">kshitijsinghrajputji@gmail.com<span>Email</span></a>
 <a class="row" href="https://www.linkedin.com/in/kshitij-kumar-singh1314" target="_blank" rel="noopener">LinkedIn<span>kshitij-kumar-singh1314</span></a>
 <a class="row" href="https://www.instagram.com/kshitij.1314" target="_blank" rel="noopener">Instagram<span>@kshitij.1314</span></a>
@@ -669,20 +689,48 @@ a{color:#dfe6f5}
 <footer><div class="wrap">Kshitij Kumar Singh, Varanasi, India</div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next">&#8250;</button></div>
+<button class="top-btn" id="topBtn" type="button" aria-label="Back to top">&uarr;</button>
 
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* progress bar + active nav */
-var pr=$('#prog'),links=$$('.bar nav a'),secs=links.map(function(a){return $(a.getAttribute('href'))});
+/* mobile nav toggle */
+var mb=$('#menuBtn'),nav=$('#mainNav');
+if(mb&&nav){
+ mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+ $$('a',nav).forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+}
+
+/* progress bar + active nav + back to top */
+var pr=$('#prog'),tbBtn=$('#topBtn'),links=$$('.bar nav a'),secs=links.map(function(a){return $(a.getAttribute('href'))});
 function onScroll(){
  var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);pr.style.width=(p*100)+'%';
  var y=h.scrollTop+120,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+ if(tbBtn)tbBtn.classList.toggle('on',h.scrollTop>600);
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(tbBtn)tbBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+/* copy email */
+var ce=$('#copyEmail');
+if(ce)ce.addEventListener('click',function(){
+ var email='kshitijsinghrajputji@gmail.com';
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(email).then(function(){ce.textContent='Copied!';setTimeout(function(){ce.textContent='Copy email address'},2000)});
+ }else{ce.textContent=email}
+});
+
+/* scroll reveal */
+var srs=$$('.ch h2,.ch .lede,.gens article,.press article,.papers>div');
+if(!reduce&&'IntersectionObserver' in window){
+ srs.forEach(function(el){el.classList.add('sr')});
+ var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
+ srs.forEach(function(el){ro.observe(el)});
+}
 
 /* story: swap sticky photo as paragraphs scroll */
 var beats=$$('.beats p'),imgs=$$('.stage img'),cap=$('.stage .cap');

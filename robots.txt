@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kshitij1314.github.io/THE-KSHITIJ/sitemap.xml
