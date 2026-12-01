@@ -271,13 +271,25 @@ a{color:#dfe6f5}
 .gens article:hover::after,.press article:hover::after{opacity:1}
 .gens article:hover,.press article:hover{border-color:#ffffff3d;box-shadow:0 20px 50px #0008}
 .pt img{transition:transform .25s ease-out,box-shadow .25s}
+/* 3D hero typography & layered portrait card */
+.hero-copy{transition:transform .25s ease-out;will-change:transform}
+.hero h1{background:linear-gradient(125deg,#ffffff 0%,#d6deef 40%,#ffffff 55%,#9fb1cf 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 14px 32px #000b);animation:rv .9s .45s forwards,shimmer 8s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.pt{perspective:1000px}
+.pt-frame{position:relative;transform-style:preserve-3d;border-radius:18px;transition:transform .22s ease-out;will-change:transform}
+.pt-glow{position:absolute;inset:-14px;border-radius:26px;background:radial-gradient(circle at 50% 45%,#3a66b855,transparent 70%);filter:blur(18px);transform:translateZ(-28px);pointer-events:none;transition:opacity .3s}
+.pt-frame img{position:relative;border:1px solid #ffffff26;transform:translateZ(0)}
+.pt-glare{position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .25s;transform:translateZ(18px);background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#ffffff24,transparent 70%)}
+.pt:hover .pt-glare{opacity:1}
+.pt-badge{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:#08090cd9;border:1px solid #ffffff30;backdrop-filter:blur(10px);color:#eef2fa;font:600 .76rem var(--sans);letter-spacing:.04em;transform:translateZ(34px);box-shadow:0 12px 28px #000a;pointer-events:none}
+.pt-badge i{width:7px;height:7px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 10px #6ee7b7}
 @media(max-width:900px){
   .menu-btn{display:inline-flex;align-items:center;justify-content:center}
   .bar nav{display:none;position:fixed;top:56px;left:0;right:0;background:#08090cf5;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1a;flex-direction:column;padding:16px 24px 20px;gap:14px;max-height:calc(100svh - 56px);overflow-y:auto}
   .bar nav.open{display:flex}
   .bar nav a{font-size:1rem;padding:4px 0}
 }
-@media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}.hero h1{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -290,15 +302,18 @@ a{color:#dfe6f5}
 </div><div id="prog"></div></header>
 
 <main>
-<div class="hero"><div class="wrap">
-<div>
+<div class="hero" id="hero"><div class="wrap">
+<div class="hero-copy">
 <p class="kick reveal">Innovator of the Manzil smart wheelchair</p>
 <h1 class="reveal d2">Kshitij Kumar Singh</h1>
 <p class="q reveal d3">"Why should someone lose their independence just because their body cannot move the way they want it to?"</p>
 <p class="role reveal d3">Innovator, researcher and hardware and embedded systems builder. Varanasi, India.</p>
 <div class="go reveal d3"><a class="btn" href="#story">Read the story</a><a class="btn alt" href="#awards">See the awards</a></div>
 </div>
-<figure class="pt reveal d2"><img src="images/full/profile.jpg" alt="Portrait of Kshitij Kumar Singh"><figcaption>Building practical hardware, autonomous systems and assistive technologies</figcaption></figure>
+<figure class="pt reveal d2">
+<div class="pt-frame"><div class="pt-glow" aria-hidden="true"></div><img src="images/full/profile.jpg" alt="Portrait of Kshitij Kumar Singh"><div class="pt-glare" aria-hidden="true"></div><span class="pt-badge"><i></i>MANZIL · IRJET · 3× INSPIRE</span></div>
+<figcaption>Building practical hardware, autonomous systems and assistive technologies</figcaption>
+</figure>
 </div></div>
 
 <div class="rec"><div class="wrap"><span>Published, selected or recognised by</span><span>IRJET</span><span>INSPIRE MANAK, Govt. of India</span><span>IRIS National Fair, DST and Broadcom</span><span>IIT Delhi</span><span>IIT BHU</span><span>CBSE</span><span>AFS Intercultural Programs</span></div></div>
@@ -898,7 +913,24 @@ if(cv&&cv.getContext){
 
 /* 3D perspective tilt + specular sheen on desktop hover */
 if(!reduce&&window.matchMedia('(hover: hover)').matches){
- $$('.pt,.gens article,.press article,.papers>div').forEach(function(el){
+ var hero=$('#hero'),hcopy=$('.hero-copy'),pt=$('.pt'),ptf=$('.pt-frame');
+ if(hero&&hcopy){
+  hero.addEventListener('mousemove',function(e){
+   var r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-0.5,dy=(e.clientY-r.top)/r.height-0.5;
+   hcopy.style.transform='translate3d('+(dx*-12).toFixed(1)+'px,'+(dy*-8).toFixed(1)+'px,0)';
+  });
+  hero.addEventListener('mouseleave',function(){hcopy.style.transform='';});
+ }
+ if(pt&&ptf){
+  pt.addEventListener('mousemove',function(e){
+   var r=ptf.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   ptf.style.setProperty('--mx',(x*100).toFixed(1)+'%');
+   ptf.style.setProperty('--my',(y*100).toFixed(1)+'%');
+   ptf.style.transform='rotateX('+((0.5-y)*11).toFixed(2)+'deg) rotateY('+((x-0.5)*13).toFixed(2)+'deg) translateZ(6px)';
+  });
+  pt.addEventListener('mouseleave',function(){ptf.style.transform='';});
+ }
+ $$('.gens article,.press article,.papers>div').forEach(function(el){
   el.classList.add('tilt3d');
   el.addEventListener('mousemove',function(e){
    var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
