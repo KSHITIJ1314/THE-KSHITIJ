@@ -354,6 +354,25 @@ a{color:#dfe6f5}
 .scroll-cue span{display:inline-block;animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr);gap:12px 10px}.scroll-cue{display:none}}
+/* global redesign polish: glass cards, framed galleries, timeline cards, contact & footer */
+.rec .wrap{align-items:center}
+.rec .wrap span:not(:first-child){padding:4px 12px;border-radius:999px;background:#ffffff08;border:1px solid #ffffff18;font-size:.86rem;color:#dce4f3}
+.ch.mid{border-block:1px solid #ffffff12}
+.panel,.gens article,.press article,details,.diag{background:linear-gradient(145deg,#ffffff0c,#ffffff04)!important;backdrop-filter:blur(8px);border-color:#ffffff1c!important;box-shadow:0 12px 32px #0006}
+.papers>div{background:linear-gradient(145deg,#ffffff0c,#ffffff04);border:1px solid #ffffff1c;border-radius:16px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 12px 32px #0006;transition:transform .22s ease-out,border-color .25s,box-shadow .25s}
+.papers>div:hover{border-color:#ffffff3d;box-shadow:0 20px 50px #0008}
+figure img{border:1px solid #ffffff1a;transition:transform .25s,box-shadow .25s,border-color .25s}
+figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30px #000a;border-color:#ffffff3d}
+.tl{border-left:2px solid #ffffff24;padding-left:24px}
+.tl li{background:#ffffff07;border:1px solid #ffffff16;border-radius:12px;padding:14px 18px;margin-bottom:16px;backdrop-filter:blur(6px)}
+.tl li:before{left:-31px;top:18px}
+.ct a.row{transition:color .2s,padding-left .2s,border-color .2s}
+.ct a.row:hover{padding-left:10px;border-bottom-color:#ffffff55}
+.ct a.row span::after{content:" ↗";opacity:.6}
+.ft-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-links a{color:#9aa3b2;text-decoration:none;font-size:.86rem}
+.ft-links a:hover{color:#fff}
 @media(max-width:1080px){
   .menu-btn{display:inline-flex;align-items:center;justify-content:center}
   .bar nav{display:none;position:fixed;top:56px;left:0;right:0;background:#08090cf5;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1a;flex-direction:column;padding:16px 24px 20px;gap:14px;max-height:calc(100svh - 56px);overflow-y:auto}
@@ -812,7 +831,7 @@ a{color:#dfe6f5}
 </div></div>
 </section>
 </main>
-<footer><div class="wrap">Kshitij Kumar Singh, Varanasi, India</div></footer>
+<footer><div class="wrap ft-wrap"><span>&copy; 2022–2026 Kshitij Kumar Singh · Varanasi, India</span><div class="ft-links"><a href="#hero">Top</a><a href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kshitij-kumar-singh1314" target="_blank" rel="noopener">LinkedIn</a><a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a><a href="https://www.instagram.com/kshitij.1314" target="_blank" rel="noopener">Instagram</a></div></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next">&#8250;</button></div>
 <button class="top-btn" id="topBtn" type="button" aria-label="Back to top">&uarr;</button>
