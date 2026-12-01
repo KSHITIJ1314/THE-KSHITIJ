@@ -230,10 +230,10 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 - **My Contribution:** Initiated and shaped the early concept, led hardware architecture and component integration, built physical hardware modules, and designed the project's carrying suitcase.
 - **GPS-Enabled Jewellery:** Necklace form factor housing tracking electronics to locate the wearer in real time and relay coordinates to emergency contacts.
 - **Heart-Rate Bracelet & SOS:** Monitors heart-rate spikes alongside a manual SOS trigger to dispatch immediate alerts.
-- **Evidence & Defence:** Hidden audio recording module for post-incident evidence preservation, paired with integrated self-defence concepts and a custom compact power pack.
+- **Evidence & Defence:** Hidden audio recording module for post-incident evidence preservation, paired with integrated self-defence concepts.
 - **Publication:** Published in **IRJET (Vol. 11, Issue 10, Oct 2024)**.
 
-**Stack:** `GPS Module` `Heart-Rate Sensor` `SOS Trigger` `Audio Recording` `Custom Power Pack` `Wearable Packaging`
+**Stack:** `GPS Module` `Heart-Rate Sensor` `SOS Trigger` `Audio Recording` `Wearable Packaging`
 
 </td>
 <td width="32%" valign="top" align="center">
@@ -243,8 +243,8 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 
 <br><br>
 
-<img src="images/thumb/shakti-5.jpg" alt="SHAKTI power pack" width="210"><br>
-<sub><em>Custom power pack</em></sub>
+<img src="images/thumb/shakti-2.jpg" alt="SHAKTI suitcase and prototype build at Atal Tinkering Lab" width="210"><br>
+<sub><em>SHAKTI suitcase & lab build</em></sub>
 
 </td>
 </tr>
@@ -254,9 +254,8 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 <summary>📸 SHAKTI Build Photos</summary>
 
 <p>
-  <img src="images/thumb/shakti-4.jpg" height="130" alt="SHAKTI necklace lit up">
+  <img src="images/thumb/shakti-4.jpg" height="130" alt="SHAKTI necklace lit up in the suitcase light box">
   <img src="images/thumb/x-arm.jpg" height="130" alt="Prototype build at Atal Tinkering Lab">
-  <img src="images/thumb/shakti-2.jpg" height="130" alt="Team working on SHAKTI prototype">
 </p>
 
 </details>
