@@ -9,7 +9,7 @@ Varanasi, India
 
 *"Why should someone lose their independence just because their body cannot move the way they want it to?"*
 
-[🌐 **Live Portfolio**](https://kshitij1314.github.io/THE-KSHITIJ/) &nbsp;·&nbsp; [💼 **LinkedIn**](https://www.linkedin.com/in/kshitij-kumar-singh1314) &nbsp;·&nbsp; [📸 **Instagram**](https://www.instagram.com/kshitij.1314) &nbsp;·&nbsp; [✉️ **Email**](mailto:kshitijsinghrajputji@gmail.com)
+[🌐 **Live Portfolio**](https://kshitij1314.github.io/THE-KSHITIJ/) &nbsp;·&nbsp; [💼 **LinkedIn**](https://www.linkedin.com/in/kshitij-kumar-singh1314) &nbsp;·&nbsp; [🧪 **ORCID**](https://orcid.org/0009-0004-0418-1467) &nbsp;·&nbsp; [📸 **Instagram**](https://www.instagram.com/kshitij.1314) &nbsp;·&nbsp; [✉️ **Email**](mailto:kshitijsinghrajputji@gmail.com)
 
 <br>
 
