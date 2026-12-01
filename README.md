@@ -33,7 +33,6 @@ Building practical, high-impact hardware, autonomous systems, and assistive tech
 - [Research Publications](#-research-publications)
 - [Awards & Milestones](#-awards-competitions--milestones)
 - [Engineering Lab & Skills](#-engineering-lab--crazy-builds)
-- [Repository Structure](#-repository-structure)
 
 </details>
 
@@ -368,24 +367,6 @@ A discreet women's safety system disguised as everyday jewellery and accessories
   <img src="images/thumb/x-jet1.jpg" height="130" alt="RC jet with transmitter">
   <img src="images/thumb/x-drone.jpg" height="130" alt="Indoor drone demo">
 </p>
-
----
-
-## 📂 Repository Structure
-
-```
-THE-KSHITIJ/
-├── index.html                           # Portfolio website (10-chapter single-page app)
-├── images/
-│   ├── full/                            # Full-resolution project, event & certificate photos
-│   └── thumb/                           # Optimized thumbnails for galleries
-├── papers/
-│   ├── Manzil-Advanced-Research-Paper.pdf
-│   └── NeuroComm-Research-Paper.pdf
-├── README.md
-├── LICENSE                              # MIT License
-└── .gitignore
-```
 
 ---
 
