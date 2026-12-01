@@ -319,15 +319,6 @@ a{color:#dfe6f5}
   .bar nav a{font-size:1rem;padding:4px 0}
 }
 @media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}.hero h1,.pt-frame,.pt-glare{animation:none!important;opacity:1;transform:none}}
-@media print{
-  #cosmos,.bar,.top-btn,.lb,.copy-wrap,.go,.tabs,.flt,.pt-glare,.pt-glow{display:none!important}
-  body{background:#fff!important;color:#111!important;font-size:10.5pt}
-  .ch,.ch.mid,.ch.light,.hero,.rec{background:#fff!important;color:#111!important;padding:24px 0!important;min-height:0!important}
-  h1,h2,h3,h4,.hero h1,.tl b,.ct a.row{color:#111!important;-webkit-text-fill-color:#111!important;background:none!important;filter:none!important}
-  .panel[hidden],.grp[hidden]{display:block!important}
-  .sr{opacity:1!important;transform:none!important}
-  a{color:#0a58ca!important}
-}
 </style>
 </head>
 <body>
@@ -762,7 +753,7 @@ a{color:#dfe6f5}
 <div class="cn">Contact</div>
 <h2>Let's build something that moves lives forward</h2>
 <p class="lede">Working on assistive technology, drones or research? Reach out.</p>
-<div class="copy-wrap"><button class="copy-btn" id="copyEmail" type="button">Copy email address</button><button class="copy-btn" id="printPdf" type="button">Save portfolio as PDF</button></div>
+<div class="copy-wrap"><button class="copy-btn" id="copyEmail" type="button">Copy email address</button></div>
 <div style="margin-top:28px">
 <a class="row" href="mailto:kshitijsinghrajputji@gmail.com">kshitijsinghrajputji@gmail.com<span>Email</span></a>
 <a class="row" href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub<span>KSHITIJ1314</span></a>
@@ -813,15 +804,14 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 if(tbBtn)tbBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 
-/* copy email + print PDF */
-var ce=$('#copyEmail'),pp=$('#printPdf');
+/* copy email */
+var ce=$('#copyEmail');
 if(ce)ce.addEventListener('click',function(){
  var email='kshitijsinghrajputji@gmail.com';
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(email).then(function(){ce.textContent='Copied!';setTimeout(function(){ce.textContent='Copy email address'},2000)});
  }else{ce.textContent=email}
 });
-if(pp)pp.addEventListener('click',function(){window.print()});
 
 /* scroll reveal */
 var srs=$$('.ch h2,.ch .lede,.gens article,.press article,.papers>div');
