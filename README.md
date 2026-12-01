@@ -268,8 +268,8 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 | 1 | *"Manzil" The Smart Wheelchair* | Kshitij Kumar Singh, Syed Rayaan Alam | IRJET Vol. 9, Issue 12 | Dec 2022 | [PDF](https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf) · [Issuu](https://issuu.com/irjet/docs/irjet-v9i12218) |
 | 2 | *SHAKTI-Women Safety Device* | Vedansh Pandey, Navya Mishra, Shreyansh Gupta | IRJET Vol. 11, Issue 10 | Oct 2024 | [PDF](https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf) |
 | 3 | *AEROPATH* | Kshitij Kumar Singh, Abhishek, Suchita | IRJET Vol. 11, Issue 11 | Nov 2024 | [PDF](https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf) |
-| 4 | *Manzil: A Medically Advanced Voice-Driven Smart Wheelchair for Affordable Assistive Mobility* | Kshitij Kumar Singh, Navya Mishra | Preprint (unpublished, 10 pp.) | 2024 | [PDF](papers/Manzil-Advanced-Research-Paper.pdf) |
-| 5 | *NeuroComm: A Non-Invasive Brain-Computer Interface System for Communication and Emotional Expression in Locked-In Syndrome* | Kshitij Kumar Singh, Syed Rayaan Alam | Preprint (unpublished, 11 pp.) | 2024 | [PDF](papers/NeuroComm-Research-Paper.pdf) |
+| 4 | *Manzil: A Medically Advanced Voice-Driven Smart Wheelchair for Affordable Assistive Mobility* | Kshitij Kumar Singh, Navya Mishra | Zenodo Preprint (10 pp.) | 2024 | [DOI](https://doi.org/10.5281/zenodo.24725603) · [PDF](papers/Manzil-Advanced-Research-Paper.pdf) |
+| 5 | *NeuroComm: A Non-Invasive Brain-Computer Interface System for Communication and Emotional Expression in Locked-In Syndrome* | Kshitij Kumar Singh, Syed Rayaan Alam | Zenodo Preprint (11 pp.) | 2024 | [DOI](https://doi.org/10.5281/zenodo.24725673) · [PDF](papers/NeuroComm-Research-Paper.pdf) |
 
 ---
 
