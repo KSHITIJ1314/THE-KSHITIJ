@@ -223,17 +223,7 @@ footer{padding:36px 0;color:var(--steel);font-size:.9rem;border-top:1px solid #f
 /* ===== v12: colour-only dark theme on the original layout ===== */
 :root{--night:#08090c;--night2:#0e1014;--bone:#08090c;--steel:#8b909b;--glow:#d6deef;--glow-d:#d6deef;--warm:#cfd5e2}
 body{background:#08090c;color:#b9bdc6}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85;
- background-image:
-  radial-gradient(1.6px 1.6px at 40px 60px,#fffd 0%,#fff4 55%,transparent 100%),
-  radial-gradient(1.4px 1.4px at 190px 140px,#fffb 0%,#fff3 55%,transparent 100%),
-  radial-gradient(1.8px 1.8px at 120px 250px,#fffe 0%,#fff5 55%,transparent 100%),
-  radial-gradient(1.2px 1.2px at 280px 20px,#fffa 0%,transparent 100%),
-  radial-gradient(1.5px 1.5px at 330px 310px,#fffc 0%,#fff4 55%,transparent 100%),
-  radial-gradient(1.2px 1.2px at 75px 175px,#fff9 0%,transparent 100%),
-  radial-gradient(1.4px 1.4px at 245px 210px,#fffb 0%,transparent 100%),
-  radial-gradient(1.1px 1.1px at 310px 105px,#fff8 0%,transparent 100%);
- background-size:360px 340px}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main,footer{position:relative;z-index:1}
 .bar{position:fixed;z-index:40;background:#08090cd9;border-bottom:1px solid #ffffff12}
 .bar a{color:#a3a9b5}.bar a:hover,.bar a.on{color:#fff}
@@ -275,6 +265,12 @@ a{color:#dfe6f5}
 .copy-btn:hover{background:#fff;color:#08090c}
 .sr{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .sr.in{opacity:1;transform:none}
+.tilt3d{transform-style:preserve-3d;transition:transform .22s ease-out,border-color .25s,box-shadow .25s;will-change:transform}
+.gens article,.press article,.papers>div{position:relative;overflow:hidden}
+.gens article::after,.press article::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),#ffffff16,transparent 70%)}
+.gens article:hover::after,.press article:hover::after{opacity:1}
+.gens article:hover,.press article:hover{border-color:#ffffff3d;box-shadow:0 20px 50px #0008}
+.pt img{transition:transform .25s ease-out,box-shadow .25s}
 @media(max-width:900px){
   .menu-btn{display:inline-flex;align-items:center;justify-content:center}
   .bar nav{display:none;position:fixed;top:56px;left:0;right:0;background:#08090cf5;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1a;flex-direction:column;padding:16px 24px 20px;gap:14px;max-height:calc(100svh - 56px);overflow-y:auto}
@@ -285,6 +281,7 @@ a{color:#dfe6f5}
 </style>
 </head>
 <body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
 
 <header class="bar"><div class="wrap">
 <b>Kshitij Kumar Singh</b>
@@ -821,6 +818,97 @@ $('.nx',lb).addEventListener('click',function(e){e.stopPropagation();open(idx+1)
 lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;
  if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')open(idx+1);if(e.key==='ArrowLeft')open(idx-1)});
+
+/* 3D starfield + hero orbital gyroscope canvas */
+var cv=$('#cosmos');
+if(cv&&cv.getContext){
+ var ctx=cv.getContext('2d'),w=0,h=0,dpr=Math.min(window.devicePixelRatio||1,2);
+ var mx=0,my=0,tmx=0,tmy=0,stars=[];
+ function resize(){
+  w=window.innerWidth;h=window.innerHeight;
+  cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!stars.length){
+   for(var i=0;i<150;i++)stars.push({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random(),r:0.6+Math.random()*1.3,tw:Math.random()*6.28});
+  }
+ }
+ resize();addEventListener('resize',resize);
+ if(window.matchMedia('(hover: hover)').matches){
+  addEventListener('mousemove',function(e){tmx=(e.clientX/w-.5)*2;tmy=(e.clientY/h-.5)*2},{passive:true});
+ }
+ var phi=(1+Math.sqrt(5))/2;
+ var icoV=[[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]].map(function(v){var l=Math.hypot(v[0],v[1],v[2]);return[v[0]/l,v[1]/l,v[2]/l]});
+ var icoE=[[0,11],[0,5],[0,1],[0,7],[0,10],[1,5],[5,11],[11,10],[10,7],[7,1],[3,9],[3,4],[3,2],[3,6],[3,8],[4,9],[9,8],[8,6],[6,2],[2,4],[1,9],[5,4],[11,2],[10,6],[7,8],[4,5],[9,1],[8,7],[6,10],[2,11]];
+ function rot3(v,ax,ay,az){
+  var x=v[0],y=v[1],z=v[2];
+  var cy=Math.cos(ay),sy=Math.sin(ay),x1=x*cy+z*sy,z1=-x*sy+z*cy;
+  var cx=Math.cos(ax),sx=Math.sin(ax),y2=y*cx-z1*sx,z2=y*sx+z1*cx;
+  var cz=Math.cos(az),sz=Math.sin(az);
+  return[x1*cz-y2*sz,x1*sz+y2*cz,z2];
+ }
+ var t0=0;
+ function frame(ts){
+  var dt=Math.min((ts-t0)/1000||0.016,0.05);t0=ts;
+  mx+=(tmx-mx)*0.06;my+=(tmy-my)*0.06;
+  ctx.clearRect(0,0,w,h);
+  var sy=(window.pageYOffset||0);
+  /* 3D stars */
+  for(var i=0;i<stars.length;i++){
+   var s=stars[i];
+   if(!reduce){s.z-=dt*0.018;if(s.z<=0.02)s.z=1;}
+   var px=w*0.5+(s.x/s.z)*w*0.55-mx*38*(1-s.z);
+   var py=h*0.5+(s.y/s.z)*h*0.55-my*28*(1-s.z)-((sy*0.18*(1-s.z))%h);
+   if(py<0)py+=h;if(py>h)py-=h;
+   if(px<0||px>w)continue;
+   var alpha=(1-s.z)*0.78+0.15*(0.5+0.5*Math.sin(ts*0.002+s.tw));
+   ctx.fillStyle='rgba(222,232,250,'+alpha.toFixed(3)+')';
+   ctx.beginPath();ctx.arc(px,py,s.r*(1.15-s.z*0.5),0,6.283);ctx.fill();
+  }
+  /* Hero 3D orbital gyroscope + icosahedron */
+  var heroFade=Math.max(0,1-sy/(h*0.85));
+  if(heroFade>0.02){
+   var gx=w>900?w*0.76:w*0.5,gy=w>900?h*0.48:h*0.36,rad=Math.min(w,h)*(w>900?0.23:0.28);
+   var ax=(reduce?0.4:ts*0.00028)+my*0.45,ay=(reduce?0.6:ts*0.00042)+mx*0.55;
+   ctx.save();ctx.globalAlpha=heroFade*0.42;
+   /* 3 orbital rings */
+   for(var r=0;r<3;r++){
+    ctx.beginPath();
+    var tiltX=ax+r*0.95,tiltY=ay+r*0.7;
+    for(var k=0;k<=48;k++){
+     var a=k/48*6.283,p=rot3([Math.cos(a)*(1+r*0.11),Math.sin(a)*(1+r*0.11),0],tiltX,tiltY,r*0.4);
+     var sc=rad/(2.4-p[2]*0.45);
+     var sx=gx+p[0]*sc,sy2=gy+p[1]*sc;
+     if(k===0)ctx.moveTo(sx,sy2);else ctx.lineTo(sx,sy2);
+    }
+    ctx.strokeStyle=r===1?'rgba(214,222,239,0.34)':'rgba(143,163,194,0.22)';
+    ctx.lineWidth=1;ctx.stroke();
+   }
+   /* inner 3D icosahedron */
+   var proj=icoV.map(function(v){var p=rot3(v,ax*1.2,ay*1.2,0.2);var sc=rad*0.78/(2.5-p[2]*0.5);return[gx+p[0]*sc,gy+p[1]*sc,p[2]];});
+   ctx.strokeStyle='rgba(214,222,239,0.26)';ctx.lineWidth=1;
+   ctx.beginPath();
+   for(var e=0;e<icoE.length;e++){var p1=proj[icoE[e][0]],p2=proj[icoE[e][1]];ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);}
+   ctx.stroke();
+   for(var v=0;v<proj.length;v++){ctx.fillStyle='rgba(255,255,255,0.55)';ctx.beginPath();ctx.arc(proj[v][0],proj[v][1],1.8,0,6.283);ctx.fill();}
+   ctx.restore();
+  }
+  if(!reduce)requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+
+/* 3D perspective tilt + specular sheen on desktop hover */
+if(!reduce&&window.matchMedia('(hover: hover)').matches){
+ $$('.pt,.gens article,.press article,.papers>div').forEach(function(el){
+  el.classList.add('tilt3d');
+  el.addEventListener('mousemove',function(e){
+   var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.setProperty('--mx',(x*100).toFixed(1)+'%');
+   el.style.setProperty('--my',(y*100).toFixed(1)+'%');
+   el.style.transform='perspective(900px) rotateX('+((0.5-y)*6).toFixed(2)+'deg) rotateY('+((x-0.5)*7).toFixed(2)+'deg) translateZ(4px)';
+  });
+  el.addEventListener('mouseleave',function(){el.style.transform='';});
+ });
+}
 })();
 </script>
 </body>
