@@ -338,15 +338,29 @@ a{color:#dfe6f5}
   .pt-frame{animation:float3d 6s ease-in-out infinite}
   .pt-glare{opacity:.45;background:linear-gradient(125deg,transparent 25%,#ffffff24 50%,transparent 75%);background-size:220% 220%;animation:glareSweep 5s ease-in-out infinite}
 }
-.pt-badge{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:#08090cd9;border:1px solid #ffffff30;backdrop-filter:blur(10px);color:#eef2fa;font:600 .76rem var(--sans);letter-spacing:.04em;transform:translateZ(34px);box-shadow:0 12px 28px #000a;pointer-events:none}
+.pt-badge{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:#08090cd9;border:1px solid #ffffff30;backdrop-filter:blur(10px);color:#eef2fa;font:600 .76rem var(--sans);letter-spacing:.04em;transform:translateZ(30px);box-shadow:0 12px 28px #000a;pointer-events:none}
 .pt-badge i{width:7px;height:7px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 10px #6ee7b7}
+.pt-badge.top{left:auto;bottom:auto;right:14px;top:14px;transform:translateZ(44px);font-size:.72rem;padding:6px 12px}
+.pt-badge.top i{background:#93c5fd;box-shadow:0 0 10px #93c5fd}
+.hero{position:relative}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-pills a{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:#ffffff0a;border:1px solid #ffffff24;color:#dce4f3;font:600 .8rem var(--sans);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.hero-pills a:hover{background:#ffffff1c;border-color:#ffffff55;transform:translateY(-2px);color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px;padding:14px 16px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff1c;backdrop-filter:blur(10px)}
+.hero-stats div b{display:block;font:700 1.25rem/1.15 var(--serif);color:#fff}
+.hero-stats div span{display:block;margin-top:3px;font:500 .74rem/1.3 var(--sans);color:#9aa3b2}
+.scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;color:#8b909b;font:500 .78rem var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;opacity:.8;transition:color .2s,opacity .2s}
+.scroll-cue:hover{color:#fff;opacity:1}
+.scroll-cue span{display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr);gap:12px 10px}.scroll-cue{display:none}}
 @media(max-width:1080px){
   .menu-btn{display:inline-flex;align-items:center;justify-content:center}
   .bar nav{display:none;position:fixed;top:56px;left:0;right:0;background:#08090cf5;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1a;flex-direction:column;padding:16px 24px 20px;gap:14px;max-height:calc(100svh - 56px);overflow-y:auto}
   .bar nav.open{display:flex}
   .bar nav a{font-size:1rem;padding:4px 0}
 }
-@media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}.hero h1,.pt-frame,.pt-glare{animation:none!important;opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}.hero h1,.pt-frame,.pt-glare,.scroll-cue span{animation:none!important;opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -365,13 +379,20 @@ a{color:#dfe6f5}
 <h1 class="reveal d2">Kshitij Kumar Singh</h1>
 <p class="q reveal d3">"Why should someone lose their independence just because their body cannot move the way they want it to?"</p>
 <p class="role reveal d3">Innovator, researcher and hardware and embedded systems builder. Varanasi, India.</p>
-<div class="go reveal d3"><a class="btn" href="#story">Read the story</a><a class="btn alt" href="#awards">See the awards</a></div>
+<div class="hero-pills reveal d3" aria-label="Flagship projects"><a href="#manzil">Manzil</a><a href="#aeropath">AEROPATH</a><a href="#neurocom">NeuroComm</a><a href="#shakti">SHAKTI</a></div>
+<div class="go reveal d3"><a class="btn" href="#story">Read the story</a><a class="btn alt" href="#awards">See the awards</a><a class="btn alt" href="#research">Research</a></div>
+<div class="hero-stats reveal d3">
+<div><b>3&times;</b><span>INSPIRE MANAK</span></div>
+<div><b>5</b><span>Research Papers</span></div>
+<div><b>4</b><span>Flagship Builds</span></div>
+<div><b>IRIS '24</b><span>Public Choice</span></div>
+</div>
 </div>
 <figure class="pt reveal d2">
-<div class="pt-frame"><div class="pt-glow" aria-hidden="true"></div><img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" title="Kshitij Kumar Singh"><div class="pt-glare" aria-hidden="true"></div><span class="pt-badge"><i></i>MANZIL · IRJET · 3× INSPIRE</span></div>
+<div class="pt-frame"><div class="pt-glow" aria-hidden="true"></div><img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" title="Kshitij Kumar Singh"><div class="pt-glare" aria-hidden="true"></div><span class="pt-badge top"><i></i>5 PAPERS · ORCID</span><span class="pt-badge"><i></i>MANZIL · IRJET · 3&times; INSPIRE</span></div>
 <figcaption>Building practical hardware, autonomous systems and assistive technologies</figcaption>
 </figure>
-</div></div>
+</div><a class="scroll-cue" href="#story">Scroll to explore <span>&darr;</span></a></div>
 
 <div class="rec"><div class="wrap"><span>Published, selected or recognised by</span><span>IRJET</span><span>INSPIRE MANAK, Govt. of India</span><span>IRIS National Fair, DST and Broadcom</span><span>IIT Delhi</span><span>IIT BHU</span><span>CBSE</span><span>AFS Intercultural Programs</span></div></div>
 
