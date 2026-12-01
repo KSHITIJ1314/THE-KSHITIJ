@@ -18,6 +18,23 @@
 <meta name="twitter:title" content="Kshitij Kumar Singh | Innovator of Manzil">
 <meta name="twitter:description" content="Innovator of the Manzil smart wheelchair, AEROPATH, NeuroCom & SHAKTI. Research, hardware builds, and awards.">
 <meta name="twitter:image" content="https://kshitij1314.github.io/THE-KSHITIJ/images/full/profile.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Kshitij Kumar Singh",
+  "url": "https://kshitij1314.github.io/THE-KSHITIJ/",
+  "image": "https://kshitij1314.github.io/THE-KSHITIJ/images/full/profile.jpg",
+  "email": "mailto:kshitijsinghrajputji@gmail.com",
+  "jobTitle": "Innovator, Researcher & Hardware and Embedded Systems Builder",
+  "address": { "@type": "PostalAddress", "addressLocality": "Varanasi", "addressCountry": "IN" },
+  "sameAs": [
+    "https://github.com/KSHITIJ1314",
+    "https://www.linkedin.com/in/kshitij-kumar-singh1314",
+    "https://www.instagram.com/kshitij.1314"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -302,6 +319,15 @@ a{color:#dfe6f5}
   .bar nav a{font-size:1rem;padding:4px 0}
 }
 @media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}.hero h1,.pt-frame,.pt-glare{animation:none!important;opacity:1;transform:none}}
+@media print{
+  #cosmos,.bar,.top-btn,.lb,.copy-wrap,.go,.tabs,.flt,.pt-glare,.pt-glow{display:none!important}
+  body{background:#fff!important;color:#111!important;font-size:10.5pt}
+  .ch,.ch.mid,.ch.light,.hero,.rec{background:#fff!important;color:#111!important;padding:24px 0!important;min-height:0!important}
+  h1,h2,h3,h4,.hero h1,.tl b,.ct a.row{color:#111!important;-webkit-text-fill-color:#111!important;background:none!important;filter:none!important}
+  .panel[hidden],.grp[hidden]{display:block!important}
+  .sr{opacity:1!important;transform:none!important}
+  a{color:#0a58ca!important}
+}
 </style>
 </head>
 <body>
@@ -736,9 +762,10 @@ a{color:#dfe6f5}
 <div class="cn">Contact</div>
 <h2>Let's build something that moves lives forward</h2>
 <p class="lede">Working on assistive technology, drones or research? Reach out.</p>
-<div class="copy-wrap"><button class="copy-btn" id="copyEmail" type="button">Copy email address</button></div>
+<div class="copy-wrap"><button class="copy-btn" id="copyEmail" type="button">Copy email address</button><button class="copy-btn" id="printPdf" type="button">Save portfolio as PDF</button></div>
 <div style="margin-top:28px">
 <a class="row" href="mailto:kshitijsinghrajputji@gmail.com">kshitijsinghrajputji@gmail.com<span>Email</span></a>
+<a class="row" href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub<span>KSHITIJ1314</span></a>
 <a class="row" href="https://www.linkedin.com/in/kshitij-kumar-singh1314" target="_blank" rel="noopener">LinkedIn<span>kshitij-kumar-singh1314</span></a>
 <a class="row" href="https://www.instagram.com/kshitij.1314" target="_blank" rel="noopener">Instagram<span>@kshitij.1314</span></a>
 </div></div>
@@ -786,14 +813,15 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 if(tbBtn)tbBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 
-/* copy email */
-var ce=$('#copyEmail');
+/* copy email + print PDF */
+var ce=$('#copyEmail'),pp=$('#printPdf');
 if(ce)ce.addEventListener('click',function(){
  var email='kshitijsinghrajputji@gmail.com';
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(email).then(function(){ce.textContent='Copied!';setTimeout(function(){ce.textContent='Copy email address'},2000)});
  }else{ce.textContent=email}
 });
+if(pp)pp.addEventListener('click',function(){window.print()});
 
 /* scroll reveal */
 var srs=$$('.ch h2,.ch .lede,.gens article,.press article,.papers>div');
