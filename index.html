@@ -223,11 +223,19 @@ footer{padding:36px 0;color:var(--steel);font-size:.9rem;border-top:1px solid #f
 /* ===== v12: colour-only dark theme on the original layout ===== */
 :root{--night:#08090c;--night2:#0e1014;--bone:#08090c;--steel:#8b909b;--glow:#d6deef;--glow-d:#d6deef;--warm:#cfd5e2}
 body{background:#08090c;color:#b9bdc6}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
- background-image:radial-gradient(1px 1px at 40px 60px,#fff9,transparent),radial-gradient(1px 1px at 190px 140px,#fff6,transparent),radial-gradient(1.2px 1.2px at 120px 250px,#fff8,transparent),radial-gradient(1px 1px at 280px 20px,#fff5,transparent),radial-gradient(1px 1px at 330px 310px,#fff7,transparent);
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85;
+ background-image:
+  radial-gradient(1.6px 1.6px at 40px 60px,#fffd 0%,#fff4 55%,transparent 100%),
+  radial-gradient(1.4px 1.4px at 190px 140px,#fffb 0%,#fff3 55%,transparent 100%),
+  radial-gradient(1.8px 1.8px at 120px 250px,#fffe 0%,#fff5 55%,transparent 100%),
+  radial-gradient(1.2px 1.2px at 280px 20px,#fffa 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 330px 310px,#fffc 0%,#fff4 55%,transparent 100%),
+  radial-gradient(1.2px 1.2px at 75px 175px,#fff9 0%,transparent 100%),
+  radial-gradient(1.4px 1.4px at 245px 210px,#fffb 0%,transparent 100%),
+  radial-gradient(1.1px 1.1px at 310px 105px,#fff8 0%,transparent 100%);
  background-size:360px 340px}
-main,footer,.bar{position:relative;z-index:1}
-.bar{position:fixed;background:#08090cd9;border-bottom:1px solid #ffffff12}
+main,footer{position:relative;z-index:1}
+.bar{position:fixed;z-index:40;background:#08090cd9;border-bottom:1px solid #ffffff12}
 .bar a{color:#a3a9b5}.bar a:hover,.bar a.on{color:#fff}
 #prog{background:linear-gradient(90deg,#8b909b,#fff)}
 .hero{background:radial-gradient(900px 520px at 82% 25%,#24365a88,transparent 70%),#08090c}
@@ -237,7 +245,7 @@ main,footer,.bar{position:relative;z-index:1}
 .pt:after{border-color:#ffffff33}
 .rec{background:#0e1014;border-block:1px solid #ffffff14}
 .ch.light,.ch.mid{background:transparent!important;color:#b9bdc6}
-.ch.mid{background:#0d0f13!important}
+.ch.mid{background:#0d0f13b8!important}
 .ch.light h2,.ch.light h3,.ch.light h4{color:#fff}
 .ch.light a{color:#dfe6f5}
 .light .cn,.cn{color:#9aa0ac}
@@ -704,13 +712,26 @@ if(mb&&nav){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 }
 
+/* smooth anchor scroll with fixed header offset */
+$$('a[href^="#"]').forEach(function(a){
+ a.addEventListener('click',function(e){
+  var id=a.getAttribute('href');if(!id||id==='#')return;
+  var t=$(id);if(!t)return;
+  e.preventDefault();
+  var top=t.getBoundingClientRect().top+window.pageYOffset-56;
+  window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
+  if(history.replaceState)history.replaceState(null,'',id);
+ });
+});
+
 /* progress bar + active nav + back to top */
 var pr=$('#prog'),tbBtn=$('#topBtn'),links=$$('.bar nav a'),secs=links.map(function(a){return $(a.getAttribute('href'))});
 function onScroll(){
- var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);pr.style.width=(p*100)+'%';
- var y=h.scrollTop+120,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+ var h=document.documentElement,st=window.pageYOffset||h.scrollTop,max=h.scrollHeight-h.clientHeight;
+ pr.style.width=(max>0?(st/max*100):0)+'%';
+ var y=st+120,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
- if(tbBtn)tbBtn.classList.toggle('on',h.scrollTop>600);
+ if(tbBtn)tbBtn.classList.toggle('on',st>600);
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 if(tbBtn)tbBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
@@ -728,7 +749,7 @@ if(ce)ce.addEventListener('click',function(){
 var srs=$$('.ch h2,.ch .lede,.gens article,.press article,.papers>div');
 if(!reduce&&'IntersectionObserver' in window){
  srs.forEach(function(el){el.classList.add('sr')});
- var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
+ var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.05});
  srs.forEach(function(el){ro.observe(el)});
 }
 
