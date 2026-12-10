@@ -359,7 +359,6 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 | **UAVs & Robotics** | Multi-rotor drones, VTOL aircraft, flight controllers, combat/line-follower bots, fire-extinguishing robot |
 | **3D Design & Fabrication** | Tinkercad, AutoCAD, Blender, mechanical enclosures, 3D printing & slicing |
 | **Diagnostics & Repair** | Component-level troubleshooting for PCs, laptops, PlayStation (PS3, PS4, PS5), and Nintendo consoles |
-| **Space & Concept Design** | LUMEN-E lunar rover concept with shape-memory Nitinol wheels & onboard electric hopper scout |
 
 <p>
   <img src="images/thumb/x-print1.jpg" height="130" alt="3D printer team">
