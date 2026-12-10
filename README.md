@@ -283,7 +283,9 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 | **Public Choice Project 2024** | IRIS National Fair (DST + Broadcom) | Jan 2024 | NeuroCom — chosen via public review; Most Public View Award 2024 |
 | **Prize Winner** | 3DP CoE Hackathon (IIT BHU + TiE Delhi-NCR) | Dec 2024 | Team Technoware — pitched SWASTH (Manzil) |
 | **Top 500 of 6,000 Schools** | Youth Ideathon 2024 (Esri India + SIDBI) | 2024 | Team Technoware — project SWASTH (Manzil) |
-| **Top 100 Selection** | Youth Ideathon 2023, IIT Delhi | Nov 2023 | Certificate of Excellence |
+| **Top 100 Selection** | Youth Ideathon 2023, IIT Delhi | Nov 2023 | Progressed from Top 1000 to Top 100 (Certificate of Excellence) |
+| **Asia Book of Records** | Confirmed Duo Record | May 2023 | *"Youngest duo to publish a peer-reviewed research paper on Engineering and Technology"* (with S. R. Alam) |
+| **India Book of Records** | 'IBR Achiever' Title | Apr 2026 | Confirmed record for 8 contest certificates & ₹10,000 DST/INSPIRE award |
 | **Certificate of Merit** | CBSE National Science Exhibition 2022–23 | Feb 2023 | Lotus Valley International School, Gurugram |
 | **Sir Cyril Taylor Young Leader Award** | AFS Effect+ Program | Jul 2023 | Winner — UN SDG-aligned social impact idea (TARANA 2023) |
 | **Witblox Young Inventor — Finalist** | Techfest, IIT Bombay | 2023 | With Syed Rayaan Alam |
@@ -357,6 +359,7 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 | **UAVs & Robotics** | Multi-rotor drones, VTOL aircraft, flight controllers, combat/line-follower bots, fire-extinguishing robot |
 | **3D Design & Fabrication** | Tinkercad, AutoCAD, Blender, mechanical enclosures, 3D printing & slicing |
 | **Diagnostics & Repair** | Component-level troubleshooting for PCs, laptops, PlayStation (PS3, PS4, PS5), and Nintendo consoles |
+| **Space & Concept Design** | LUMEN-E lunar rover concept with shape-memory Nitinol wheels & onboard electric hopper scout |
 
 <p>
   <img src="images/thumb/x-print1.jpg" height="130" alt="3D printer team">
