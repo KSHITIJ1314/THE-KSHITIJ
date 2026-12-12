@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="images/full/profile.jpg" alt="Kshitij Kumar Singh" width="160">
+<img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" title="Kshitij Kumar Singh" width="160">
 
 # Kshitij Kumar Singh
 
