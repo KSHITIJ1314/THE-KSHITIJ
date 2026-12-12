@@ -251,9 +251,18 @@ footer{padding:36px 0;color:var(--steel);font-size:.9rem;border-top:1px solid #f
 .lb .x{top:8px;right:12px}.lb .pv{left:8px;top:50%}.lb .nx{right:8px;top:50%}
 
 @media(max-width:1080px){
-  .hero{padding-top:90px}
-  .hero .wrap{grid-template-columns:1fr;gap:40px}
-  .pt{justify-self:start;max-width:300px}
+  .hero{padding:84px 0 48px}
+  .hero .wrap{grid-template-columns:1fr;gap:12px}
+  .hero-copy{display:contents}
+  .hero .kick{order:1;margin-bottom:4px}
+  .hero h1{order:2}
+  .hero .q{order:3;margin-top:10px}
+  .pt{order:4;justify-self:center;max-width:260px;width:100%;margin:8px 0}
+  .pt figcaption{margin-top:10px;font-size:.82rem}
+  .hero .role{order:5;margin-top:4px}
+  .hero-pills{order:6;margin-top:10px}
+  .hero .go{order:7;margin-top:14px}
+  .hero-stats{order:8;margin-top:16px}
   .ch{padding:72px 0}
   .story{grid-template-columns:1fr;gap:20px}
   .stage{position:sticky;top:60px;height:34vh;z-index:2}
