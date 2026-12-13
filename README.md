@@ -9,13 +9,13 @@ Varanasi, India
 
 *"Why should someone lose their independence just because their body cannot move the way they want it to?"*
 
-[🌐 **Live Portfolio**](https://kshitij1314.github.io/THE-KSHITIJ/) &nbsp;·&nbsp; [💼 **LinkedIn**](https://www.linkedin.com/in/kshitij-kumar-singh1314) &nbsp;·&nbsp; [🧪 **ORCID**](https://orcid.org/0009-0004-0418-1467) &nbsp;·&nbsp; [📸 **Instagram**](https://www.instagram.com/kshitij.1314) &nbsp;·&nbsp; [✉️ **Email**](mailto:kshitijsinghrajputji@gmail.com)
+[🌐 **Live Portfolio**](https://kshitij1314.github.io/THE-KSHITIJ/) &nbsp;·&nbsp; [💼 **LinkedIn**](https://www.linkedin.com/in/kshitij-kumar-singh1314) &nbsp;·&nbsp; [𝕏 **X**](https://x.com/KSHITIJ1314) &nbsp;·&nbsp; [📝 **Dev.to**](https://dev.to/kshitij1314) &nbsp;·&nbsp; [🧪 **ORCID**](https://orcid.org/0009-0004-0418-1467) &nbsp;·&nbsp; [📸 **Instagram**](https://www.instagram.com/kshitij.1314) &nbsp;·&nbsp; [✉️ **Email**](mailto:kshitijsinghrajputji@gmail.com)
 
 <br>
 
 | 🏆 INSPIRE MANAK | 📄 Research | 🚀 Flagship Builds | 🤖 Robotics |
 | :---: | :---: | :---: | :---: |
-| **3× Consecutive** (2023–26) | **3 Published** (IRJET) + **2 Preprints** | **4 Systems** Built & Tested | **5 TechnoXian** World Cup Events |
+| **3× Consecutive** (2023–26) | **5 Research Papers** (3 IRJET) | **4 Systems** Built & Tested | **5 TechnoXian** World Cup Events |
 
 </div>
 
