@@ -67,12 +67,12 @@ Alongside formal research and national competitions, I spend a lot of time in th
 MANZIL was born from a simple question: *Why should someone lose their independence just because their body cannot move the way they want it to?* Rather than treating a wheelchair as just a mobility machine, Manzil combines navigation, continuous health monitoring, communication aids, and AI into an affordable assistive platform.
 
 - **Generation 1 (2022–23)** *(with Syed Rayaan Alam)*: Built on Arduino UNO with five core frameworks — walking aid (joystick, Bluetooth, gyroscope gesture), speaking aid (LCD preset messages), ultrasonic obstacle stop, vitals monitoring (pulse, temperature, BP with GSM SMS alerts), and entertainment/medicine alarms. Published in **IRJET (Dec 2022)**.
-- **Generation 2 (2024+)** *(with Navya Mishra)*: Full modular rebuild on **Arduino Mega 2560 + Raspberry Pi 4**, adding 360° **RPLiDAR A1** + IR edge sensors, voice assistant, Android speech-to-text hearing aid (~92–95% accuracy), and **TensorFlow Lite** AI for skin condition detection (~85–87%), posture monitoring, and fall detection (~92% within 2–3 s).
+- **Generation 2 (2024+)** *(with Navya Mishra)*: Production-oriented, fault-isolated dual-MCU architecture (**STM32F407** real-time safety propulsion + **ESP32-S3** telemetry/HMI over a **25.6V LiFePO4** bus), featuring 2× 24V 250W motors w/ fail-safe EM brakes, **JSN-SR04T** waterproof ultrasonic + **VL53L1X** downward ToF stair/cliff protection, cross-validated **AD8232 ECG + MAX30102 SpO2** with **4G LTE/GNSS** alerts, offline BLE 5.0 hearing/speaking aids, **10/10 SIL PASS** + 5-suite Monte Carlo validation, and a verified **₹40,000–₹55,000** Indian production BOM.
 - **Mobility & Power:** 2× 24V 250W DC motors via IBT-2 drivers (<70 ms joystick response, 18–20 m Bluetooth range, ~90% head-tilt gesture accuracy, 10 s idle failsafe) powered by a 12V 18Ah battery (~3.5–4 h runtime).
 - **Safety & Alerts:** Ultrasonic (slows at 50 cm, stops at 30 cm; median filtering cut false stops ~70%) + SIM800L GSM emergency SMS to 3 saved contacts in 15–18 s.
 - **Highlights & Press:** **3DP CoE Hackathon 2024–25** prize winner (IIT BHU + TiE Delhi-NCR); **Youth Ideathon 2024** Top 500 of 6,000 schools; **CBSE National Science Exhibition** Certificate of Merit; **IIC Regional Meet BHU** 2nd position; **Witblox Young Inventor** finalist (IIT Bombay); featured in [**Live Hindustan**](https://www.livehindustan.com/uttar-pradesh/varanasi/story-smart-wheelchair-sting-in-district-science-exhibition-7305309.html).
 
-**Stack:** `Arduino Mega 2560` `Raspberry Pi 4` `RPLiDAR A1` `TensorFlow Lite` `IBT-2` `MAX30100` `LM35` `SIM800L` `MPU-6050` `HC-SR04`
+**Stack:** `STM32F407` `ESP32-S3` `25.6V LiFePO4` `2× 24V 250W + EM Brakes` `JSN-SR04T` `VL53L1X Cliff ToF` `MPU6050` `BLE 5.0` `AD8232 ECG` `MAX30102 SpO2` `A7670C 4G/GNSS`
 
 </td>
 <td width="32%" valign="top" align="center">
@@ -268,7 +268,7 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 | 1 | *"Manzil" The Smart Wheelchair* | Kshitij Kumar Singh, Syed Rayaan Alam | IRJET Vol. 9, Issue 12 | Dec 2022 | [PDF](https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf) · [Issuu](https://issuu.com/irjet/docs/irjet-v9i12218) |
 | 2 | *SHAKTI-Women Safety Device* | Vedansh Pandey, Navya Mishra, Shreyansh Gupta | IRJET Vol. 11, Issue 10 | Oct 2024 | [PDF](https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf) |
 | 3 | *AEROPATH* | Kshitij Kumar Singh, Abhishek, Suchita | IRJET Vol. 11, Issue 11 | Nov 2024 | [PDF](https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf) |
-| 4 | *Manzil: A Medically Advanced Voice-Driven Smart Wheelchair for Affordable Assistive Mobility* | Kshitij Kumar Singh, Navya Mishra | Zenodo Preprint (10 pp.) | 2024 | [DOI](https://doi.org/10.5281/zenodo.24725603) · [PDF](papers/Manzil-Advanced-Research-Paper.pdf) |
+| 4 | *Manzil: The Medically Advanced Electric Wheelchair* | Kshitij Kumar Singh, Navya Mishra | Engineering Paper (15 pp.) | 2024–26 | [DOI](https://doi.org/10.5281/zenodo.24725603) · [PDF](papers/Manzil-Advanced-Research-Paper.pdf) |
 | 5 | *NeuroComm: A Non-Invasive Brain-Computer Interface System for Communication and Emotional Expression in Locked-In Syndrome* | Kshitij Kumar Singh, Syed Rayaan Alam | Zenodo Preprint (11 pp.) | 2024 | [DOI](https://doi.org/10.5281/zenodo.24725673) · [PDF](papers/NeuroComm-Research-Paper.pdf) |
 
 ---
@@ -354,7 +354,7 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 
 | Domain | Focus & Hands-on Work |
 | :--- | :--- |
-| **Embedded & Microcontrollers** | Arduino, ESP8266/ESP32, Raspberry Pi, WLED custom addressable lighting, ultrasonic/LiDAR/biomedical sensors |
+| **Embedded & Microcontrollers** | STM32F407, ESP32-S3/ESP8266, Arduino, WLED custom addressable lighting, waterproof ultrasonic/ToF cliff/ECG/SpO2 sensors |
 | **Circuit Design & Power** | Schematic capture, simulation, custom PCB layout, soldering, PSUs, transformers, hardware bring-up |
 | **UAVs & Robotics** | Multi-rotor drones, VTOL aircraft, flight controllers, combat/line-follower bots, fire-extinguishing robot |
 | **3D Design & Fabrication** | Tinkercad, AutoCAD, Blender, mechanical enclosures, 3D printing & slicing |
