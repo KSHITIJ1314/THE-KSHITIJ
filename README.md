@@ -15,7 +15,7 @@ Varanasi, India
 
 | 🏆 INSPIRE MANAK | 📄 Research | 🚀 Flagship Builds | 🤖 Robotics |
 | :---: | :---: | :---: | :---: |
-| **3× Consecutive** (2023–26) | **4 Research Papers** (3 IRJET) | **4 Systems** Built & Tested | **5 TechnoXian** World Cup Events |
+| **3× Consecutive** (2023–26) | **4 Research Papers** (4 IRJET) | **4 Systems** Built & Tested | **5 TechnoXian** World Cup Events |
 
 </div>
 
@@ -268,7 +268,7 @@ A discreet women's safety system disguised as everyday jewellery and accessories
 | 1 | *"Manzil" The Smart Wheelchair* | Kshitij Kumar Singh, Syed Rayaan Alam | IRJET Vol. 9, Issue 12 | Dec 2022 | [PDF](https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf) · [Issuu](https://issuu.com/irjet/docs/irjet-v9i12218) |
 | 2 | *SHAKTI-Women Safety Device* | Vedansh Pandey, Navya Mishra, Shreyansh Gupta | IRJET Vol. 11, Issue 10 | Oct 2024 | [PDF](https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf) |
 | 3 | *AEROPATH* | Kshitij Kumar Singh, Abhishek, Suchita | IRJET Vol. 11, Issue 11 | Nov 2024 | [PDF](https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf) |
-| 4 | *NeuroComm: A Non-Invasive Brain-Computer Interface System for Communication and Emotional Expression in Locked-In Syndrome* | Kshitij Kumar Singh, Syed Rayaan Alam | Zenodo Preprint (11 pp.) | 2024 | [DOI](https://doi.org/10.5281/zenodo.24725673) · [PDF](papers/NeuroComm-Research-Paper.pdf) |
+| 4 | *NeuroComm: A Non-Invasive Brain-Computer Interface System for Communication and Emotional Expression in Locked-In Syndrome* | Kshitij Kumar Singh, Syed Rayaan Alam | IRJET Vol. 13, Issue 12 & Zenodo | Dec 2026 | [IRJET PDF](https://www.irjet.net/archives/V13/i12/IRJET-V13I1201.pdf) · [DOI](https://doi.org/10.5281/zenodo.24725673) |
 
 ---
 
@@ -343,6 +343,7 @@ A discreet women's safety system disguised as everyday jewellery and accessories
   <img src="images/thumb/compsci.jpg" height="135" alt="Computer Science Excellence">
   <img src="images/thumb/irjet-manzil.jpg" height="135" alt="IRJET Manzil">
   <img src="images/thumb/irjet-aeropath.jpg" height="135" alt="IRJET AEROPATH">
+  <img src="images/thumb/irjet-neurocomm.jpg" height="135" alt="IRJET NeuroComm">
 </p>
 
 </details>
