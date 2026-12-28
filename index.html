@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kshitij Kumar Singh | Innovator, Manzil Smart Wheelchair</title>
+<title>Kshitij Kumar Singh — Hardware, Embedded AI &amp; Robotics Portfolio</title>
 <meta name="description" content="Kshitij Kumar Singh — Innovator of the Manzil Smart Wheelchair, 3x INSPIRE MANAK &amp; IRIS National Fair Awardee, 4x IRJET Published Researcher, Hardware &amp; Embedded AI Builder from Varanasi, India.">
 <meta name="keywords" content="Kshitij Kumar Singh, THE KSHITIJ, Manzil Smart Wheelchair, NeuroComm, AEROPATH, SHAKTI, SWASTH, INSPIRE MANAK, IRIS National Fair, India Book of Records, Asia Book of Records, IRJET, Varanasi, STM32, ESP32-S3, Embedded AI, Robotics">
 <meta name="author" content="Kshitij Kumar Singh">
@@ -70,40 +70,40 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#08090c; --bg2:#0e1014; --card:rgba(14,16,20,.74); --card2:rgba(22,25,31,.88);
-  --line:rgba(255,255,255,.11); --line2:rgba(214,222,239,.3);
+  --bg:#08090c; --bg2:#0e1014; --surface:rgba(14,16,20,.72); --surface2:rgba(20,23,29,.88);
+  --line:rgba(255,255,255,.11); --line2:rgba(214,222,239,.34);
   --tx:#d4d9e2; --muted:#8b909b; --glow:#d6deef; --white:#fff;
   --serif:"Fraunces",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden;background:var(--bg)}
-body{background:var(--bg);color:var(--tx);font:400 1.02rem/1.66 var(--sans);overflow-x:hidden;overflow-wrap:anywhere}
+body{background:var(--bg);color:var(--tx);font:400 1.02rem/1.64 var(--sans);overflow-x:hidden;overflow-wrap:anywhere}
 img{max-width:100%;display:block}
-a{color:var(--glow);text-decoration:none;transition:color .18s}
+a{color:var(--glow);text-decoration:none;transition:.16s}
 a:hover{color:#fff}
 button{font-family:inherit}
-h1,h2,h3,h4{font-family:var(--serif);color:#fff;font-weight:600;line-height:1.1}
+h1,h2,h3,h4{font-family:var(--serif);color:#fff;font-weight:600;line-height:1.06}
 .mono{font-family:var(--mono)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 26px;position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
 
-/* Fixed 3D Starfield + Gyroscope Canvas & Cursor Aura */
+/* Fixed Cosmic Canvas + Subtle Film Grain + Cursor Glow */
 #cosmos{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
-.aura{position:fixed;width:540px;height:540px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(214,222,239,.075),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
-.prog{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,#8b909b,#fff);z-index:100}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;background-image:radial-gradient(#fff 1px,transparent 0);background-size:24px 24px}
+.prog{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,#8b909b,#fff);z-index:120}
 
-/* Minimal Floating Pill Nav */
-.nav-wrap{position:sticky;top:16px;z-index:70;padding:0 20px;margin-top:16px}
-.nav{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;border-radius:999px;background:rgba(8,9,12,.78);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+/* Top Kinetic Pill Nav */
+.nav-bar{position:sticky;top:14px;z-index:80;padding:0 20px;margin-top:14px}
+.nav-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;border-radius:999px;background:rgba(8,9,12,.76);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.55)}
 .brand{display:inline-flex;align-items:center;gap:9px;font:700 .98rem var(--serif);color:#fff;white-space:nowrap}
 .brand i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px #d6deef}
 .nlinks{display:flex;align-items:center;gap:20px}
-.nlinks a{font-size:.86rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.nlinks a{font-size:.84rem;color:var(--muted);font-weight:500;white-space:nowrap}
 .nlinks a:hover,.nlinks a.on{color:#fff}
-.ncta{padding:7px 15px;border-radius:999px;background:#fff;color:#08090c;font-weight:700;font-size:.8rem;white-space:nowrap}
-.ncta:hover{background:var(--glow);color:#08090c}
+.ncta{padding:7px 15px;border-radius:999px;background:#fff;color:#08090c;font-weight:700;font-size:.8rem;white-space:nowrap;transition:transform .16s}
+.ncta:hover{background:var(--glow);color:#08090c;transform:scale(1.04)}
 .mbtn{display:none;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;padding:6px 10px;border-radius:999px;cursor:pointer}
 @media(max-width:780px){
   .nlinks{display:none;position:absolute;top:64px;left:20px;right:20px;background:rgba(8,9,12,.97);border:1px solid var(--line);border-radius:18px;padding:16px;flex-direction:column;align-items:flex-start;gap:12px}
@@ -111,110 +111,116 @@ h1,h2,h3,h4{font-family:var(--serif);color:#fff;font-weight:600;line-height:1.1}
   .mbtn{display:inline-flex}
 }
 
-/* Editorial Hero (Clean, Spacious, High-Contrast) */
-.hero{min-height:92svh;display:flex;align-items:center;padding:56px 0 70px}
-.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:52px;align-items:center}
-@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
-.kicker{font:500 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.hero h1{font-size:clamp(2.8rem,6.5vw,5.2rem);letter-spacing:-.03em;margin-bottom:18px}
-.hero .quote{font:italic 400 clamp(1.15rem,2vw,1.45rem)/1.46 var(--serif);color:#c7ccd6;margin-bottom:20px;max-width:34ch}
-.hero .meta{color:var(--muted);font-size:.96rem;margin-bottom:28px;max-width:52ch}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:#fff;color:#08090c;font-weight:700;font-size:.9rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .18s}
-.btn:hover{background:var(--glow);color:#08090c;transform:translateY(-2px)}
+/* Kinetic Display Hero */
+.hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding:42px 0 36px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;font:500 .76rem var(--mono);color:var(--muted)}
+.hero-top span b{color:#fff}
+.hero-display{font-size:clamp(3.1rem,9.2vw,7.4rem);font-weight:700;letter-spacing:-.04em;line-height:.94;color:#fff;margin-bottom:28px}
+.hero-display .line{display:block;overflow:hidden}
+.hero-display .line span{display:inline-block;animation:rise .85s cubic-bezier(.16,1,.3,1) both}
+.hero-display .line:nth-child(2) span{animation-delay:.12s;color:var(--glow)}
+@keyframes rise{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+
+.hero-split{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:end}
+@media(max-width:860px){.hero-split{grid-template-columns:minmax(0,1fr)}}
+.hero-copy .quote{font:italic 400 clamp(1.1rem,1.9vw,1.42rem)/1.46 var(--serif);color:#c7ccd6;border-left:2px solid var(--glow);padding-left:16px;margin-bottom:22px;max-width:36ch}
+.mag-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:#fff;color:#08090c;font-weight:700;font-size:.9rem;border:1px solid transparent;cursor:pointer;transition:transform .16s ease-out,background .16s}
+.btn:hover{background:var(--glow);color:#08090c}
 .btn.ghost{background:rgba(255,255,255,.04);color:#fff;border-color:var(--line2)}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 
-.hero-nums{display:flex;flex-wrap:wrap;gap:26px;padding-top:20px;border-top:1px solid var(--line)}
-.hero-nums div b{display:block;font:700 1.4rem var(--serif);color:#fff}
-.hero-nums div span{font-size:.78rem;color:var(--muted)}
+.hero-portrait{display:flex;align-items:center;gap:18px;padding:14px;border-radius:20px;background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line)}
+.hero-portrait img{width:118px;height:152px;object-fit:cover;object-position:center 18%;border-radius:14px;flex-shrink:0}
+@media(max-width:480px){.hero-portrait{flex-direction:column;align-items:flex-start}.hero-portrait img{width:100%;height:auto;aspect-ratio:3/4}}
+.hero-portrait h3{font-size:1.15rem;margin-bottom:4px}
+.hero-portrait p{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.mini-links{display:flex;flex-wrap:wrap;gap:6px}
+.mini-links a{font:500 .72rem var(--mono);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff}
+.mini-links a:hover{background:#fff;color:#08090c}
 
-.pt-box{perspective:1000px}
-.pt-card{position:relative;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line2);padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.7);transition:transform .18s ease-out}
-.pt-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;border-radius:15px}
-.pt-cap{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 4px;font:500 .74rem var(--mono);color:var(--muted)}
-.pt-cap b{color:#fff}
+/* Kinetic Ribbon Marquee */
+.ribbon{border-block:1px solid var(--line);background:rgba(14,16,20,.82);padding:14px 0;overflow:hidden;position:relative;z-index:2;margin-bottom:74px}
+.ribbon-track{display:flex;gap:36px;white-space:nowrap;animation:marq 26s linear infinite;font:500 .86rem var(--mono);color:var(--muted)}
+.ribbon-track b{color:#fff}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Glow-Border Cards */
+.glow-card{position:relative;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s,transform .2s}
+.glow-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(214,222,239,.13),transparent 60%);opacity:0;transition:opacity .25s}
+.glow-card:hover::before{opacity:1}
+.glow-card:hover{border-color:var(--line2)}
 
 /* Sections */
-.sec{padding:88px 0;border-top:1px solid rgba(255,255,255,.06);scroll-margin-top:86px;min-width:0}
-.sec-eyebrow{font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
-.sec h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.02em;margin-bottom:12px}
-.sec .lede{color:var(--muted);font-size:1.04rem;max-width:58ch;margin-bottom:36px}
+.sec{margin-bottom:84px;scroll-margin-top:86px;min-width:0}
+.sec-eyebrow{font:500 .74rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+.sec h2{font-size:clamp(2rem,4.2vw,3.2rem);letter-spacing:-.025em;margin-bottom:12px}
+.sec .lede{color:var(--muted);font-size:1.02rem;max-width:56ch;margin-bottom:34px}
 
-/* Signature Interactive Venn Diagram (Design Engineer Discipline Matrix) */
-.venn-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
-@media(max-width:860px){.venn-grid{grid-template-columns:minmax(0,1fr)}}
-.venn-svg{width:100%;max-width:440px;margin:0 auto;display:block}
-.venn-c{fill:rgba(214,222,239,.04);stroke:rgba(214,222,239,.34);stroke-width:1.5;cursor:pointer;transition:fill .22s,stroke .22s}
+/* Full-Width Interactive Project Rows + Floating Desktop Preview */
+.rows{border-top:1px solid var(--line)}
+.prow{border-bottom:1px solid var(--line);transition:background .2s}
+.prow-btn{width:100%;text-align:left;background:none;border:0;padding:24px 8px;display:grid;grid-template-columns:64px 1.2fr 1fr auto;gap:18px;align-items:center;cursor:pointer;color:#fff}
+@media(max-width:820px){.prow-btn{grid-template-columns:42px 1fr auto}.prow-tags{display:none}}
+.prow-num{font:500 .8rem var(--mono);color:var(--muted)}
+.prow-title{font:600 clamp(1.35rem,2.6vw,2rem) var(--serif);transition:transform .2s}
+.prow-btn:hover .prow-title{transform:translateX(8px);color:var(--glow)}
+.prow-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:500 .72rem var(--mono);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx)}
+.prow-arrow{font:500 .82rem var(--mono);color:var(--glow)}
+.prow-detail{display:none;padding:0 12px 26px 72px;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+@media(max-width:820px){.prow-detail{padding:0 8px 22px;grid-template-columns:minmax(0,1fr)}}
+.prow.open .prow-detail{display:grid}
+.prow-detail img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.prow-detail p{font-size:.95rem;color:#c7ccd6;margin-bottom:14px}
+
+.float-prev{position:fixed;width:300px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.75);opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .18s,transform .18s}
+.float-prev.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.float-prev img{width:100%;height:100%;object-fit:cover}
+@media(hover:none),(max-width:900px){.float-prev{display:none}}
+
+/* Bento Venn & Stats */
+.bento{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}}
+.bento-pad{padding:28px}
+.venn-svg{width:100%;max-width:380px;margin:0 auto;display:block}
+.venn-c{fill:rgba(214,222,239,.04);stroke:rgba(214,222,239,.34);stroke-width:1.5;cursor:pointer;transition:.2s}
 .venn-c:hover,.venn-c.act{fill:rgba(214,222,239,.14);stroke:#fff}
 .venn-lbl{font-family:var(--sans);font-size:13px;font-weight:700;fill:#fff;pointer-events:none}
-.venn-sub{font-family:var(--mono);font-size:10px;fill:var(--muted);pointer-events:none}
 .venn-node{cursor:pointer}
 .venn-node circle{fill:#0e1014;stroke:rgba(255,255,255,.45);stroke-width:1.5;transition:.2s}
 .venn-node.act circle,.venn-node:hover circle{fill:#fff;stroke:#fff}
 .venn-node text{font-family:var(--mono);font-size:10px;fill:#fff;pointer-events:none}
 .venn-node.act text{fill:#08090c;font-weight:700}
 
-.venn-card{background:var(--card2);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:20px;padding:28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
-.venn-card h3{font-size:1.5rem;margin:8px 0 10px}
-.venn-card p{color:#c7ccd6;font-size:.96rem;margin-bottom:16px}
-.tags{display:flex;flex-wrap:wrap;gap:7px}
-.tag{font:500 .74rem var(--mono);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--glow)}
-
-/* Interactive Cinema Project Spotlight */
-.spot-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:start}
-@media(max-width:860px){.spot-grid{grid-template-columns:minmax(0,1fr)}}
-.proj-list{display:grid;gap:10px}
-.proj-item{text-align:left;width:100%;padding:20px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.2s;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.proj-item:hover,.proj-item.act{background:var(--card2);border-color:#fff;transform:translateX(4px)}
-.proj-item b{display:block;font:600 1.2rem var(--serif);color:#fff;margin-bottom:3px}
-.proj-item span{display:block;font-size:.86rem;color:var(--muted)}
-.proj-item small{font:500 .74rem var(--mono);color:var(--glow);white-space:nowrap}
-
-.proj-stage{position:sticky;top:92px;background:var(--card2);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:20px;overflow:hidden}
-.proj-stage img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b0c10}
-.proj-body{padding:24px}
-.proj-body h3{font-size:1.38rem;margin-bottom:8px}
-.proj-body p{font-size:.94rem;color:#c7ccd6;margin-bottom:16px}
-.proj-actions{display:flex;flex-wrap:wrap;gap:10px}
-
-/* Research Papers Grid */
-.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+/* Papers & Awards */
+.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 @media(max-width:780px){.papers{grid-template-columns:minmax(0,1fr)}}
-.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:100px 1fr;gap:16px;transition:.2s}
-.paper:hover{border-color:var(--line2);transform:translateY(-2px)}
+.paper{padding:20px;display:grid;grid-template-columns:96px 1fr;gap:16px}
 @media(max-width:500px){.paper{grid-template-columns:1fr}}
-.paper img{width:100%;border-radius:9px;border:1px solid var(--line)}
-.paper h3{font-size:1.05rem;margin-bottom:5px}
+.paper img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.paper h3{font-size:1.04rem;margin-bottom:5px}
 .plinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.plinks a{font:600 .75rem var(--mono);padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff}
+.plinks a{font:600 .74rem var(--mono);padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff}
 .plinks a:hover{background:#fff;color:#08090c}
 
-/* Clean Story & Awards */
-.story-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:860px){.story-cards{grid-template-columns:minmax(0,1fr)}}
-.scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.scard .yr{font:600 .74rem var(--mono);color:var(--glow);margin-bottom:6px;display:block}
-.scard h3{font-size:1.15rem;margin-bottom:8px}
-.scard p{font-size:.9rem;color:var(--muted)}
-
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.flt button{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:.82rem;cursor:pointer}
+.flt button{padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.82rem;cursor:pointer}
 .flt button[aria-pressed="true"]{background:#fff;color:#08090c;border-color:#fff;font-weight:700}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.gal figure{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.18s}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
+.gal figure{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.18s}
 .gal figure:hover{border-color:#fff;transform:translateY(-2px)}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .gal.cert img{object-fit:contain;background:#08090c;padding:6px}
-.gal figcaption{padding:8px 11px;font-size:.77rem;color:var(--muted)}
+.gal figcaption{padding:8px 11px;font-size:.76rem;color:var(--muted)}
 
-/* Contact Finale */
+/* Giant Footer CTA + Hub */
+.big-cta{font-size:clamp(2.4rem,6vw,4.8rem);letter-spacing:-.03em;margin-bottom:18px}
 .hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:26px}
-.hub a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:#fff;font-size:.88rem;font-weight:600;white-space:nowrap}
+.hub a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:#fff;font-size:.88rem;font-weight:600;white-space:nowrap}
 .hub a:hover{border-color:#fff;transform:translateY(-2px)}
 .hub a span{font:500 .73rem var(--mono);color:var(--muted);overflow-wrap:anywhere;white-space:normal;text-align:right;min-width:0}
 
-/* Lightbox */
 .lb{position:fixed;inset:0;background:rgba(8,9,12,.95);z-index:220;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
 .lb.on{display:flex}
 .lb img{max-width:92vw;max-height:78vh;border-radius:12px;border:1px solid var(--line)}
@@ -228,17 +234,18 @@ footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
 </head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas>
-<div class="aura" id="aura" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog"></div>
+<div class="float-prev" id="floatPrev" aria-hidden="true"><img src="" alt=""></div>
 
-<div class="nav-wrap">
-  <header class="nav">
+<div class="nav-bar">
+  <header class="nav-in">
     <a class="brand" href="#hero"><i></i>THE KSHITIJ</a>
     <nav class="nlinks" id="nlinks" aria-label="Primary">
-      <a href="#venn">Disciplines</a>
       <a href="#work">Selected Work</a>
-      <a href="#research">Research</a>
-      <a href="#story">Journey &amp; Awards</a>
+      <a href="#disciplines">Venn Matrix</a>
+      <a href="#research">Papers</a>
+      <a href="#awards">Awards</a>
       <a href="#connect">Contact</a>
     </nav>
     <div style="display:flex;gap:8px;align-items:center">
@@ -249,110 +256,174 @@ footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
 </div>
 
 <main class="wrap">
-  <!-- HERO -->
+  <!-- KINETIC EDITORIAL HERO -->
   <section class="hero" id="hero">
-    <div class="hero-grid">
-      <div>
-        <div class="kicker">DPS Kashi · Varanasi, India · 4&times; IRJET Researcher</div>
-        <h1>Kshitij Kumar Singh</h1>
+    <div class="hero-top">
+      <span>VARANASI, INDIA · <b>DPS KASHI</b></span>
+      <span><b>4</b> IRJET PAPERS · <b>3&times;</b> INSPIRE MANAK · <b>IRIS '24</b></span>
+    </div>
+    <h1 class="hero-display">
+      <span class="line"><span>KSHITIJ</span></span>
+      <span class="line"><span>KUMAR SINGH</span></span>
+    </h1>
+    <div class="hero-split">
+      <div class="hero-copy">
         <p class="quote">"Why should someone lose their independence just because their body cannot move the way they want it to?"</p>
-        <p class="meta">Building fault-isolated dual-MCU assistive wheelchairs, autonomous disaster-relief VTOLs, and non-invasive P300 Brain-Computer Interfaces.</p>
-        <div class="cta-row">
-          <a class="btn" href="#work">Explore Selected Work &darr;</a>
-          <a class="btn ghost" href="#venn">Interactive Discipline Matrix</a>
+        <div class="mag-row">
+          <a class="btn mag" href="#work">Explore Selected Work &darr;</a>
+          <a class="btn ghost mag" href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">1-Page Resume PDF</a>
         </div>
-        <div class="hero-nums">
-          <div><b>4</b><span>IRJET Papers</span></div>
-          <div><b>3&times;</b><span>INSPIRE MANAK</span></div>
-          <div><b>IRIS '24</b><span>Public Choice</span></div>
-          <div><b>2&times;</b><span>IBR &amp; ABR Records</span></div>
+      </div>
+      <div class="hero-portrait glow-card">
+        <img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" fetchpriority="high" decoding="async">
+        <div>
+          <h3>Innovator &amp; Embedded AI Researcher</h3>
+          <p>STM32F407 + ESP32-S3 · Autonomous VTOLs · P300 BCI · IBR &amp; ABR Record Holder</p>
+          <div class="mini-links">
+            <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Scholar</a>
+            <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a>
+            <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia</a>
+            <a href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="ribbon" aria-label="Highlights">
+  <div class="ribbon-track">
+    <span><b>MANZIL GEN 2</b> STM32F407 + ESP32-S3</span>
+    <span><b>NEUROCOMM BCI</b> IRJET VOL. 13 ISSUE 12</span>
+    <span><b>AEROPATH</b> 80 KM/H MEDICAL VTOL</span>
+    <span><b>SHAKTI</b> WEARABLE SAFETY SYSTEM</span>
+    <span><b>3&times; INSPIRE MANAK</b> GOVT. OF INDIA</span>
+    <span><b>INDIA &amp; ASIA BOOK OF RECORDS</b></span>
+    <span><b>MANZIL GEN 2</b> STM32F407 + ESP32-S3</span>
+    <span><b>NEUROCOMM BCI</b> IRJET VOL. 13 ISSUE 12</span>
+    <span><b>AEROPATH</b> 80 KM/H MEDICAL VTOL</span>
+    <span><b>SHAKTI</b> WEARABLE SAFETY SYSTEM</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- INTERACTIVE PROJECT ROWS WITH FLOATING PREVIEW -->
+  <section class="sec" id="work">
+    <div class="sec-eyebrow">01 // Selected Builds</div>
+    <h2>Systems built for human lives</h2>
+    <p class="lede">Hover any row to preview on desktop, or click to expand full engineering specs and papers.</p>
+
+    <div class="rows" id="projRows">
+      <div class="prow open" data-img="images/full/m-prod-3q.jpg">
+        <button class="prow-btn" type="button">
+          <span class="prow-num">01</span>
+          <span class="prow-title">Manzil Smart Wheelchair</span>
+          <span class="prow-tags"><span class="tag">STM32F407</span><span class="tag">ESP32-S3</span><span class="tag">10/10 SIL PASS</span></span>
+          <span class="prow-arrow">Inspect &darr;</span>
+        </button>
+        <div class="prow-detail">
+          <div>
+            <p>Built first in 2022 with Syed Rayaan Alam (~&#8377;30k Arduino UNO, IRJET Vol. 9 Issue 12), then rebuilt from 2024 with Navya Mishra around a fault-isolated dual-MCU architecture: STM32F407 (100 Hz propulsion, dual ToF cliff guard, 24V EM brakes) + ESP32-S3 (cross-validated AD8232 ECG + MAX30102 SpO2, 4G LTE/GNSS, offline BLE 5.0). Verified &#8377;40k–&#8377;55k BOM &amp; 1:1 SWASTH walker portability.</p>
+            <div class="mag-row" style="margin:0"><a class="btn" href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read 2022 IRJET Paper</a><a class="btn ghost" href="#research">All 4 Papers</a></div>
+          </div>
+          <img src="images/full/m-prod-3q.jpg" alt="Manzil Gen 2 production concept render" loading="lazy">
         </div>
       </div>
 
-      <div class="pt-box">
-        <figure class="pt-card" id="ptCard">
-          <img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" fetchpriority="high" decoding="async">
-          <figcaption class="pt-cap"><span>@<b>KSHITIJ1314</b></span><span>ORCID <b>0009-0004-0418-1467</b></span></figcaption>
-        </figure>
+      <div class="prow" data-img="images/full/a-vtol.jpg">
+        <button class="prow-btn" type="button">
+          <span class="prow-num">02</span>
+          <span class="prow-title">AEROPATH Disaster UAV</span>
+          <span class="prow-tags"><span class="tag">LiDAR Quad</span><span class="tag">80 km/h VTOL</span><span class="tag">IRJET Nov '24</span></span>
+          <span class="prow-arrow">Inspect &darr;</span>
+        </button>
+        <div class="prow-detail">
+          <div>
+            <p>3-stage autonomous disaster medical delivery system co-authored with Abhishek Singh &amp; Suchita Debnath (IRJET Vol. 11 Issue 11, pp. 181–183): SOS-launched survey quadcopter, climate-controlled base station with robotic loading arm, and 5 kg payload VTOL aircraft across a 50 km range.</p>
+            <div class="mag-row" style="margin:0"><a class="btn" href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">Read IRJET PDF</a><a class="btn ghost" href="https://www.academia.edu/184986819/AEROPATH" target="_blank" rel="noopener">Academia.edu</a></div>
+          </div>
+          <img src="images/full/a-vtol.jpg" alt="AEROPATH VTOL aircraft" loading="lazy">
+        </div>
+      </div>
+
+      <div class="prow" data-img="images/full/n-1.jpg">
+        <button class="prow-btn" type="button">
+          <span class="prow-num">03</span>
+          <span class="prow-title">NeuroComm P300 BCI</span>
+          <span class="prow-tags"><span class="tag">Scalp EEG</span><span class="tag">EEGNet CNN</span><span class="tag">IRJET Dec '26</span></span>
+          <span class="prow-arrow">Inspect &darr;</span>
+        </button>
+        <div class="prow-detail">
+          <div>
+            <p>IRIS National Fair 2024 Public Choice Project &amp; IRJET Vol. 13 Issue 12 (Dec 2026, pp. 379–384) with Syed Rayaan Alam. Combines P300/RSVP scalp EEG, EEGNet + Bayesian language fusion, strict user-confirmed authorship safeguards, and deliberate emotional tone selection.</p>
+            <div class="mag-row" style="margin:0"><a class="btn" href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">Read IRJET PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo DOI</a></div>
+          </div>
+          <img src="images/full/n-1.jpg" alt="NeuroComm at IRIS National Fair 2024" loading="lazy">
+        </div>
+      </div>
+
+      <div class="prow" data-img="images/full/shakti-3.jpg">
+        <button class="prow-btn" type="button">
+          <span class="prow-num">04</span>
+          <span class="prow-title">SHAKTI Safety Wearables</span>
+          <span class="prow-tags"><span class="tag">GPS Necklace</span><span class="tag">SOS Bracelet</span><span class="tag">IRJET Oct '24</span></span>
+          <span class="prow-arrow">Inspect &darr;</span>
+        </button>
+        <div class="prow-detail">
+          <div>
+            <p>Hardware Lead &amp; Co-Ideator (IRJET Vol. 11 Issue 10, pp. 647–650). Discreet women's safety system disguised as everyday jewellery — GPS necklace, heart-rate SOS bracelet, concealed audio evidence capture, and self-defence module.</p>
+            <div class="mag-row" style="margin:0"><a class="btn" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read IRJET PDF</a></div>
+          </div>
+          <img src="images/full/shakti-3.jpg" alt="SHAKTI GPS necklace" loading="lazy">
+        </div>
+      </div>
+
+      <div class="prow" data-img="images/full/x-print1.jpg">
+        <button class="prow-btn" type="button">
+          <span class="prow-num">05</span>
+          <span class="prow-title">Neural Bypass &amp; Sim Lab</span>
+          <span class="prow-tags"><span class="tag">Neural Bypass</span><span class="tag">STM32 + VESC</span><span class="tag">3D Printing</span></span>
+          <span class="prow-arrow">Inspect &darr;</span>
+        </button>
+        <div class="prow-detail">
+          <div>
+            <p>Active Bio-Electronic Neural Bypass &amp; Spinal Cure theoretical R&amp;D alongside custom STM32F407VET6 + VESC force-feedback steering wheels, wireless STM32F103C8 button plates, Space Rover &amp; Maglev concepts, RC fighter jets, and console/PC hardware repair.</p>
+            <div class="mag-row" style="margin:0"><a class="btn" href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar</a></div>
+          </div>
+          <img src="images/full/x-print1.jpg" alt="Engineering lab 3D printer" loading="lazy">
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- INTERACTIVE VENN DISCIPLINE MATRIX -->
-  <section class="sec" id="venn">
-    <div class="sec-eyebrow">01 // Engineering Identity</div>
-    <h2>Where my three fields intersect</h2>
-    <p class="lede">Click any circle or intersection node to see the exact hardware, software, and research systems I build across Embedded Hardware, Autonomous Robotics, and Neurotech &amp; AI.</p>
-
-    <div class="venn-grid">
-      <svg class="venn-svg" viewBox="0 0 420 390" role="img" aria-label="Interactive Venn diagram of Kshitij's three engineering disciplines">
-        <circle class="venn-c act" cx="155" cy="145" r="108" data-v="hw"></circle>
-        <circle class="venn-c" cx="265" cy="145" r="108" data-v="rob"></circle>
-        <circle class="venn-c" cx="210" cy="245" r="108" data-v="ai"></circle>
-
-        <text class="venn-lbl" x="115" y="96" text-anchor="middle">Embedded</text>
-        <text class="venn-sub" x="115" y="112" text-anchor="middle">STM32 · ESP32 · PCB</text>
-        <text class="venn-lbl" x="305" y="96" text-anchor="middle">Robotics &amp; UAV</text>
-        <text class="venn-sub" x="305" y="112" text-anchor="middle">VTOL · LiDAR · VESC</text>
-        <text class="venn-lbl" x="210" y="318" text-anchor="middle">Neurotech &amp; AI</text>
-        <text class="venn-sub" x="210" y="334" text-anchor="middle">P300 EEG · EEGNet · ECG</text>
-
-        <g class="venn-node act" data-v="manzil" transform="translate(210,175)">
-          <circle r="28"></circle>
-          <text text-anchor="middle" dy="-2">MANZIL</text>
-          <text text-anchor="middle" dy="10" style="font-size:8px">GEN 2</text>
-        </g>
-        <g class="venn-node" data-v="aeropath" transform="translate(210,115)">
-          <circle r="24"></circle>
-          <text text-anchor="middle" dy="3" style="font-size:8.5px">AEROPATH</text>
-        </g>
-        <g class="venn-node" data-v="neurocomm" transform="translate(160,210)">
-          <circle r="25"></circle>
-          <text text-anchor="middle" dy="3" style="font-size:8px">NeuroComm</text>
-        </g>
-        <g class="venn-node" data-v="lab" transform="translate(262,210)">
-          <circle r="24"></circle>
-          <text text-anchor="middle" dy="3" style="font-size:8px">FFB / R&amp;D</text>
-        </g>
-      </svg>
-
-      <div class="venn-card" id="vennCard">
+  <!-- INTERACTIVE VENN MATRIX -->
+  <section class="sec" id="disciplines">
+    <div class="sec-eyebrow">02 // Discipline Intersection</div>
+    <h2>Where hardware, robotics &amp; AI meet</h2>
+    <p class="lede">Click or hover any circle or intersection node to explore the stack behind each domain.</p>
+    <div class="bento">
+      <div class="glow-card bento-pad">
+        <svg class="venn-svg" viewBox="0 0 420 380" role="img" aria-label="Interactive Venn diagram">
+          <circle class="venn-c act" cx="155" cy="140" r="105" data-v="hw"></circle>
+          <circle class="venn-c" cx="265" cy="140" r="105" data-v="rob"></circle>
+          <circle class="venn-c" cx="210" cy="238" r="105" data-v="ai"></circle>
+          <text class="venn-lbl" x="112" y="96" text-anchor="middle">Embedded</text>
+          <text class="venn-lbl" x="308" y="96" text-anchor="middle">Robotics</text>
+          <text class="venn-lbl" x="210" y="314" text-anchor="middle">Neurotech &amp; AI</text>
+          <g class="venn-node act" data-v="manzil" transform="translate(210,170)"><circle r="27"></circle><text text-anchor="middle" dy="-2">MANZIL</text><text text-anchor="middle" dy="10" style="font-size:8px">GEN 2</text></g>
+          <g class="venn-node" data-v="aeropath" transform="translate(210,112)"><circle r="23"></circle><text text-anchor="middle" dy="3" style="font-size:8.5px">AEROPATH</text></g>
+          <g class="venn-node" data-v="neurocomm" transform="translate(160,204)"><circle r="24"></circle><text text-anchor="middle" dy="3" style="font-size:8px">NeuroComm</text></g>
+          <g class="venn-node" data-v="lab" transform="translate(260,204)"><circle r="23"></circle><text text-anchor="middle" dy="3" style="font-size:8px">FFB / R&amp;D</text></g>
+        </svg>
+      </div>
+      <div class="glow-card bento-pad" style="display:flex;flex-direction:column;justify-content:space-between">
         <div>
           <span class="mono" id="vEyebrow" style="font-size:.75rem;color:var(--glow)">CENTER INTERSECTION // ALL 3 FIELDS</span>
-          <h3 id="vTitle">Manzil Gen 2 Smart Wheelchair</h3>
-          <p id="vDesc">Fault-isolated dual-MCU architecture pairing an STM32F407 (100 Hz propulsion, dual ToF cliff guard, 24V EM brakes) with an ESP32-S3 (cross-validated AD8232 ECG + MAX30102 SpO2, 4G LTE/GNSS &amp; BLE 5.0). 10/10 SIL PASS within a &#8377;40k–&#8377;55k BOM.</p>
+          <h3 id="vTitle" style="font-size:1.5rem;margin:10px 0 12px">Manzil Gen 2 Smart Wheelchair</h3>
+          <p id="vDesc" style="color:#c7ccd6;font-size:.95rem;margin-bottom:18px">Fault-isolated dual-MCU architecture pairing STM32F407 (100 Hz propulsion, dual ToF cliff guard, 24V EM brakes) with ESP32-S3 (ECG + SpO2, 4G LTE/GNSS &amp; BLE 5.0). 10/10 SIL PASS within a &#8377;40k–&#8377;55k BOM.</p>
         </div>
-        <div class="tags" id="vTags">
+        <div style="display:flex;flex-wrap:wrap;gap:7px" id="vTags">
           <span class="tag">STM32F407</span><span class="tag">ESP32-S3</span><span class="tag">VL53L1X ToF</span><span class="tag">AD8232 ECG</span><span class="tag">25.6V LiFePO4</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SELECTED WORK SPOTLIGHT -->
-  <section class="sec" id="work">
-    <div class="sec-eyebrow">02 // Selected Builds</div>
-    <h2>Systems built for real human impact</h2>
-    <p class="lede">Select any flagship project to inspect its live hardware preview, engineering architecture, and publication.</p>
-
-    <div class="spot-grid">
-      <div class="proj-list" id="projList">
-        <button type="button" class="proj-item act" data-k="manzil"><div><b>Manzil Smart Wheelchair</b><span>Gen 1 Arduino + Gen 2 STM32F407 / ESP32-S3 &amp; SWASTH Walker</span></div><small>2022–26</small></button>
-        <button type="button" class="proj-item" data-k="aeropath"><div><b>AEROPATH Disaster UAV</b><span>Autonomous Survey Quadcopter + Base Station + 80 km/h VTOL</span></div><small>IRJET Nov '24</small></button>
-        <button type="button" class="proj-item" data-k="neurocomm"><div><b>NeuroComm BCI</b><span>Non-Invasive P300/RSVP Scalp-EEG Speller for Locked-In Syndrome</span></div><small>IRJET Dec '26</small></button>
-        <button type="button" class="proj-item" data-k="shakti"><div><b>SHAKTI Safety Wearables</b><span>GPS Necklace, Heart-Rate SOS Bracelet &amp; Concealed Defence</span></div><small>IRJET Oct '24</small></button>
-        <button type="button" class="proj-item" data-k="lab"><div><b>Frontier R&amp;D &amp; Hardware Lab</b><span>Bio-Electronic Neural Bypass, STM32F407VET6 + VESC Sim Wheel, RC Jets</span></div><small>Workshop</small></button>
-      </div>
-
-      <div class="proj-stage" id="projStage">
-        <img id="stImg" src="images/full/m-prod-3q.jpg" alt="Manzil Gen 2 concept render">
-        <div class="proj-body">
-          <h3 id="stTitle">Manzil: Gen 1 &amp; Gen 2 Production Rebuild</h3>
-          <p id="stDesc">Co-built in 2022 with Syed Rayaan Alam (~&#8377;30k Arduino UNO), then rebuilt with Navya Mishra around deterministic STM32F407 propulsion, 24V EM brakes, cross-validated ECG/SpO2, 4G LTE/GNSS alerts, and 1:1 SWASTH walker portability.</p>
-          <div class="proj-actions" id="stActions">
-            <a class="btn" href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read 2022 Paper</a>
-            <a class="btn ghost" href="#research">View All Papers</a>
-          </div>
         </div>
       </div>
     </div>
@@ -362,37 +433,31 @@ footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
   <section class="sec" id="research">
     <div class="sec-eyebrow">03 // Publications</div>
     <h2>4 Published IRJET Papers</h2>
-    <p class="lede">Peer-reviewed publications indexed on <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a>, and <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia.edu</a>.</p>
+    <p class="lede">Indexed across <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a>, and <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia.edu</a>.</p>
     <div class="papers">
-      <article class="paper">
+      <article class="glow-card paper">
         <a href="images/full/irjet-neurocomm.jpg" data-cap="IRJET certificate: NeuroComm (Vol. 13, Issue 12, Dec 2026)"><img src="images/thumb/irjet-neurocomm.jpg" alt="NeuroComm IRJET" loading="lazy"></a>
-        <div><h3>NeuroComm: A Non-Invasive BCI System for Locked-In Syndrome</h3><p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 13, Issue 12 · Dec 2026 · pp. 379–384</p><div class="plinks"><a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">IRJET</a><a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo DOI</a><a href="https://www.academia.edu/184986734/NeuroComm_A_Non_Invasive_Brain_Computer_Interface_System_for_Communication_and_Emotional_Expression_in_Locked_In_Syndrome" target="_blank" rel="noopener">Academia</a><a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">PDF</a></div></div>
+        <div><h3>NeuroComm: Non-Invasive BCI for Locked-In Syndrome</h3><p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 13, Issue 12 · Dec 2026 · pp. 379–384</p><div class="plinks"><a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">IRJET</a><a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo DOI</a><a href="https://www.academia.edu/184986734/NeuroComm_A_Non_Invasive_Brain_Computer_Interface_System_for_Communication_and_Emotional_Expression_in_Locked_In_Syndrome" target="_blank" rel="noopener">Academia</a><a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">PDF</a></div></div>
       </article>
-      <article class="paper">
+      <article class="glow-card paper">
         <a href="images/full/irjet-aeropath.jpg" data-cap="IRJET certificate: AEROPATH (Nov 2024)"><img src="images/thumb/irjet-aeropath.jpg" alt="AEROPATH IRJET" loading="lazy"></a>
         <div><h3>AEROPATH</h3><p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 11, Issue 11 · Nov 2024 · pp. 181–183</p><div class="plinks"><a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">IRJET</a><a href="https://www.academia.edu/184986819/AEROPATH" target="_blank" rel="noopener">Academia</a></div></div>
       </article>
-      <article class="paper">
+      <article class="glow-card paper">
         <a href="images/full/irjet-manzil.jpg" data-cap="IRJET certificate: Manzil The Smart Wheelchair (Dec 2022)"><img src="images/thumb/irjet-manzil.jpg" alt="Manzil IRJET" loading="lazy"></a>
         <div><h3>"Manzil" The Smart Wheelchair</h3><p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 9, Issue 12 · Dec 2022 · pp. 1317–1320</p><div class="plinks"><a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">IRJET</a><a href="https://issuu.com/irjet/docs/irjet-v9i12218" target="_blank" rel="noopener">Issuu</a><a href="https://www.academia.edu/184986916/_Manzil_The_Smart_Wheelchair" target="_blank" rel="noopener">Academia</a></div></div>
       </article>
-      <article class="paper">
+      <article class="glow-card paper">
         <a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="SHAKTI IRJET" loading="lazy"></a>
         <div><h3>SHAKTI-Women Safety Device</h3><p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 11, Issue 10 · Oct 2024 · pp. 647–650</p><div class="plinks"><a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">IRJET</a></div></div>
       </article>
     </div>
   </section>
 
-  <!-- JOURNEY & AWARDS -->
-  <section class="sec" id="story">
-    <div class="sec-eyebrow">04 // Milestones &amp; Vault</div>
-    <h2>2022 to 2026: Built, Tested, Recognised</h2>
-    <div class="story-cards" style="margin:26px 0 38px">
-      <div class="scard"><span class="yr">2022 – 2023</span><h3>Manzil Gen 1 &amp; Asia Book of Records</h3><p>IRJET Vol. 9 Issue 12, CBSE National Science Exhibition Certificate of Merit, AFS Sir Cyril Taylor Award, Youth Ideathon Top 100 (IIT Delhi), and 5 TechnoXian World Cup events.</p></div>
-      <div class="scard"><span class="yr">2024 – 2025</span><h3>IRIS Public Choice, AEROPATH &amp; 3&times; INSPIRE</h3><p>NeuroComm won IRIS National Fair Public Choice 2024; AEROPATH &amp; SHAKTI published in IRJET; 3DP CoE IIT BHU prize; 3 consecutive INSPIRE MANAK awards (2023–26).</p></div>
-      <div class="scard"><span class="yr">2026</span><h3>India Book of Records &amp; NeuroComm IRJET</h3><p>Confirmed 'IBR Achiever' (Apr 2026), Class XII at DPS Kashi, NeuroComm published in IRJET Vol. 13 Issue 12 (Dec 2026) &amp; indexed across ORCID, Scholar &amp; Academia.edu.</p></div>
-    </div>
-
+  <!-- AWARDS -->
+  <section class="sec" id="awards">
+    <div class="sec-eyebrow">04 // Honors &amp; Vault</div>
+    <h2>3&times; INSPIRE MANAK, IRIS &amp; Records</h2>
     <div class="flt" role="group" aria-label="Filter awards">
       <button type="button" data-f="all" aria-pressed="true">All</button>
       <button type="button" data-f="gov" aria-pressed="false">National</button>
@@ -422,13 +487,13 @@ footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
     </div>
   </section>
 
-  <!-- CONNECT -->
+  <!-- GIANT CONTACT FINALE -->
   <section class="sec" id="connect">
     <div class="sec-eyebrow">05 // Verified Identity</div>
-    <h2>Let's build something that moves lives forward</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px">
-      <button class="btn" id="copyEmail" type="button">Copy Email Address</button>
-      <a class="btn ghost" href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">Download 1-Page Resume PDF</a>
+    <h2 class="big-cta">Let's build what moves lives forward.</h2>
+    <div class="mag-row">
+      <button class="btn mag" id="copyEmail" type="button">Copy Email Address</button>
+      <a class="btn ghost mag" href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">Download 1-Page Resume PDF</a>
     </div>
     <div class="hub">
       <a href="mailto:kshitijsinghrajputji@gmail.com">Email<span>kshitijsinghrajputji@gmail.com</span></a>
@@ -449,7 +514,7 @@ footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
   </section>
 </main>
 
-<footer><div class="wrap ft-in"><span>&copy; 2022–2026 Kshitij Kumar Singh &middot; Varanasi, India</span><span>#08090c Cosmic Starfield &amp; Gyroscope</span></div></footer>
+<footer><div class="wrap ft-in"><span>&copy; 2022–2026 Kshitij Kumar Singh &middot; Varanasi, India</span><span>#08090c Kinetic Cosmic Edition</span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next">&#8250;</button></div>
 
@@ -459,7 +524,7 @@ footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Mobile nav & progress
+  // Mobile nav & scroll progress
   const mb = $('#mbtn'), nl = $('#nlinks');
   mb?.addEventListener('click', () => nl.classList.toggle('open'));
   $$('a', nl).forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
@@ -476,22 +541,49 @@ footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Cursor aura + 3D portrait tilt
-  const aura = $('#aura'), pt = $('#ptCard');
+  // Mouse-tracking border glow + magnetic buttons
   if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    addEventListener('mousemove', e => {
-      if (aura) { aura.style.opacity = '1'; aura.style.left = e.clientX + 'px'; aura.style.top = e.clientY + 'px'; }
-    }, { passive: true });
-    if (pt) {
-      pt.addEventListener('mousemove', e => {
-        const r = pt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        pt.style.transform = `rotateY(${(x * 11).toFixed(2)}deg) rotateX(${(-y * 11).toFixed(2)}deg)`;
+    $$('.glow-card').forEach(c => c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }));
+    $$('.mag').forEach(b => {
+      b.addEventListener('mousemove', e => {
+        const r = b.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.18;
+        const y = (e.clientY - r.top - r.height / 2) * 0.25;
+        b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       });
-      pt.addEventListener('mouseleave', () => pt.style.transform = '');
-    }
+      b.addEventListener('mouseleave', () => b.style.transform = '');
+    });
   }
 
-  // Interactive Venn Discipline Matrix
+  // Interactive Project Rows + Floating Desktop Preview
+  const fp = $('#floatPrev'), fpImg = $('img', fp);
+  $$('.prow').forEach(row => {
+    const btn = $('.prow-btn', row);
+    btn?.addEventListener('click', () => {
+      const wasOpen = row.classList.contains('open');
+      $$('.prow').forEach(r => r.classList.remove('open'));
+      if (!wasOpen) row.classList.add('open');
+    });
+    row.addEventListener('mouseenter', () => {
+      if (!row.classList.contains('open') && fpImg && fp) {
+        fpImg.src = row.dataset.img || '';
+        fp.classList.add('show');
+      }
+    });
+    row.addEventListener('mousemove', e => {
+      if (fp && fp.classList.contains('show')) {
+        fp.style.left = (e.clientX + 140) + 'px';
+        fp.style.top = (e.clientY - 20) + 'px';
+      }
+    });
+    row.addEventListener('mouseleave', () => fp?.classList.remove('show'));
+  });
+
+  // Venn Matrix
   const vData = {
     hw: ['DISCIPLINE 01 // EMBEDDED HARDWARE', 'Deterministic Dual-MCU & Power Systems', 'Custom 4-layer PCBs, STM32F407 / ESP32-S3, 25.6V LiFePO4 battery management, VESC motor drives, and component-level diagnostics.', ['STM32F407', 'ESP32-S3', 'LiFePO4 BMS', '4-Layer PCB']],
     rob: ['DISCIPLINE 02 // AUTONOMOUS ROBOTICS & UAVS', 'Aerial Logistics, Sim Hardware & Field Bots', 'LiDAR survey quadcopters, 80 km/h medical VTOL aircraft, TechnoXian combat/line-follower bots, and STM32F407VET6 force-feedback steering systems.', ['VTOL + Quad', 'LiDAR SLAM', 'VESC FFB', '60kg Combat Bot']],
@@ -515,57 +607,7 @@ footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
     el.addEventListener('mouseenter', () => setVenn(el.dataset.v));
   });
 
-  // Selected Work Cinema Stage
-  const pData = {
-    manzil: {
-      img: 'images/full/m-prod-3q.jpg',
-      title: 'Manzil: Gen 1 & Gen 2 Production Rebuild',
-      desc: 'Co-built in 2022 with Syed Rayaan Alam (~₹30k Arduino UNO), then rebuilt with Navya Mishra around deterministic STM32F407 propulsion, 24V EM brakes, cross-validated ECG/SpO2, 4G LTE/GNSS alerts, and 1:1 SWASTH walker portability.',
-      links: [['Read 2022 Paper', 'https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf'], ['View All Papers', '#research']]
-    },
-    aeropath: {
-      img: 'images/full/a-vtol.jpg',
-      title: 'AEROPATH: 3-Stage Autonomous Medical Delivery',
-      desc: 'Co-authored with Abhishek Singh & Suchita Debnath (IRJET Vol. 11 Issue 11). Combines a LiDAR survey quadcopter, climate-controlled base station with robotic arm, and 80 km/h VTOL carrying 5 kg medical payloads across 50 km.',
-      links: [['Read IRJET PDF', 'https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf'], ['Academia.edu', 'https://www.academia.edu/184986819/AEROPATH']]
-    },
-    neurocomm: {
-      img: 'images/full/n-1.jpg',
-      title: 'NeuroComm: Non-Invasive P300/RSVP BCI',
-      desc: 'IRIS National Fair 2024 Public Choice Project & IRJET Vol. 13 Issue 12 (Dec 2026) with Syed Rayaan Alam. Pairs EEGNet neural decoding with Bayesian language fusion, strict user-confirmed authorship, and deliberate tone selection.',
-      links: [['Read IRJET PDF', 'https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf'], ['Zenodo DOI', 'https://doi.org/10.5281/zenodo.24725673']]
-    },
-    shakti: {
-      img: 'images/full/shakti-3.jpg',
-      title: "SHAKTI: Discreet Women's Safety Wearables",
-      desc: 'Hardware Lead & Co-Ideator (IRJET Vol. 11 Issue 10). Disguised everyday safety wearables featuring a GPS tracking necklace, heart-rate & SOS bracelet, concealed audio capture, and self-defence module.',
-      links: [['Read IRJET PDF', 'https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf'], ['View All Papers', '#research']]
-    },
-    lab: {
-      img: 'images/full/x-print1.jpg',
-      title: 'Frontier R&D & Engineering Workshop',
-      desc: 'Active Bio-Electronic Neural Bypass & Spinal Cure theoretical R&D alongside custom STM32F407VET6 + VESC force-feedback steering wheels, 3D printing, RC fighter jets, and console/PC hardware repair.',
-      links: [['GitHub', 'https://github.com/KSHITIJ1314'], ['Google Scholar', 'https://scholar.google.com/citations?user=XffWCG8AAAAJ']]
-    }
-  };
-  $$('.proj-item').forEach(btn => {
-    const activate = () => {
-      const d = pData[btn.dataset.k];
-      if (!d) return;
-      $$('.proj-item').forEach(b => b.classList.toggle('act', b === btn));
-      $('#stImg').src = d.img;
-      $('#stImg').alt = d.title;
-      $('#stTitle').textContent = d.title;
-      $('#stDesc').textContent = d.desc;
-      $('#stActions').innerHTML = d.links.map((l, idx) =>
-        `<a class="btn${idx ? ' ghost' : ''}" href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l[0]}</a>`
-      ).join('');
-    };
-    btn.addEventListener('click', activate);
-    btn.addEventListener('mouseenter', activate);
-  });
-
-  // Awards filter & Lightbox & Copy Email
+  // Awards Filter + Lightbox + Copy Email
   $$('.flt button').forEach(b => b.addEventListener('click', () => {
     const f = b.dataset.f;
     $$('.flt button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
