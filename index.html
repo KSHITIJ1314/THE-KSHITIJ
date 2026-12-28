@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="THE KSHITIJ">
 <meta property="og:url" content="https://kshitij1314.github.io/THE-KSHITIJ/">
 <meta property="og:title" content="Kshitij Kumar Singh | Innovator, Manzil Smart Wheelchair">
-<meta property="og:description" content="Innovator of the Manzil Smart Wheelchair, 3x INSPIRE MANAK &amp; IRIS Awardee, and 4x IRJET Researcher. Interactive builds, papers, awards &amp; engineering lab.">
+<meta property="og:description" content="Innovator of the Manzil Smart Wheelchair, 3x INSPIRE MANAK &amp; IRIS Awardee, and 4x IRJET Researcher.">
 <meta property="og:image" content="https://kshitij1314.github.io/THE-KSHITIJ/images/full/kshitij-kumar-singh-manzil-innovator.jpg">
 <meta property="og:image:alt" content="Kshitij Kumar Singh, Innovator of the Manzil Smart Wheelchair">
 <meta name="twitter:card" content="summary_large_image">
@@ -70,776 +70,610 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#08090c; --night2:#0e1014; --bone:#08090c; --white:#fff; --steel:#8b909b; --ink:#ffffff;
-  --glow:#d6deef; --glow-d:#d6deef; --warm:#cfd5e2;
-  --glass:rgba(14,16,20,.76); --glass-b:rgba(255,255,255,.12);
+  --night:#08090c; --night2:#0e1014; --surface:rgba(14,16,20,.78); --surface2:rgba(22,25,32,.86);
+  --line:rgba(255,255,255,.11); --line2:rgba(214,222,239,.28);
+  --tx:#d6dae2; --muted:#8b909b; --glow:#d6deef; --white:#ffffff;
   --serif:"Fraunces",Georgia,serif;
-  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden}
-body{background:#08090c;color:#c7ccd6;font:400 1.03rem/1.68 var(--sans);overflow-x:hidden;overflow-wrap:anywhere}
+body{background:var(--night);color:var(--tx);font:400 1rem/1.62 var(--sans);overflow-x:hidden;overflow-wrap:anywhere}
 img{max-width:100%;display:block}
-a{color:var(--glow);text-decoration:none;transition:color .18s}
-a:hover{color:var(--warm)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.12;color:#fff}
+a{color:var(--glow);text-decoration:none;transition:color .16s}
+a:hover{color:#fff}
+button{font-family:inherit}
+h1,h2,h3,h4{font-family:var(--serif);color:#fff;font-weight:600;line-height:1.12}
 .mono{font-family:var(--mono)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 26px;position:relative;z-index:2}
 
-/* Fixed 3D Cosmic Starfield Canvas */
+/* Fixed 3D Starfield + Orbital Gyroscope Canvas */
 #cosmos{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
 
-/* Top Glass Bar + Progress */
-.bar{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,9,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
-.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.brand{font:700 1.05rem var(--serif);color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:9px}
-.brand i{width:8px;height:8px;border-radius:50%;background:var(--warm);box-shadow:0 0 10px var(--warm)}
-.nav-links{display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
-.nav-links::-webkit-scrollbar{display:none}
-.nav-links a{color:#b8c6dd;font-size:.87rem;font-weight:500;white-space:nowrap}
-.nav-links a:hover,.nav-links a.on{color:var(--warm)}
-.bar-actions{display:flex;align-items:center;gap:8px}
-.cmd-btn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;padding:6px 12px;border-radius:999px;font-size:.8rem;cursor:pointer;font-family:inherit;white-space:nowrap}
-.cmd-btn:hover{border-color:var(--warm);color:var(--warm)}
-.cmd-btn kbd{font:500 .7rem var(--mono);background:rgba(255,255,255,.1);padding:1px 6px;border-radius:5px;color:var(--warm)}
-.menu-btn{display:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:1rem}
-#prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--glow),var(--warm))}
-@media(max-width:920px){
-  .nav-links{display:none;position:absolute;top:60px;left:0;right:0;background:rgba(8,9,12,.97);border-bottom:1px solid rgba(255,255,255,.12);padding:16px 26px;flex-direction:column;align-items:flex-start}
-  .nav-links.open{display:flex}
-  .menu-btn{display:inline-flex}
+/* App Shell: Fixed Left Dock (Desktop) + Main Stage */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;position:relative;z-index:2}
+.rail{position:sticky;top:0;height:100vh;background:rgba(8,9,12,.86);backdrop-filter:blur(16px);border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;z-index:40}
+.rail-brand{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--serif);color:#fff;letter-spacing:.03em}
+.rail-brand i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px #d6deef}
+.rail-sub{font:500 .72rem var(--mono);color:var(--muted);margin-top:4px;letter-spacing:.06em}
+.rail-nav{display:grid;gap:4px;margin:14px 0}
+.rail-nav a{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;color:var(--muted);font-size:.88rem;font-weight:500;border:1px solid transparent;transition:.16s}
+.rail-nav a span{font:500 .7rem var(--mono);opacity:.6}
+.rail-nav a:hover,.rail-nav a.on{background:rgba(255,255,255,.07);border-color:var(--line);color:#fff}
+.rail-foot{display:grid;gap:9px}
+.cmd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);color:#fff;font-size:.82rem;cursor:pointer}
+.cmd-btn:hover{border-color:var(--glow)}
+.cmd-btn kbd{font:500 .7rem var(--mono);background:rgba(255,255,255,.09);padding:2px 6px;border-radius:5px;color:var(--glow)}
+.rail-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rail-icons a{text-align:center;padding:7px 4px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);font:500 .72rem var(--mono);color:var(--tx)}
+.rail-icons a:hover{background:#fff;color:#08090c}
+
+/* Mobile Top Bar */
+.mbar{display:none;position:sticky;top:0;z-index:60;background:rgba(8,9,12,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 18px;align-items:center;justify-content:space-between;gap:10px}
+.mbar-links{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,9,12,.98);border-bottom:1px solid var(--line);padding:14px 18px;flex-direction:column;gap:8px;z-index:59}
+.mbar-links.open{display:flex}
+.mbar-links a{padding:8px 10px;border-radius:8px;color:#fff;font-size:.92rem}
+.mbtn{background:var(--surface2);border:1px solid var(--line);color:#fff;padding:6px 11px;border-radius:8px;cursor:pointer;font-size:.85rem}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .rail{display:none}
+  .mbar{display:flex}
 }
-@media(max-width:480px){.cmd-btn kbd{display:none}.brand{font-size:.94rem}}
 
-/* Hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:106px 0 64px;position:relative;
-  background:radial-gradient(900px 520px at 82% 25%,rgba(214,222,239,.08),transparent 70%),#08090c}
-.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:46px;align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}}
-.kick{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:var(--glow);font:500 .78rem var(--mono);letter-spacing:.04em;margin-bottom:16px}
-.hero h1{font-size:clamp(2.7rem,6.5vw,5.1rem);font-weight:700;letter-spacing:-.025em;margin-bottom:16px}
-.hero .q{font:italic 400 clamp(1.18rem,2vw,1.5rem)/1.45 var(--serif);color:#c9d6ea;border-left:3px solid var(--warm);padding-left:16px;margin-bottom:16px;max-width:34em}
-.hero .role{color:var(--steel);font-size:.98rem;margin-bottom:22px}
-.hero .go{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#fff;color:#08090c;font-weight:700;font-size:.92rem;border:1.5px solid transparent;cursor:pointer;transition:.18s}
-.btn:hover{background:#d6deef;color:#08090c;transform:translateY(-2px)}
-.btn.warm{background:#fff;color:#08090c}
-.btn.alt{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.35)}
-.btn.alt:hover{background:rgba(255,255,255,.14);color:#fff}
+/* Main Stage */
+.stage-main{padding:34px 36px 70px;max-width:1240px;width:100%;margin:0 auto}
+@media(max-width:640px){.stage-main{padding:20px 16px 56px}}
+.prog{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,#8b909b,#fff);z-index:90}
 
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-@media(max-width:640px){.bento{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:rgba(14,16,20,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;transition:.2s}
-.kpi:hover{border-color:var(--warm);transform:translateY(-2px)}
-.kpi b{display:block;font:700 1.45rem var(--serif);color:#fff}
-.kpi span{display:block;font-size:.78rem;color:var(--steel);margin-top:2px}
+/* Bento Hero Mosaic */
+.bento-hero{display:grid;grid-template-columns:1.35fr .65fr;grid-auto-rows:auto;gap:16px;margin-bottom:54px}
+@media(max-width:880px){.bento-hero{grid-template-columns:1fr}}
+.tile{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden;transition:border-color .2s}
+.tile:hover{border-color:var(--line2)}
+.tile-intro{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(600px 320px at 85% 15%,rgba(214,222,239,.09),transparent 70%),var(--surface)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font:500 .74rem var(--mono);color:var(--glow);width:fit-content;margin-bottom:18px}
+.tile-intro h1{font-size:clamp(2.4rem,4.6vw,4.1rem);letter-spacing:-.025em;margin-bottom:14px}
+.tile-intro .quote{font:italic 400 1.15rem/1.48 var(--serif);color:#c7ccd6;border-left:2px solid var(--glow);padding-left:14px;margin-bottom:20px;max-width:42ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:#fff;color:#08090c;font-weight:700;font-size:.88rem;border:1px solid transparent;cursor:pointer;transition:.16s}
+.btn:hover{background:var(--glow);color:#08090c;transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.05);color:#fff;border-color:var(--line)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.12)}
 
-/* Portrait 3D Card */
-.pt{perspective:1000px}
-.pt-frame{position:relative;border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(14,16,20,.88));backdrop-filter:blur(12px);padding:12px;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 70px rgba(0,0,0,.65);transition:transform .18s ease-out}
-.pt-frame img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;border-radius:14px}
-.pt-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:7px 11px;border-radius:10px;background:rgba(8,9,12,.85);font:500 .74rem var(--mono);color:var(--steel)}
-.pt-meta strong{color:var(--warm)}
-.pt-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.pt-links a{font-size:.75rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#e7eefb}
-.pt-links a:hover{border-color:var(--warm);color:var(--warm)}
+.tile-photo{padding:14px;display:flex;flex-direction:column;gap:10px}
+.tile-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;border-radius:14px}
+.photo-bar{display:flex;justify-content:space-between;align-items:center;font:500 .72rem var(--mono);color:var(--muted);padding:4px 4px 0}
+.photo-bar b{color:#fff}
 
-/* Marquee strip */
-.rec{border-block:1px solid rgba(255,255,255,.1);background:rgba(14,16,20,.9);padding:13px 0;overflow:hidden;position:relative;z-index:2}
-.rec-track{display:flex;gap:34px;white-space:nowrap;animation:marq 28s linear infinite;font:500 .88rem var(--serif);color:#b8c6dd}
-.rec-track b{color:var(--warm);font-weight:600}
-@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.bento-kpis{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:760px){.bento-kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi strong{display:block;font:700 1.6rem var(--serif);color:#fff}
+.kpi span{display:block;font-size:.82rem;color:var(--muted);margin-top:3px}
 
-/* Chapters (alternating Night / Night2 / Bone with stars visible on dark sections!) */
-.ch{padding:92px 0;position:relative;scroll-margin-top:60px}
-.ch.mid{background:rgba(14,16,20,.82)}
-.ch.light{background:rgba(8,9,12,.86);color:#c7ccd6;z-index:2}
-.ch.light h2,.ch.light h3,.ch.light h4{color:#fff}
-.ch.light a{color:var(--glow)}
-.cn{font:600 .82rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--warm);margin-bottom:10px}
-.light .cn{color:var(--warm)}
-.ch h2{font-size:clamp(2rem,4.2vw,3.1rem);letter-spacing:-.02em;margin-bottom:12px}
-.ch .lede{font:400 1.15rem/1.58 var(--serif);color:#b0b6c2;max-width:44em;margin-bottom:32px}
-.light .lede{color:#b0b6c2}
+/* Section Headers */
+.sec{margin-bottom:64px;scroll-margin-top:70px}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 .74rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+.sec-top h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+.sec-top p{color:var(--muted);max-width:56ch;font-size:.95rem}
 
-/* Story stage */
-.story{display:grid;grid-template-columns:.95fr 1.05fr;gap:42px;align-items:start}
-@media(max-width:860px){.story{grid-template-columns:1fr}}
-.stage{position:sticky;top:82px;border-radius:18px;overflow:hidden;background:var(--night2);border:1px solid var(--glass-b);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.stage-img{position:relative;aspect-ratio:4/3;background:#070c1a}
-.stage-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
-.stage-img img.on{opacity:1}
-.stage .cap{padding:12px 16px;font-size:.86rem;color:#e7eefb;border-top:1px solid var(--glass-b)}
-.stage-nav{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
-.stage-nav button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#b8c6dd;font-size:.75rem;padding:4px 10px;border-radius:999px;cursor:pointer}
-.stage-nav button.on{background:var(--warm);color:var(--night);border-color:var(--warm);font-weight:700}
-.beats{display:grid;gap:14px}
-.beat{background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--glass-b);border-left:3px solid var(--glow);border-radius:14px;padding:18px 20px;color:#dce5f4;transition:.2s}
-.beat:hover{border-left-color:var(--warm);transform:translateX(3px)}
+/* Interactive Project Workbench */
+.proj-dock{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.proj-dock button{padding:9px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:600;cursor:pointer;transition:.16s}
+.proj-dock button[aria-selected="true"]{background:#fff;color:#08090c;border-color:#fff}
+.workbench{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:26px}
+.wb-pane[hidden]{display:none}
+.wb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.wb-head h3{font-size:1.55rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{font:500 .74rem var(--mono);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx)}
+.chip.hi{background:#fff;color:#08090c;border-color:#fff;font-weight:700}
 
-/* Cards & Grids */
-.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-@media(max-width:820px){.cols{grid-template-columns:1fr}}
-.card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-b);border-radius:18px;padding:26px;transition:.2s}
-.light .card{background:var(--glass);border-color:var(--glass-b);color:#c7ccd6;box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.card:hover{border-color:var(--glow);transform:translateY(-2px)}
-.card h3{font-size:1.3rem;margin-bottom:10px;color:#fff}
-.card ul{padding-left:18px;display:grid;gap:7px;margin:10px 0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
-.chip{font:500 .76rem var(--mono);padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#e7eefb}
-.chip.warm{background:rgba(255,255,255,.92);border-color:#fff;color:#08090c;font-weight:700}
-.light .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#e7eefb}
-.light .chip.warm{background:rgba(255,255,255,.92);border-color:#fff;color:#08090c}
+.wb-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.wb-cols{grid-template-columns:1fr}}
+.spec-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.spec-tabs button{padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);font-size:.8rem;cursor:pointer}
+.spec-tabs button[aria-selected="true"]{background:var(--glow);color:#08090c;border-color:var(--glow);font-weight:700}
+.spec-box{background:rgba(8,9,12,.72);border:1px solid var(--line);border-radius:14px;padding:18px}
+.spec-box h4{font-size:1.05rem;margin-bottom:8px}
+.spec-box ul{padding-left:18px;display:grid;gap:6px;font-size:.92rem;color:#c7ccd6}
 
-/* Tabs & Panels */
-.tabs,.flt{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 16px}
-.tabs button,.flt button{font:600 .86rem var(--sans);padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.24);background:rgba(8,9,12,.55);color:#dbe3f0;cursor:pointer;transition:.16s}
-.tabs button[aria-selected=true],.flt button[aria-pressed=true]{background:#fff;border-color:#fff;color:#08090c}
-.light .flt button{border-color:rgba(255,255,255,.24);background:rgba(8,9,12,.55);color:#dbe3f0}
-.light .flt button[aria-pressed=true]{background:#fff;color:#08090c;border-color:#fff}
-.panel{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-b);border-radius:18px;padding:24px}
-.panel h4{font-size:1.18rem;margin-bottom:10px}
-.panel ul{padding-left:18px;display:grid;gap:7px;margin-top:8px}
-
-/* Galleries */
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:22px}
-.gal figure{background:rgba(14,16,20,.82);border:1px solid var(--glass-b);border-radius:14px;overflow:hidden;transition:.18s}
-.light .gal figure{background:rgba(14,16,20,.82);border-color:var(--glass-b);box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.gal figure:hover{transform:translateY(-3px);border-color:var(--glow)}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.gal.cert img{object-fit:contain;background:#08090c;padding:6px}
-.light .gal.cert img{background:#08090c}
-.gal figcaption{padding:9px 12px;font-size:.8rem;line-height:1.35;color:var(--steel)}
-.light .gal figcaption{color:var(--steel)}
-
-/* Diagrams */
-.diag{background:#0f1115;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px;margin:22px 0;overflow-x:auto}
-.diag svg{width:100%;min-width:620px;height:auto;display:block}
+.diag{background:#0b0c10;border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;overflow-x:auto}
+.diag svg{width:100%;min-width:520px;height:auto;display:block}
 .flow{stroke-dasharray:6 6;animation:dash 14s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-160}}
 
-/* Papers */
-.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-@media(max-width:820px){.papers{grid-template-columns:1fr}}
-.paper-card{background:var(--glass);border:1px solid var(--glass-b);border-radius:18px;padding:22px;display:grid;grid-template-columns:118px 1fr;gap:18px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
-@media(max-width:520px){.paper-card{grid-template-columns:1fr}}
-.paper-card img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.14)}
-.paper-card h3{font-size:1.08rem;color:#fff;margin-bottom:6px}
-.paper-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.paper-links a{font-size:.8rem;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;border:1px solid rgba(255,255,255,.16)}
-.paper-links a:hover{background:#fff;color:#08090c}
+/* Photo Strips & Grids */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px;margin-top:16px}
+.gal figure{background:rgba(8,9,12,.75);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.16s}
+.gal figure:hover{border-color:var(--glow);transform:translateY(-2px)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal.cert img{object-fit:contain;background:#08090c;padding:6px}
+.gal figcaption{padding:7px 10px;font-size:.76rem;color:var(--muted);line-height:1.35}
 
-/* Awards & Timeline */
-.grp{margin-bottom:36px}
-.grp h4{font-size:1.22rem;margin-bottom:8px}
-.grp ul{padding-left:18px;display:grid;gap:7px;margin-bottom:14px}
-.tl{list-style:none;border-left:2px solid rgba(255,207,112,.45);padding-left:22px;display:grid;gap:16px}
-.tl li{position:relative;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--glass-b);border-radius:14px;padding:16px 20px}
-.tl li::before{content:"";position:absolute;left:-29px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--warm);box-shadow:0 0 12px var(--warm)}
-.tl .y{display:inline-block;font:600 .78rem var(--mono);color:var(--warm);margin-bottom:4px}
-.tl b{display:block;color:#fff;font-size:1.04rem;margin-bottom:3px}
-.tl span{color:#b8c6dd;font-size:.93rem}
+/* Story & R&D Dual Cards */
+.dual{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:780px){.dual{grid-template-columns:1fr}}
+.card{background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:1.18rem;margin-bottom:8px}
+.card p{font-size:.93rem;color:#b8bec9}
 
-/* Accordion */
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
-@media(max-width:760px){.skills{grid-template-columns:1fr}}
-details.sk{background:var(--glass);border:1px solid var(--glass-b);border-radius:14px;padding:15px 18px}
-details.sk summary{cursor:pointer;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center}
-details.sk summary::after{content:"+";color:var(--glow);font-family:var(--mono)}
-details.sk[open] summary::after{content:"-"}
-details.sk p{margin-top:8px;font-size:.94rem;color:#b0b6c2}
+/* Horizontal Scroll Timeline */
+.tl-bar{display:flex;gap:8px}
+.tl-bar button{width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);color:#fff;cursor:pointer}
+.tl-bar button:hover{background:#fff;color:#08090c}
+.tl-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.tl-card{scroll-snap-align:start;background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tl-card .yr{font:600 .76rem var(--mono);color:var(--glow)}
+.tl-card b{color:#fff;font:600 1.04rem var(--serif)}
+.tl-card span{color:var(--muted);font-size:.88rem}
 
-/* Contact Hub */
-.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:24px}
-.hub-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--glass-b);border-radius:14px;color:#fff;font-weight:600;font-size:.92rem;transition:.16s}
-.hub-row:hover{border-color:var(--warm);transform:translateY(-2px);color:var(--warm)}
-.hub-row span{font:500 .76rem var(--mono);color:var(--steel);text-align:right;overflow-wrap:anywhere}
+/* Papers & Awards */
+.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:780px){.papers{grid-template-columns:1fr}}
+.paper{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:104px 1fr;gap:16px}
+@media(max-width:500px){.paper{grid-template-columns:1fr}}
+.paper img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.paper h3{font-size:1.02rem;margin-bottom:5px}
+.plinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.plinks a{font:600 .76rem var(--mono);padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff}
+.plinks a:hover{background:#fff;color:#08090c}
+
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.flt button{padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.82rem;cursor:pointer}
+.flt button[aria-pressed="true"]{background:#fff;color:#08090c;border-color:#fff;font-weight:700}
+
+/* Identity Hub */
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.hub a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:#fff;font-size:.88rem;font-weight:600}
+.hub a:hover{border-color:#fff;transform:translateY(-2px)}
+.hub a span{font:500 .73rem var(--mono);color:var(--muted);overflow-wrap:anywhere;text-align:right}
 
 /* Command Palette & Lightbox */
 .cmd-bg{position:fixed;inset:0;background:rgba(8,9,12,.86);backdrop-filter:blur(8px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:86px 18px 20px}
 .cmd-bg.open{display:flex}
-.cmd-box{width:100%;max-width:560px;background:var(--night2);border:1px solid rgba(255,207,112,.45);border-radius:16px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.7)}
-.cmd-top{display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 16px;gap:10px}
-.cmd-top input{flex:1;background:transparent;border:0;color:#fff;font-size:.96rem;outline:none;font-family:inherit}
-.cmd-list{max-height:360px;overflow-y:auto;padding:8px}
-.cmd-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;color:#e7eefb;font-size:.9rem;cursor:pointer}
-.cmd-item:hover{background:rgba(255,207,112,.14);color:var(--warm)}
-.cmd-item small{font:500 .74rem var(--mono);color:var(--steel)}
+.cmd-box{width:100%;max-width:560px;background:#0e1014;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.75)}
+.cmd-top{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:12px 16px;gap:10px}
+.cmd-top input{flex:1;background:transparent;border:0;color:#fff;font-size:.95rem;outline:none}
+.cmd-list{max-height:340px;overflow-y:auto;padding:8px}
+.cmd-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:9px;color:var(--tx);font-size:.88rem;cursor:pointer}
+.cmd-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.cmd-item small{font:500 .72rem var(--mono);color:var(--muted)}
 
 .lb{position:fixed;inset:0;background:rgba(8,9,12,.95);z-index:220;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
 .lb.on{display:flex}
-.lb img{max-width:92vw;max-height:78vh;border-radius:12px;border:1px solid rgba(255,255,255,.2)}
-.lb p{color:#e7eefb;margin-top:12px;font-size:.92rem;text-align:center;max-width:68ch}
-.lb button{position:fixed;background:var(--night2);border:1px solid rgba(255,255,255,.25);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.3rem}
+.lb img{max-width:92vw;max-height:78vh;border-radius:12px;border:1px solid var(--line)}
+.lb p{color:#e7eefb;margin-top:12px;font-size:.9rem;text-align:center;max-width:66ch}
+.lb button{position:fixed;background:#14161c;border:1px solid var(--line2);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.3rem}
 .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
-
-.top-btn{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;background:var(--night2);border:1px solid rgba(255,207,112,.45);color:var(--warm);cursor:pointer;z-index:80;display:none;font-size:1.1rem}
-.top-btn.on{display:grid;place-items:center}
-footer{padding:30px 0 46px;border-top:1px solid rgba(255,255,255,.1);color:var(--steel);font-size:.86rem;position:relative;z-index:2}
-.ft-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
-.ft-links{display:flex;flex-wrap:wrap;gap:14px}
 </style>
 </head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="prog" id="prog"></div>
 
-<header class="bar">
-  <div class="wrap bar-in">
-    <a class="brand" href="#hero"><i></i>THE KSHITIJ</a>
-    <nav class="nav-links" id="mainNav" aria-label="Primary">
-      <a href="#story">Story</a>
-      <a href="#manzil">Manzil</a>
-      <a href="#aeropath">AEROPATH</a>
-      <a href="#neurocomm">NeuroComm</a>
-      <a href="#shakti">SHAKTI</a>
-      <a href="#concepts">R&amp;D Lab</a>
-      <a href="#research">Research</a>
-      <a href="#awards">Awards</a>
-      <a href="#journey">2022–26</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="bar-actions">
-      <button class="cmd-btn" id="cmdOpen" type="button" aria-label="Quick Jump">Quick Jump <kbd>Ctrl+K</kbd></button>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
-    </div>
+<!-- Mobile Header -->
+<header class="mbar">
+  <a class="rail-brand" href="#top"><i></i>THE KSHITIJ</a>
+  <div style="display:flex;gap:8px">
+    <button class="mbtn" id="mCmd" type="button">Search</button>
+    <button class="mbtn" id="mToggle" type="button" aria-label="Menu">&#9776;</button>
   </div>
-  <div id="prog"></div>
 </header>
+<nav class="mbar-links" id="mLinks">
+  <a href="#workbench">Flagship Builds</a>
+  <a href="#research">4 IRJET Papers</a>
+  <a href="#lab">R&amp;D &amp; Engineering Lab</a>
+  <a href="#awards">Awards Vault</a>
+  <a href="#timeline">2022–2026 Timeline</a>
+  <a href="#connect">Identity Hub</a>
+</nav>
 
-<main>
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="wrap hero-grid">
+<div class="shell">
+  <!-- Fixed Left App Rail -->
+  <aside class="rail">
     <div>
-      <div class="kick">DPS KASHI · CLASS XII · VARANASI, INDIA</div>
-      <h1>Kshitij Kumar Singh</h1>
-      <p class="q">"Why should someone lose their independence just because their body cannot move the way they want it to?"</p>
-      <p class="role">Innovator of Manzil Smart Wheelchair &middot; 3&times; INSPIRE MANAK &amp; IRIS Awardee &middot; 4&times; IRJET Published Researcher &middot; Embedded AI &amp; Robotics Builder.</p>
-      <div class="go">
-        <a class="btn warm" href="#manzil">Explore Blueprints &darr;</a>
-        <a class="btn" href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">Resume PDF (1-Page)</a>
-        <a class="btn alt" href="#research">4 IRJET Papers</a>
-      </div>
-      <div class="bento">
-        <div class="kpi"><b>4</b><span>IRJET Research Papers</span></div>
-        <div class="kpi"><b>3&times;</b><span>INSPIRE MANAK Awards</span></div>
-        <div class="kpi"><b>2&times;</b><span>IBR &amp; ABR Records</span></div>
-        <div class="kpi"><b>IRIS '24</b><span>Public Choice &amp; Top 100</span></div>
+      <a class="rail-brand" href="#top"><i></i>THE KSHITIJ</a>
+      <div class="rail-sub">DPS KASHI · VARANASI, IN</div>
+      <nav class="rail-nav" id="railNav" aria-label="Sidebar Navigation">
+        <a href="#top" class="on">Overview <span>00</span></a>
+        <a href="#workbench">Projects Console <span>01</span></a>
+        <a href="#research">Research Papers <span>02</span></a>
+        <a href="#lab">R&amp;D &amp; Lab <span>03</span></a>
+        <a href="#awards">Awards Vault <span>04</span></a>
+        <a href="#timeline">2022–26 Journey <span>05</span></a>
+        <a href="#connect">Identity Hub <span>06</span></a>
+      </nav>
+    </div>
+    <div class="rail-foot">
+      <button class="cmd-btn" id="cmdOpen" type="button">Quick Jump <kbd>Ctrl+K</kbd></button>
+      <a class="btn" style="width:100%;justify-content:center;padding:9px 12px" href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      <div class="rail-icons">
+        <a href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a>
       </div>
     </div>
-    <div class="pt">
-      <figure class="pt-frame" id="ptFrame">
-        <img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" fetchpriority="high" decoding="async">
-        <div class="pt-meta"><span>HANDLE: <strong>KSHITIJ1314</strong></span><span>ORCID: <strong>0009-0004-0418-1467</strong></span></div>
-        <div class="pt-links">
-          <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-          <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a>
-          <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia.edu</a>
-          <a href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </figure>
-    </div>
-  </div>
-</section>
+  </aside>
 
-<div class="rec" aria-label="Recognised by">
-  <div class="rec-track">
-    <span><b>IRJET</b> 4 Published Papers</span>
-    <span><b>INSPIRE MANAK</b> 3x Govt. of India Awardee</span>
-    <span><b>IRIS National Fair 2024</b> Public Choice Winner</span>
-    <span><b>India Book of Records</b> IBR Achiever (2026)</span>
-    <span><b>Asia Book of Records</b> Youngest Author Duo (2023)</span>
-    <span><b>Youth Ideathon</b> Top 100 (IIT Delhi)</span>
-    <span><b>3DP CoE Hackathon</b> IIT BHU Winner</span>
-    <span><b>CBSE Nationals</b> Certificate of Merit</span>
-    <span><b>IRJET</b> 4 Published Papers</span>
-    <span><b>INSPIRE MANAK</b> 3x Govt. of India Awardee</span>
-    <span><b>IRIS National Fair 2024</b> Public Choice Winner</span>
-    <span><b>India Book of Records</b> IBR Achiever (2026)</span>
-  </div>
+  <!-- Main Stage -->
+  <main class="stage-main" id="top">
+    <!-- BENTO HERO -->
+    <section class="bento-hero">
+      <div class="tile tile-intro">
+        <div>
+          <div class="pill">INNOVATOR · 4× IRJET RESEARCHER · 3× INSPIRE MANAK</div>
+          <h1>Kshitij Kumar Singh</h1>
+          <p class="quote">"Why should someone lose their independence just because their body cannot move the way they want it to?"</p>
+        </div>
+        <div>
+          <p style="color:var(--muted);margin-bottom:18px;font-size:.95rem">Building deterministic dual-MCU assistive wheelchairs, autonomous disaster-relief VTOLs, non-invasive P300 Brain-Computer Interfaces, and custom STM32 hardware.</p>
+          <div class="cta-row">
+            <a class="btn" href="#workbench">Open Project Console &darr;</a>
+            <a class="btn ghost" href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">1-Page Resume PDF</a>
+            <a class="btn ghost" href="#connect">All 14 Profiles</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="tile tile-photo">
+        <img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" fetchpriority="high" decoding="async">
+        <div class="photo-bar"><span>@<b>KSHITIJ1314</b></span><span>ORCID <b>0009-0004-0418-1467</b></span></div>
+      </figure>
+
+      <div class="bento-kpis">
+        <div class="kpi"><strong>4 Papers</strong><span>Published in IRJET (2022–2026)</span></div>
+        <div class="kpi"><strong>3&times; INSPIRE</strong><span>MANAK Govt. of India Awards</span></div>
+        <div class="kpi"><strong>2&times; Records</strong><span>India &amp; Asia Book of Records</span></div>
+        <div class="kpi"><strong>IRIS '24</strong><span>Public Choice &amp; Ideathon Top 100</span></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROJECT WORKBENCH -->
+    <section class="sec" id="workbench">
+      <div class="sec-top">
+        <div>
+          <div class="eyebrow">01 // Interactive Showcase</div>
+          <h2>Flagship Systems Workbench</h2>
+        </div>
+        <p>Switch between flagship builds to inspect architecture, telemetry, diagrams, and gallery photos.</p>
+      </div>
+
+      <div class="proj-dock" role="tablist" aria-label="Flagship projects">
+        <button role="tab" aria-selected="true" data-w="w-manzil">01. Manzil Dual-MCU</button>
+        <button role="tab" aria-selected="false" data-w="w-aeropath">02. AEROPATH VTOL</button>
+        <button role="tab" aria-selected="false" data-w="w-neurocomm">03. NeuroComm BCI</button>
+        <button role="tab" aria-selected="false" data-w="w-shakti">04. SHAKTI Wearables</button>
+      </div>
+
+      <div class="workbench">
+        <!-- MANZIL -->
+        <div class="wb-pane" id="w-manzil">
+          <div class="wb-head">
+            <div>
+              <h3>Manzil: Gen 1 (Arduino) &amp; Gen 2 (STM32F407 + ESP32-S3)</h3>
+              <div class="chips"><span class="chip hi">10/10 SIL PASS</span><span class="chip">25.6V 20Ah LiFePO4</span><span class="chip">&#8377;40k–&#8377;55k BOM</span><span class="chip">Companion SWASTH Walker</span></div>
+            </div>
+            <a class="btn ghost" href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">2022 IRJET Paper &rarr;</a>
+          </div>
+          <div class="wb-cols">
+            <div>
+              <p style="font-size:.94rem;color:#c7ccd6">Built first in 2022 with Syed Rayaan Alam (~&#8377;30k Arduino UNO), then rebuilt from 2024 with Navya Mishra around a fault-isolated dual-MCU architecture separating 100 Hz propulsion safety on STM32F407 from ESP32-S3 vitals, 4G LTE/GNSS &amp; BLE 5.0 comms.</p>
+              <div class="spec-tabs" role="tablist">
+                <button role="tab" aria-selected="true" data-p="p1">Mobility</button>
+                <button role="tab" aria-selected="false" data-p="p2">ECG / SpO2</button>
+                <button role="tab" aria-selected="false" data-p="p3">Cliff &amp; ToF</button>
+                <button role="tab" aria-selected="false" data-p="p4">SIL &amp; BOM</button>
+                <button role="tab" aria-selected="false" data-p="p5">SWASTH</button>
+              </div>
+              <div class="spec-box" id="p1"><h4>Six-Level Priority Arbitration (100 Hz)</h4><ul><li>Hardware E-Stop (&lt;10 ms) &gt; Downward Cliff Drop &gt; Forward Ultrasonic Halt &gt; BLE 5.0 Caregiver Override &gt; Joystick &gt; Tremor-Filtered Head-Tilt.</li><li>2&times; 24V 250W motors with encoder PI control (95.4% drift reduction) &amp; fail-safe 24V EM brakes.</li></ul></div>
+              <div class="spec-box" id="p2" hidden><h4>Cross-Validated AD8232 ECG + MAX30102 SpO2</h4><ul><li>30s persistence gate (|HR<sub>ECG</sub> &minus; HR<sub>PPG</sub>| &le; 10 bpm) cut false alerts from 291/1,000 to <b>0/1,000</b>.</li><li>Isolated A7670C 4G LTE/GNSS modem sends SMS + GPS coordinates to 3 caregivers.</li></ul></div>
+              <div class="spec-box" id="p3" hidden><h4>Dual-Layer Ultrasonic &amp; Downward ToF Guard</h4><ul><li>2&times; JSN-SR04T forward ultrasonic (5-sample median filter) + 2&times; VL53L1X cliff ToF rejecting matte-black carpets &amp; &gt;50 klux sunlight (15/15 stair halts).</li></ul></div>
+              <div class="spec-box" id="p4" hidden><h4>SIL Verification &amp; Indian Production BOM</h4><ul><li><b>10/10 MCU-1 SIL PASS</b>, 0/100 collisions across 0.5–1.0 m/s, stopping at 26.41 &plusmn; 1.40 cm (ISO 7176-3).</li><li><b>&#8377;40,000–&#8377;55,000</b> verified BOM (70–84% cheaper than commercial smart chairs).</li></ul></div>
+              <div class="spec-box" id="p5" hidden><h4>Offline BLE 5.0 Comms &amp; 1:1 SWASTH Portability</h4><ul><li>QR-paired Android speech-to-text &rarr; occupant 16&times;2 LCD + 4&times;4 keypad &rarr; caregiver LCD &amp; LED matrix.</li><li>Decoupled telemetry stack ports 1:1 to the six-wheel <b>SWASTH/Ambulant</b> walker (3DP CoE IIT BHU &amp; Youth Ideathon Top 500).</li></ul></div>
+            </div>
+            <div class="gal" style="margin-top:0">
+              <figure><a href="images/full/m-prod-3q.jpg" data-cap="Manzil Gen 2 production concept render"><img src="images/thumb/m-prod-3q.jpg" alt="Manzil render" loading="lazy"><figcaption>Gen 2 Concept Render</figcaption></a></figure>
+              <figure><a href="images/full/m-prod-cad.jpg" data-cap="Isometric CAD subsystem layout"><img src="images/thumb/m-prod-cad.jpg" alt="Manzil CAD" loading="lazy"><figcaption>CAD Subsystem Layout</figcaption></a></figure>
+              <figure><a href="images/full/m-gen2-front.jpg" data-cap="Functional Gen 2 bench demonstrator"><img src="images/thumb/m-gen2-front.jpg" alt="Gen 2 bench" loading="lazy"><figcaption>Gen 2 Bench Demonstrator</figcaption></a></figure>
+              <figure><a href="images/full/m-swasth-walker.jpg" data-cap="Companion SWASTH/Ambulant walker"><img src="images/thumb/m-swasth-walker.jpg" alt="SWASTH walker" loading="lazy"><figcaption>SWASTH Walker</figcaption></a></figure>
+              <figure><a href="images/full/m-wc2.jpg" data-cap="Early Gen 1 Manzil prototype"><img src="images/thumb/m-wc2.jpg" alt="Gen 1 Manzil" loading="lazy"><figcaption>Gen 1 Prototype</figcaption></a></figure>
+              <figure><a href="images/full/news-hl.jpg" data-cap="Live Hindustan Varanasi coverage"><img src="images/thumb/news-hl.jpg" alt="Live Hindustan" loading="lazy"><figcaption>Live Hindustan Press</figcaption></a></figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- AEROPATH -->
+        <div class="wb-pane" id="w-aeropath" hidden>
+          <div class="wb-head">
+            <div>
+              <h3>AEROPATH: Autonomous Disaster Medical Delivery</h3>
+              <div class="chips"><span class="chip hi">IRJET Vol. 11, Issue 11 (Nov 2024)</span><span class="chip">5 kg Payload · 50 km @ 80 km/h</span></div>
+            </div>
+            <a class="btn ghost" href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">Read IRJET PDF &rarr;</a>
+          </div>
+          <div class="diag">
+            <svg viewBox="0 0 900 180" role="img" aria-label="AEROPATH 3-stage pipeline">
+              <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6deef"/></marker></defs>
+              <g fill="none" stroke="#d6deef" stroke-width="2" marker-end="url(#ar)"><path class="flow" d="M255 90 H335"/><path class="flow" d="M565 90 H645"/></g>
+              <g font-family="Hanken Grotesk,sans-serif" text-anchor="middle">
+                <rect x="25" y="25" width="230" height="130" rx="12" fill="#14161c" stroke="#ffffff33"/>
+                <text x="140" y="70" font-size="18" font-weight="700" fill="#fff">1. Survey Quadcopter</text><text x="140" y="98" font-size="13" fill="#8b909b">SOS launch &amp; 3D LiDAR mapping</text>
+                <rect x="338" y="25" width="225" height="130" rx="12" fill="#1b1e26" stroke="#d6deef"/>
+                <text x="450" y="70" font-size="18" font-weight="700" fill="#fff">2. Central Base Station</text><text x="450" y="98" font-size="13" fill="#d6deef">Climate inventory &amp; robotic arm</text>
+                <rect x="648" y="25" width="230" height="130" rx="12" fill="#14161c" stroke="#ffffff33"/>
+                <text x="763" y="70" font-size="18" font-weight="700" fill="#fff">3. VTOL Aircraft</text><text x="763" y="98" font-size="13" fill="#8b909b">5 kg medical payload · 80 km/h</text>
+              </g>
+            </svg>
+          </div>
+          <div class="gal">
+            <figure><a href="images/full/a-quad.jpg" data-cap="AEROPATH survey quadcopter"><img src="images/thumb/a-quad.jpg" alt="Quadcopter" loading="lazy"><figcaption>Survey Quadcopter</figcaption></a></figure>
+            <figure><a href="images/full/a-vtol.jpg" data-cap="AEROPATH VTOL aircraft"><img src="images/thumb/a-vtol.jpg" alt="VTOL" loading="lazy"><figcaption>VTOL Aircraft</figcaption></a></figure>
+            <figure><a href="images/full/a-box.jpg" data-cap="Central base station"><img src="images/thumb/a-box.jpg" alt="Base station" loading="lazy"><figcaption>Central Base Station</figcaption></a></figure>
+            <figure><a href="images/full/a-1.jpg" data-cap="CBSE Regional Science Exhibition 2024"><img src="images/thumb/a-1.jpg" alt="CBSE 2024" loading="lazy"><figcaption>CBSE Regional 2024</figcaption></a></figure>
+            <figure><a href="images/full/a-7.jpg" data-cap="Amrita Sustainable Innovators Season 2"><img src="images/thumb/a-7.jpg" alt="Amrita" loading="lazy"><figcaption>Amrita Season 2</figcaption></a></figure>
+          </div>
+        </div>
+
+        <!-- NEUROCOMM -->
+        <div class="wb-pane" id="w-neurocomm" hidden>
+          <div class="wb-head">
+            <div>
+              <h3>NeuroComm: Non-Invasive P300/RSVP BCI for Locked-In Syndrome</h3>
+              <div class="chips"><span class="chip hi">IRIS Public Choice 2024</span><span class="chip">IRJET Vol. 13, Issue 12 (Dec 2026)</span><span class="chip">DOI: 10.5281/zenodo.24725673</span></div>
+            </div>
+            <a class="btn ghost" href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">Read IRJET PDF &rarr;</a>
+          </div>
+          <div class="diag">
+            <svg viewBox="0 0 960 155" role="img" aria-label="NeuroComm 6-stage pipeline">
+              <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6deef"/></marker></defs>
+              <g fill="none" stroke="#d6deef" stroke-width="2" marker-end="url(#ar2)"><path class="flow" d="M150 78 H173"/><path class="flow" d="M305 78 H328"/><path class="flow" d="M460 78 H483"/><path class="flow" d="M615 78 H638"/><path class="flow" d="M770 78 H793"/></g>
+              <g font-family="Hanken Grotesk,sans-serif" text-anchor="middle">
+                <rect x="20" y="32" width="130" height="92" rx="10" fill="#14161c" stroke="#ffffff33"/><text x="85" y="72" font-size="13" font-weight="700" fill="#fff">1. EEG (&ge;250Hz)</text><text x="85" y="92" font-size="11" fill="#8b909b">P300 / RSVP</text>
+                <rect x="175" y="32" width="130" height="92" rx="10" fill="#14161c" stroke="#ffffff33"/><text x="240" y="72" font-size="13" font-weight="700" fill="#fff">2. Preprocess</text><text x="240" y="92" font-size="11" fill="#8b909b">0.5–30 Hz + EOG</text>
+                <rect x="330" y="32" width="130" height="92" rx="10" fill="#14161c" stroke="#ffffff33"/><text x="395" y="72" font-size="13" font-weight="700" fill="#fff">3. EEG + LM</text><text x="395" y="92" font-size="11" fill="#8b909b">LDA / EEGNet</text>
+                <rect x="485" y="32" width="130" height="92" rx="10" fill="#14161c" stroke="#ffffff33"/><text x="550" y="72" font-size="13" font-weight="700" fill="#fff">4. LM Assist</text><text x="550" y="92" font-size="11" fill="#8b909b">Separate panel</text>
+                <rect x="640" y="32" width="130" height="92" rx="10" fill="#1b1e26" stroke="#d6deef"/><text x="705" y="72" font-size="13" font-weight="700" fill="#fff">5. User Confirms</text><text x="705" y="92" font-size="11" fill="#d6deef">Authorship + Tone</text>
+                <rect x="795" y="32" width="145" height="92" rx="10" fill="#14161c" stroke="#ffffff33"/><text x="867" y="72" font-size="13" font-weight="700" fill="#fff">6. Speech Output</text><text x="867" y="92" font-size="11" fill="#8b909b">Confirmed voice</text>
+              </g>
+            </svg>
+          </div>
+          <div class="gal">
+            <figure><a href="images/full/n-1.jpg" data-cap="NeuroComm stall at IRIS National Fair 2024"><img src="images/thumb/n-1.jpg" alt="NeuroComm IRIS" loading="lazy"><figcaption>IRIS 2024 Stall</figcaption></a></figure>
+            <figure><a href="images/full/n-2.jpg" data-cap="Most Public View Award 2024"><img src="images/thumb/n-2.jpg" alt="Public View Award" loading="lazy"><figcaption>Most Public View Award</figcaption></a></figure>
+            <figure><a href="images/full/i-1.jpg" data-cap="IRIS National Fair 2024, Delhi"><img src="images/thumb/i-1.jpg" alt="IRIS Delhi" loading="lazy"><figcaption>IRIS 2024 Delhi</figcaption></a></figure>
+            <figure><a href="images/full/i-2.jpg" data-cap="Finalists wall at IRIS 2024"><img src="images/thumb/i-2.jpg" alt="IRIS Finalists" loading="lazy"><figcaption>Finalists Wall</figcaption></a></figure>
+            <figure><a href="images/full/i-3.jpg" data-cap="IRIS 2024 finalist badge"><img src="images/thumb/i-3.jpg" alt="IRIS Badge" loading="lazy"><figcaption>Finalist Badge</figcaption></a></figure>
+          </div>
+        </div>
+
+        <!-- SHAKTI -->
+        <div class="wb-pane" id="w-shakti" hidden>
+          <div class="wb-head">
+            <div>
+              <h3>SHAKTI: Discreet Wearable Women's Safety System</h3>
+              <div class="chips"><span class="chip hi">Hardware Lead &amp; Co-Ideator</span><span class="chip">IRJET Vol. 11, Issue 10 (Oct 2024)</span></div>
+            </div>
+            <a class="btn ghost" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read IRJET PDF &rarr;</a>
+          </div>
+          <p style="font-size:.94rem;color:#c7ccd6">GPS necklace, heart-rate &amp; SOS bracelet, self-defence module, and concealed audio evidence capture disguised as everyday jewellery. Collaborated on hardware architecture &amp; integration with Vedansh Pandey, Navya Mishra, and Shreyansh Gupta.</p>
+          <div class="gal">
+            <figure><a href="images/full/shakti-3.jpg" data-cap="SHAKTI GPS necklace"><img src="images/thumb/shakti-3.jpg" alt="SHAKTI necklace" loading="lazy"><figcaption>GPS Necklace</figcaption></a></figure>
+            <figure><a href="images/full/shakti-4.jpg" data-cap="SHAKTI in light box"><img src="images/thumb/shakti-4.jpg" alt="SHAKTI light box" loading="lazy"><figcaption>Light Box Display</figcaption></a></figure>
+            <figure><a href="images/full/shakti-5.jpg" data-cap="SHAKTI power pack"><img src="images/thumb/shakti-5.jpg" alt="SHAKTI power" loading="lazy"><figcaption>Power Pack</figcaption></a></figure>
+            <figure><a href="images/full/x-arm.jpg" data-cap="ATL prototype build"><img src="images/thumb/x-arm.jpg" alt="ATL build" loading="lazy"><figcaption>ATL Build</figcaption></a></figure>
+            <figure><a href="images/full/s-1.jpg" data-cap="SHAKTI exhibition presentation"><img src="images/thumb/s-1.jpg" alt="SHAKTI demo" loading="lazy"><figcaption>Exhibition Demo</figcaption></a></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH PAPERS -->
+    <section class="sec" id="research">
+      <div class="sec-top">
+        <div>
+          <div class="eyebrow">02 // Peer-Reviewed Index</div>
+          <h2>4 Published IRJET Papers</h2>
+        </div>
+        <p>Indexed on <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a>, and <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia.edu</a>.</p>
+      </div>
+      <div class="papers">
+        <article class="paper">
+          <a href="images/full/irjet-neurocomm.jpg" data-cap="IRJET certificate: NeuroComm (Vol. 13, Issue 12, Dec 2026)"><img src="images/thumb/irjet-neurocomm.jpg" alt="NeuroComm IRJET" loading="lazy"></a>
+          <div>
+            <h3>NeuroComm: A Non-Invasive BCI System for Locked-In Syndrome</h3>
+            <p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 13, Issue 12 · Dec 2026 · pp. 379–384</p>
+            <div class="plinks">
+              <a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">IRJET</a>
+              <a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo DOI</a>
+              <a href="https://www.academia.edu/184986734/NeuroComm_A_Non_Invasive_Brain_Computer_Interface_System_for_Communication_and_Emotional_Expression_in_Locked_In_Syndrome" target="_blank" rel="noopener">Academia</a>
+              <a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+          </div>
+        </article>
+        <article class="paper">
+          <a href="images/full/irjet-aeropath.jpg" data-cap="IRJET certificate: AEROPATH (Nov 2024)"><img src="images/thumb/irjet-aeropath.jpg" alt="AEROPATH IRJET" loading="lazy"></a>
+          <div>
+            <h3>AEROPATH</h3>
+            <p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 11, Issue 11 · Nov 2024 · pp. 181–183</p>
+            <div class="plinks">
+              <a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">IRJET</a>
+              <a href="https://www.academia.edu/184986819/AEROPATH" target="_blank" rel="noopener">Academia</a>
+            </div>
+          </div>
+        </article>
+        <article class="paper">
+          <a href="images/full/irjet-manzil.jpg" data-cap="IRJET certificate: Manzil The Smart Wheelchair (Dec 2022)"><img src="images/thumb/irjet-manzil.jpg" alt="Manzil IRJET" loading="lazy"></a>
+          <div>
+            <h3>"Manzil" The Smart Wheelchair</h3>
+            <p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 9, Issue 12 · Dec 2022 · pp. 1317–1320</p>
+            <div class="plinks">
+              <a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">IRJET</a>
+              <a href="https://issuu.com/irjet/docs/irjet-v9i12218" target="_blank" rel="noopener">Issuu</a>
+              <a href="https://www.academia.edu/184986916/_Manzil_The_Smart_Wheelchair" target="_blank" rel="noopener">Academia</a>
+            </div>
+          </div>
+        </article>
+        <article class="paper">
+          <a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="SHAKTI IRJET" loading="lazy"></a>
+          <div>
+            <h3>SHAKTI-Women Safety Device</h3>
+            <p class="mono" style="font-size:.74rem;color:var(--glow)">IRJET Vol. 11, Issue 10 · Oct 2024 · pp. 647–650</p>
+            <div class="plinks">
+              <a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">IRJET</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- R&D CONCEPTS & ENGINEERING LAB -->
+    <section class="sec" id="lab">
+      <div class="sec-top">
+        <div>
+          <div class="eyebrow">03 // R&amp;D &amp; Workshop</div>
+          <h2>Frontier Research &amp; Hardware Lab</h2>
+        </div>
+        <p>Active theoretical R&amp;D concepts alongside STM32 sim hardware, 3D printing, RC jets, and console repair.</p>
+      </div>
+      <div class="dual">
+        <div class="card">
+          <div class="chips"><span class="chip hi">Active R&amp;D Thesis</span><span class="chip">Neuroengineering</span></div>
+          <h3>Bio-Electronic Neural Bypass &amp; Spinal Cure</h3>
+          <p>Master engineering &amp; preclinical simulation study investigating real-time neural spike/EMG decoding, magnetoelectric safety envelopes, and closed-loop neural bypass architectures.</p>
+        </div>
+        <div class="card">
+          <div class="chips"><span class="chip hi">Sim Hardware &amp; Concepts</span><span class="chip">STM32F407VET6 + VESC</span></div>
+          <h3>Force-Feedback Sim Wheel, Space Rover &amp; Maglev</h3>
+          <p>Custom high-torque FFB steering wheel &amp; wireless STM32F103C8 button plates alongside autonomous rover-drone station and superconducting cargo concepts.</p>
+        </div>
+      </div>
+      <div class="gal">
+        <figure><a href="images/full/x-print1.jpg" data-cap="Innovation lab 3D printer"><img src="images/thumb/x-print1.jpg" alt="3D printer" loading="lazy"><figcaption>Lab 3D Printer</figcaption></a></figure>
+        <figure><a href="images/full/x-roof1.jpg" data-cap="RC fighter-jet roof flight test"><img src="images/thumb/x-roof1.jpg" alt="RC jet" loading="lazy"><figcaption>RC Jet Roof Test</figcaption></a></figure>
+        <figure><a href="images/full/x-drone.jpg" data-cap="Indoor drone demo"><img src="images/thumb/x-drone.jpg" alt="Drone demo" loading="lazy"><figcaption>Indoor Drone Demo</figcaption></a></figure>
+        <figure><a href="images/full/lab.jpg" data-cap="In the school engineering lab"><img src="images/thumb/lab.jpg" alt="School lab" loading="lazy"><figcaption>Engineering Lab</figcaption></a></figure>
+        <figure><a href="images/full/e-techno.jpg" data-cap="TechnoXian robotics workshop"><img src="images/thumb/e-techno.jpg" alt="Robotics prep" loading="lazy"><figcaption>Robotics Workshop</figcaption></a></figure>
+        <figure><a href="images/full/neelam-chakrabarty.jpg" data-cap="Meeting Neelam Chakrabarty Ma'am (DPS Kashi Academic Director)"><img src="images/thumb/neelam-chakrabarty.jpg" alt="Neelam Chakrabarty" loading="lazy"><figcaption>DPS Kashi Mentorship</figcaption></a></figure>
+      </div>
+    </section>
+
+    <!-- AWARDS VAULT -->
+    <section class="sec" id="awards">
+      <div class="sec-top">
+        <div>
+          <div class="eyebrow">04 // Verified Honors</div>
+          <h2>Awards &amp; Certificates Vault</h2>
+        </div>
+        <div class="flt" role="group" aria-label="Filter awards" style="margin:0">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="gov" aria-pressed="false">National</button>
+          <button type="button" data-f="rob" aria-pressed="false">Robotics</button>
+          <button type="button" data-f="sch" aria-pressed="false">Academic</button>
+          <button type="button" data-f="stage" aria-pressed="false">Stage</button>
+        </div>
+      </div>
+
+      <div class="gal cert" id="awardsGrid">
+        <figure data-c="gov"><a href="images/full/inspire-2023-24.jpg" data-cap="INSPIRE MANAK Award 2023-24 (Rs. 10,000)"><img src="images/thumb/inspire-2023-24.jpg" alt="INSPIRE 23-24" loading="lazy"><figcaption>INSPIRE MANAK 2023–24</figcaption></a></figure>
+        <figure data-c="gov"><a href="images/full/inspire-2024-25.jpg" data-cap="INSPIRE MANAK Award 2024-25 (Rs. 10,000)"><img src="images/thumb/inspire-2024-25.jpg" alt="INSPIRE 24-25" loading="lazy"><figcaption>INSPIRE MANAK 2024–25</figcaption></a></figure>
+        <figure data-c="gov"><a href="images/full/inspire-2025-26.jpg" data-cap="INSPIRE MANAK Award 2025-26 (Rs. 10,000)"><img src="images/thumb/inspire-2025-26.jpg" alt="INSPIRE 25-26" loading="lazy"><figcaption>INSPIRE MANAK 2025–26</figcaption></a></figure>
+        <figure data-c="gov"><a href="images/full/iris-cert.jpg" data-cap="IRIS National Fair 2024: Public Choice Project"><img src="images/thumb/iris-cert.jpg" alt="IRIS 2024" loading="lazy"><figcaption>IRIS Public Choice 2024</figcaption></a></figure>
+        <figure data-c="gov"><a href="images/full/ideathon23.jpg" data-cap="Youth Ideathon 2023: Top 100, IIT Delhi"><img src="images/thumb/ideathon23.jpg" alt="Youth Ideathon" loading="lazy"><figcaption>Youth Ideathon Top 100</figcaption></a></figure>
+        <figure data-c="gov"><a href="images/full/cbse-national.jpg" data-cap="CBSE National Science Exhibition 2022-23: Certificate of Merit"><img src="images/thumb/cbse-national.jpg" alt="CBSE Nationals" loading="lazy"><figcaption>CBSE Nationals Merit</figcaption></a></figure>
+        <figure data-c="gov"><a href="images/full/afs.jpg" data-cap="AFS Sir Cyril Taylor Young Leader Award 2023"><img src="images/thumb/afs.jpg" alt="AFS Award" loading="lazy"><figcaption>AFS Young Leader 2023</figcaption></a></figure>
+        <figure data-c="gov"><a href="images/full/witblox.jpg" data-cap="Witblox Young Inventor Finalist, Techfest IIT Bombay"><img src="images/thumb/witblox.jpg" alt="Witblox" loading="lazy"><figcaption>Witblox IIT Bombay</figcaption></a></figure>
+        <figure data-c="gov"><a href="images/full/iic.jpg" data-cap="IIC Regional Meet, BHU: 2nd Position"><img src="images/thumb/iic.jpg" alt="IIC BHU" loading="lazy"><figcaption>IIC Regional Meet BHU (2nd)</figcaption></a></figure>
+        <figure data-c="rob"><a href="images/full/sunfest.jpg" data-cap="Sunfest 2022: 1st Prize, Robotics Jr."><img src="images/thumb/sunfest.jpg" alt="Sunfest" loading="lazy"><figcaption>Sunfest 2022: 1st Prize</figcaption></a></figure>
+        <figure data-c="rob"><a href="images/full/tx-combat.jpg" data-cap="TechnoXian 2023: Bots Combat (60 kg)"><img src="images/thumb/tx-combat.jpg" alt="TX Combat" loading="lazy"><figcaption>TechnoXian Bots Combat</figcaption></a></figure>
+        <figure data-c="rob"><a href="images/full/tx-line.jpg" data-cap="TechnoXian 2023: Fastest Line Follower"><img src="images/thumb/tx-line.jpg" alt="TX Line" loading="lazy"><figcaption>TechnoXian Line Follower</figcaption></a></figure>
+        <figure data-c="rob"><a href="images/full/tx-innov.jpg" data-cap="TechnoXian 2023: Jr. Innovation Contest"><img src="images/thumb/tx-innov.jpg" alt="TX Innov" loading="lazy"><figcaption>TechnoXian Innovation</figcaption></a></figure>
+        <figure data-c="rob"><a href="images/full/tx-race.jpg" data-cap="TechnoXian 2023: Jr. Robo Race"><img src="images/thumb/tx-race.jpg" alt="TX Race" loading="lazy"><figcaption>TechnoXian Robo Race</figcaption></a></figure>
+        <figure data-c="rob"><a href="images/full/tx-drone.jpg" data-cap="TechnoXian 2023: Drone Competition"><img src="images/thumb/tx-drone.jpg" alt="TX Drone" loading="lazy"><figcaption>TechnoXian Drone</figcaption></a></figure>
+        <figure data-c="sch"><a href="images/full/compsci.jpg" data-cap="Highest Marks in Computer Science (2022)"><img src="images/thumb/compsci.jpg" alt="CS Excellence" loading="lazy"><figcaption>CS Excellence (2022)</figcaption></a></figure>
+        <figure data-c="sch"><a href="images/full/ncsc.jpg" data-cap="NCSC 2022: District Child Scientist"><img src="images/thumb/ncsc.jpg" alt="NCSC 2022" loading="lazy"><figcaption>NCSC District Scientist</figcaption></a></figure>
+        <figure data-c="sch"><a href="images/full/mic23.jpg" data-cap="Most Innovative Child 2023"><img src="images/thumb/mic23.jpg" alt="MIC 2023" loading="lazy"><figcaption>Most Innovative Child '23</figcaption></a></figure>
+        <figure data-c="sch"><a href="images/full/mic24.jpg" data-cap="Most Innovative Child 2024"><img src="images/thumb/mic24.jpg" alt="MIC 2024" loading="lazy"><figcaption>Most Innovative Child '24</figcaption></a></figure>
+        <figure data-c="sch"><a href="images/full/pragyan.jpg" data-cap="Pragyan '25, BHU (National Space Day 2025)"><img src="images/thumb/pragyan.jpg" alt="Pragyan 25" loading="lazy"><figcaption>Pragyan '25, BHU</figcaption></a></figure>
+        <figure data-c="stage"><a href="images/full/ncsc-award.jpg" data-cap="NCSC 2022 Award Ceremony"><img src="images/thumb/ncsc-award.jpg" alt="NCSC Award" loading="lazy"><figcaption>NCSC 2022 Stage</figcaption></a></figure>
+        <figure data-c="stage"><a href="images/full/e-tarana.jpg" data-cap="TARANA 2023 Stage"><img src="images/thumb/e-tarana.jpg" alt="TARANA 2023" loading="lazy"><figcaption>TARANA 2023 Stage</figcaption></a></figure>
+        <figure data-c="stage"><a href="images/full/e-council.jpg" data-cap="Student Council Investiture (VP, Technowares)"><img src="images/thumb/e-council.jpg" alt="Student Council" loading="lazy"><figcaption>Student Council VP</figcaption></a></figure>
+        <figure data-c="stage"><a href="images/full/e-media.jpg" data-cap="School Media Recognition Wall"><img src="images/thumb/e-media.jpg" alt="Media Wall" loading="lazy"><figcaption>Media Recognition Wall</figcaption></a></figure>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL SCROLL TIMELINE -->
+    <section class="sec" id="timeline">
+      <div class="sec-top">
+        <div>
+          <div class="eyebrow">05 // Chronology</div>
+          <h2>Journey, 2022 to 2026</h2>
+        </div>
+        <div class="tl-bar">
+          <button type="button" id="tlPrev" aria-label="Scroll left">&larr;</button>
+          <button type="button" id="tlNext" aria-label="Scroll right">&rarr;</button>
+        </div>
+      </div>
+      <div class="tl-track" id="tlTrack">
+        <div class="tl-card"><span class="yr">JUL – DEC 2022</span><b>Sunfest 1st, NCSC &amp; IRJET #1</b><span>Built Gen 1 Manzil with Syed Rayaan Alam; published IRJET Vol. 9 Issue 12; Live Hindustan press.</span></div>
+        <div class="tl-card"><span class="yr">FEB – JUL 2023</span><b>CBSE Nationals &amp; Asia Book of Records</b><span>CBSE Certificate of Merit; Asia Book of Records (May 2023); AFS Award; 5 TechnoXian events.</span></div>
+        <div class="tl-card"><span class="yr">NOV 2023</span><b>Youth Ideathon Top 100 &amp; INSPIRE #1</b><span>Top 100 at IIT Delhi &amp; 2023–24 INSPIRE MANAK Award.</span></div>
+        <div class="tl-card"><span class="yr">JAN – MAY 2024</span><b>IRIS Public Choice &amp; Manzil Gen 2</b><span>NeuroComm won Public Choice in Delhi; 2nd at IIC BHU; VP Technowares; Gen 2 rebuild with Navya Mishra.</span></div>
+        <div class="tl-card"><span class="yr">OCT – DEC 2024</span><b>SHAKTI, AEROPATH &amp; IIT BHU Win</b><span>Published IRJET Vol. 11 Issues 10 &amp; 11; 3DP CoE IIT BHU win; Ideathon Top 500; INSPIRE #2.</span></div>
+        <div class="tl-card"><span class="yr">AUG 2025</span><b>Pragyan '25 &amp; INSPIRE #3</b><span>National Space Day at BHU &amp; third consecutive INSPIRE MANAK award (2025–26).</span></div>
+        <div class="tl-card"><span class="yr">APR 2026</span><b>India Book of Records</b><span>Confirmed 'IBR Achiever' title at age 16 years 6 months.</span></div>
+        <div class="tl-card"><span class="yr">DEC 2026</span><b>DPS Kashi &amp; NeuroComm IRJET Vol. 13</b><span>Published NeuroComm in IRJET Vol. 13 Issue 12 &amp; Zenodo; indexed on ORCID, Google Scholar &amp; Academia.edu.</span></div>
+      </div>
+    </section>
+
+    <!-- IDENTITY HUB -->
+    <section class="sec" id="connect">
+      <div class="sec-top">
+        <div>
+          <div class="eyebrow">06 // Verified Identity Hub</div>
+          <h2>Connect Across All Platforms</h2>
+        </div>
+        <button class="btn" id="copyEmail" type="button">Copy Email Address</button>
+      </div>
+      <div class="hub">
+        <a href="mailto:kshitijsinghrajputji@gmail.com">Email<span>kshitijsinghrajputji@gmail.com</span></a>
+        <a href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">Resume PDF<span>1-Page (A4)</span></a>
+        <a href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub<span>KSHITIJ1314</span></a>
+        <a href="https://www.linkedin.com/in/kshitij-kumar-singh1314" target="_blank" rel="noopener">LinkedIn<span>kshitij-kumar-singh1314</span></a>
+        <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar<span>XffWCG8AAAAJ</span></a>
+        <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID<span>0009-0004-0418-1467</span></a>
+        <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia.edu<span>KshitijKumarSingh</span></a>
+        <a href="https://x.com/KSHITIJ1314" target="_blank" rel="noopener">X (Twitter)<span>@KSHITIJ1314</span></a>
+        <a href="https://www.youtube.com/@kshitijkumarsingh1314" target="_blank" rel="noopener">YouTube<span>@kshitijkumarsingh1314</span></a>
+        <a href="https://dev.to/kshitij1314" target="_blank" rel="noopener">Dev.to<span>dev.to/kshitij1314</span></a>
+        <a href="https://medium.com/@kshitij1314" target="_blank" rel="noopener">Medium<span>@kshitij1314</span></a>
+        <a href="https://issuu.com/kshitijkumarsingh" target="_blank" rel="noopener">Issuu<span>kshitijkumarsingh</span></a>
+        <a href="https://www.scribd.com/user/653399885/Kshitij-Kumar-Singh" target="_blank" rel="noopener">Scribd<span>Kshitij-Kumar-Singh</span></a>
+        <a href="https://www.instagram.com/kshitij.1314" target="_blank" rel="noopener">Instagram<span>@kshitij.1314</span></a>
+        <a href="https://www.facebook.com/kshitijsinghrajputji/" target="_blank" rel="noopener">Facebook<span>kshitijsinghrajputji</span></a>
+      </div>
+    </section>
+
+    <footer style="padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:var(--muted)">
+      <span>&copy; 2022–2026 Kshitij Kumar Singh &middot; Varanasi, India</span>
+      <span>Built on #08090c + 3D Cosmic Gyroscope</span>
+    </footer>
+  </main>
 </div>
 
-<!-- CHAPTER 1: STORY -->
-<section class="ch" id="story">
-  <div class="wrap">
-    <div class="cn">Chapter 01 // Origin</div>
-    <h2>The question that became Manzil</h2>
-    <p class="lede">THE KSHITIJ is the living engineering record of my prototypes, peer-reviewed publications, national awards, and lab experiments — built around one conviction: technology should serve humanity.</p>
-    <div class="story" id="storyStage">
-      <div class="stage">
-        <div class="stage-img">
-          <img class="on" src="images/full/m-stall2.jpg" alt="Manzil prototype with the team" data-cap="Manzil prototype with the team">
-          <img src="images/full/m-stall1.jpg" alt="Manzil exhibition display" data-cap="Manzil exhibition display">
-          <img src="images/full/m-stall4.jpg" alt="Manzil at an outdoor exhibition stall" data-cap="Manzil at an outdoor exhibition stall">
-          <img src="images/full/m-iic.jpg" alt="Explaining Manzil to visitors at BHU" data-cap="Explaining Manzil to visitors at BHU">
-          <img src="images/full/w-1.jpg" alt="Pitching SWASTH at 3DP CoE Hackathon, IIT BHU" data-cap="Pitching SWASTH at 3DP CoE Hackathon, IIT BHU">
-          <img src="images/full/neelam-chakrabarty.jpg" alt="Meeting Neelam Chakrabarty Ma'am (Academic Director, DPS Kashi)" data-cap="Inspiring meeting with Neelam Chakrabarty Ma'am, Academic Director, DPS Kashi">
-        </div>
-        <div class="cap" id="stageCap">Manzil prototype with the team</div>
-        <div class="stage-nav" id="stageDots">
-          <button type="button" class="on" data-i="0">Team Stall</button>
-          <button type="button" data-i="1">Showcase</button>
-          <button type="button" data-i="2">Outdoor</button>
-          <button type="button" data-i="3">IIC BHU</button>
-          <button type="button" data-i="4">IIT BHU Pitch</button>
-          <button type="button" data-i="5">DPS Kashi</button>
-        </div>
-      </div>
-      <div class="beats">
-        <div class="beat"><b>01 // The Spark:</b> MANZIL was born from a simple thought: Why should someone lose their independence just because their body cannot move the way they want it to?</div>
-        <div class="beat"><b>02 // Dignity First:</b> I didn't see a wheelchair as just a machine to move someone; I saw an opportunity to restore independence, dignity, confidence, and freedom.</div>
-        <div class="beat"><b>03 // Purpose-Built:</b> I named it MANZIL because every person deserves a destination, and no physical limitation should decide how far someone can go.</div>
-        <div class="beat"><b>04 // Dual-Track Output:</b> From Arduino prototypes in 2022 to fault-isolated dual-MCU systems (STM32F407 + ESP32-S3), autonomous disaster-relief VTOLs, and P300 Brain-Computer Interfaces in 2026.</div>
-        <div class="beat"><b>05 // Recognition:</b> Honoured with 3 consecutive INSPIRE MANAK awards, IRIS National Fair Public Choice, Youth Ideathon Top 100, and dual listings in the Asia Book of Records &amp; India Book of Records.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CHAPTER 2: MANZIL -->
-<section class="ch mid" id="manzil">
-  <div class="wrap">
-    <div class="cn">Chapter 02 // Assistive Mobility</div>
-    <h2>Manzil: the smart wheelchair</h2>
-    <p class="lede">Built twice: Gen 1 (2022–23) with Syed Rayaan Alam on Arduino UNO, and Gen 2 (2024–26) rebuilt with Navya Mishra around a fault-isolated STM32F407 + ESP32-S3 production architecture.</p>
-
-    <div class="cols">
-      <article class="card">
-        <div class="chips"><span class="chip">2022–2023</span><span class="chip warm">IRJET Vol. 9, Issue 12</span></div>
-        <h3>Generation 1: The First Manzil</h3>
-        <p>Co-built with Syed Rayaan Alam on Arduino UNO to make assistive mobility &amp; health alerts affordable (~&#8377;30,000):</p>
-        <ul>
-          <li><b>Walking aid:</b> Joystick, caregiver Bluetooth app, and gyroscope gesture control.</li>
-          <li><b>Speaking aid:</b> Tactile button LCD phrases for non-verbal users.</li>
-          <li><b>Object detection:</b> Ultrasonic auto-stop near stairs or obstacles.</li>
-          <li><b>Health &amp; GSM:</b> Pulse, temperature, and BP monitoring with SMS alerts to family/doctors.</li>
-          <li><b>Entertainment:</b> Audio news, music, and medicine reminder alarms.</li>
-        </ul>
-        <a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read the 2022 IRJET Paper &rarr;</a>
-      </article>
-
-      <article class="card">
-        <div class="chips"><span class="chip">2024–2026</span><span class="chip warm">STM32F407 + ESP32-S3 · 10/10 SIL PASS</span></div>
-        <h3>Generation 2: Production Dual-MCU Rebuild</h3>
-        <p>Fault-isolated rear-drive smart wheelchair co-developed with Navya Mishra on a 25.6V 20Ah LiFePO4 bus:</p>
-        <ul>
-          <li><b>Deterministic Arbitration:</b> STM32F407 (168 MHz) runs a 100 Hz safety loop separated from ESP32-S3 telemetry.</li>
-          <li><b>Dual-Layer Cliff &amp; Obstacle Guard:</b> 2&times; JSN-SR04T ultrasonic + 2&times; VL53L1X downward ToF + fail-safe 24V EM brakes.</li>
-          <li><b>Cross-Validated Vitals:</b> AD8232 ECG + MAX30102 SpO2 (30s persistence) with A7670C 4G LTE/GNSS alerts &amp; offline BLE 5.0 comms.</li>
-          <li><b>Verified Indian BOM:</b> &#8377;40,000–&#8377;55,000 (70–84% cheaper), portable 1:1 to the companion <b>SWASTH/Ambulant</b> walker.</li>
-        </ul>
-        <a href="#manzil-v2">Inspect Dual-MCU Architecture &darr;</a>
-      </article>
-    </div>
-
-    <div id="manzil-v2">
-      <div class="tabs" role="tablist" aria-label="Manzil architecture tabs">
-        <button role="tab" aria-selected="true" data-p="p1">Mobility</button>
-        <button role="tab" aria-selected="false" data-p="p2">Health</button>
-        <button role="tab" aria-selected="false" data-p="p3">Safety &amp; Cliff</button>
-        <button role="tab" aria-selected="false" data-p="p4">Comms &amp; SWASTH</button>
-        <button role="tab" aria-selected="false" data-p="p5">SIL &amp; Simulation</button>
-        <button role="tab" aria-selected="false" data-p="p6">BOM &amp; Impact</button>
-        <button role="tab" aria-selected="false" data-p="p7">Hardware Stack</button>
-        <button role="tab" aria-selected="false" data-p="p8">Fault Isolation</button>
-        <button role="tab" aria-selected="false" data-p="p9">Patent &amp; Trials</button>
-      </div>
-      <div class="panel" id="p1"><h4>Six-level priority-arbitrated 2-motor drive &amp; EM brakes</h4><p><b>MCU-1 (STM32F407, 168 MHz)</b> runs a deterministic 100 Hz control loop: <i>Hardware E-Stop &gt; Downward Cliff Drop &gt; Forward Ultrasonic Halt &gt; Encrypted BLE 5.0 Caregiver Override &gt; Occupant Joystick &gt; Tremor-Filtered Head-Tilt</i>.</p><ul><li><b>Dual rear drive:</b> 2&times; 24V 250W geared motors with 250 ms anti-tip ramp and closed-loop encoder PI velocity control (95.4% straight-line drift reduction).</li><li><b>Fail-safe 24V EM parking brakes:</b> Lock mechanically 1,000 ms after idle or immediately on E-stop/power loss.</li><li><b>Head-tilt &amp; caregiver control:</b> MPU-6050 exponential tremor filter (&alpha;=0.2, &plusmn;12&deg; hysteresis, 250 ms dwell — 0/500 false triggers) + 500 ms watchdog BLE override.</li></ul></div>
-      <div class="panel" id="p2" hidden><h4>Cross-validated ECG/PPG vitals &amp; 4G LTE/GNSS alerts</h4><p><b>MCU-2 (ESP32-S3)</b> fuses <b>AD8232 ECG</b> (with lead-off detection) and <b>MAX30102 optical PPG/SpO2</b> over 10s epochs.</p><ul><li><b>30s persistence gate:</b> Alerts fire only if lead/finger contacts are valid, |HR<sub>ECG</sub> &minus; HR<sub>PPG</sub>| &le; 10 bpm, and abnormality persists across 3&times; 10s epochs (0/1,000 false alerts; 200/200 true detections).</li><li><b>4G LTE/GNSS:</b> Isolated A7670C modem on 4V/2A rail sends SMS + GPS coordinates to three registered caregivers.</li></ul></div>
-      <div class="panel" id="p3" hidden><h4>Dual-layer forward ultrasonic &amp; downward ToF cliff protection</h4><ul><li><b>Forward (2&times; JSN-SR04T):</b> Alternating triggers eliminate crosstalk; 5-sample median filter cuts wind/specular false stops by 87.1%.</li><li><b>Downward cliff (2&times; VL53L1X ToF):</b> Rejects matte-black carpets &amp; &gt;50 klux sunlight washout (15/15 stair halts, 0/15 false halts).</li><li><b>Graded zones:</b> &gt;50 cm = 100% cruise; 30–50 cm = 50% speed cap; &le;30 cm or cliff &gt;10 cm = immediate forward halt + EM brake lock.</li></ul></div>
-      <div class="panel" id="p4" hidden><h4>Offline bidirectional communication &amp; SWASTH portability</h4><ul><li><b>Caregiver &rarr; Occupant:</b> QR-paired Android app streams offline on-device speech-to-text over encrypted BLE 5.0 to the occupant 16&times;2 LCD.</li><li><b>Occupant &rarr; Caregiver:</b> 4&times;4 tactile keypad triggers instant alerts ("Water", "Medicine", "Help") on caregiver LCD and top 8&times;32 LED matrix.</li><li><b>1:1 SWASTH Walker Portability:</b> Decoupled MCU-2 + sensor stack transfers directly onto the six-wheel <i>SWASTH/Ambulant</i> walker.</li></ul></div>
-      <div class="panel" id="p5" hidden><h4>Verified by C firmware SIL &amp; 5-suite Monte Carlo</h4><ul><li><b>SIL Verification:</b> <b>10/10 PASS</b> on MCU-1 safety arbitration + <b>4/4 PASS</b> on MCU-2 telemetry.</li><li><b>Closed-loop braking:</b> 0/100 collisions across 0.5–1.0 m/s, stopping at 26.41 &plusmn; 1.40 cm wall clearance (ISO 7176-3 compliant).</li><li><b>Digital twin:</b> 9.91 ms E-stop response, 95.4% drift reduction, and 1.9–3.4 h cruise runtime on 410 Wh usable LiFePO4 energy.</li></ul></div>
-      <div class="panel" id="p6" hidden><h4>Verified Indian production BOM &amp; social impact</h4><ul><li><b>&#8377;40,000–&#8377;55,000 BOM:</b> 70–84% cheaper than &#8377;1.5L–&#8377;3.5L+ commercial smart chairs, covering 2&times; 250W EM-braked motors, 25.6V 20Ah LiFePO4 + 50A BMS, 4-layer dual-MCU PCB, sensors, 4G modem, and 6061-T6 folding frame.</li><li><b>Pilot Survey (n = 12):</b> 60% dissatisfaction with existing aids due to missing collision alerts and health monitoring.</li></ul></div>
-      <div class="panel" id="p7" hidden><h4>Production hardware stack</h4><div class="chips"><span class="chip">STM32F407</span><span class="chip">ESP32-S3</span><span class="chip">25.6V 20Ah LiFePO4</span><span class="chip">2&times; 24V 250W + EM Brakes</span><span class="chip">Dual 40A H-Bridges</span><span class="chip">JSN-SR04T</span><span class="chip">VL53L1X ToF</span><span class="chip">MPU6050</span><span class="chip">BLE 5.0</span><span class="chip">AD8232 ECG</span><span class="chip">MAX30102 SpO2</span><span class="chip">A7670C 4G/GNSS</span></div></div>
-      <div class="panel" id="p8" hidden><h4>Fault isolation &amp; star-grounding</h4><ul><li><b>Dual-MCU isolation:</b> Any ESP32-S3 reset triggers a 500 ms UART watchdog, leaving STM32F407 drive &amp; EM brakes completely intact.</li><li><b>4-Layer PCB star-grounding:</b> Separates motor PGND (40A), RF_GND (4V/2A LTE + 1,000 &mu;F bulk), and quiet AGND (ECG).</li><li><b>Series NC E-Stop:</b> Cuts 24V contactor coil directly and locks EM brakes in &lt;10 ms.</li></ul></div>
-      <div class="panel" id="p9" hidden><h4>Pre-deployment &amp; patent roadmap</h4><ul><li><b>Indian Provisional Patent Application:</b> Claim architecture anchored on series 24V E-stop contactor/EM brake lock, validity-gated dual-ToF cliff protection, encoder-PI equalization, and dual-MCU isolation.</li><li><b>Physical &amp; Human-Factors Trials (PT-1–PT-5):</b> ISO 7176-3 braking &amp; 8&deg; ramp hold, sunlight/black-mat cliff tests, and ethics-approved NASA-TLX + SUS usability trials.</li></ul></div>
-    </div>
-
-    <div class="gal">
-      <figure><a href="images/full/m-prod-3q.jpg" data-cap="Production-ready Manzil Gen 2 concept render (3/4 studio view)"><img src="images/thumb/m-prod-3q.jpg" alt="Manzil Gen 2 render" loading="lazy"><figcaption>Manzil Gen 2 concept render</figcaption></a></figure>
-      <figure><a href="images/full/m-prod-cad.jpg" data-cap="Isometric CAD subsystem layout: 25.6V LiFePO4, dual-MCU enclosure, 4G/GNSS fin"><img src="images/thumb/m-prod-cad.jpg" alt="Manzil CAD layout" loading="lazy"><figcaption>Isometric CAD subsystem layout</figcaption></a></figure>
-      <figure><a href="images/full/m-gen2-front.jpg" data-cap="Manzil functional bench demonstrator, front view"><img src="images/thumb/m-gen2-front.jpg" alt="Manzil bench demonstrator" loading="lazy"><figcaption>Functional bench demonstrator</figcaption></a></figure>
-      <figure><a href="images/full/m-swasth-walker.jpg" data-cap="Companion six-wheel SWASTH/Ambulant walker sharing the telemetry stack"><img src="images/thumb/m-swasth-walker.jpg" alt="SWASTH walker" loading="lazy"><figcaption>Companion SWASTH/Ambulant walker</figcaption></a></figure>
-      <figure><a href="images/full/m-wc2.jpg" data-cap="Early Gen 1 Manzil prototype with pulse display and joystick"><img src="images/thumb/m-wc2.jpg" alt="Early Manzil prototype" loading="lazy"><figcaption>Gen 1 Manzil prototype</figcaption></a></figure>
-      <figure><a href="images/full/m-front.jpg" data-cap="Manzil prototype, front view"><img src="images/thumb/m-front.jpg" alt="Manzil front view" loading="lazy"><figcaption>Manzil prototype (front)</figcaption></a></figure>
-      <figure><a href="images/full/m-later.jpg" data-cap="Later Manzil build with LCD displays, pulse electrodes and speakers"><img src="images/thumb/m-later.jpg" alt="Later Manzil build" loading="lazy"><figcaption>Later build with LCD &amp; ECG</figcaption></a></figure>
-      <figure><a href="images/full/m-side.jpg" data-cap="Manzil rebuild, side view with wheel base and electronics"><img src="images/thumb/m-side.jpg" alt="Manzil side view" loading="lazy"><figcaption>Side view &amp; wheel base</figcaption></a></figure>
-      <figure><a href="images/full/m-qr.jpg" data-cap="Manzil rebuild with display, camera and QR caregiver pairing"><img src="images/thumb/m-qr.jpg" alt="Manzil QR pairing" loading="lazy"><figcaption>QR caregiver pairing display</figcaption></a></figure>
-      <figure><a href="images/full/m-bhu.jpg" data-cap="Presenting Basic, Enhanced and Elite Manzil prototypes at IIT BHU"><img src="images/thumb/m-bhu.jpg" alt="Manzil at IIT BHU" loading="lazy"><figcaption>Presenting Manzil at IIT BHU</figcaption></a></figure>
-      <figure><a href="images/full/m-bhu2.jpg" data-cap="Pitching Manzil at BHU incubation centre"><img src="images/thumb/m-bhu2.jpg" alt="Pitching at BHU" loading="lazy"><figcaption>Pitching at BHU incubation centre</figcaption></a></figure>
-      <figure><a href="images/full/news-hl.jpg" data-cap="Live Hindustan, Varanasi: 'Wheelchair will keep an eye on the pulse'"><img src="images/thumb/news-hl.jpg" alt="Live Hindustan coverage" loading="lazy"><figcaption>Live Hindustan Press Coverage</figcaption></a></figure>
-    </div>
-  </div>
-</section>
-
-<!-- CHAPTER 3: AEROPATH -->
-<section class="ch light" id="aeropath">
-  <div class="wrap">
-    <div class="cn">Chapter 03 // Autonomous Aerial Logistics</div>
-    <h2>AEROPATH: delivering hope when every second counts</h2>
-    <div class="chips"><span class="chip">Prototype built &amp; tested</span><span class="chip">Kshitij Kr. Singh, Abhishek Singh, Suchita Debnath</span><span class="chip warm">IRJET Vol. 11, Issue 11 (Nov 2024)</span></div>
-    <p class="lede">An autonomous three-stage disaster-relief aerial delivery system combining a LiDAR survey quadcopter, central base station with robotic inventory arm, and an 80 km/h VTOL payload aircraft.</p>
-
-    <div class="diag">
-      <svg viewBox="0 0 900 220" role="img" aria-label="AEROPATH 3-stage pipeline">
-        <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6deef"/></marker></defs>
-        <g fill="none" stroke="#d6deef" stroke-width="2.5" marker-end="url(#ar)"><path class="flow" d="M255 110 H335"/><path class="flow" d="M565 110 H645"/></g>
-        <g font-family="Hanken Grotesk,sans-serif" text-anchor="middle">
-          <rect x="25" y="35" width="230" height="150" rx="14" fill="#14161c" stroke="#ffffff33"/>
-          <text x="140" y="80" font-size="20" font-weight="700" fill="#fff">1. Survey Quadcopter</text>
-          <text x="140" y="110" font-size="14" fill="#b8c6dd">Launches on SOS signal,</text><text x="140" y="132" font-size="14" fill="#b8c6dd">builds 3D LiDAR disaster maps</text>
-          <rect x="338" y="35" width="225" height="150" rx="14" fill="#1b1e26" stroke="#d6deef"/>
-          <text x="450" y="80" font-size="19" font-weight="700" fill="#fff">2. Central Base Station</text>
-          <text x="450" y="110" font-size="14" fill="#dbe3f0">Manages climate inventory,</text><text x="450" y="132" font-size="14" fill="#dbe3f0">loads VTOL via robotic arm</text>
-          <rect x="648" y="35" width="230" height="150" rx="14" fill="#14161c" stroke="#ffffff33"/>
-          <text x="763" y="80" font-size="20" font-weight="700" fill="#fff">3. VTOL Aircraft</text>
-          <text x="763" y="110" font-size="14" fill="#b8c6dd">5 kg medical payload · 50 km</text><text x="763" y="132" font-size="14" fill="#b8c6dd">range at 80 km/h cruise</text>
-        </g>
-      </svg>
-    </div>
-    <p><a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">Read AEROPATH Paper (IRJET Vol. 11, Issue 11, pp. 181–183) &rarr;</a></p>
-
-    <div class="gal">
-      <figure><a href="images/full/a-quad.jpg" data-cap="First AEROPATH quadcopter with transmitter and GSM electronics"><img src="images/thumb/a-quad.jpg" alt="AEROPATH quadcopter" loading="lazy"><figcaption>AEROPATH survey quadcopter</figcaption></a></figure>
-      <figure><a href="images/full/a-vtol.jpg" data-cap="AEROPATH VTOL aircraft"><img src="images/thumb/a-vtol.jpg" alt="AEROPATH VTOL" loading="lazy"><figcaption>AEROPATH VTOL aircraft</figcaption></a></figure>
-      <figure><a href="images/full/a-box.jpg" data-cap="AEROPATH central base station"><img src="images/thumb/a-box.jpg" alt="AEROPATH base station" loading="lazy"><figcaption>Central base station</figcaption></a></figure>
-      <figure><a href="images/full/a-1.jpg" data-cap="AEROPATH stall at CBSE Regional Science Exhibition 2024"><img src="images/thumb/a-1.jpg" alt="CBSE Regional 2024" loading="lazy"><figcaption>CBSE Regional Exhibition 2024</figcaption></a></figure>
-      <figure><a href="images/full/a-2.jpg" data-cap="AEROPATH poster and Aerial Disaster Relief Mission panel"><img src="images/thumb/a-2.jpg" alt="AEROPATH poster" loading="lazy"><figcaption>Aerial Disaster Relief panel</figcaption></a></figure>
-      <figure><a href="images/full/a-3.jpg" data-cap="AEROPATH at Amrita Sustainable Innovators Season 2"><img src="images/thumb/a-3.jpg" alt="Amrita Season 2" loading="lazy"><figcaption>Sustainable Innovators Season 2</figcaption></a></figure>
-      <figure><a href="images/full/a-4.jpg" data-cap="Drone, robotic arm and rover on the AEROPATH table"><img src="images/thumb/a-4.jpg" alt="AEROPATH table" loading="lazy"><figcaption>Drone, robotic arm &amp; rover</figcaption></a></figure>
-      <figure><a href="images/full/a-7.jpg" data-cap="Sunbeam team at Amrita Sustainable Innovators Season 2"><img src="images/thumb/a-7.jpg" alt="Team at Amrita" loading="lazy"><figcaption>Team at Amrita Faridabad</figcaption></a></figure>
-    </div>
-  </div>
-</section>
-
-<!-- CHAPTER 4: NEUROCOMM -->
-<section class="ch" id="neurocomm">
-  <div class="wrap">
-    <div class="cn">Chapter 04 // Brain-Computer Interface</div>
-    <h2>NeuroComm: a voice for the locked-in</h2>
-    <div class="chips"><span class="chip warm">IRIS Public Choice Project 2024</span><span class="chip">IRJET Vol. 13, Issue 12 (Dec 2026)</span><span class="chip">Kshitij Kumar Singh &amp; Syed Rayaan Alam</span></div>
-    <p class="lede">A non-invasive P300/RSVP scalp-EEG Brain-Computer Interface communication architecture for classical &amp; incomplete Locked-In Syndrome (LIS), combining EEGNet neural decoding, Bayesian language fusion, strict user-confirmed authorship, and deliberate tone selection.</p>
-
-    <div class="diag">
-      <svg viewBox="0 0 960 175" role="img" aria-label="NeuroComm 6-stage pipeline">
-        <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6deef"/></marker></defs>
-        <g fill="none" stroke="#d6deef" stroke-width="2" marker-end="url(#ar2)">
-          <path class="flow" d="M150 88 H173"/><path class="flow" d="M305 88 H328"/><path class="flow" d="M460 88 H483"/><path class="flow" d="M615 88 H638"/><path class="flow" d="M770 88 H793"/>
-        </g>
-        <g font-family="Hanken Grotesk,sans-serif" text-anchor="middle">
-          <rect x="20" y="38" width="130" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
-          <text x="85" y="78" font-size="13" font-weight="700" fill="#fff">1. EEG (&ge;250 Hz)</text><text x="85" y="100" font-size="11" fill="#b8c6dd">P300 / RSVP</text>
-          <rect x="175" y="38" width="130" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
-          <text x="240" y="78" font-size="13" font-weight="700" fill="#fff">2. Preprocess</text><text x="240" y="100" font-size="11" fill="#b8c6dd">0.5–30 Hz + EOG</text>
-          <rect x="330" y="38" width="130" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
-          <text x="395" y="78" font-size="13" font-weight="700" fill="#fff">3. EEG + LM Fusion</text><text x="395" y="100" font-size="11" fill="#b8c6dd">LDA / EEGNet CNN</text>
-          <rect x="485" y="38" width="130" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
-          <text x="550" y="78" font-size="13" font-weight="700" fill="#fff">4. LM Assist</text><text x="550" y="100" font-size="11" fill="#b8c6dd">Separated panel</text>
-          <rect x="640" y="38" width="130" height="100" rx="12" fill="#1b1e26" stroke="#d6deef"/>
-          <text x="705" y="78" font-size="13" font-weight="700" fill="#fff">5. User Confirms</text><text x="705" y="100" font-size="11" fill="#d6deef">Edits + Picks Tone</text>
-          <rect x="795" y="38" width="145" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
-          <text x="867" y="78" font-size="13" font-weight="700" fill="#fff">6. Speech Output</text><text x="867" y="100" font-size="11" fill="#d6deef">Confirmed voice</text>
-        </g>
-      </svg>
-    </div>
-
-    <p><b>Published:</b> <a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">IRJET Vol. 13, Issue 12 (Dec 2026, pp. 379–384)</a> &middot; <a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo DOI: 10.5281/zenodo.24725673</a> &middot; <a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">Local PDF (6 pages)</a></p>
-
-    <div class="gal">
-      <figure><a href="images/full/n-1.jpg" data-cap="NeuroComm stall at IRIS National Fair 2024"><img src="images/thumb/n-1.jpg" alt="NeuroComm IRIS stall" loading="lazy"><figcaption>NeuroComm stall at IRIS 2024</figcaption></a></figure>
-      <figure><a href="images/full/n-2.jpg" data-cap="Most Public View Award 2024: school recognition"><img src="images/thumb/n-2.jpg" alt="Most Public View Award" loading="lazy"><figcaption>Most Public View Award 2024</figcaption></a></figure>
-      <figure><a href="images/full/i-1.jpg" data-cap="At the IRIS National Fair 2024 entrance, Delhi"><img src="images/thumb/i-1.jpg" alt="IRIS 2024 Delhi" loading="lazy"><figcaption>IRIS National Fair 2024, Delhi</figcaption></a></figure>
-      <figure><a href="images/full/i-2.jpg" data-cap="Finalists wall at IRIS 2024"><img src="images/thumb/i-2.jpg" alt="IRIS finalists wall" loading="lazy"><figcaption>IRIS 2024 finalists wall</figcaption></a></figure>
-      <figure><a href="images/full/i-3.jpg" data-cap="IRIS 2024 finalist badge"><img src="images/thumb/i-3.jpg" alt="IRIS finalist badge" loading="lazy"><figcaption>IRIS 2024 finalist badge</figcaption></a></figure>
-    </div>
-  </div>
-</section>
-
-<!-- CHAPTER 5: SHAKTI -->
-<section class="ch mid" id="shakti">
-  <div class="wrap">
-    <div class="cn">Chapter 05 // Wearable Personal Safety</div>
-    <h2>SHAKTI: safety that is there when she needs it</h2>
-    <div class="chips"><span class="chip warm">Prototype built &amp; tested</span><span class="chip">Hardware Lead &amp; Co-Ideator</span><span class="chip">IRJET Vol. 11, Issue 10 (Oct 2024)</span></div>
-    <p class="lede">Discreet women's safety wearables disguised as everyday jewellery and accessories — GPS necklace, heart-rate &amp; SOS bracelet, self-defence module, and concealed audio evidence capture.</p>
-    <p>Collaborated as Hardware Lead &amp; Co-Ideator with Vedansh Pandey, Navya Mishra, and Shreyansh Gupta (listed authors of the IRJET paper). <a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read SHAKTI-Women Safety Device (IRJET pp. 647–650) &rarr;</a></p>
-    <div class="gal">
-      <figure><a href="images/full/shakti-3.jpg" data-cap="SHAKTI necklace, finished product"><img src="images/thumb/shakti-3.jpg" alt="SHAKTI necklace" loading="lazy"><figcaption>SHAKTI GPS necklace</figcaption></a></figure>
-      <figure><a href="images/full/shakti-4.jpg" data-cap="SHAKTI necklace lit up in the light box"><img src="images/thumb/shakti-4.jpg" alt="SHAKTI light box" loading="lazy"><figcaption>SHAKTI in light box</figcaption></a></figure>
-      <figure><a href="images/full/shakti-5.jpg" data-cap="SHAKTI power pack"><img src="images/thumb/shakti-5.jpg" alt="SHAKTI power pack" loading="lazy"><figcaption>SHAKTI power pack</figcaption></a></figure>
-      <figure><a href="images/full/x-arm.jpg" data-cap="SHAKTI prototype build at Atal Tinkering Lab"><img src="images/thumb/x-arm.jpg" alt="SHAKTI ATL build" loading="lazy"><figcaption>Atal Tinkering Lab build</figcaption></a></figure>
-      <figure><a href="images/full/shakti-2.jpg" data-cap="SHAKTI team working on the prototype"><img src="images/thumb/shakti-2.jpg" alt="SHAKTI team" loading="lazy"><figcaption>SHAKTI prototype team</figcaption></a></figure>
-      <figure><a href="images/full/s-1.jpg" data-cap="SHAKTI exhibition presentation"><img src="images/thumb/s-1.jpg" alt="SHAKTI presentation" loading="lazy"><figcaption>SHAKTI exhibition demo</figcaption></a></figure>
-    </div>
-  </div>
-</section>
-
-<!-- CHAPTER 6: R&D CONCEPTS & ENGINEERING LAB -->
-<section class="ch light" id="concepts">
-  <div class="wrap">
-    <div class="cn">Chapter 06 // R&amp;D Concepts &amp; Engineering Lab</div>
-    <h2>Frontier research, sim hardware &amp; workshop builds</h2>
-    <p class="lede">Beyond flagship competition builds: active theoretical R&amp;D concepts, custom STM32 force-feedback hardware, 3D printing, RC aircraft, and component-level electronics repair.</p>
-
-    <div class="cols">
-      <div class="card">
-        <div class="chips"><span class="chip warm">Active R&amp;D Thesis</span><span class="chip">Neuroengineering</span></div>
-        <h3>Bio-Electronic Neural Bypass &amp; Spinal Cure</h3>
-        <p>Master engineering &amp; preclinical simulation study investigating real-time neural spike/EMG decoding, magnetoelectric safety envelopes, and closed-loop neural bypass architectures.</p>
-      </div>
-      <div class="card">
-        <div class="chips"><span class="chip warm">R&amp;D Concepts</span><span class="chip">Space &amp; Maglev</span></div>
-        <h3>Space Rover Drone Station &amp; Superconducting Cargo</h3>
-        <p>Early-stage system concepts exploring autonomous planetary rover-drone docking stations and superconducting magnetic cargo transport architectures.</p>
-      </div>
-    </div>
-
-    <div class="skills">
-      <details class="sk" open><summary>Force-Feedback Sim Wheel (STM32F407VET6 + VESC)</summary><p>Custom high-torque force-feedback steering wheel &amp; pedal electronics built around STM32F407VET6, VESC motor control, and wireless STM32F103C8 button plates.</p></details>
-      <details class="sk" open><summary>Embedded &amp; Dual-MCU Prototyping</summary><p>Deterministic C firmware and PCB bring-up across STM32, ESP32-S3/ESP8266, Arduino, ToF/ultrasonic sensors, AD8232 ECG, MAX30102 SpO2, and 25.6V LiFePO4 systems.</p></details>
-      <details class="sk" open><summary>3D Printing, CAD &amp; Rapid Fabrication</summary><p>Mechanical enclosures, brackets, and structural assemblies modeled in Tinkercad, AutoCAD, and Blender with end-to-end 3D printing and slicing workflows.</p></details>
-      <details class="sk" open><summary>Diagnostics &amp; Console/PC Hardware Repair</summary><p>Component-level diagnostics and repair across laptops, custom desktops, PlayStation (PS3, PS4, PS5), Nintendo consoles, PSUs, and transformers.</p></details>
-    </div>
-
-    <div class="gal">
-      <figure><a href="images/full/x-print1.jpg" data-cap="The innovation lab team with the 3D printer"><img src="images/thumb/x-print1.jpg" alt="Lab 3D printer" loading="lazy"><figcaption>Innovation lab 3D printer</figcaption></a></figure>
-      <figure><a href="images/full/x-print2.jpg" data-cap="Preparing a 3D print with the lab team"><img src="images/thumb/x-print2.jpg" alt="3D print prep" loading="lazy"><figcaption>Preparing 3D print</figcaption></a></figure>
-      <figure><a href="images/full/x-roof1.jpg" data-cap="Testing a cardboard fighter-jet RC model on the school roof"><img src="images/thumb/x-roof1.jpg" alt="RC jet roof test" loading="lazy"><figcaption>RC fighter-jet roof test</figcaption></a></figure>
-      <figure><a href="images/full/x-roof2.jpg" data-cap="Flight test of the RC jet with teammates"><img src="images/thumb/x-roof2.jpg" alt="RC jet flight test" loading="lazy"><figcaption>RC jet flight test</figcaption></a></figure>
-      <figure><a href="images/full/x-jet1.jpg" data-cap="Holding the RC jet model next to the transmitter"><img src="images/thumb/x-jet1.jpg" alt="RC jet and transmitter" loading="lazy"><figcaption>RC jet &amp; transmitter</figcaption></a></figure>
-      <figure><a href="images/full/x-drone.jpg" data-cap="Indoor drone demo with the lab team"><img src="images/thumb/x-drone.jpg" alt="Indoor drone demo" loading="lazy"><figcaption>Indoor drone demo</figcaption></a></figure>
-      <figure><a href="images/full/e-techno.jpg" data-cap="TechnoXian robotics workshop &amp; preparation"><img src="images/thumb/e-techno.jpg" alt="TechnoXian workshop" loading="lazy"><figcaption>Robotics workshop prep</figcaption></a></figure>
-      <figure><a href="images/full/lab.jpg" data-cap="In the school lab, working on a 3D print"><img src="images/thumb/lab.jpg" alt="School lab" loading="lazy"><figcaption>School engineering lab</figcaption></a></figure>
-    </div>
-  </div>
-</section>
-
-<!-- CHAPTER 7: RESEARCH PAPERS -->
-<section class="ch light" id="research" style="border-top:1px solid rgba(255,255,255,.1)">
-  <div class="wrap">
-    <div class="cn">Chapter 07 // Peer-Reviewed Publications</div>
-    <h2>4 IRJET Research Papers</h2>
-    <p class="lede">Published in the International Research Journal of Engineering and Technology (IRJET), indexed across <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a>, and <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia.edu</a>.</p>
-
-    <div class="papers">
-      <article class="paper-card">
-        <a href="images/full/irjet-neurocomm.jpg" data-cap="IRJET certificate: NeuroComm (Vol. 13, Issue 12, Dec 2026)"><img src="images/thumb/irjet-neurocomm.jpg" alt="IRJET NeuroComm certificate" loading="lazy"></a>
-        <div>
-          <h3>NeuroComm: A Non-Invasive BCI System for Locked-In Syndrome</h3>
-          <p class="mono" style="font-size:.78rem;color:var(--glow)">IRJET Vol. 13, Issue 12 · Dec 2026 · pp. 379–384</p>
-          <p style="font-size:.9rem;color:#b0b6c2;margin-top:6px">Kshitij Kumar Singh &amp; Syed Rayaan Alam. Behind the IRIS Public Choice Project 2024.</p>
-          <div class="paper-links">
-            <a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">IRJET PDF</a>
-            <a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a href="https://www.academia.edu/184986734/NeuroComm_A_Non_Invasive_Brain_Computer_Interface_System_for_Communication_and_Emotional_Expression_in_Locked_In_Syndrome" target="_blank" rel="noopener">Academia.edu</a>
-            <a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">Local PDF</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="paper-card">
-        <a href="images/full/irjet-aeropath.jpg" data-cap="IRJET certificate: AEROPATH (Nov 2024)"><img src="images/thumb/irjet-aeropath.jpg" alt="IRJET AEROPATH certificate" loading="lazy"></a>
-        <div>
-          <h3>AEROPATH</h3>
-          <p class="mono" style="font-size:.78rem;color:var(--glow)">IRJET Vol. 11, Issue 11 · Nov 2024 · pp. 181–183</p>
-          <p style="font-size:.9rem;color:#b0b6c2;margin-top:6px">Abhishek Singh, Kshitij Kr. Singh, Suchita Debnath. Autonomous 3-stage disaster medical delivery.</p>
-          <div class="paper-links">
-            <a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">IRJET PDF</a>
-            <a href="https://www.academia.edu/184986819/AEROPATH" target="_blank" rel="noopener">Academia.edu</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="paper-card">
-        <a href="images/full/irjet-manzil.jpg" data-cap="IRJET certificate: Manzil The Smart Wheelchair (Dec 2022)"><img src="images/thumb/irjet-manzil.jpg" alt="IRJET Manzil certificate" loading="lazy"></a>
-        <div>
-          <h3>"Manzil" The Smart Wheelchair</h3>
-          <p class="mono" style="font-size:.78rem;color:var(--glow)">IRJET Vol. 9, Issue 12 · Dec 2022 · pp. 1317–1320</p>
-          <p style="font-size:.9rem;color:#b0b6c2;margin-top:6px">Syed Rayaan Alam &amp; Kshitij Kumar Singh. Recognized by Asia Book of Records.</p>
-          <div class="paper-links">
-            <a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">IRJET PDF</a>
-            <a href="https://issuu.com/irjet/docs/irjet-v9i12218" target="_blank" rel="noopener">Issuu</a>
-            <a href="https://www.academia.edu/184986916/_Manzil_The_Smart_Wheelchair" target="_blank" rel="noopener">Academia.edu</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="paper-card">
-        <a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="SHAKTI research paper" loading="lazy"></a>
-        <div>
-          <h3>SHAKTI-Women Safety Device</h3>
-          <p class="mono" style="font-size:.78rem;color:var(--glow)">IRJET Vol. 11, Issue 10 · Oct 2024 · pp. 647–650</p>
-          <p style="font-size:.9rem;color:#b0b6c2;margin-top:6px">Hardware Lead &amp; Co-Ideator (listed authors: Vedansh Pandey, Navya Mishra, Shreyansh Gupta).</p>
-          <div class="paper-links">
-            <a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">IRJET PDF</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- CHAPTER 8: AWARDS -->
-<section class="ch" id="awards">
-  <div class="wrap">
-    <div class="cn">Chapter 08 // Honors &amp; Vault</div>
-    <h2>Awards, competitions &amp; certificates</h2>
-    <p class="lede">Filter by category. Click any certificate or photo to inspect in full resolution.</p>
-
-    <div class="flt" role="group" aria-label="Filter awards">
-      <button type="button" data-f="all" aria-pressed="true">All</button>
-      <button type="button" data-f="gov" aria-pressed="false">National &amp; Govt.</button>
-      <button type="button" data-f="rob" aria-pressed="false">Robotics (WRC / Sunfest)</button>
-      <button type="button" data-f="sch" aria-pressed="false">School &amp; Academic</button>
-      <button type="button" data-f="stage" aria-pressed="false">Stage &amp; Moments</button>
-    </div>
-
-    <div class="grp" data-c="gov">
-      <h4>INSPIRE MANAK (3 Consecutive Years) &amp; National Programs</h4>
-      <ul>
-        <li><b>3&times; INSPIRE MANAK Awards</b> (Ministry of Science &amp; Technology, Govt. of India — 2023–24, 2024–25, 2025–26, &#8377;10,000 each).</li>
-        <li><b>India Book of Records (Apr 16, 2026):</b> Titled <b>'IBR Achiever'</b> for 8 contest/Youth Ideathon certificates and &#8377;10,000 DST/INSPIRE award at age 16 years 6 months.</li>
-        <li><b>Asia Book of Records (May 2023):</b> Youngest duo to publish a peer-reviewed Engineering &amp; Technology paper (with Syed Rayaan Alam).</li>
-        <li><b>IRIS National Fair 2024:</b> Public Choice Project 2024 &amp; Most Public View Award for NeuroComm.</li>
-        <li><b>Youth Ideathon 2023 (IIT Delhi):</b> Top 1000 &amp; Top 100 Excellence · <b>Youth Ideathon 2024:</b> Top 500 of 6,000 schools (SWASTH).</li>
-        <li><b>CBSE National Science Exhibition 2022–23:</b> Certificate of Merit (Gurugram) · <b>3DP CoE Hackathon IIT BHU (2024–25):</b> Prize Winner · <b>IIC Regional Meet BHU (2024):</b> 2nd Position · <b>AFS Sir Cyril Taylor Young Leader Award (2023)</b> · <b>Witblox IIT Bombay Finalist</b>.</li>
-      </ul>
-      <div class="gal cert">
-        <figure><a href="images/full/inspire-2023-24.jpg" data-cap="INSPIRE MANAK Award 2023-24"><img src="images/thumb/inspire-2023-24.jpg" alt="INSPIRE 2023-24" loading="lazy"><figcaption>INSPIRE MANAK 2023–24</figcaption></a></figure>
-        <figure><a href="images/full/inspire-district.jpg" data-cap="INSPIRE MANAK District Exhibition Certificate"><img src="images/thumb/inspire-district.jpg" alt="INSPIRE District" loading="lazy"><figcaption>INSPIRE District Certificate</figcaption></a></figure>
-        <figure><a href="images/full/inspire-2024-25.jpg" data-cap="INSPIRE MANAK Award 2024-25"><img src="images/thumb/inspire-2024-25.jpg" alt="INSPIRE 2024-25" loading="lazy"><figcaption>INSPIRE MANAK 2024–25</figcaption></a></figure>
-        <figure><a href="images/full/inspire-2025-26.jpg" data-cap="INSPIRE MANAK Award 2025-26"><img src="images/thumb/inspire-2025-26.jpg" alt="INSPIRE 2025-26" loading="lazy"><figcaption>INSPIRE MANAK 2025–26</figcaption></a></figure>
-        <figure><a href="images/full/iris-cert.jpg" data-cap="IRIS National Fair 2024: Public Choice Project"><img src="images/thumb/iris-cert.jpg" alt="IRIS 2024" loading="lazy"><figcaption>IRIS Public Choice 2024</figcaption></a></figure>
-        <figure><a href="images/full/ideathon23.jpg" data-cap="Youth Ideathon 2023: Top 100, IIT Delhi"><img src="images/thumb/ideathon23.jpg" alt="Youth Ideathon Top 100" loading="lazy"><figcaption>Youth Ideathon Top 100</figcaption></a></figure>
-        <figure><a href="images/full/ideathon23-top1000.jpg" data-cap="Youth Ideathon 2023: Top 1000 Qualifier"><img src="images/thumb/ideathon23-top1000.jpg" alt="Youth Ideathon Top 1000" loading="lazy"><figcaption>Youth Ideathon Top 1000</figcaption></a></figure>
-        <figure><a href="images/full/cbse-national.jpg" data-cap="CBSE National Science Exhibition 2022-23: Certificate of Merit"><img src="images/thumb/cbse-national.jpg" alt="CBSE Nationals" loading="lazy"><figcaption>CBSE Nationals Merit</figcaption></a></figure>
-        <figure><a href="images/full/lps.jpg" data-cap="CBSE Regional Science Exhibition 2022-23, Lucknow"><img src="images/thumb/lps.jpg" alt="CBSE Regional Lucknow" loading="lazy"><figcaption>CBSE Regional Lucknow</figcaption></a></figure>
-        <figure><a href="images/full/afs.jpg" data-cap="AFS Sir Cyril Taylor Young Leader Award 2023"><img src="images/thumb/afs.jpg" alt="AFS Award" loading="lazy"><figcaption>AFS Young Leader 2023</figcaption></a></figure>
-        <figure><a href="images/full/witblox.jpg" data-cap="Witblox Young Inventor finalist, Techfest IIT Bombay"><img src="images/thumb/witblox.jpg" alt="Witblox" loading="lazy"><figcaption>Witblox IIT Bombay</figcaption></a></figure>
-        <figure><a href="images/full/iic.jpg" data-cap="IIC Regional Meet, BHU: 2nd Position"><img src="images/thumb/iic.jpg" alt="IIC BHU" loading="lazy"><figcaption>IIC Regional Meet BHU (2nd)</figcaption></a></figure>
-      </div>
-    </div>
-
-    <div class="grp" data-c="rob">
-      <h4>TechnoXian World Robotics Championship (5 Events) &amp; Sunfest</h4>
-      <div class="gal cert">
-        <figure><a href="images/full/sunfest.jpg" data-cap="Sunfest 2022: 1st Prize, Robotics Jr."><img src="images/thumb/sunfest.jpg" alt="Sunfest 2022" loading="lazy"><figcaption>Sunfest 2022: 1st Prize</figcaption></a></figure>
-        <figure><a href="images/full/tx-combat.jpg" data-cap="TechnoXian 2023: Bots Combat (60 kg)"><img src="images/thumb/tx-combat.jpg" alt="TX Combat" loading="lazy"><figcaption>TechnoXian Bots Combat</figcaption></a></figure>
-        <figure><a href="images/full/tx-line.jpg" data-cap="TechnoXian 2023: Fastest Line Follower"><img src="images/thumb/tx-line.jpg" alt="TX Line" loading="lazy"><figcaption>TechnoXian Line Follower</figcaption></a></figure>
-        <figure><a href="images/full/tx-innov.jpg" data-cap="TechnoXian 2023: Jr. Innovation Contest"><img src="images/thumb/tx-innov.jpg" alt="TX Innov" loading="lazy"><figcaption>TechnoXian Jr. Innovation</figcaption></a></figure>
-        <figure><a href="images/full/tx-race.jpg" data-cap="TechnoXian 2023: Jr. Robo Race"><img src="images/thumb/tx-race.jpg" alt="TX Race" loading="lazy"><figcaption>TechnoXian Jr. Robo Race</figcaption></a></figure>
-        <figure><a href="images/full/tx-drone.jpg" data-cap="TechnoXian 2023: Drone Competition"><img src="images/thumb/tx-drone.jpg" alt="TX Drone" loading="lazy"><figcaption>TechnoXian Drone</figcaption></a></figure>
-      </div>
-    </div>
-
-    <div class="grp" data-c="sch">
-      <h4>Academic, Leadership &amp; School Honours</h4>
-      <div class="gal cert">
-        <figure><a href="images/full/compsci.jpg" data-cap="Highest Marks in Computer Science (2022)"><img src="images/thumb/compsci.jpg" alt="CS Excellence" loading="lazy"><figcaption>CS Excellence (2022)</figcaption></a></figure>
-        <figure><a href="images/full/ncsc.jpg" data-cap="NCSC 2022: District Child Scientist"><img src="images/thumb/ncsc.jpg" alt="NCSC 2022" loading="lazy"><figcaption>NCSC District Scientist</figcaption></a></figure>
-        <figure><a href="images/full/impetus22.jpg" data-cap="Impetus 2022: 1st Position, Model Making"><img src="images/thumb/impetus22.jpg" alt="Impetus 22" loading="lazy"><figcaption>Impetus '22 (1st)</figcaption></a></figure>
-        <figure><a href="images/full/mic23.jpg" data-cap="Most Innovative Child 2023"><img src="images/thumb/mic23.jpg" alt="MIC 2023" loading="lazy"><figcaption>Most Innovative Child '23</figcaption></a></figure>
-        <figure><a href="images/full/mic24.jpg" data-cap="Most Innovative Child 2024"><img src="images/thumb/mic24.jpg" alt="MIC 2024" loading="lazy"><figcaption>Most Innovative Child '24</figcaption></a></figure>
-        <figure><a href="images/full/peer.jpg" data-cap="Citation of Peer Education Excellence 2023-24"><img src="images/thumb/peer.jpg" alt="Peer Educator" loading="lazy"><figcaption>Peer Educator 2023–24</figcaption></a></figure>
-        <figure><a href="images/full/ardent.jpg" data-cap="Ardent Reader Award (2022)"><img src="images/thumb/ardent.jpg" alt="Ardent Reader" loading="lazy"><figcaption>Ardent Reader (2022)</figcaption></a></figure>
-        <figure><a href="images/full/impetus23.jpg" data-cap="Impetus 2023: Book Dissemination"><img src="images/thumb/impetus23.jpg" alt="Impetus 23" loading="lazy"><figcaption>Impetus '23</figcaption></a></figure>
-        <figure><a href="images/full/relay.jpg" data-cap="2nd Position, Relay Race (Boys)"><img src="images/thumb/relay.jpg" alt="Relay Race" loading="lazy"><figcaption>Relay Race (2nd)</figcaption></a></figure>
-        <figure><a href="images/full/pragyan.jpg" data-cap="Pragyan '25, BHU (National Space Day 2025)"><img src="images/thumb/pragyan.jpg" alt="Pragyan 25" loading="lazy"><figcaption>Pragyan '25, BHU</figcaption></a></figure>
-      </div>
-    </div>
-
-    <div class="grp" data-c="stage">
-      <h4>On Stage, Media Wall &amp; Exhibition Moments</h4>
-      <div class="gal">
-        <figure><a href="images/full/ncsc-award.jpg" data-cap="Receiving NCSC 2022 District Child Scientist Award"><img src="images/thumb/ncsc-award.jpg" alt="NCSC Award" loading="lazy"><figcaption>NCSC 2022 Award</figcaption></a></figure>
-        <figure><a href="images/full/e-tarana.jpg" data-cap="Sir Cyril Taylor Young Leader Award, TARANA 2023"><img src="images/thumb/e-tarana.jpg" alt="TARANA 2023" loading="lazy"><figcaption>TARANA 2023 Stage</figcaption></a></figure>
-        <figure><a href="images/full/e-felic.jpg" data-cap="CBSE National Science Exhibition 2022-23 felicitation"><img src="images/thumb/e-felic.jpg" alt="CBSE Felicitation" loading="lazy"><figcaption>CBSE Nationals Felicitation</figcaption></a></figure>
-        <figure><a href="images/full/e-council.jpg" data-cap="Student Council Investiture 2024-25 (VP, Technowares)"><img src="images/thumb/e-council.jpg" alt="Student Council" loading="lazy"><figcaption>Student Council VP</figcaption></a></figure>
-        <figure><a href="images/full/e-media.jpg" data-cap="School Media Recognition Wall"><img src="images/thumb/e-media.jpg" alt="Media Recognition Wall" loading="lazy"><figcaption>Media Recognition Wall</figcaption></a></figure>
-        <figure><a href="images/full/e-kiosk1.jpg" data-cap="School screen: INSPIRE MANAK scholarship"><img src="images/thumb/e-kiosk1.jpg" alt="INSPIRE screen" loading="lazy"><figcaption>INSPIRE MANAK Display</figcaption></a></figure>
-        <figure><a href="images/full/e-kiosk2.jpg" data-cap="School screen: Youth Ideathon 2024 Top 500"><img src="images/thumb/e-kiosk2.jpg" alt="Ideathon 2024 screen" loading="lazy"><figcaption>Youth Ideathon 2024 Display</figcaption></a></figure>
-        <figure><a href="images/full/e-dps.jpg" data-cap="CBSE Regional Science Exhibition 2024, DPS Lucknow"><img src="images/thumb/e-dps.jpg" alt="DPS Lucknow 2024" loading="lazy"><figcaption>CBSE Regional 2024, Lucknow</figcaption></a></figure>
-        <figure><a href="images/full/e-tx1.jpg" data-cap="TechnoXian World Cup 2023, Noida"><img src="images/thumb/e-tx1.jpg" alt="TechnoXian 2023" loading="lazy"><figcaption>TechnoXian World Cup 2023</figcaption></a></figure>
-        <figure><a href="images/full/neelam-chakrabarty.jpg" data-cap="Meeting Neelam Chakrabarty Ma'am (Academic Director, DPS Kashi)"><img src="images/thumb/neelam-chakrabarty.jpg" alt="Neelam Chakrabarty meeting" loading="lazy"><figcaption>Neelam Chakrabarty Ma'am, DPS Kashi</figcaption></a></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CHAPTER 9: JOURNEY 2022–2026 -->
-<section class="ch mid" id="journey">
-  <div class="wrap">
-    <div class="cn">Chapter 09 // Chronology</div>
-    <h2>The journey, 2022 to 2026</h2>
-    <ol class="tl">
-      <li><span class="y">Jul – Dec 2022</span><b>Sunfest 1st Prize, NCSC &amp; First IRJET Paper</b><span>Built Gen 1 Manzil with Syed Rayaan Alam; published in IRJET Vol. 9 Issue 12 (Dec 2022); covered by Live Hindustan.</span></li>
-      <li><span class="y">Feb – Jul 2023</span><b>CBSE Nationals, Asia Book of Records &amp; TechnoXian</b><span>CBSE National Certificate of Merit (Gurugram); Asia Book of Records (May 2023); AFS Sir Cyril Taylor Award; 5 TechnoXian World Cup events.</span></li>
-      <li><span class="y">Nov 2023</span><b>Youth Ideathon Top 100 &amp; First INSPIRE MANAK</b><span>Top 100 at IIT Delhi and 2023–24 INSPIRE MANAK Award.</span></li>
-      <li><span class="y">Jan – May 2024</span><b>IRIS National Fair, IIC BHU &amp; Student Council VP</b><span>NeuroComm won Public Choice Project 2024 in Delhi; 2nd at IIC BHU; VP (Technowares); Manzil Gen 2 dual-MCU rebuild started with Navya Mishra.</span></li>
-      <li><span class="y">Oct – Dec 2024</span><b>SHAKTI &amp; AEROPATH Published + 3DP CoE IIT BHU Win</b><span>Published IRJET Vol. 11 Issues 10 &amp; 11; pitched SWASTH at IIT BHU &amp; Youth Ideathon Top 500; 2nd INSPIRE MANAK (2024–25).</span></li>
-      <li><span class="y">Aug 2025</span><b>Pragyan '25 &amp; 3rd Consecutive INSPIRE MANAK</b><span>National Space Day at BHU; third consecutive INSPIRE MANAK award (2025–26).</span></li>
-      <li><span class="y">Apr 2026</span><b>India Book of Records ('IBR Achiever')</b><span>Confirmed record holder at age 16 years 6 months.</span></li>
-      <li><span class="y">Dec 2026</span><b>DPS Kashi &amp; NeuroComm Published in IRJET Vol. 13 Issue 12</b><span>Published full NeuroComm system design &amp; ethical protocol in IRJET &amp; Zenodo; indexed on ORCID, Google Scholar &amp; Academia.edu.</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- CHAPTER 10: CONTACT -->
-<section class="ch" id="contact">
-  <div class="wrap">
-    <div class="cn">Chapter 10 // Verified Identity Hub</div>
-    <h2>Let's build something that moves lives forward</h2>
-    <p class="lede">Working on assistive mobility, BCI, UAVs, or embedded systems? Connect anywhere below.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <button class="btn warm" id="copyEmail" type="button">Copy Email Address</button>
-      <a class="btn alt" href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">Download 1-Page Resume PDF</a>
-    </div>
-    <div class="hub">
-      <a class="hub-row" href="mailto:kshitijsinghrajputji@gmail.com">Email<span>kshitijsinghrajputji@gmail.com</span></a>
-      <a class="hub-row" href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub<span>KSHITIJ1314</span></a>
-      <a class="hub-row" href="https://www.linkedin.com/in/kshitij-kumar-singh1314" target="_blank" rel="noopener">LinkedIn<span>kshitij-kumar-singh1314</span></a>
-      <a class="hub-row" href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar<span>XffWCG8AAAAJ</span></a>
-      <a class="hub-row" href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID<span>0009-0004-0418-1467</span></a>
-      <a class="hub-row" href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia.edu<span>KshitijKumarSingh</span></a>
-      <a class="hub-row" href="https://x.com/KSHITIJ1314" target="_blank" rel="noopener">X (Twitter)<span>@KSHITIJ1314</span></a>
-      <a class="hub-row" href="https://www.youtube.com/@kshitijkumarsingh1314" target="_blank" rel="noopener">YouTube<span>@kshitijkumarsingh1314</span></a>
-      <a class="hub-row" href="https://dev.to/kshitij1314" target="_blank" rel="noopener">Dev.to<span>dev.to/kshitij1314</span></a>
-      <a class="hub-row" href="https://medium.com/@kshitij1314" target="_blank" rel="noopener">Medium<span>@kshitij1314</span></a>
-      <a class="hub-row" href="https://issuu.com/kshitijkumarsingh" target="_blank" rel="noopener">Issuu<span>kshitijkumarsingh</span></a>
-      <a class="hub-row" href="https://www.scribd.com/user/653399885/Kshitij-Kumar-Singh" target="_blank" rel="noopener">Scribd<span>Kshitij-Kumar-Singh</span></a>
-      <a class="hub-row" href="https://www.instagram.com/kshitij.1314" target="_blank" rel="noopener">Instagram<span>@kshitij.1314</span></a>
-      <a class="hub-row" href="https://www.facebook.com/kshitijsinghrajputji/" target="_blank" rel="noopener">Facebook<span>kshitijsinghrajputji</span></a>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap ft-wrap">
-    <span>&copy; 2022–2026 Kshitij Kumar Singh &middot; Varanasi, India</span>
-    <div class="ft-links">
-      <a href="#hero">Top</a>
-      <a href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <a href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Scholar</a>
-      <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a>
-      <a href="https://www.linkedin.com/in/kshitij-kumar-singh1314" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</footer>
-
+<!-- Command Palette -->
 <div class="cmd-bg" id="cmdBg" role="dialog" aria-modal="true" aria-label="Quick command palette">
   <div class="cmd-box">
-    <div class="cmd-top"><span class="mono" style="color:var(--warm)">&gt;_</span><input id="cmdIn" type="text" placeholder="Jump to project, paper, award or profile..."><button id="cmdClose" type="button" style="background:none;border:0;color:var(--steel);cursor:pointer;font-size:1.1rem">&times;</button></div>
+    <div class="cmd-top"><span class="mono" style="color:var(--glow)">&gt;_</span><input id="cmdIn" type="text" placeholder="Jump to project, paper, award or profile..."><button id="cmdClose" type="button" style="background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem">&times;</button></div>
     <div class="cmd-list" id="cmdList"></div>
   </div>
 </div>
 
+<!-- Lightbox -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="x" aria-label="Close">&times;</button>
   <button class="pv" aria-label="Previous">&#8249;</button>
@@ -848,66 +682,59 @@ footer{padding:30px 0 46px;border-top:1px solid rgba(255,255,255,.1);color:var(-
   <button class="nx" aria-label="Next">&#8250;</button>
 </div>
 
-<button class="top-btn" id="topBtn" type="button" aria-label="Back to top">&uarr;</button>
-
 <script>
 (() => {
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Mobile nav
-  const mb = $('#menuBtn'), nav = $('#mainNav');
-  mb?.addEventListener('click', () => {
-    const o = nav.classList.toggle('open');
-    mb.setAttribute('aria-expanded', String(o));
-  });
-  $$('a', nav).forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open');
-    mb?.setAttribute('aria-expanded', 'false');
-  }));
+  // Mobile menu
+  const mToggle = $('#mToggle'), mLinks = $('#mLinks');
+  mToggle?.addEventListener('click', () => mLinks.classList.toggle('open'));
+  $$('a', mLinks).forEach(a => a.addEventListener('click', () => mLinks.classList.remove('open')));
 
-  // Scroll progress + active nav + back to top
-  const pr = $('#prog'), tb = $('#topBtn'), links = $$('.nav-links a'), secs = links.map(a => $(a.getAttribute('href')));
+  // Scroll progress + active rail link
+  const pr = $('#prog'), rlinks = $$('#railNav a'), secs = rlinks.map(a => $(a.getAttribute('href')));
   const onScroll = () => {
     const h = document.documentElement, st = window.pageYOffset || h.scrollTop, max = h.scrollHeight - h.clientHeight;
     if (pr) pr.style.width = (max > 0 ? (st / max * 100) : 0) + '%';
-    const y = st + 130;
-    let cur = -1;
+    const y = st + 140;
+    let cur = 0;
     secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
-    links.forEach((a, i) => a.classList.toggle('on', i === cur));
-    tb?.classList.toggle('on', st > 550);
+    rlinks.forEach((a, i) => a.classList.toggle('on', i === cur));
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  tb?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
-  // Story stage
-  const simgs = $$('#storyStage .stage-img img'), scap = $('#stageCap'), sdots = $$('#stageDots button');
-  sdots.forEach(btn => btn.addEventListener('click', () => {
-    const i = Number(btn.dataset.i);
-    simgs.forEach((m, k) => m.classList.toggle('on', k === i));
-    sdots.forEach((b, k) => b.classList.toggle('on', k === i));
-    if (scap && simgs[i]) scap.textContent = simgs[i].dataset.cap || '';
+  // Flagship Project Dock Switcher
+  const dockBtns = $$('.proj-dock button'), panes = $$('.wb-pane');
+  dockBtns.forEach(b => b.addEventListener('click', () => {
+    dockBtns.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    panes.forEach(p => p.hidden = p.id !== b.dataset.w);
   }));
 
-  // Manzil tabs
-  const tbtns = $$('.tabs button'), panels = $$('#manzil-v2 .panel');
-  tbtns.forEach(b => b.addEventListener('click', () => {
-    tbtns.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    panels.forEach(p => p.hidden = p.id !== b.dataset.p);
+  // Manzil Spec Sub-tabs
+  const stabs = $$('.spec-tabs button'), sboxes = $$('.spec-box');
+  stabs.forEach(b => b.addEventListener('click', () => {
+    stabs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    sboxes.forEach(s => s.hidden = s.id !== b.dataset.p);
   }));
 
-  // Awards filter
-  const fbtns = $$('.flt button'), grps = $$('#awards .grp');
+  // Awards Filter
+  const fbtns = $$('.flt button'), figs = $$('#awardsGrid figure');
   fbtns.forEach(b => b.addEventListener('click', () => {
     const f = b.dataset.f;
     fbtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    grps.forEach(g => g.style.display = (f === 'all' || g.dataset.c === f) ? '' : 'none');
+    figs.forEach(g => g.style.display = (f === 'all' || g.dataset.c === f) ? '' : 'none');
   }));
 
+  // Horizontal Timeline Buttons
+  const tr = $('#tlTrack');
+  $('#tlPrev')?.addEventListener('click', () => tr?.scrollBy({ left: -300, behavior: 'smooth' }));
+  $('#tlNext')?.addEventListener('click', () => tr?.scrollBy({ left: 300, behavior: 'smooth' }));
+
   // Lightbox
-  const lb = $('#lb'), li = $('img', lb), lp = $('p', lb), all = $$('.gal a[data-cap], .paper-card a[data-cap]');
+  const lb = $('#lb'), li = $('img', lb), lp = $('p', lb), all = $$('.gal a[data-cap], .paper a[data-cap]');
   let cur = 0;
   const openLb = i => {
     cur = (i + all.length) % all.length;
@@ -935,40 +762,45 @@ footer{padding:30px 0 46px;border-top:1px solid rgba(255,255,255,.1);color:var(-
     } catch { window.location.href = 'mailto:kshitijsinghrajputji@gmail.com'; }
   });
 
-  // Command palette
+  // Command Palette
   const cmdBg = $('#cmdBg'), cmdIn = $('#cmdIn'), cmdList = $('#cmdList');
   const items = [
-    ['Manzil Dual-MCU Blueprint', '#manzil', 'Chapter 02'],
-    ['AEROPATH Autonomous VTOL', '#aeropath', 'Chapter 03'],
-    ['NeuroComm P300 BCI (IRJET Dec 2026)', '#neurocomm', 'Chapter 04'],
-    ['SHAKTI Women Safety Wearables', '#shakti', 'Chapter 05'],
-    ['R&D Concepts & Sim Wheel Lab', '#concepts', 'Chapter 06'],
-    ['4 Published IRJET Papers', '#research', 'Chapter 07'],
-    ['Awards & Certificates Vault', '#awards', 'Chapter 08'],
-    ['Journey Timeline (2022–2026)', '#journey', 'Chapter 09'],
+    ['Manzil Dual-MCU Blueprint', '#workbench', 'w-manzil'],
+    ['AEROPATH Autonomous VTOL', '#workbench', 'w-aeropath'],
+    ['NeuroComm P300 BCI (IRJET Dec 2026)', '#workbench', 'w-neurocomm'],
+    ['SHAKTI Women Safety Wearables', '#workbench', 'w-shakti'],
+    ['4 Published IRJET Papers', '#research', 'Section 02'],
+    ['Frontier R&D & Sim Wheel Lab', '#lab', 'Section 03'],
+    ['Awards & Certificates Vault', '#awards', 'Section 04'],
+    ['2022–2026 Timeline', '#timeline', 'Section 05'],
     ['Download 1-Page Resume PDF', 'papers/Kshitij_Kumar_Singh_Resume.pdf', 'PDF'],
     ['Google Scholar Profile', 'https://scholar.google.com/citations?user=XffWCG8AAAAJ', 'External'],
     ['ORCID (0009-0004-0418-1467)', 'https://orcid.org/0009-0004-0418-1467', 'External'],
-    ['Academia.edu Profile', 'https://independentresearcher.academia.edu/KshitijKumarSingh', 'External'],
-    ['GitHub (@KSHITIJ1314)', 'https://github.com/KSHITIJ1314', 'External']
+    ['Academia.edu Profile', 'https://independentresearcher.academia.edu/KshitijKumarSingh', 'External']
   ];
   const renderCmd = (q = '') => {
     const f = items.filter(it => it[0].toLowerCase().includes(q.toLowerCase()));
-    cmdList.innerHTML = f.map(it => `<div class="cmd-item" data-href="${it[1]}"><span>${it[0]}</span><small>${it[2]}</small></div>`).join('');
+    cmdList.innerHTML = f.map(it => `<div class="cmd-item" data-href="${it[1]}" data-tab="${it[2]}"><span>${it[0]}</span><small>${it[2]}</small></div>`).join('');
     $$('.cmd-item', cmdList).forEach(el => el.addEventListener('click', () => {
-      const href = el.dataset.href;
+      const href = el.dataset.href, tab = el.dataset.tab;
       cmdBg.classList.remove('open');
-      if (href.startsWith('#')) document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      if (tab.startsWith('w-')) {
+        const btn = $(`.proj-dock button[data-w="${tab}"]`);
+        btn?.click();
+      }
+      if (href.startsWith('#')) $(href)?.scrollIntoView({ behavior: 'smooth' });
       else window.open(href, '_blank', 'noopener');
     }));
   };
   renderCmd();
-  $('#cmdOpen')?.addEventListener('click', () => { cmdBg.classList.add('open'); cmdIn.focus(); });
+  const openCmd = () => { cmdBg.classList.add('open'); cmdIn.focus(); };
+  $('#cmdOpen')?.addEventListener('click', openCmd);
+  $('#mCmd')?.addEventListener('click', openCmd);
   $('#cmdClose')?.addEventListener('click', () => cmdBg.classList.remove('open'));
   cmdBg?.addEventListener('click', e => { if (e.target === cmdBg) cmdBg.classList.remove('open'); });
   cmdIn?.addEventListener('input', e => renderCmd(e.target.value));
   document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdBg.classList.add('open'); cmdIn.focus(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
     if (e.key === 'Escape') { cmdBg.classList.remove('open'); lb?.classList.remove('on'); }
     if (lb?.classList.contains('on')) {
       if (e.key === 'ArrowLeft') openLb(cur - 1);
@@ -976,19 +808,7 @@ footer{padding:30px 0 46px;border-top:1px solid rgba(255,255,255,.1);color:var(-
     }
   });
 
-  // 3D tilt on portrait card
-  const pt = $('#ptFrame');
-  if (pt && !reduce && window.matchMedia('(hover: hover)').matches) {
-    pt.addEventListener('mousemove', e => {
-      const r = pt.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      pt.style.transform = `rotateY(${(x * 11).toFixed(2)}deg) rotateX(${(-y * 11).toFixed(2)}deg)`;
-    });
-    pt.addEventListener('mouseleave', () => pt.style.transform = '');
-  }
-
-  // Original 3D Starfield + Hero Orbital Gyroscope + Icosahedron (#cosmos)
+  // 3D Starfield + Hero Orbital Gyroscope + Icosahedron (#cosmos)
   const cv = $('#cosmos');
   if (cv && cv.getContext) {
     const ctx = cv.getContext('2d');
