@@ -117,7 +117,7 @@ img{max-width:100%;display:block}
 /* Top HUD Nav */
 .nav{position:sticky;top:0;z-index:90;backdrop-filter:blur(16px);background:rgba(7,9,14,.78);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;letter-spacing:.04em;font-size:.98rem}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;letter-spacing:.04em;font-size:.98rem;white-space:nowrap}
 .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
 .nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -132,6 +132,7 @@ img{max-width:100%;display:block}
   .nav-links.open{display:flex}
   .mob-btn{display:inline-flex}
 }
+@media(max-width:480px){.cmd-btn kbd{display:none}.brand{font-size:.88rem}}
 
 /* Hero */
 .hero{position:relative;padding:64px 0 54px;overflow:hidden}
@@ -270,9 +271,9 @@ details.sk p{color:var(--muted);font-size:.92rem;margin-top:8px}
 
 /* Contact Grid */
 .link-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:24px}
-.hub-row{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:#fff;font-weight:500;font-size:.92rem;transition:.16s}
+.hub-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:#fff;font-weight:500;font-size:.92rem;transition:.16s}
 .hub-row:hover{border-color:var(--gold);transform:translateY(-2px);color:var(--gold)}
-.hub-row span{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted)}
+.hub-row span{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted);text-align:right;overflow-wrap:anywhere}
 
 /* Command Palette */
 .cmd-bg{position:fixed;inset:0;background:rgba(4,6,10,.78);backdrop-filter:blur(8px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:90px 18px 20px}
