@@ -993,7 +993,7 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-2.55, 1.53, DZ + 0.45, 1.0);
     scene.add(deskTrophy);
-    registerInteractive(deskTrophy, 'wallJump', 'Visit Left Wall of Fame →', new THREE.Vector3(1.6, 3.8, 1.5), new THREE.Vector3(-8.9, 3.6, 1.5));
+    registerInteractive(deskTrophy, 'wallJump', 'Visit Left Wall of Fame →', new THREE.Vector3(3.2, 3.8, 1.45), new THREE.Vector3(-8.9, 3.6, 1.45));
 
     // LEFT WALL (x = -9.0): "WALL OF FAME" (Centered at z = +1.5, zero corner occlusion!)
     const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
@@ -1018,15 +1018,15 @@
     wallOfFameGroup.add(wofSign);
 
     const wallCertFiles = [
-      'inspire-2023-24.jpg', 'inspire-2024-25.jpg', 'inspire-2025-26.jpg', 'inspire-district.jpg', 'iris-cert.jpg', 'cbse-national.jpg',
-      'afs.jpg', 'witblox.jpg', 'ideathon23.jpg', 'ideathon23-top1000.jpg', 'lps.jpg', 'iic.jpg',
-      'sunfest.jpg', 'tx-combat.jpg', 'tx-line.jpg', 'tx-innov.jpg', 'tx-race.jpg', 'tx-drone.jpg',
-      'compsci.jpg', 'ardent.jpg', 'ncsc.jpg', 'impetus22.jpg', 'mic23.jpg', 'pragyan.jpg'
+      'inspire-2023-24.jpg', 'inspire-2024-25.jpg', 'inspire-2025-26.jpg', 'inspire-district.jpg', 'iris-cert.jpg', 'cbse-national.jpg', 'irjet-manzil.jpg', 'irjet-aeropath.jpg',
+      'irjet-neurocomm.jpg', 'afs.jpg', 'witblox.jpg', 'ideathon23.jpg', 'ideathon23-top1000.jpg', 'lps.jpg', 'iic.jpg', 'sunfest.jpg',
+      'tx-combat.jpg', 'tx-line.jpg', 'tx-innov.jpg', 'tx-race.jpg', 'tx-drone.jpg', 'impetus22.jpg', 'impetus23.jpg', 'mic23.jpg',
+      'mic24.jpg', 'ncsc.jpg', 'ncsc-award.jpg', 'compsci.jpg', 'ardent.jpg', 'pragyan.jpg', 'peer.jpg', 'relay.jpg'
     ];
     const texLoader = new THREE.TextureLoader();
     wallCertFiles.forEach((fname, idx) => {
-      const col = idx % 6, row = Math.floor(idx / 6);
-      const cz = -2.0 + col * 1.4;
+      const col = idx % 8, row = Math.floor(idx / 8);
+      const cz = -3.45 + col * 1.4;
       const cy = 5.15 - row * 0.96;
       const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.82, 1.18, 2, 0.01), matGold);
       fr.position.set(-8.96, cy, cz);
@@ -1036,13 +1036,13 @@
       wallOfFameGroup.add(fr, face);
     });
 
-    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.65, 0.09, 8.4, 2, 0.02), matDarkDesk);
-    wofShelf.position.set(-8.66, 1.42, 1.5); wallOfFameGroup.add(wofShelf);
-    [-1.2, 1.5, 4.2].forEach(tz => {
+    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.65, 0.09, 11.2, 2, 0.02), matDarkDesk);
+    wofShelf.position.set(-8.66, 1.42, 1.45); wallOfFameGroup.add(wofShelf);
+    [-2.4, 1.45, 5.3].forEach(tz => {
       const wt = buildTrophy(-8.66, 1.46, tz, 0.95); wt.rotation.y = Math.PI / 2; wallOfFameGroup.add(wt);
     });
     scene.add(wallOfFameGroup);
-    registerInteractive(wallOfFameGroup, 'wallOfFame', 'Wall of Fame — Open Full Archive', new THREE.Vector3(1.6, 3.8, 1.5), new THREE.Vector3(-8.9, 3.6, 1.5));
+    registerInteractive(wallOfFameGroup, 'wallOfFame', 'Wall of Fame — Open Full 32+ Certs Archive', new THREE.Vector3(3.2, 3.8, 1.45), new THREE.Vector3(-8.9, 3.6, 1.45));
 
     // =========================================================================
     // RIGHT WALL (x = +9.0): "PROJECTS & HARDWARE LAB" SHOWCASE BAY
