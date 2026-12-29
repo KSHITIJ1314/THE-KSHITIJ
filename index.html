@@ -243,6 +243,10 @@
     #lb p { color: #fff; margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: .82rem; text-align: center; }
     #lb button { position: fixed; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 50%; color: #fff; width: 42px; height: 42px; cursor: pointer; font-size: 1.3rem; }
     #lb .x { top: 18px; right: 18px; } #lb .pv { left: 18px; top: 50%; transform: translateY(-50%); } #lb .nx { right: 18px; top: 50%; transform: translateY(-50%); }
+    body:not(.entered) nav, body:not(.entered) #reset-btn, body:not(.entered) #sfx-btn, body:not(.entered) [title*="WLED"] { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+    body.entered nav, body.entered #reset-btn, body.entered #sfx-btn, body.entered [title*="WLED"] { opacity: 1; transition: opacity .6s ease; }
+    #entry-pill { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 30; transition: opacity .4s ease, transform .4s ease; }
+    body.entered #entry-pill { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(14px); }
 
   </style>
 
@@ -523,6 +527,9 @@
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
     const DEFAULT_CAM_POS = new THREE.Vector3(3.6, 4.4, 7.8);
     const DEFAULT_TARGET = new THREE.Vector3(0, 2.2, -3.2);
+    const ENTRY_CAM_POS = new THREE.Vector3(0, 2.55, 16.0);
+    const ENTRY_TARGET = new THREE.Vector3(0, 2.35, 9.4);
+    let enteredRoom = false, entryPhase = 0;
     camera.position.copy(DEFAULT_CAM_POS);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -617,12 +624,76 @@
     const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
     frontWall.rotation.y = Math.PI; frontWall.position.set(0, 4.25, 9.5); scene.add(frontWall);
 
-    // Architectural Studio Double Door on Front Wall (visible when orbiting around)
-    const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(2.8, 3.6, 0.16), trimMat);
-    doorFrame.position.set(0, 1.8, 9.42);
-    const doorGlass = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.2), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.4, transparent: true, opacity: 0.72 }));
-    doorGlass.rotation.y = Math.PI; doorGlass.position.set(0, 1.75, 9.33);
-    scene.add(doorFrame, doorGlass);
+    // Architectural Entrance Doorway (Ajar on Load with Light Spill & Glowing "ENTER" Sign)
+    const entryGroup = new THREE.Group();
+    const extWallMat = new THREE.MeshStandardMaterial({ color: 0x090d15, roughness: 0.85, metalness: 0.18 });
+    const extFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 10),
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.5, metalness: 0.3 })
+    );
+    extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 14.5); extFloor.receiveShadow = true;
+    const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(7.7, 8.5), extWallMat); fWallL.position.set(-5.15, 4.25, 9.51);
+    const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(7.7, 8.5), extWallMat); fWallR.position.set(5.15, 4.25, 9.51);
+    const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 4.4), extWallMat); fWallT.position.set(0, 6.3, 9.51);
+    // Brushed Steel Door Jamb Frame
+    const jambL = new THREE.Mesh(new RoundedBoxGeometry(0.16, 4.12, 0.28, 2, 0.02), trimMat); jambL.position.set(-1.33, 2.06, 9.48);
+    const jambR = new THREE.Mesh(new RoundedBoxGeometry(0.16, 4.12, 0.28, 2, 0.02), trimMat); jambR.position.set(1.33, 2.06, 9.48);
+    const jambT = new THREE.Mesh(new RoundedBoxGeometry(2.82, 0.18, 0.3, 2, 0.02), trimMat); jambT.position.set(0, 4.11, 9.48);
+
+    // Glowing "ENTER" Sign Centered on Top of Door
+    const entC = document.createElement('canvas'); entC.width = 512; entC.height = 144;
+    const ectx = entC.getContext('2d');
+    ectx.fillStyle = '#060a12'; ectx.fillRect(0, 0, 512, 144);
+    ectx.strokeStyle = '#22d3ee'; ectx.lineWidth = 6; ectx.strokeRect(8, 8, 496, 128);
+    ectx.fillStyle = '#e0f2fe'; ectx.font = 'bold 68px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
+    ectx.fillText('ENTER', 256, 94);
+    const entTex = new THREE.CanvasTexture(entC); entTex.colorSpace = THREE.SRGBColorSpace;
+    const enterBox = new THREE.Mesh(new RoundedBoxGeometry(1.75, 0.48, 0.12, 2, 0.02), trimMat); enterBox.position.set(0, 4.54, 9.52);
+    const enterSign = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.42), new THREE.MeshStandardMaterial({ map: entTex, emissiveMap: entTex, emissive: 0xffffff, emissiveIntensity: 0.95 }));
+    enterSign.position.set(0, 4.54, 9.585);
+
+    // Detailed Hinged Studio Door (slightly cracked open -0.23 rad)
+    const doorPivot = new THREE.Group();
+    doorPivot.position.set(-1.25, 0, 9.46);
+    doorPivot.rotation.y = -0.23;
+    const doorMat = new THREE.MeshStandardMaterial({ color: 0x161d2b, roughness: 0.48, metalness: 0.32 });
+    const panelMat = new THREE.MeshStandardMaterial({ color: 0x0f1520, roughness: 0.58, metalness: 0.22 });
+    const doorLeaf = new THREE.Mesh(new RoundedBoxGeometry(2.5, 3.98, 0.12, 3, 0.02), doorMat);
+    doorLeaf.position.set(1.25, 1.99, 0); doorLeaf.castShadow = true;
+    doorPivot.add(doorLeaf);
+    // 4 Beveled Recessed Panels + Frosted Vision Slit + Chrome Lever Handle + Hinges
+    [[0.62, 2.9], [1.75, 2.9], [0.62, 1.1], [1.75, 1.1]].forEach(([px, py]) => {
+      const pInset = new THREE.Mesh(new RoundedBoxGeometry(0.82, 1.35, 0.145, 2, 0.015), panelMat);
+      pInset.position.set(px, py, 0); doorPivot.add(pInset);
+    });
+    const visionSlit = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 3.1), new THREE.MeshStandardMaterial({ color: 0x67e8f9, emissive: 0x22d3ee, emissiveIntensity: 0.55, roughness: 0.15 }));
+    visionSlit.position.set(2.26, 2.0, 0.065);
+    const handlePlate = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.38, 0.15, 2, 0.015), matMetal);
+    handlePlate.position.set(2.14, 1.85, 0);
+    const handleLever = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.045, 0.06, 2, 0.012), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.9 }));
+    handleLever.position.set(2.04, 1.9, 0.1);
+    doorPivot.add(visionSlit, handlePlate, handleLever);
+    [0.65, 2.0, 3.35].forEach((hy) => {
+      const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.14, 12), matGold);
+      hinge.position.set(0.02, hy, 0.06); doorPivot.add(hinge);
+    });
+
+    // Light Streaming Through Cracked Door Gap onto Exterior Floor
+    const doorLightStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 3.9), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
+    doorLightStrip.position.set(1.12, 1.98, 9.35);
+    const doorSpot = new THREE.SpotLight(0xbae6fd, 32, 16, 0.42, 0.72, 1.2);
+    doorSpot.position.set(0.3, 2.7, 8.2);
+    doorSpot.target.position.set(0.95, 0.0, 14.5);
+    const beamMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const floorBeam = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 6.2), beamMat);
+    floorBeam.rotation.x = -Math.PI / 2; floorBeam.rotation.z = -0.14; floorBeam.position.set(0.95, 0.02, 12.5);
+    entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, enterBox, enterSign, doorPivot, doorLightStrip, doorSpot, doorSpot.target, floorBeam);
+    scene.add(entryGroup);
+    camera.position.copy(ENTRY_CAM_POS);
+    controls.target.copy(ENTRY_TARGET);
+    controls.enabled = false;
+    registerInteractive(doorPivot, 'enterDoor', 'Click Door to Enter Studio →', DEFAULT_CAM_POS, DEFAULT_TARGET);
+    registerInteractive(enterSign, 'enterDoor', 'Click Door to Enter Studio →', DEFAULT_CAM_POS, DEFAULT_TARGET);
 
     // Ceiling (y = 8.5, inward-facing FrontSide)
     const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(18, 16), new THREE.MeshStandardMaterial({ color: 0x080c14, roughness: 0.92 }));
@@ -1391,7 +1462,16 @@
     lb.querySelector('.nx').onclick = () => showLb(lbIdx + 1);
     lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
 
+    function enterStudio() {
+      if (enteredRoom || entryPhase > 0) return;
+      entryPhase = 1;
+      playClick(640);
+    }
+    const entryPillEl = document.getElementById('entry-pill');
+    if (entryPillEl) entryPillEl.addEventListener('click', enterStudio);
+
     function focusAndOpen(key) {
+      if (key === 'enterDoor') { enterStudio(); return; }
       if (key.startsWith('cert_')) {
         const idx = parseInt(key.slice(5), 10) || 0;
         if (typeof wallCertData !== 'undefined') {
@@ -1594,6 +1674,23 @@
       }
 
       drawLiveMonitor(t, getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22d3ee');
+      if (!enteredRoom) {
+        const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.32 : -0.23);
+        doorPivot.rotation.y += (doorTargetRot - doorPivot.rotation.y) * 0.08;
+        if (entryPhase === 1) {
+          camGoalPos = new THREE.Vector3(0, 2.75, 7.4);
+          camGoalTarget = new THREE.Vector3(0, 2.2, -3.2);
+          if (camera.position.z < 9.1) {
+            entryGroup.visible = false;
+            enteredRoom = true;
+            entryPhase = 2;
+            camGoalPos = DEFAULT_CAM_POS.clone();
+            camGoalTarget = DEFAULT_TARGET.clone();
+            controls.enabled = true;
+            document.body.classList.add('entered');
+          }
+        }
+      }
       droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.45 : 0.08) * (idx % 2 === 0 ? 1 : -1); });
       droneBody.position.y = 1.65 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
@@ -1610,6 +1707,7 @@
 
     window.onload = () => animate();
   </script>
+<button id="entry-pill" class="glass-panel rounded-full px-5 py-2.5 font-mono-tech text-xs sm:text-sm tracking-widest text-cyan-300 border border-cyan-400/40 hover:border-cyan-300 hover:text-white shadow-lg cursor-pointer">CLICK DOOR TO ENTER STUDIO →</button>
 <div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next">&#8250;</button></div>
 </body>
 </html>
