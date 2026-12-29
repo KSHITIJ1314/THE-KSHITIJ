@@ -527,7 +527,7 @@
     controls.dampingFactor = 0.06;
     controls.target.copy(DEFAULT_TARGET);
     controls.minDistance = 2.6;
-    controls.maxDistance = 14.5;
+    controls.maxDistance = 22;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
@@ -1100,7 +1100,7 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-2.55, 1.53, DZ + 0.45, 0.95);
     scene.add(deskTrophy);
-    registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(7.6, 4.35, 1.28), new THREE.Vector3(-8.9, 4.35, 1.28));
+    registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(7.4, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
 
     // LEFT WALL (x = -9.0): "WALL OF FAME" (Centered at z = +1.5, zero corner occlusion!)
     const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
@@ -1120,71 +1120,76 @@
     wctx.fillStyle = '#f8fafc'; wctx.font = '40px "JetBrains Mono", monospace';
     wctx.fillText('4x IRJET · 3x INSPIRE MANAK · INDIA & ASIA BOOK OF RECORDS', 768, 228);
     const wofTex = crispTex(wofC);
-    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.84), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
-    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 7.28, 1.28);
+    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 0.88), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
+    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 7.62, 1.5);
     wallOfFameGroup.add(wofSign);
 
     const wallCertData = [
+      // Row 1 & Row 2 & Row 3: 20 Landscape Rectangular Certificates (Large Full-Wall Layout)
       ['inspire-2023-24.jpg', 'INSPIRE MANAK State Award (2023-24)'],
       ['inspire-2024-25.jpg', 'INSPIRE MANAK State Award (2024-25)'],
       ['inspire-2025-26.jpg', 'INSPIRE MANAK State Award (2025-26)'],
       ['inspire-district.jpg', 'INSPIRE MANAK District Certificate'],
       ['iris-cert.jpg', 'IRIS National Science Fair — Public Choice Award (2024)'],
       ['cbse-national.jpg', 'CBSE National Science Exhibition Certificate (2022-23)'],
-      ['afs.jpg', 'AFS Youth Innovation Certificate (2023)'],
-      ['witblox.jpg', 'Witblox Robotics & Innovation Award'],
-
       ['irjet-manzil.jpg', 'IRJET Publication — Manzil Smart Wheelchair (Dec 2022)'],
+
       ['irjet-aeropath.jpg', 'IRJET Publication — AEROPATH VTOL UAV (Nov 2025)'],
       ['irjet-neurocomm.jpg', 'IRJET Publication — NeuroComm BCI (Dec 2026)'],
-      ['ideathon23.jpg', 'Youth Ideathon — Top 100 National Finalist (IIT Delhi)'],
-      ['ideathon23-top1000.jpg', 'Youth Ideathon — Top 1000 Certificate (2023)'],
       ['lps.jpg', 'CBSE Lucknow Regional Science Exhibition'],
-      ['iic.jpg', 'Institution Innovation Council (IIC) Showcase'],
       ['sunfest.jpg', 'Sunfest Innovation Exhibition (2022)'],
-
       ['tx-combat.jpg', 'Technoxian WRC — Robo Combat (2023)'],
       ['tx-line.jpg', 'Technoxian WRC — Line Follower (2023)'],
       ['tx-innov.jpg', 'Technoxian WRC — Jr. Innovation (2023)'],
+
       ['tx-race.jpg', 'Technoxian WRC — Jr. Robo Race (2023)'],
       ['tx-drone.jpg', 'Technoxian WRC — Drone Competition (2023)'],
+      ['ncsc.jpg', 'National Children Science Congress (2022)'],
+      ['ncsc-award.jpg', 'NCSC Merit Recognition Award'],
+      ['pragyan.jpg', 'Pragyan Innovation & Science Award (2025)'],
+      ['peer.jpg', 'CBSE Peer Educator Certificate (2023-24)'],
+
+      // Row 4: 12 Portrait & Square Certificates flanking Center Hero Trophy
+      ['witblox.jpg', 'Witblox Robotics & Innovation Award'],
+      ['iic.jpg', 'Institution Innovation Council (IIC) Showcase'],
       ['impetus22.jpg', 'Impetus National Tech Fest (2022)'],
       ['impetus23.jpg', 'Impetus National Tech Fest (2023)'],
       ['mic23.jpg', 'Most Innovative Child Award (2023)'],
-
       ['mic24.jpg', 'Most Innovative Child Award (2024)'],
-      ['ncsc.jpg', 'National Children Science Congress (2022)'],
-      ['ncsc-award.jpg', 'NCSC Merit Recognition Award'],
+      ['afs.jpg', 'AFS Youth Innovation Certificate (2023)'],
       ['compsci.jpg', 'Highest Marks in Computer Science (2022)'],
       ['ardent.jpg', 'Ardent Reader Recognition (2022)'],
-      ['pragyan.jpg', 'Pragyan Innovation & Science Award (2025)'],
-      ['peer.jpg', 'CBSE Peer Educator Certificate (2023-24)'],
-      ['relay.jpg', 'Inter-School Relay Race Recognition (2023)']
+      ['relay.jpg', 'Inter-School Relay Race Recognition (2023)'],
+      ['ideathon23.jpg', 'Youth Ideathon — Top 100 National Finalist (IIT Delhi)'],
+      ['ideathon23-top1000.jpg', 'Youth Ideathon — Top 1000 Certificate (2023)']
     ];
     const texLoader = new THREE.TextureLoader();
-    const rowY = [6.18, 4.90, 3.62, 2.34];
     wallCertData.forEach(([fname, title], idx) => {
-      const col = idx % 8, row = Math.floor(idx / 8);
-      const cz = -5.3 + col * 1.88;
-      const cy = rowY[row];
+      let cy, cz, maxW, maxH;
+      if (idx < 7) {
+        cy = 6.32; cz = -4.86 + idx * 2.12; maxW = 1.94; maxH = 1.36;
+      } else if (idx < 14) {
+        cy = 4.78; cz = -4.86 + (idx - 7) * 2.12; maxW = 1.94; maxH = 1.36;
+      } else if (idx < 20) {
+        cy = 3.22; cz = -4.60 + (idx - 14) * 2.44; maxW = 2.18; maxH = 1.44;
+      } else {
+        const p = idx - 20;
+        cy = 1.48;
+        cz = p < 6 ? (-5.65 + p * 1.08) : (3.35 + (p - 6) * 1.08);
+        maxW = 0.96; maxH = 1.32;
+      }
       const certItem = new THREE.Group();
-      const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, 1.16, 1.66, 2, 0.015), matGold);
+      const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, maxH + 0.08, maxW + 0.08, 2, 0.015), matGold);
       fr.position.set(-8.96, cy, cz);
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 1.06), new THREE.MeshBasicMaterial({ color: 0xe6edf5, toneMapped: false }));
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(maxW, maxH), new THREE.MeshBasicMaterial({ color: 0xe6edf5, toneMapped: false }));
       face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
       const tex = texLoader.load('images/thumb/' + fname, (lt) => {
         if (lt.image && lt.image.width && lt.image.height) {
           const ar = lt.image.width / lt.image.height;
-          let fw, fh;
-          if (ar >= 1) {
-            fh = 1.08;
-            fw = Math.min(1.64, fh * ar);
-          } else {
-            fh = 1.14;
-            fw = Math.max(0.76, fh * ar);
-          }
-          face.scale.set(fw / 1.56, fh / 1.06, 1);
-          fr.scale.set(1, (fh + 0.1) / 1.16, (fw + 0.1) / 1.66);
+          let fw = maxW, fh = fw / ar;
+          if (fh > maxH) { fh = maxH; fw = fh * ar; }
+          face.scale.set(fw / maxW, fh / maxH, 1);
+          fr.scale.set(1, (fh + 0.08) / (maxH + 0.08), (fw + 0.08) / (maxW + 0.08));
         }
       });
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -1194,19 +1199,19 @@
       face.material.map = tex; face.material.needsUpdate = true;
       certItem.add(fr, face);
       wallOfFameGroup.add(certItem);
-      registerInteractive(certItem, 'cert_' + idx, title, new THREE.Vector3(-4.5, cy, cz), new THREE.Vector3(-8.9, cy, cz));
+      registerInteractive(certItem, 'cert_' + idx, title, new THREE.Vector3(-4.2, cy, cz), new THREE.Vector3(-8.9, cy, cz));
     });
     scene.add(wallOfFameGroup);
 
     // Single Center Hero Trophy on Left Wall -> Clicking opens Redesigned Wall of Fame Tab!
     const wallCenterTrophyGroup = new THREE.Group();
-    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.85, 0.12, 2.4, 3, 0.025), matDarkDesk);
-    wofShelf.position.set(-8.52, 0.96, 1.28);
-    const centerTrophy = buildTrophy(-8.52, 1.02, 1.28, 1.32);
+    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.12, 2.5, 3, 0.025), matDarkDesk);
+    wofShelf.position.set(-8.5, 0.88, 1.5);
+    const centerTrophy = buildTrophy(-8.5, 0.94, 1.5, 1.38);
     centerTrophy.rotation.y = Math.PI / 2;
     wallCenterTrophyGroup.add(wofShelf, centerTrophy);
     scene.add(wallCenterTrophyGroup);
-    registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(7.6, 4.35, 1.28), new THREE.Vector3(-8.9, 4.35, 1.28));
+    registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(7.4, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
 
     // =========================================================================
     // RIGHT WALL (x = +9.0): "PROJECTS & HARDWARE LAB" SHOWCASE BAY
