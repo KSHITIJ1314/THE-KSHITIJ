@@ -513,11 +513,11 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.42;
+    renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -529,14 +529,14 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.85);
-    const hemiLight = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.95);
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.45);
+    const hemiLight = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.45);
     scene.add(hemiLight);
     scene.add(ambientLight);
     const pmremGen = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGen.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.environmentIntensity = 1.15;
-    const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 8, 16);
+    scene.environmentIntensity = 0.55;
+    const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
     function crispTex(c) {
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -547,10 +547,10 @@
       return tex;
     }
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.05);
     keyLight.position.set(5, 9, 6);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 25;
     keyLight.shadow.camera.left = -8;
@@ -560,7 +560,7 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.95);
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.45);
     rimLight.position.set(-6, 5, -6);
     scene.add(rimLight);
 
@@ -673,10 +673,10 @@
     // Light Streaming Through Cracked Door Gap onto Exterior Floor
     const doorLightStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 3.08), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
     doorLightStrip.position.set(0.86, 1.55, 9.35);
-    const doorSpot = new THREE.SpotLight(0xe0f2fe, 55, 18, 0.44, 0.72, 1.1);
+    const doorSpot = new THREE.SpotLight(0xe0f2fe, 24, 16, 0.44, 0.72, 1.1);
     doorSpot.position.set(0.25, 2.2, 8.2);
     doorSpot.target.position.set(0.8, 0.0, 14.5);
-    const porchLight = new THREE.SpotLight(0xbae6fd, 24, 18, 0.75, 0.65, 1.1);
+    const porchLight = new THREE.SpotLight(0xbae6fd, 10, 16, 0.75, 0.65, 1.1);
     porchLight.position.set(0, 5.2, 13.0);
     porchLight.target.position.set(0, 1.7, 9.4);
     const beamMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
@@ -883,11 +883,12 @@
     /* =========================================================================
        6. 6-MONITOR CURVED BATTLESTATION ON ARTICULATED HYDRAULIC VESA ARMS
        ========================================================================= */
-    const liveMonC = document.createElement('canvas'); liveMonC.width = 1920; liveMonC.height = 1080;
+    const liveMonC = document.createElement('canvas'); liveMonC.width = 640; liveMonC.height = 360;
     const liveCtx = liveMonC.getContext('2d');
     const liveTex = crispTex(liveMonC);
+    let lastMonDraw = -1;
     function drawLiveMonitor(t, accentHex) {
-      liveCtx.save(); liveCtx.scale(1920 / 1024, 1080 / 576);
+      liveCtx.save(); liveCtx.scale(640 / 1024, 360 / 576);
       liveCtx.fillStyle = '#080e1a'; liveCtx.fillRect(0, 0, 1024, 576);
       liveCtx.strokeStyle = 'rgba(255,255,255,0.08)'; liveCtx.lineWidth = 1;
       for (let gx = 0; gx < 1024; gx += 48) { liveCtx.beginPath(); liveCtx.moveTo(gx, 0); liveCtx.lineTo(gx, 576); liveCtx.stroke(); }
@@ -917,8 +918,8 @@
     drawLiveMonitor(0, '#22d3ee');
 
     function makeStaticMonTex(num, badge, title, line1, line2, col) {
-      const c = document.createElement('canvas'); c.width = 1920; c.height = 1080;
-      const x = c.getContext('2d'); x.scale(1920 / 1024, 1080 / 576);
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 576;
+      const x = c.getContext('2d');
       x.fillStyle = '#080e1a'; x.fillRect(0, 0, 1024, 576);
       x.strokeStyle = col; x.lineWidth = 4; x.strokeRect(20, 20, 984, 536);
       x.fillStyle = col; x.font = 'bold 26px "JetBrains Mono", monospace'; x.fillText(num + ' // ' + badge, 52, 86);
@@ -1079,17 +1080,15 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-2.55, 1.53, DZ + 0.45, 0.95);
     scene.add(deskTrophy);
-    registerInteractive(deskTrophy, 'wallJump', 'Visit Left Wall of Fame →', new THREE.Vector3(4.0, 4.1, 1.26), new THREE.Vector3(-8.9, 4.05, 1.26));
+    registerInteractive(deskTrophy, 'wallJump', 'Visit Left Wall of Fame →', new THREE.Vector3(5.4, 4.1, 1.26), new THREE.Vector3(-8.9, 4.05, 1.26));
 
     // LEFT WALL (x = -9.0): "WALL OF FAME" (Centered at z = +1.5, zero corner occlusion!)
     const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
     leftWall.rotation.y = Math.PI / 2; leftWall.position.set(-9.0, 4.25, 1.5); leftWall.receiveShadow = true;
     scene.add(leftWall);
 
-    const wallLight = new THREE.PointLight(0xfffbeb, 6.5, 24, 1.0);
-    wallLight.position.set(-3.5, 6.0, -1.6); scene.add(wallLight);
-    const wallLight2 = new THREE.PointLight(0xfffbeb, 6.5, 24, 1.0);
-    wallLight2.position.set(-3.5, 6.0, 4.2); scene.add(wallLight2);
+    const wallLight = new THREE.PointLight(0xfffbeb, 1.8, 22, 1.0);
+    wallLight.position.set(-3.5, 5.5, 1.26); scene.add(wallLight);
 
     const wallOfFameGroup = new THREE.Group();
     const wofC = document.createElement('canvas'); wofC.width = 1536; wofC.height = 280;
@@ -1151,12 +1150,12 @@
       const certItem = new THREE.Group();
       const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, 1.04, 1.54, 2, 0.015), matGold);
       fr.position.set(-8.96, cy, cz);
-      const tex = texLoader.load('images/full/' + fname);
+      const tex = texLoader.load('images/thumb/' + fname);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = MAX_ANISO;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.94), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.28, metalness: 0.05 }));
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.94), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.94, metalness: 0.0, envMapIntensity: 0.08 }));
       face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
       certItem.add(fr, face);
       wallOfFameGroup.add(certItem);
@@ -1172,7 +1171,7 @@
     centerTrophy.rotation.y = Math.PI / 2;
     wallCenterTrophyGroup.add(wofShelf, centerTrophy);
     scene.add(wallCenterTrophyGroup);
-    registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame — Open Awards & Papers', new THREE.Vector3(4.0, 4.1, 1.26), new THREE.Vector3(-8.9, 4.05, 1.26));
+    registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame — Open Awards & Papers', new THREE.Vector3(5.4, 4.1, 1.26), new THREE.Vector3(-8.9, 4.05, 1.26));
 
     // =========================================================================
     // RIGHT WALL (x = +9.0): "PROJECTS & HARDWARE LAB" SHOWCASE BAY
@@ -1181,10 +1180,8 @@
     rightWall.rotation.y = -Math.PI / 2; rightWall.position.set(9.0, 4.25, 1.5); rightWall.receiveShadow = true;
     scene.add(rightWall);
 
-    const bayLight = new THREE.PointLight(0xf0f9ff, 6.5, 24, 1.0);
-    bayLight.position.set(3.6, 6.0, -1.2); scene.add(bayLight);
-    const bayLight2 = new THREE.PointLight(0xf0f9ff, 6.5, 24, 1.0);
-    bayLight2.position.set(3.6, 6.0, 3.8); scene.add(bayLight2);
+    const bayLight = new THREE.PointLight(0xf0f9ff, 2.4, 22, 1.0);
+    bayLight.position.set(3.6, 5.5, 1.2); scene.add(bayLight);
 
     // Center-Top "PROJECTS & HARDWARE LAB" Sign on Right Wall (2x Crisp Canvas)
     const pSignC = document.createElement('canvas'); pSignC.width = 1536; pSignC.height = 280;
@@ -1628,7 +1625,8 @@
 
       // Raycast hover check
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(interactables, true);
+      const hits = (Math.floor(t * 20) !== lastRayTick) ? ((lastRayTick = Math.floor(t * 20)), raycaster.intersectObjects(interactables, true)) : null;
+      if (hits !== null)
       if (hits.length > 0) {
         const root = hits[0].object.userData.interactiveRoot;
         hoveredKey = root.userData.key;
@@ -1668,18 +1666,18 @@
 
       // Smooth camera easing on click / reset
       if (camGoalPos && camGoalTarget) {
-        camera.position.lerp(camGoalPos, 0.075);
-        controls.target.lerp(camGoalTarget, 0.075);
+        camera.position.lerp(camGoalPos, 0.11);
+        controls.target.lerp(camGoalTarget, 0.11);
         if (camera.position.distanceTo(camGoalPos) < 0.04) {
           camGoalPos = null;
           camGoalTarget = null;
         }
       }
 
-      drawLiveMonitor(t, getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22d3ee');
+      if (t - lastMonDraw > 0.066) { lastMonDraw = t; drawLiveMonitor(t, '#22d3ee'); }
       if (!enteredRoom) {
         const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.32 : -0.23);
-        doorPivot.rotation.y += (doorTargetRot - doorPivot.rotation.y) * 0.08;
+        doorPivot.rotation.y += (doorTargetRot - doorPivot.rotation.y) * 0.12;
         if (entryPhase === 1) {
           camGoalPos = new THREE.Vector3(0, 2.75, 7.4);
           camGoalTarget = new THREE.Vector3(0, 2.2, -3.2);
