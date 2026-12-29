@@ -197,12 +197,14 @@
       .hud-left { max-width: 50vw !important; }
       .hud-left h1 { font-size: 12px !important; }
     }
-    .rich-dossier h2 { font-size: 1.45rem; font-weight: 700; color: #fff; margin: 16px 0 8px; }
-    .rich-dossier h3 { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 18px 0 8px; }
-    .rich-dossier h4 { font-size: .98rem; font-weight: 600; color: var(--accent); margin: 12px 0 6px; }
-    .rich-dossier p, .rich-dossier li { font-size: .88rem; color: #cbd5e1; line-height: 1.58; margin-bottom: 8px; }
+    .rich-dossier h2 { font-size: 1.45rem; font-weight: 800; color: #fff; margin: 18px 0 8px; letter-spacing: -.015em; }
+    .rich-dossier h3 { font-size: 1.08rem; font-weight: 700; color: #f8fafc; margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
+    .rich-dossier h3::before { content: ''; width: 4px; height: 15px; border-radius: 99px; background: var(--accent); display: inline-block; flex-shrink: 0; }
+    .rich-dossier h4 { font-size: .95rem; font-weight: 600; color: var(--accent); margin: 8px 0 6px; }
+    .rich-dossier p, .rich-dossier li { font-size: .88rem; color: #cbd5e1; line-height: 1.62; margin-bottom: 8px; }
     .rich-dossier ul { padding-left: 18px; margin-bottom: 12px; }
-    .rich-dossier a { color: var(--accent); text-decoration: underline; }
+    .rich-dossier a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(34,211,238,.35); transition: border-color .2s; }
+    .rich-dossier a:hover { border-bottom-color: var(--accent); }
     .rich-dossier .cn { font-family: 'JetBrains Mono', monospace; font-size: .7rem; text-transform: uppercase; color: var(--accent); letter-spacing: .1em; }
     .rich-dossier .gens, .rich-dossier .cols, .rich-dossier .press, .rich-dossier .papers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
     @media (max-width: 640px) { .rich-dossier .gens, .rich-dossier .cols, .rich-dossier .press, .rich-dossier .papers { grid-template-columns: 1fr; } }
@@ -215,8 +217,10 @@
     .rich-dossier .papers figure, .rich-dossier .papers a.pp { margin: 0 0 10px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); display: block; }
     .rich-dossier .papers img { width: 100%; height: auto; padding: 0; display: block; }
     .rich-dossier .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin: 12px 0; }
-    .rich-dossier .gal figure { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.35); }
-    .rich-dossier .gal img { width: 100%; height: 115px; object-fit: cover; }
+    .rich-dossier .gal figure { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.35); transition: border-color .2s, transform .2s; }
+    .rich-dossier .gal figure:hover { border-color: rgba(34,211,238,.55); transform: translateY(-2px); }
+    .rich-dossier .gal img { width: 100%; height: 115px; object-fit: cover; transition: transform .3s ease; }
+    .rich-dossier .gal figure:hover img { transform: scale(1.04); }
     .rich-dossier .gal.cert img { height: 145px; object-fit: contain; background: #06080d; padding: 4px; }
     .rich-dossier .gal figcaption { padding: 6px 8px; font-size: .68rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace; }
     .rich-dossier .diag { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px; margin: 14px 0; }
@@ -237,7 +241,9 @@
     @media (max-width: 600px) { .rich-dossier .skills { grid-template-columns: 1fr; } }
     .rich-dossier details { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px; background: rgba(255,255,255,.03); }
     .rich-dossier summary { font-weight: 600; cursor: pointer; color: #fff; font-size: .88rem; }
-    .rich-dossier .tl { list-style: none; border-left: 2px solid var(--accent); padding-left: 14px; display: grid; gap: 10px; }
+    .rich-dossier .tl { list-style: none; border-left: 2px solid rgba(34,211,238,.45); padding-left: 16px; display: grid; gap: 12px; }
+    .rich-dossier .tl li { position: relative; }
+    .rich-dossier .tl li::before { content: ''; position: absolute; left: -21px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .rich-dossier .tl .y { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--accent); display: block; }
     #lb { position: fixed; inset: 0; background: rgba(6,8,13,.96); z-index: 90; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
     #lb.on { display: flex; }
@@ -1056,7 +1062,10 @@
     const head = new THREE.Mesh(new RoundedBoxGeometry(0.41, 0.43, 0.41, 4, 0.12), matSkin); head.position.y = 0.2; head.castShadow = true; headPivot.add(head);
     const hair = new THREE.Mesh(new RoundedBoxGeometry(0.43, 0.18, 0.43, 4, 0.06), matHair); hair.position.set(0, 0.4, -0.01); headPivot.add(hair);
     const matGlasses = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2, metalness: 0.8 });
+    const matEye = new THREE.MeshBasicMaterial({ color: 0x0f172a });
     [-0.085, 0.085].forEach((gx) => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 10), matEye);
+      eye.position.set(gx, 0.21, 0.205); headPivot.add(eye);
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.008, 8, 20), matGlasses);
       rim.position.set(gx, 0.21, 0.215); headPivot.add(rim);
     });
@@ -1065,6 +1074,8 @@
     [-0.23, 0.23].forEach((hx) => {
       const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.055, 16), matChairBlack);
       ear.rotation.z = Math.PI / 2; ear.position.set(hx, 0.21, 0); headPivot.add(ear);
+      const earLed = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.008, 8, 20), matWledEmissive);
+      earLed.rotation.y = Math.PI / 2; earLed.position.set(hx + (hx < 0 ? -0.028 : 0.028), 0.21, 0); headPivot.add(earLed);
     });
     registerInteractive(chairGroup, 'chair', 'About Kshitij Kumar Singh', new THREE.Vector3(1.1, 2.55, DZ + 3.8), new THREE.Vector3(-0.15, 1.5, DZ + 1.65));
 
@@ -1267,6 +1278,18 @@
     const bayLight2 = new THREE.PointLight(0xe0f2fe, 2.2, 24, 1.15);
     bayLight2.position.set(3.8, 5.8, 3.8); scene.add(bayLight2);
 
+    // Architectural Backing Panel & Top Cornice on Right Wall (matching Left Wall)
+    const bayBacking = new THREE.Mesh(
+      new RoundedBoxGeometry(0.03, 6.2, 10.6, 2, 0.015),
+      new THREE.MeshStandardMaterial({ color: 0x0b101a, roughness: 0.85, metalness: 0.15 })
+    );
+    bayBacking.position.set(8.98, 3.1, 1.2);
+    const bayCornice = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.1, 10.65, 2, 0.02), trimMat);
+    bayCornice.position.set(8.9, 6.22, 1.2);
+    const bayTrimTop = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.035, 10.62, 2, 0.01), matWledEmissive);
+    bayTrimTop.position.set(8.95, 6.16, 1.2);
+    scene.add(bayBacking, bayCornice, bayTrimTop);
+
     // Center-Top "PROJECTS & HARDWARE LAB" Sign on Right Wall (2x Crisp Canvas)
     const pSignC = document.createElement('canvas'); pSignC.width = 1536; pSignC.height = 280;
     const psctx = pSignC.getContext('2d');
@@ -1462,10 +1485,21 @@
       const ram = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.24, 0.022), matWledEmissive);
       ram.position.set(PX + 0.15, 2.52, PZ + 0.2 + r * 0.048); pcGroup.add(ram);
     }
+    const pcFans = [];
     [1.96, 2.34, 2.72].forEach((y) => {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.022, 12, 28), matWledEmissive);
       ring.position.set(PX, y, PZ + 0.745); pcGroup.add(ring);
+      const fanHub = new THREE.Group();
+      fanHub.position.set(PX, y, PZ + 0.73);
+      for (let b = 0; b < 3; b++) {
+        const blade = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.035, 0.012, 1, 0.004), matMetal);
+        blade.rotation.z = (b / 3) * Math.PI;
+        fanHub.add(blade);
+      }
+      pcGroup.add(fanHub); pcFans.push(fanHub);
     });
+    const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
+    underLedBar.position.set(0, 1.35, DZ + 1.12); deskGroup.add(underLedBar);
     scene.add(pcGroup);
     registerInteractive(pcGroup, 'pc', 'PC Rig, Connect & Profiles', new THREE.Vector3(4.5, 2.9, DZ + 3.2), new THREE.Vector3(2.8, 2.15, DZ));
 
@@ -1543,7 +1577,7 @@
 
     const lb = document.getElementById('lb'), li = lb.querySelector('img'), lp = lb.querySelector('p');
     let lbList = [], lbIdx = 0;
-    function showLb(k) { lbIdx = (k + lbList.length) % lbList.length; li.src = lbList[lbIdx].href; lp.textContent = lbList[lbIdx].dataset.cap || ''; lb.classList.add('on'); }
+    function showLb(k) { lbIdx = (k + lbList.length) % lbList.length; li.src = lbList[lbIdx].href; lp.textContent = (lbList[lbIdx].dataset.cap || '') + (lbList.length > 1 ? `  [${lbIdx + 1} / ${lbList.length}]` : ''); lb.classList.add('on'); }
     document.addEventListener('click', e => {
       const a = e.target.closest('#drawer-rich .gal a, #drawer-rich .papers figure a, #drawer-rich .feat-certs figure a');
       if (!a) return;
@@ -1571,7 +1605,17 @@
       playClick(640);
     }
 
+    function setActiveNav(key) {
+      const norm = key === 'wallOfFame' ? 'wallJump' : key;
+      document.querySelectorAll('.quick-pill').forEach((b) => {
+        const active = b.dataset.target === norm;
+        b.classList.toggle('accent-border', active);
+        b.classList.toggle('text-cyan-300', active);
+      });
+    }
+
     function focusAndOpen(key) {
+      setActiveNav(key);
       if (key === 'enterDoor') { enterStudio(); return; }
       if (key.startsWith('cert_')) {
         const idx = parseInt(key.slice(5), 10) || 0;
@@ -1653,6 +1697,7 @@
     }
 
     function resetView() {
+      setActiveNav('');
       closeDrawer();
       camGoalPos = DEFAULT_CAM_POS.clone();
       camGoalTarget = DEFAULT_TARGET.clone();
@@ -1804,6 +1849,7 @@
         }
       }
       droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.45 : 0.08) * (idx % 2 === 0 ? 1 : -1); });
+      pcFans.forEach((f) => { f.rotation.z += 0.14; });
       droneBody.position.y = 1.65 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
       motes.rotation.y = t * 0.018;
