@@ -538,7 +538,7 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.42;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -550,13 +550,25 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0xb8c7e8, 0.55);
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.95);
+    scene.add(hemiLight);
     scene.add(ambientLight);
     const pmremGen = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGen.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.environmentIntensity = 0.72;
+    scene.environmentIntensity = 1.15;
+    const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 8, 16);
+    function crispTex(c) {
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = MAX_ANISO;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      return tex;
+    }
 
-    const keyLight = new THREE.DirectionalLight(0xeef4ff, 1.25);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
     keyLight.position.set(5, 9, 6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -569,7 +581,7 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x3b82f6, 0.55);
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.95);
     rimLight.position.set(-6, 5, -6);
     scene.add(rimLight);
 
@@ -613,8 +625,8 @@
     const grid = new THREE.GridHelper(18, 18, 0x1e293b, 0x101724);
     grid.position.set(0, 0.004, 1.5); scene.add(grid);
 
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x0b1019, roughness: 0.88, metalness: 0.12 });
-    const trimMat = new THREE.MeshStandardMaterial({ color: 0x151d2b, roughness: 0.45, metalness: 0.45 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x141c2b, roughness: 0.82, metalness: 0.14 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.38, metalness: 0.55 });
 
     // Back Wall (z = -6.5)
     const backWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
@@ -626,7 +638,7 @@
 
     // Architectural Entrance Doorway (Ajar on Load with Light Spill & Glowing "ENTER" Sign)
     const entryGroup = new THREE.Group();
-    const extWallMat = new THREE.MeshStandardMaterial({ color: 0x090d15, roughness: 0.85, metalness: 0.18 });
+    const extWallMat = new THREE.MeshStandardMaterial({ color: 0x121926, roughness: 0.8, metalness: 0.2 });
     const extFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 10),
       new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.5, metalness: 0.3 })
@@ -640,24 +652,24 @@
     const jambR = new THREE.Mesh(new RoundedBoxGeometry(0.16, 4.12, 0.28, 2, 0.02), trimMat); jambR.position.set(1.33, 2.06, 9.48);
     const jambT = new THREE.Mesh(new RoundedBoxGeometry(2.82, 0.18, 0.3, 2, 0.02), trimMat); jambT.position.set(0, 4.11, 9.48);
 
-    // Glowing "ENTER" Sign Centered on Top of Door
-    const entC = document.createElement('canvas'); entC.width = 512; entC.height = 144;
+    // Glowing "ENTER" Sign Centered on Top of Door (2x Crisp Canvas)
+    const entC = document.createElement('canvas'); entC.width = 1024; entC.height = 288;
     const ectx = entC.getContext('2d');
-    ectx.fillStyle = '#060a12'; ectx.fillRect(0, 0, 512, 144);
-    ectx.strokeStyle = '#22d3ee'; ectx.lineWidth = 6; ectx.strokeRect(8, 8, 496, 128);
-    ectx.fillStyle = '#e0f2fe'; ectx.font = 'bold 68px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
-    ectx.fillText('ENTER', 256, 94);
-    const entTex = new THREE.CanvasTexture(entC); entTex.colorSpace = THREE.SRGBColorSpace;
+    ectx.fillStyle = '#060a12'; ectx.fillRect(0, 0, 1024, 288);
+    ectx.strokeStyle = '#38bdf8'; ectx.lineWidth = 10; ectx.strokeRect(14, 14, 996, 260);
+    ectx.fillStyle = '#f0f9ff'; ectx.font = 'bold 136px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
+    ectx.fillText('ENTER', 512, 188);
+    const entTex = crispTex(entC);
     const enterBox = new THREE.Mesh(new RoundedBoxGeometry(1.75, 0.48, 0.12, 2, 0.02), trimMat); enterBox.position.set(0, 4.54, 9.52);
-    const enterSign = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.42), new THREE.MeshStandardMaterial({ map: entTex, emissiveMap: entTex, emissive: 0xffffff, emissiveIntensity: 0.95 }));
+    const enterSign = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.42), new THREE.MeshStandardMaterial({ map: entTex, emissiveMap: entTex, emissive: 0xffffff, emissiveIntensity: 1.0 }));
     enterSign.position.set(0, 4.54, 9.585);
 
     // Detailed Hinged Studio Door (slightly cracked open -0.23 rad)
     const doorPivot = new THREE.Group();
     doorPivot.position.set(-1.25, 0, 9.46);
     doorPivot.rotation.y = -0.23;
-    const doorMat = new THREE.MeshStandardMaterial({ color: 0x161d2b, roughness: 0.48, metalness: 0.32 });
-    const panelMat = new THREE.MeshStandardMaterial({ color: 0x0f1520, roughness: 0.58, metalness: 0.22 });
+    const doorMat = new THREE.MeshStandardMaterial({ color: 0x222c3f, roughness: 0.42, metalness: 0.35 });
+    const panelMat = new THREE.MeshStandardMaterial({ color: 0x171f2e, roughness: 0.52, metalness: 0.25 });
     const doorLeaf = new THREE.Mesh(new RoundedBoxGeometry(2.5, 3.98, 0.12, 3, 0.02), doorMat);
     doorLeaf.position.set(1.25, 1.99, 0); doorLeaf.castShadow = true;
     doorPivot.add(doorLeaf);
@@ -682,13 +694,16 @@
     // Light Streaming Through Cracked Door Gap onto Exterior Floor
     const doorLightStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 3.9), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
     doorLightStrip.position.set(1.12, 1.98, 9.35);
-    const doorSpot = new THREE.SpotLight(0xbae6fd, 32, 16, 0.42, 0.72, 1.2);
+    const doorSpot = new THREE.SpotLight(0xe0f2fe, 55, 18, 0.46, 0.72, 1.1);
     doorSpot.position.set(0.3, 2.7, 8.2);
     doorSpot.target.position.set(0.95, 0.0, 14.5);
-    const beamMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-    const floorBeam = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 6.2), beamMat);
+    const porchLight = new THREE.SpotLight(0xbae6fd, 24, 18, 0.75, 0.65, 1.1);
+    porchLight.position.set(0, 6.2, 12.8);
+    porchLight.target.position.set(0, 2.0, 9.4);
+    const beamMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const floorBeam = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 6.4), beamMat);
     floorBeam.rotation.x = -Math.PI / 2; floorBeam.rotation.z = -0.14; floorBeam.position.set(0.95, 0.02, 12.5);
-    entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, enterBox, enterSign, doorPivot, doorLightStrip, doorSpot, doorSpot.target, floorBeam);
+    entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, enterBox, enterSign, doorPivot, doorLightStrip, doorSpot, doorSpot.target, porchLight, porchLight.target, floorBeam);
     scene.add(entryGroup);
     camera.position.copy(ENTRY_CAM_POS);
     controls.target.copy(ENTRY_TARGET);
@@ -839,20 +854,20 @@
     scene.add(wledGroup);
     registerInteractive(wledGroup, 'wled', 'ESP8266 + WLED Ambience Controller', new THREE.Vector3(-2.6, 2.5, DZ + 2.1), new THREE.Vector3(-2.5, 1.6, DZ - 0.7));
 
-    // Desk Flip Calendar (2022–2026 Timeline)
+    // Desk Flip Calendar (2022–2026 Timeline — 2x Crisp Canvas)
     const calGroup = new THREE.Group();
     const calStand = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.4, 0.24, 3, 0.02), matChairBlack);
     calStand.position.set(1.38, 1.73, DZ + 0.35); calStand.rotation.y = -0.28; calStand.castShadow = true;
-    const calC = document.createElement('canvas'); calC.width = 512; calC.height = 384;
+    const calC = document.createElement('canvas'); calC.width = 1024; calC.height = 768;
     const cctx = calC.getContext('2d');
-    cctx.fillStyle = '#080e1a'; cctx.fillRect(0, 0, 512, 384);
-    cctx.fillStyle = '#22d3ee'; cctx.fillRect(0, 0, 512, 86);
-    cctx.fillStyle = '#06080d'; cctx.font = 'bold 34px "JetBrains Mono", monospace'; cctx.fillText('TIMELINE LOG', 24, 56);
-    cctx.fillStyle = '#f8fafc'; cctx.font = 'bold 76px "JetBrains Mono", monospace'; cctx.fillText('2022', 36, 198);
-    cctx.fillStyle = '#22d3ee'; cctx.fillText('2026', 236, 296);
-    cctx.fillStyle = '#94a3b8'; cctx.font = '24px "JetBrains Mono", monospace'; cctx.fillText('CLICK TO EXPLORE ROAD →', 36, 352);
-    const calTex = new THREE.CanvasTexture(calC); calTex.colorSpace = THREE.SRGBColorSpace;
-    const calFace = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.34), new THREE.MeshStandardMaterial({ map: calTex, roughness: 0.35 }));
+    cctx.fillStyle = '#080e1a'; cctx.fillRect(0, 0, 1024, 768);
+    cctx.fillStyle = '#22d3ee'; cctx.fillRect(0, 0, 1024, 172);
+    cctx.fillStyle = '#06080d'; cctx.font = 'bold 68px "JetBrains Mono", monospace'; cctx.fillText('TIMELINE LOG', 48, 112);
+    cctx.fillStyle = '#f8fafc'; cctx.font = 'bold 152px "JetBrains Mono", monospace'; cctx.fillText('2022', 72, 396);
+    cctx.fillStyle = '#38bdf8'; cctx.fillText('2026', 472, 592);
+    cctx.fillStyle = '#cbd5e1'; cctx.font = '48px "JetBrains Mono", monospace'; cctx.fillText('CLICK TO EXPLORE ROAD →', 72, 704);
+    const calTex = crispTex(calC);
+    const calFace = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.34), new THREE.MeshStandardMaterial({ map: calTex, emissiveMap: calTex, emissive: 0xffffff, emissiveIntensity: 0.35, roughness: 0.25 }));
     calFace.position.set(1.35, 1.74, DZ + 0.475); calFace.rotation.y = -0.28;
     calGroup.add(calStand, calFace);
     for (let r = -2; r <= 2; r++) {
@@ -869,17 +884,17 @@
     dockBase.position.set(2.15, 1.58, DZ + 0.48); dockBase.rotation.y = -0.3; dockBase.castShadow = true;
     const dockScreenFrame = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.38, 0.04, 3, 0.015), matChairBlack);
     dockScreenFrame.position.set(2.15, 1.78, DZ + 0.46); dockScreenFrame.rotation.set(-0.35, -0.3, 0);
-    const pdC = document.createElement('canvas'); pdC.width = 512; pdC.height = 320;
+    const pdC = document.createElement('canvas'); pdC.width = 1024; pdC.height = 640;
     const pdctx = pdC.getContext('2d');
-    pdctx.fillStyle = '#060c17'; pdctx.fillRect(0, 0, 512, 320);
-    pdctx.strokeStyle = '#22d3ee'; pdctx.lineWidth = 4; pdctx.strokeRect(10, 10, 492, 300);
-    pdctx.fillStyle = '#22d3ee'; pdctx.font = 'bold 28px "JetBrains Mono", monospace'; pdctx.fillText('HARDWARE BAY →', 34, 68);
-    pdctx.fillStyle = '#f8fafc'; pdctx.font = 'bold 40px Inter, sans-serif'; pdctx.fillText('3D PROJECTS', 34, 134);
-    pdctx.fillStyle = '#94a3b8'; pdctx.font = '22px "JetBrains Mono", monospace';
-    pdctx.fillText('MANZIL · AEROPATH · BCI · SOS', 34, 194);
-    pdctx.fillStyle = '#34d399'; pdctx.fillText('CLICK TO VISIT RIGHT WALL', 34, 260);
-    const pdTex = new THREE.CanvasTexture(pdC); pdTex.colorSpace = THREE.SRGBColorSpace;
-    const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.32), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.7 }));
+    pdctx.fillStyle = '#060c17'; pdctx.fillRect(0, 0, 1024, 640);
+    pdctx.strokeStyle = '#38bdf8'; pdctx.lineWidth = 8; pdctx.strokeRect(20, 20, 984, 600);
+    pdctx.fillStyle = '#38bdf8'; pdctx.font = 'bold 56px "JetBrains Mono", monospace'; pdctx.fillText('HARDWARE BAY →', 68, 136);
+    pdctx.fillStyle = '#f8fafc'; pdctx.font = 'bold 80px Inter, sans-serif'; pdctx.fillText('3D PROJECTS', 68, 268);
+    pdctx.fillStyle = '#cbd5e1'; pdctx.font = '42px "JetBrains Mono", monospace';
+    pdctx.fillText('MANZIL · AEROPATH · BCI · SOS', 68, 388);
+    pdctx.fillStyle = '#34d399'; pdctx.fillText('CLICK TO VISIT RIGHT WALL', 68, 520);
+    const pdTex = crispTex(pdC);
+    const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.32), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
     dockScreen.position.set(2.14, 1.785, DZ + 0.482); dockScreen.rotation.set(-0.35, -0.3, 0);
     projDockGroup.add(dockBase, dockScreenFrame, dockScreen);
     scene.add(projDockGroup);
@@ -889,20 +904,21 @@
     /* =========================================================================
        6. 6-MONITOR CURVED BATTLESTATION ON ARTICULATED HYDRAULIC VESA ARMS
        ========================================================================= */
-    const liveMonC = document.createElement('canvas'); liveMonC.width = 1024; liveMonC.height = 576;
+    const liveMonC = document.createElement('canvas'); liveMonC.width = 1920; liveMonC.height = 1080;
     const liveCtx = liveMonC.getContext('2d');
-    const liveTex = new THREE.CanvasTexture(liveMonC); liveTex.colorSpace = THREE.SRGBColorSpace;
+    const liveTex = crispTex(liveMonC);
     function drawLiveMonitor(t, accentHex) {
-      liveCtx.fillStyle = '#070b14'; liveCtx.fillRect(0, 0, 1024, 576);
-      liveCtx.strokeStyle = 'rgba(255,255,255,0.06)'; liveCtx.lineWidth = 1;
+      liveCtx.save(); liveCtx.scale(1920 / 1024, 1080 / 576);
+      liveCtx.fillStyle = '#080e1a'; liveCtx.fillRect(0, 0, 1024, 576);
+      liveCtx.strokeStyle = 'rgba(255,255,255,0.08)'; liveCtx.lineWidth = 1;
       for (let gx = 0; gx < 1024; gx += 48) { liveCtx.beginPath(); liveCtx.moveTo(gx, 0); liveCtx.lineTo(gx, 576); liveCtx.stroke(); }
       for (let gy = 0; gy < 576; gy += 48) { liveCtx.beginPath(); liveCtx.moveTo(0, gy); liveCtx.lineTo(1024, gy); liveCtx.stroke(); }
       liveCtx.strokeStyle = accentHex; liveCtx.lineWidth = 4; liveCtx.strokeRect(20, 20, 984, 536);
       liveCtx.fillStyle = accentHex; liveCtx.font = 'bold 26px "JetBrains Mono", monospace';
       liveCtx.fillText('01 // MANZIL V2 — STM32F407 + ESP32-S3', 48, 74);
-      liveCtx.fillStyle = '#f8fafc'; liveCtx.font = 'bold 48px Inter, sans-serif';
+      liveCtx.fillStyle = '#ffffff'; liveCtx.font = 'bold 48px Inter, sans-serif';
       liveCtx.fillText('Production Smart Wheelchair', 48, 134);
-      liveCtx.fillStyle = '#94a3b8'; liveCtx.font = '24px "JetBrains Mono", monospace';
+      liveCtx.fillStyle = '#cbd5e1'; liveCtx.font = '24px "JetBrains Mono", monospace';
       liveCtx.fillText('25.6V LiFePO4  ·  10/10 SIL PASS  ·  VL53L1X + AD8232', 48, 178);
       liveCtx.strokeStyle = '#34d399'; liveCtx.lineWidth = 4; liveCtx.beginPath();
       for (let x = 52; x <= 560; x += 6) {
@@ -911,28 +927,29 @@
       }
       liveCtx.stroke();
       const cx = 790, cy = 355, r = 110;
-      liveCtx.strokeStyle = 'rgba(34,211,238,0.35)'; liveCtx.lineWidth = 2;
+      liveCtx.strokeStyle = 'rgba(56,189,248,0.45)'; liveCtx.lineWidth = 2;
       liveCtx.beginPath(); liveCtx.arc(cx, cy, r, 0, Math.PI * 2); liveCtx.stroke();
       liveCtx.beginPath(); liveCtx.arc(cx, cy, r * 0.6, 0, Math.PI * 2); liveCtx.stroke();
       liveCtx.strokeStyle = accentHex; liveCtx.lineWidth = 3;
       liveCtx.beginPath(); liveCtx.moveTo(cx, cy); liveCtx.lineTo(cx + Math.cos(t * 2.1) * r, cy + Math.sin(t * 2.1) * r); liveCtx.stroke();
+      liveCtx.restore();
       liveTex.needsUpdate = true;
     }
     drawLiveMonitor(0, '#22d3ee');
 
     function makeStaticMonTex(num, badge, title, line1, line2, col) {
-      const c = document.createElement('canvas'); c.width = 1024; c.height = 576;
-      const x = c.getContext('2d');
-      x.fillStyle = '#070b14'; x.fillRect(0, 0, 1024, 576);
+      const c = document.createElement('canvas'); c.width = 1920; c.height = 1080;
+      const x = c.getContext('2d'); x.scale(1920 / 1024, 1080 / 576);
+      x.fillStyle = '#080e1a'; x.fillRect(0, 0, 1024, 576);
       x.strokeStyle = col; x.lineWidth = 4; x.strokeRect(20, 20, 984, 536);
       x.fillStyle = col; x.font = 'bold 26px "JetBrains Mono", monospace'; x.fillText(num + ' // ' + badge, 52, 86);
-      x.fillStyle = '#f8fafc'; x.font = 'bold 54px Inter, sans-serif'; x.fillText(title, 52, 168);
-      x.fillStyle = '#cbd5e1'; x.font = '28px "JetBrains Mono", monospace'; x.fillText(line1, 52, 232);
-      x.fillStyle = '#64748b'; x.font = '24px "JetBrains Mono", monospace'; x.fillText(line2, 52, 280);
-      x.fillStyle = col; x.globalAlpha = 0.22; x.fillRect(52, 340, 920, 160); x.globalAlpha = 1;
+      x.fillStyle = '#ffffff'; x.font = 'bold 54px Inter, sans-serif'; x.fillText(title, 52, 168);
+      x.fillStyle = '#e2e8f0'; x.font = '28px "JetBrains Mono", monospace'; x.fillText(line1, 52, 232);
+      x.fillStyle = '#94a3b8'; x.font = '24px "JetBrains Mono", monospace'; x.fillText(line2, 52, 280);
+      x.fillStyle = col; x.globalAlpha = 0.24; x.fillRect(52, 340, 920, 160); x.globalAlpha = 1;
       x.strokeStyle = col; x.lineWidth = 2; x.strokeRect(52, 340, 920, 160);
-      x.fillStyle = '#e2e8f0'; x.font = 'bold 26px "JetBrains Mono", monospace'; x.fillText('CLICK MONITOR TO OPEN FULL DOSSIER →', 80, 430);
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+      x.fillStyle = '#f8fafc'; x.font = 'bold 26px "JetBrains Mono", monospace'; x.fillText('CLICK MONITOR TO OPEN FULL DOSSIER →', 80, 430);
+      return crispTex(c);
     }
 
     const screenMats = [];
@@ -1090,20 +1107,22 @@
     leftWall.rotation.y = Math.PI / 2; leftWall.position.set(-9.0, 4.25, 1.5); leftWall.receiveShadow = true;
     scene.add(leftWall);
 
-    const wallLight = new THREE.PointLight(0xfff1d6, 3.8, 20, 1.2);
-    wallLight.position.set(-4.2, 5.8, 1.5); scene.add(wallLight);
+    const wallLight = new THREE.PointLight(0xfffbeb, 6.5, 24, 1.0);
+    wallLight.position.set(-3.5, 6.0, -1.6); scene.add(wallLight);
+    const wallLight2 = new THREE.PointLight(0xfffbeb, 6.5, 24, 1.0);
+    wallLight2.position.set(-3.5, 6.0, 4.2); scene.add(wallLight2);
 
     const wallOfFameGroup = new THREE.Group();
-    const wofC = document.createElement('canvas'); wofC.width = 768; wofC.height = 140;
+    const wofC = document.createElement('canvas'); wofC.width = 1536; wofC.height = 280;
     const wctx = wofC.getContext('2d');
-    wctx.fillStyle = '#070b12'; wctx.fillRect(0, 0, 768, 140);
-    wctx.strokeStyle = '#fbbf24'; wctx.lineWidth = 6; wctx.strokeRect(8, 8, 752, 124);
-    wctx.fillStyle = '#fbbf24'; wctx.font = 'bold 58px "JetBrains Mono", monospace'; wctx.textAlign = 'center';
-    wctx.fillText('WALL OF FAME', 384, 76);
-    wctx.fillStyle = '#e2e8f0'; wctx.font = '20px "JetBrains Mono", monospace';
-    wctx.fillText('4x IRJET · 3x INSPIRE MANAK · INDIA & ASIA BOOK OF RECORDS', 384, 114);
-    const wofTex = new THREE.CanvasTexture(wofC); wofTex.colorSpace = THREE.SRGBColorSpace;
-    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.86), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.55 }));
+    wctx.fillStyle = '#070b12'; wctx.fillRect(0, 0, 1536, 280);
+    wctx.strokeStyle = '#fbbf24'; wctx.lineWidth = 10; wctx.strokeRect(14, 14, 1508, 252);
+    wctx.fillStyle = '#fcd34d'; wctx.font = 'bold 116px "JetBrains Mono", monospace'; wctx.textAlign = 'center';
+    wctx.fillText('WALL OF FAME', 768, 152);
+    wctx.fillStyle = '#f8fafc'; wctx.font = '40px "JetBrains Mono", monospace';
+    wctx.fillText('4x IRJET · 3x INSPIRE MANAK · INDIA & ASIA BOOK OF RECORDS', 768, 228);
+    const wofTex = crispTex(wofC);
+    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.86), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
     wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 7.22, 1.26);
     wallOfFameGroup.add(wofSign);
 
@@ -1153,8 +1172,12 @@
       const certItem = new THREE.Group();
       const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, 1.04, 1.54, 2, 0.015), matGold);
       fr.position.set(-8.96, cy, cz);
-      const tex = texLoader.load('images/thumb/' + fname); tex.colorSpace = THREE.SRGBColorSpace;
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.94), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.3 }));
+      const tex = texLoader.load('images/full/' + fname);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = MAX_ANISO;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.94), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.28, metalness: 0.05 }));
       face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
       certItem.add(fr, face);
       wallOfFameGroup.add(certItem);
@@ -1179,32 +1202,34 @@
     rightWall.rotation.y = -Math.PI / 2; rightWall.position.set(9.0, 4.25, 1.5); rightWall.receiveShadow = true;
     scene.add(rightWall);
 
-    const bayLight = new THREE.PointLight(0xdbeafe, 4.2, 22, 1.2);
-    bayLight.position.set(4.2, 6.0, 1.3); scene.add(bayLight);
+    const bayLight = new THREE.PointLight(0xf0f9ff, 6.5, 24, 1.0);
+    bayLight.position.set(3.6, 6.0, -1.2); scene.add(bayLight);
+    const bayLight2 = new THREE.PointLight(0xf0f9ff, 6.5, 24, 1.0);
+    bayLight2.position.set(3.6, 6.0, 3.8); scene.add(bayLight2);
 
-    // Center-Top "PROJECTS & HARDWARE LAB" Sign on Right Wall
-    const pSignC = document.createElement('canvas'); pSignC.width = 768; pSignC.height = 140;
+    // Center-Top "PROJECTS & HARDWARE LAB" Sign on Right Wall (2x Crisp Canvas)
+    const pSignC = document.createElement('canvas'); pSignC.width = 1536; pSignC.height = 280;
     const psctx = pSignC.getContext('2d');
-    psctx.fillStyle = '#070b12'; psctx.fillRect(0, 0, 768, 140);
-    psctx.strokeStyle = '#22d3ee'; psctx.lineWidth = 6; psctx.strokeRect(8, 8, 752, 124);
-    psctx.fillStyle = '#22d3ee'; psctx.font = 'bold 50px "JetBrains Mono", monospace'; psctx.textAlign = 'center';
-    psctx.fillText('PROJECTS & HARDWARE LAB', 384, 74);
-    psctx.fillStyle = '#e2e8f0'; psctx.font = '20px "JetBrains Mono", monospace';
-    psctx.fillText('CLICK ANY 3D PROTOTYPE TO OPEN FULL ENGINEERING DOSSIER', 384, 114);
-    const pSignTex = new THREE.CanvasTexture(pSignC); pSignTex.colorSpace = THREE.SRGBColorSpace;
-    const pSign = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 0.85), new THREE.MeshStandardMaterial({ map: pSignTex, emissiveMap: pSignTex, emissive: 0xffffff, emissiveIntensity: 0.55 }));
+    psctx.fillStyle = '#070b12'; psctx.fillRect(0, 0, 1536, 280);
+    psctx.strokeStyle = '#38bdf8'; psctx.lineWidth = 10; psctx.strokeRect(14, 14, 1508, 252);
+    psctx.fillStyle = '#38bdf8'; psctx.font = 'bold 100px "JetBrains Mono", monospace'; psctx.textAlign = 'center';
+    psctx.fillText('PROJECTS & HARDWARE LAB', 768, 148);
+    psctx.fillStyle = '#f8fafc'; psctx.font = '40px "JetBrains Mono", monospace';
+    psctx.fillText('CLICK ANY 3D PROTOTYPE TO OPEN FULL ENGINEERING DOSSIER', 768, 228);
+    const pSignTex = crispTex(pSignC);
+    const pSign = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 0.85), new THREE.MeshStandardMaterial({ map: pSignTex, emissiveMap: pSignTex, emissive: 0xffffff, emissiveIntensity: 0.78 }));
     pSign.rotation.y = -Math.PI / 2; pSign.position.set(8.94, 5.45, 1.2);
     scene.add(pSign);
 
     function makePlaque(title, sub, accentCol, px, py, pz) {
-      const c = document.createElement('canvas'); c.width = 512; c.height = 160;
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 320;
       const x = c.getContext('2d');
-      x.fillStyle = '#070b12'; x.fillRect(0, 0, 512, 160);
-      x.strokeStyle = accentCol; x.lineWidth = 5; x.strokeRect(6, 6, 500, 148);
-      x.fillStyle = accentCol; x.font = 'bold 42px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText(title, 256, 72);
-      x.fillStyle = '#cbd5e1'; x.font = '22px "JetBrains Mono", monospace'; x.fillText(sub, 256, 120);
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.44), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.5 }));
+      x.fillStyle = '#070b12'; x.fillRect(0, 0, 1024, 320);
+      x.strokeStyle = accentCol; x.lineWidth = 10; x.strokeRect(12, 12, 1000, 296);
+      x.fillStyle = accentCol; x.font = 'bold 84px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText(title, 512, 144);
+      x.fillStyle = '#f1f5f9'; x.font = '42px "JetBrains Mono", monospace'; x.fillText(sub, 512, 240);
+      const tex = crispTex(c);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.44), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
       m.rotation.y = -Math.PI / 2; m.position.set(px, py, pz);
       scene.add(m);
     }
