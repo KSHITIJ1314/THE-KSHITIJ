@@ -1199,10 +1199,11 @@
       ['tx-race.jpg', 'Technoxian WRC — Jr. Robo Race (2023)'],
       ['tx-drone.jpg', 'Technoxian WRC — Drone Competition (2023)'],
       ['ncsc.jpg', 'National Children Science Congress (2022)'],
+      ['witblox.jpg', 'Witblox Robotics & Innovation Award'],
       ['pragyan.jpg', 'Pragyan Innovation & Science Award (2025)'],
       ['peer.jpg', 'CBSE Peer Educator Certificate (2023-24)'],
 
-      // Row 4 Left (6 Tall Portrait 0.65–0.77) & Row 4 Right (6 Square / Near-Square 0.81–1.00)
+      // Row 4 Left (6 Tall Portrait 0.65–0.77) & Row 4 Right (5 Near-Square 0.81–0.82)
       ['afs.jpg', 'AFS Youth Innovation Certificate (2023)'],
       ['compsci.jpg', 'Highest Marks in Computer Science (2022)'],
       ['ardent.jpg', 'Ardent Reader Recognition (2022)'],
@@ -1213,8 +1214,7 @@
       ['impetus22.jpg', 'Impetus National Tech Fest (2022)'],
       ['impetus23.jpg', 'Impetus National Tech Fest (2023)'],
       ['mic23.jpg', 'Most Innovative Child Award (2023)'],
-      ['mic24.jpg', 'Most Innovative Child Award (2024)'],
-      ['witblox.jpg', 'Witblox Robotics & Innovation Award']
+      ['mic24.jpg', 'Most Innovative Child Award (2024)']
     ];
     const texLoader = new THREE.TextureLoader();
     wallCertData.forEach(([fname, title], idx) => {
@@ -1223,14 +1223,14 @@
         cy = 6.24; cz = 6.96 - idx * 1.82; fw = 1.66; fh = 1.18;
       } else if (idx < 14) {
         cy = 4.86; cz = 6.96 - (idx - 7) * 1.82; fw = 1.66; fh = 1.18;
-      } else if (idx < 19) {
-        cy = 3.48; cz = 5.90 - (idx - 14) * 2.20; fw = 1.66; fh = 1.18;
-      } else if (idx < 25) {
-        const p = idx - 19;
+      } else if (idx < 20) {
+        cy = 3.48; cz = 6.35 - (idx - 14) * 1.94; fw = (fname === 'witblox.jpg') ? 1.18 : 1.66; fh = 1.18;
+      } else if (idx < 26) {
+        const p = idx - 20;
         cy = 1.62; cz = 7.45 - p * 0.92; fw = 0.74; fh = 1.04;
       } else {
-        const p = idx - 25;
-        cy = 1.62; cz = 0.05 - p * 0.96; fw = (fname === 'witblox.jpg') ? 0.94 : 0.78; fh = 0.94;
+        const p = idx - 26;
+        cy = 1.62; cz = -0.35 - p * 1.02; fw = 0.78; fh = 0.94;
       }
       const certItem = new THREE.Group();
       const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, fh + 0.08, fw + 0.08, 2, 0.015), matGold);
