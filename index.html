@@ -470,12 +470,12 @@
         </div>
         <h3>Records &amp; National Honours</h3>
         <div class="cols">
-          <div class="panel"><h4>India Book of Records (Confirmed Apr 16, 2026)</h4><p>Titled <b>'IBR Achiever'</b> for 8 contest/Youth Ideathon certificates and &#8377;10,000 DST/INSPIRE award at age 16 years 6 months.</p></div>
-          <div class="panel"><h4>Asia Book of Records (Confirmed May 2023)</h4><p><i>"Youngest duo to publish a peer-reviewed research paper on Engineering and Technology"</i> (with Syed Rayaan Alam, for <i>"Manzil" The Smart Wheelchair</i> in IRJET).</p></div>
-          <div class="panel"><h4>3× INSPIRE MANAK Awardee (DST, Govt. of India)</h4><p>Selected three consecutive years (2023–24, 2024–25, 2025–26, &#8377;10,000 each) including District-Level Exhibition &amp; Project Competitions (DLEPCs).</p></div>
-          <div class="panel"><h4>IRIS National Science Fair (2024)</h4><p>Winner of the <b>Public Choice Project Award</b> for the NeuroComm non-invasive Brain-Computer Interface system.</p></div>
-          <div class="panel"><h4>Youth Ideathon — IIT Delhi (2023)</h4><p><b>Top 100 National Finalist</b> out of thousands of student innovation teams competing across India.</p></div>
-          <div class="panel"><h4>CBSE Nationals &amp; IIC BHU</h4><p>Certificate of Merit at <b>CBSE National Science Exhibition</b> (Gurugram) &amp; <b>2nd Position</b> at IIC Regional Meet, BHU Varanasi.</p></div>
+          <div class="panel"><span class="chip glow">INDIA RECORD · APR 2026</span><h4 class="mt-2">India Book of Records</h4><p>Titled <b>'IBR Achiever'</b> for 8 contest/Youth Ideathon certificates and &#8377;10,000 DST/INSPIRE award at age 16 years 6 months.</p></div>
+          <div class="panel"><span class="chip glow">CONTINENTAL RECORD · MAY 2023</span><h4 class="mt-2">Asia Book of Records</h4><p><i>"Youngest duo to publish a peer-reviewed research paper on Engineering and Technology"</i> (with Syed Rayaan Alam, for <i>"Manzil" The Smart Wheelchair</i> in IRJET).</p></div>
+          <div class="panel"><span class="chip">GOVT. OF INDIA · DST</span><h4 class="mt-2">3× INSPIRE MANAK Awardee</h4><p>Selected three consecutive years (2023–24, 2024–25, 2025–26, &#8377;10,000 each) including District-Level Exhibition &amp; Project Competitions (DLEPCs).</p></div>
+          <div class="panel"><span class="chip">NATIONAL SCIENCE FAIR · 2024</span><h4 class="mt-2">IRIS National Fair</h4><p>Winner of the <b>Public Choice Project Award</b> for the NeuroComm non-invasive Brain-Computer Interface system.</p></div>
+          <div class="panel"><span class="chip">IIT DELHI · 2023</span><h4 class="mt-2">Youth Ideathon Top 100</h4><p><b>Top 100 National Finalist</b> out of thousands of student innovation teams competing across India.</p></div>
+          <div class="panel"><span class="chip">CBSE &amp; IIC BHU</span><h4 class="mt-2">CBSE Nationals &amp; IIC BHU</h4><p>Certificate of Merit at <b>CBSE National Science Exhibition</b> (Gurugram) &amp; <b>2nd Position</b> at IIC Regional Meet, BHU Varanasi.</p></div>
         </div>
         <h3>Published Research</h3>
         <div class="papers">
@@ -1142,6 +1142,18 @@
     wallLight.position.set(-3.6, 5.8, 1.26); scene.add(wallLight);
 
     const wallOfFameGroup = new THREE.Group();
+    // Architectural Museum Gallery Backing Panel & Top Cornice Track
+    const wofBacking = new THREE.Mesh(
+      new RoundedBoxGeometry(0.03, 7.25, 13.9, 2, 0.015),
+      new THREE.MeshStandardMaterial({ color: 0x0b101a, roughness: 0.85, metalness: 0.15 })
+    );
+    wofBacking.position.set(-8.98, 4.3, 1.5);
+    const wofCornice = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.1, 13.95, 2, 0.02), trimMat);
+    wofCornice.position.set(-8.9, 7.95, 1.5);
+    const wofTrimTop = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.035, 13.92, 2, 0.01), matGold);
+    wofTrimTop.position.set(-8.95, 7.89, 1.5);
+    wallOfFameGroup.add(wofBacking, wofCornice, wofTrimTop);
+
     const wofC = document.createElement('canvas'); wofC.width = 1536; wofC.height = 280;
     const wctx = wofC.getContext('2d');
     wctx.fillStyle = '#070b12'; wctx.fillRect(0, 0, 1536, 280);
@@ -1226,13 +1238,20 @@
     });
     scene.add(wallOfFameGroup);
 
-    // Single Center Hero Trophy on Left Wall -> Clicking opens Redesigned Wall of Fame Tab!
+    // Single Center Hero Trophy on Left Wall -> Anchored Architectural Display Ledge
     const wallCenterTrophyGroup = new THREE.Group();
-    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.12, 2.3, 3, 0.025), matDarkDesk);
-    wofShelf.position.set(-8.5, 0.92, 1.5);
-    const centerTrophy = buildTrophy(-8.5, 0.98, 1.5, 1.32);
+    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.86, 0.12, 1.85, 3, 0.025), matDarkDesk);
+    wofShelf.position.set(-8.52, 0.92, 1.5);
+    const wofShelfTrim = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.035, 1.86, 2, 0.01), matGold);
+    wofShelfTrim.position.set(-8.09, 0.92, 1.5);
+    [-0.65, 0.65].forEach((bz) => {
+      const brk = new THREE.Mesh(new RoundedBoxGeometry(0.55, 0.18, 0.08, 2, 0.015), matMetal);
+      brk.position.set(-8.7, 0.78, 1.5 + bz);
+      wallCenterTrophyGroup.add(brk);
+    });
+    const centerTrophy = buildTrophy(-8.52, 0.98, 1.5, 1.32);
     centerTrophy.rotation.y = Math.PI / 2;
-    wallCenterTrophyGroup.add(wofShelf, centerTrophy);
+    wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, centerTrophy);
     scene.add(wallCenterTrophyGroup);
     registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
 
