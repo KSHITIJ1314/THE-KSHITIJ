@@ -735,7 +735,15 @@
     scene.add(bbBack, bbFront, bbLeft, bbRight);
 
     // Ceiling Perimeter Acoustic Baffle & Downlights
-    const studioDown1 = new THREE.PointLight(0xeef4ff, 1.6, 22, 1.4); studioDown1.position.set(0, 7.8, 0.5);
+    // Ceiling Recessed Linear Architectural Fixtures
+    [-2.5, 2.5].forEach((cz) => {
+      const cHousing = new THREE.Mesh(new RoundedBoxGeometry(6.8, 0.08, 0.42, 2, 0.015), trimMat);
+      cHousing.position.set(0, 8.46, cz);
+      const cDiffuser = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.28), new THREE.MeshBasicMaterial({ color: 0xe0f2fe }));
+      cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
+      scene.add(cHousing, cDiffuser);
+    });
+    const studioDown1 = new THREE.PointLight(0xeef4ff, 1.4, 22, 1.4); studioDown1.position.set(0, 7.8, 0.5);
     scene.add(studioDown1);
 
     /* =========================================================================
@@ -1235,9 +1243,9 @@
     rightWall.rotation.y = -Math.PI / 2; rightWall.position.set(9.0, 4.25, 1.5); rightWall.receiveShadow = true;
     scene.add(rightWall);
 
-    const bayLight = new THREE.PointLight(0xe0f2fe, 2.4, 24, 1.1);
+    const bayLight = new THREE.PointLight(0xe0f2fe, 2.2, 24, 1.15);
     bayLight.position.set(3.8, 5.8, -1.2); scene.add(bayLight);
-    const bayLight2 = new THREE.PointLight(0xe0f2fe, 2.4, 24, 1.1);
+    const bayLight2 = new THREE.PointLight(0xe0f2fe, 2.2, 24, 1.15);
     bayLight2.position.set(3.8, 5.8, 3.8); scene.add(bayLight2);
 
     // Center-Top "PROJECTS & HARDWARE LAB" Sign on Right Wall (2x Crisp Canvas)
@@ -1298,7 +1306,7 @@
     manzilBay.add(manzilChairGroup);
     scene.add(manzilBay);
     makePlaque('01 // MANZIL V2', 'STM32F407 + ESP32-S3 SMART WHEELCHAIR', '#22d3ee', 8.92, 3.0, -2.4);
-    registerInteractive(manzilBay, 'monitors', '01 // Manzil V2 — Open Dossier', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.8, 1.15, -2.4));
+    registerInteractive(manzilBay, 'monitors', 'Manzil V2', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.8, 1.15, -2.4));
 
     // 2) AEROPATH AUTONOMOUS VTOL PLANE (Right Wall Bay, z = +0.1)
     const aeroGroup = new THREE.Group();
@@ -1330,7 +1338,7 @@
     });
     aeroGroup.add(droneBody); scene.add(aeroGroup);
     makePlaque('02 // AEROPATH VTOL', 'AUTONOMOUS 88 KM/H MEDICAL UAV', '#f59e0b', 8.92, 3.0, 0.1);
-    registerInteractive(aeroGroup, 'aeropath', '02 // AEROPATH VTOL — Open Dossier', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.9, 1.55, 0.1));
+    registerInteractive(aeroGroup, 'aeropath', 'AEROPATH VTOL', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.9, 1.55, 0.1));
 
     // 3) NEUROCOMM NON-INVASIVE BCI HEADSET (Right Wall Bay, z = +2.5)
     const neuroBay = new THREE.Group();
@@ -1355,7 +1363,7 @@
     emgAmp.position.set(7.0, 1.46, 2.78); neuroBay.add(emgAmp);
     scene.add(neuroBay);
     makePlaque('03 // NEUROCOMM BCI', '150 HZ P300 EEG + EMG COMMUNICATION', '#34d399', 8.92, 3.0, 2.5);
-    registerInteractive(neuroBay, 'neurocom', '03 // NeuroComm BCI — Open Dossier', new THREE.Vector3(3.4, 2.1, 2.5), new THREE.Vector3(7.0, 1.45, 2.5));
+    registerInteractive(neuroBay, 'neurocom', 'NeuroComm BCI', new THREE.Vector3(3.4, 2.1, 2.5), new THREE.Vector3(7.0, 1.45, 2.5));
 
     // 4) SHAKTI SAFETY WEARABLE & SOS RIG (Right Wall Bay, z = +4.8)
     const shaktiBay = new THREE.Group();
@@ -1376,7 +1384,7 @@
     shaktiBay.add(watchStand, strap, wCase, sosFace, sosBtn);
     scene.add(shaktiBay);
     makePlaque('04 // SHAKTI SOS', 'GPS + GSM SAFETY WEARABLE & AES-128', '#f43f5e', 8.92, 3.0, 4.8);
-    registerInteractive(shaktiBay, 'shakti', '04 // SHAKTI Wearable — Open Dossier', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(7.0, 1.45, 4.8));
+    registerInteractive(shaktiBay, 'shakti', 'SHAKTI Wearable', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(7.0, 1.45, 4.8));
 
     /* =========================================================================
        9. TEMPERED-GLASS PC TOWER + 70-KEY KEYBOARD + AVIATOR CABLE + MOUSE + MUG
@@ -1395,6 +1403,14 @@
     }
     const cableCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.2, 1.57, DZ + 0.32), new THREE.Vector3(-0.2, 1.56, DZ + 0.12), new THREE.Vector3(0.25, 1.56, DZ - 0.18), new THREE.Vector3(0.35, 1.54, DZ - 0.42)]);
     pcGroup.add(new THREE.Mesh(new THREE.TubeGeometry(cableCurve, 24, 0.014, 10, false), matWledEmissive));
+    // Padded Keyboard Wrist Rest & Desktop Audio Interface (DAC)
+    const wristRest = new THREE.Mesh(new RoundedBoxGeometry(1.28, 0.045, 0.18, 3, 0.018), matChairBlack);
+    wristRest.position.set(-0.2, 1.565, DZ + 0.90); pcGroup.add(wristRest);
+    const dacBox = new THREE.Mesh(new RoundedBoxGeometry(0.36, 0.09, 0.22, 3, 0.015), matMetal);
+    dacBox.position.set(-1.35, 1.585, DZ + 0.22);
+    const dacKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.03, 18), matWledEmissive);
+    dacKnob.rotation.x = Math.PI / 2; dacKnob.position.set(-1.26, 1.59, DZ + 0.335);
+    deskGroup.add(dacBox, dacKnob);
 
     const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 16), matChairBlack);
     mouse.scale.set(0.85, 0.45, 1.35); mouse.position.set(0.76, 1.57, DZ + 0.56);
@@ -1520,6 +1536,15 @@
     lb.querySelector('.pv').onclick = () => showLb(lbIdx - 1);
     lb.querySelector('.nx').onclick = () => showLb(lbIdx + 1);
     lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
+    window.addEventListener('keydown', (e) => {
+      if (lb.classList.contains('on')) {
+        if (e.key === 'Escape') lb.classList.remove('on');
+        else if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+        else if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+      } else if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
 
     function enterStudio() {
       if (enteredRoom || entryPhase > 0) return;
