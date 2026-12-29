@@ -212,9 +212,12 @@
     .rich-dossier .chip.glow, .rich-dossier .tabs button[aria-selected="true"], .rich-dossier .flt button[aria-pressed="true"] { background: var(--accent); color: #06080d; border-color: var(--accent); font-weight: 700; }
     .rich-dossier .tabs button, .rich-dossier .flt button { padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #cbd5e1; font-size: .72rem; font-family: 'JetBrains Mono', monospace; cursor: pointer; }
     .rich-dossier .panel[hidden], .rich-dossier .grp[hidden] { display: none; }
-    .rich-dossier .papers figure, .rich-dossier .papers a.pp { margin: 0 0 10px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #06080d; display: block; }
-    .rich-dossier .papers img { width: 100%; height: 155px; object-fit: contain; padding: 6px; display: block; }
-    .rich-dossier .papers figcaption { padding: 6px 10px; font-size: .68rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace; border-top: 1px solid rgba(255,255,255,.08); }
+    .rich-dossier .papers figure, .rich-dossier .papers a.pp, .rich-dossier .feat-certs figure { margin: 0 0 10px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: #06080d; display: block; }
+    .rich-dossier .papers img, .rich-dossier .feat-certs img { width: 100%; height: auto; padding: 0; display: block; }
+    .rich-dossier .papers figcaption, .rich-dossier .feat-certs figcaption { padding: 7px 10px; font-size: .7rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace; border-top: 1px solid rgba(255,255,255,.08); }
+    .rich-dossier .feat-certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+    @media (max-width: 640px) { .rich-dossier .feat-certs { grid-template-columns: 1fr; } }
+    .rich-dossier .feat-certs > div { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(255,255,255,.04); padding: 14px; }
     .rich-dossier .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin: 12px 0; }
     .rich-dossier .gal figure { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.35); }
     .rich-dossier .gal img { width: 100%; height: 115px; object-fit: cover; }
@@ -436,7 +439,7 @@
         title: 'WALL OF FAME',
         summary: 'India & Asia Book of Records • 3× Govt. of India INSPIRE MANAK • IRIS National Fair Public Choice • 4 Peer-Reviewed IRJET Publications • 57+ Certificates.',
         highlights: [],
-        tags: ['4× IRJET', '3× INSPIRE MANAK', 'IBR 2026', 'ABR 2023', 'IRIS 2024'],
+        tags: [],
         link: { text: 'Google Scholar Profile', url: 'https://scholar.google.com/citations?user=XffWCG8AAAAJ' }
       },
       pc: {
@@ -471,10 +474,20 @@
         </div>
         <h3>Records &amp; National Honours</h3>
         <div class="cols">
-          <div class="panel"><h4>India Book of Records (2026)</h4><p>"IBR Achiever" title conferred on Apr 23, 2026 for Manzil Smart Wheelchair &amp; assistive robotics.</p></div>
-          <div class="panel"><h4>Asia Book of Records (2023)</h4><p>Official record (May 2023) for building an integrated smart wheelchair with 5 assistive frameworks.</p></div>
-          <div class="panel"><h4>3× INSPIRE MANAK Awardee</h4><p>Selected three consecutive years (2023–24, 2024–25, 2025–26) by DST, Govt. of India &amp; NIF India.</p></div>
-          <div class="panel"><h4>IRIS National Fair &amp; IIT Delhi</h4><p>IRIS National Science Fair Public Choice Winner (2024), Youth Ideathon Top 100 (IIT Delhi) &amp; CBSE Nationals.</p></div>
+          <div class="panel"><h4>India Book of Records (Confirmed Apr 16, 2026)</h4><p>Titled <b>'IBR Achiever'</b> for 8 contest/Youth Ideathon certificates and &#8377;10,000 DST/INSPIRE award at age 16 years 6 months.</p></div>
+          <div class="panel"><h4>Asia Book of Records (Confirmed May 2023)</h4><p><i>"Youngest duo to publish a peer-reviewed research paper on Engineering and Technology"</i> (with Syed Rayaan Alam, for <i>"Manzil" The Smart Wheelchair</i> in IRJET).</p></div>
+        </div>
+        <div class="feat-certs">
+          <div>
+            <figure><a href="images/full/inspire-district.jpg" data-cap="District-Level Exhibition and Project Competition Certificate (DLEPC)"><img src="images/thumb/inspire-district.jpg" alt="District-level exhibition and project competition certificate" loading="lazy"><figcaption>District-Level Exhibition &amp; Project Competition (DLEPC)</figcaption></a></figure>
+            <h4>District-Level Exhibition &amp; Project Competition</h4>
+            <p>INSPIRE MANAK District-Level Exhibition &amp; Project Competitions (DLEPCs), Ministry of Science &amp; Technology, Govt. of India.</p>
+          </div>
+          <div>
+            <figure><a href="images/full/inspire-2025-26.jpg" data-cap="3× INSPIRE MANAK National Award (2023–24, 2024–25, 2025–26)"><img src="images/thumb/inspire-2025-26.jpg" alt="INSPIRE MANAK Award 2025-26" loading="lazy"><figcaption>3× INSPIRE MANAK · &#8377;10,000 Each (2023–26)</figcaption></a></figure>
+            <h4>3× INSPIRE MANAK Awardee</h4>
+            <p>Selected three consecutive years (2023–24, 2024–25, 2025–26) by DST, Govt. of India &amp; NIF India.</p>
+          </div>
         </div>
         <h3>Published Research</h3>
         <div class="papers">
@@ -1507,10 +1520,10 @@
     let lbList = [], lbIdx = 0;
     function showLb(k) { lbIdx = (k + lbList.length) % lbList.length; li.src = lbList[lbIdx].href; lp.textContent = lbList[lbIdx].dataset.cap || ''; lb.classList.add('on'); }
     document.addEventListener('click', e => {
-      const a = e.target.closest('#drawer-rich .gal a');
+      const a = e.target.closest('#drawer-rich .gal a, #drawer-rich .papers figure a, #drawer-rich .feat-certs figure a');
       if (!a) return;
       e.preventDefault();
-      lbList = [...document.querySelectorAll('#drawer-rich .gal a')];
+      lbList = [...document.querySelectorAll('#drawer-rich .gal a, #drawer-rich .papers figure a, #drawer-rich .feat-certs figure a')];
       showLb(lbList.indexOf(a));
     });
     lb.querySelector('.x').onclick = () => lb.classList.remove('on');
@@ -1563,7 +1576,7 @@
       const d = DOSSIERS[key];
       if (!d) return;
 
-      drawerEyebrow.textContent = d.eyebrow; drawerEyebrow.style.display = d.eyebrow ? '' : 'none'; drawerTitle.parentElement.classList.toggle('text-center', !d.eyebrow); drawerTitle.parentElement.classList.toggle('flex-1', !d.eyebrow);
+      drawerEyebrow.textContent = d.eyebrow; drawerEyebrow.style.display = d.eyebrow ? '' : 'none'; drawerTitle.parentElement.classList.toggle('text-center', !d.eyebrow); drawerTitle.parentElement.classList.toggle('flex-1', !d.eyebrow); drawerTags.parentElement.style.display = d.tags.length ? '' : 'none';
       drawerTitle.textContent = d.title;
       drawerSummary.textContent = d.summary;
       drawerHighlights.innerHTML = d.highlights
