@@ -56,8 +56,8 @@
       });
     }
     const lb = document.getElementById('lb'), li = lb.querySelector('img'), lp = lb.querySelector('p');
-    let lbList = [], lbIdx = 0;
-    const showLb = k => { lbIdx = (k + lbList.length) % lbList.length; li.src = lbList[lbIdx].href; lp.textContent = lbList[lbIdx].dataset.cap || ''; lb.classList.add('on'); };
+    var lbList = [], lbIdx = 0;
+    function showLb(k) { lbIdx = (k + lbList.length) % lbList.length; li.src = lbList[lbIdx].href; lp.textContent = lbList[lbIdx].dataset.cap || ''; lb.classList.add('on'); }
     document.addEventListener('click', e => {
       const a = e.target.closest('#drawer-rich .gal a');
       if (!a) return;
@@ -993,7 +993,7 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-2.55, 1.53, DZ + 0.45, 1.0);
     scene.add(deskTrophy);
-    registerInteractive(deskTrophy, 'wallJump', 'Visit Left Wall of Fame →', new THREE.Vector3(3.2, 3.8, 1.45), new THREE.Vector3(-8.9, 3.6, 1.45));
+    registerInteractive(deskTrophy, 'wallJump', 'Visit Left Wall of Fame →', new THREE.Vector3(3.0, 4.0, 1.43), new THREE.Vector3(-8.9, 3.95, 1.43));
 
     // LEFT WALL (x = -9.0): "WALL OF FAME" (Centered at z = +1.5, zero corner occlusion!)
     const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
@@ -1013,36 +1013,93 @@
     wctx.fillStyle = '#e2e8f0'; wctx.font = '20px "JetBrains Mono", monospace';
     wctx.fillText('4x IRJET · 3x INSPIRE MANAK · INDIA & ASIA BOOK OF RECORDS', 384, 114);
     const wofTex = new THREE.CanvasTexture(wofC); wofTex.colorSpace = THREE.SRGBColorSpace;
-    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.82), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.5 }));
-    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 6.25, 1.5);
+    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 0.84), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.55 }));
+    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 7.05, 1.43);
     wallOfFameGroup.add(wofSign);
 
-    const wallCertFiles = [
-      'inspire-2023-24.jpg', 'inspire-2024-25.jpg', 'inspire-2025-26.jpg', 'inspire-district.jpg', 'iris-cert.jpg', 'cbse-national.jpg', 'irjet-manzil.jpg', 'irjet-aeropath.jpg',
-      'irjet-neurocomm.jpg', 'afs.jpg', 'witblox.jpg', 'ideathon23.jpg', 'ideathon23-top1000.jpg', 'lps.jpg', 'iic.jpg', 'sunfest.jpg',
-      'tx-combat.jpg', 'tx-line.jpg', 'tx-innov.jpg', 'tx-race.jpg', 'tx-drone.jpg', 'impetus22.jpg', 'impetus23.jpg', 'mic23.jpg',
-      'mic24.jpg', 'ncsc.jpg', 'ncsc-award.jpg', 'compsci.jpg', 'ardent.jpg', 'pragyan.jpg', 'peer.jpg', 'relay.jpg'
+    const wallCategories = [
+      { label: '01 // NATIONAL HONORS & INSPIRE MANAK', y: 6.32 },
+      { label: '02 // IRJET PUBLICATIONS & INNOVATION FAIRS', y: 5.02 },
+      { label: '03 // TECHNOxIAN WORLD ROBOTICS & IMPETUS', y: 3.72 },
+      { label: '04 // SCIENCE CONGRESS & ACADEMIC MERIT', y: 2.42 }
     ];
-    const texLoader = new THREE.TextureLoader();
-    wallCertFiles.forEach((fname, idx) => {
-      const col = idx % 8, row = Math.floor(idx / 8);
-      const cz = -3.45 + col * 1.4;
-      const cy = 5.15 - row * 0.96;
-      const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.82, 1.18, 2, 0.01), matGold);
-      fr.position.set(-8.96, cy, cz);
-      const tex = texLoader.load('images/thumb/' + fname); tex.colorSpace = THREE.SRGBColorSpace;
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 0.72), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 }));
-      face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
-      wallOfFameGroup.add(fr, face);
+    wallCategories.forEach(({ label, y }) => {
+      const hc = document.createElement('canvas'); hc.width = 1024; hc.height = 64;
+      const hx = hc.getContext('2d');
+      hx.fillStyle = 'rgba(7, 11, 18, 0.9)'; hx.fillRect(0, 0, 1024, 64);
+      hx.fillStyle = '#fbbf24'; hx.fillRect(0, 56, 1024, 4);
+      hx.font = 'bold 28px "JetBrains Mono", monospace'; hx.textAlign = 'center';
+      hx.fillText(label, 512, 40);
+      const htex = new THREE.CanvasTexture(hc); htex.colorSpace = THREE.SRGBColorSpace;
+      const hm = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 0.34), new THREE.MeshStandardMaterial({ map: htex, emissiveMap: htex, emissive: 0xffffff, emissiveIntensity: 0.4 }));
+      hm.rotation.y = Math.PI / 2; hm.position.set(-8.94, y, 1.43);
+      wallOfFameGroup.add(hm);
     });
 
-    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.65, 0.09, 11.2, 2, 0.02), matDarkDesk);
-    wofShelf.position.set(-8.66, 1.42, 1.45); wallOfFameGroup.add(wofShelf);
-    [-2.4, 1.45, 5.3].forEach(tz => {
-      const wt = buildTrophy(-8.66, 1.46, tz, 0.95); wt.rotation.y = Math.PI / 2; wallOfFameGroup.add(wt);
+    const wallCertData = [
+      ['inspire-2023-24.jpg', 'INSPIRE MANAK State Award (2023-24)'],
+      ['inspire-2024-25.jpg', 'INSPIRE MANAK State Award (2024-25)'],
+      ['inspire-2025-26.jpg', 'INSPIRE MANAK State Award (2025-26)'],
+      ['inspire-district.jpg', 'INSPIRE MANAK District Certificate'],
+      ['iris-cert.jpg', 'IRIS National Science Fair — Public Choice Award (2024)'],
+      ['cbse-national.jpg', 'CBSE National Science Exhibition Certificate (2022-23)'],
+      ['afs.jpg', 'AFS Youth Innovation Certificate (2023)'],
+      ['witblox.jpg', 'Witblox Robotics & Innovation Award'],
+
+      ['irjet-manzil.jpg', 'IRJET Publication — Manzil Smart Wheelchair (Dec 2022)'],
+      ['irjet-aeropath.jpg', 'IRJET Publication — AEROPATH VTOL UAV (Nov 2025)'],
+      ['irjet-neurocomm.jpg', 'IRJET Publication — NeuroComm BCI (Dec 2026)'],
+      ['ideathon23.jpg', 'Youth Ideathon — Top 100 National Finalist (IIT Delhi)'],
+      ['ideathon23-top1000.jpg', 'Youth Ideathon — Top 1000 Certificate (2023)'],
+      ['lps.jpg', 'CBSE Lucknow Regional Science Exhibition'],
+      ['iic.jpg', 'Institution Innovation Council (IIC) Showcase'],
+      ['sunfest.jpg', 'Sunfest Innovation Exhibition (2022)'],
+
+      ['tx-combat.jpg', 'Technoxian WRC — Robo Combat (2023)'],
+      ['tx-line.jpg', 'Technoxian WRC — Line Follower (2023)'],
+      ['tx-innov.jpg', 'Technoxian WRC — Jr. Innovation (2023)'],
+      ['tx-race.jpg', 'Technoxian WRC — Jr. Robo Race (2023)'],
+      ['tx-drone.jpg', 'Technoxian WRC — Drone Competition (2023)'],
+      ['impetus22.jpg', 'Impetus National Tech Fest (2022)'],
+      ['impetus23.jpg', 'Impetus National Tech Fest (2023)'],
+      ['mic23.jpg', 'Most Innovative Child Award (2023)'],
+
+      ['mic24.jpg', 'Most Innovative Child Award (2024)'],
+      ['ncsc.jpg', 'National Children Science Congress (2022)'],
+      ['ncsc-award.jpg', 'NCSC Merit Recognition Award'],
+      ['compsci.jpg', 'Highest Marks in Computer Science (2022)'],
+      ['ardent.jpg', 'Ardent Reader Recognition (2022)'],
+      ['pragyan.jpg', 'Pragyan Innovation & Science Award (2025)'],
+      ['peer.jpg', 'CBSE Peer Educator Certificate (2023-24)'],
+      ['relay.jpg', 'Inter-School Relay Race Recognition (2023)']
+    ];
+    const texLoader = new THREE.TextureLoader();
+    const rowY = [5.72, 4.42, 3.12, 1.82];
+    wallCertData.forEach(([fname, title], idx) => {
+      const col = idx % 8, row = Math.floor(idx / 8);
+      const cz = -4.1 + col * 1.58;
+      const cy = rowY[row];
+      const certItem = new THREE.Group();
+      const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.92, 1.38, 2, 0.012), matGold);
+      fr.position.set(-8.96, cy, cz);
+      const tex = texLoader.load('images/thumb/' + fname); tex.colorSpace = THREE.SRGBColorSpace;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 0.84), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.32 }));
+      face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
+      certItem.add(fr, face);
+      wallOfFameGroup.add(certItem);
+      registerInteractive(certItem, 'cert_' + idx, title + ' — Click for Full View', new THREE.Vector3(-4.8, cy, cz), new THREE.Vector3(-8.9, cy, cz));
     });
     scene.add(wallOfFameGroup);
-    registerInteractive(wallOfFameGroup, 'wallOfFame', 'Wall of Fame — Open Full 32+ Certs Archive', new THREE.Vector3(3.2, 3.8, 1.45), new THREE.Vector3(-8.9, 3.6, 1.45));
+
+    // Single Center Hero Trophy on Left Wall -> Clicking opens Full Wall of Fame Tab!
+    const wallCenterTrophyGroup = new THREE.Group();
+    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.75, 0.1, 2.2, 3, 0.02), matDarkDesk);
+    wofShelf.position.set(-8.55, 0.88, 1.43);
+    const centerTrophy = buildTrophy(-8.55, 0.93, 1.43, 1.25);
+    centerTrophy.rotation.y = Math.PI / 2;
+    wallCenterTrophyGroup.add(wofShelf, centerTrophy);
+    scene.add(wallCenterTrophyGroup);
+    registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame — Open Full Tab & 57+ Awards', new THREE.Vector3(3.0, 4.0, 1.43), new THREE.Vector3(-8.9, 3.95, 1.43));
 
     // =========================================================================
     // RIGHT WALL (x = +9.0): "PROJECTS & HARDWARE LAB" SHOWCASE BAY
@@ -1321,6 +1378,15 @@
     }
 
     function focusAndOpen(key) {
+      if (key.startsWith('cert_')) {
+        const idx = parseInt(key.slice(5), 10) || 0;
+        if (typeof wallCertData !== 'undefined') {
+          lbList = wallCertData.map(([f, t]) => ({ href: 'images/full/' + f, dataset: { cap: t } }));
+          showLb(idx);
+          playClick(760);
+        }
+        return;
+      }
       if (key === 'wallJump') {
         closeDrawer();
         const wGroup = interactables.find((g) => g.userData.key === 'wallOfFame');
