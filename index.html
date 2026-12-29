@@ -871,20 +871,20 @@
     // Desk Trophy (Clicking redirects camera to the Left-Side Wall of Fame!)
     const deskTrophy = buildTrophy(-2.0, 1.53, -0.22, 1.0);
     scene.add(deskTrophy);
-    registerInteractive(deskTrophy, 'wallJump', 'Visit Left-Side Wall of Fame →', new THREE.Vector3(-0.4, 3.65, 0.5), new THREE.Vector3(-6.7, 3.55, 0.5));
+    registerInteractive(deskTrophy, 'wallJump', 'Visit Left-Side Wall of Fame →', new THREE.Vector3(2.2, 3.7, 2.325), new THREE.Vector3(-6.7, 3.55, 2.325));
 
-    // ROOM'S LEFT-SIDE WALL: "WALL OF FAME" (All Certificates + Wall Trophies + Center-Top Sign)
+    // ROOM'S LEFT-SIDE WALL: "WALL OF FAME" (All Certificates + Wall Trophies + Center-Top Sign, strictly in front of backWall z=-1.75)
     const leftWall = new THREE.Mesh(
       new THREE.PlaneGeometry(16, 9),
       new THREE.MeshStandardMaterial({ color: 0x0b1019, roughness: 0.9, metalness: 0.1 })
     );
     leftWall.rotation.y = Math.PI / 2;
-    leftWall.position.set(-6.8, 4.5, 0.5);
+    leftWall.position.set(-6.8, 4.5, 2.3);
     leftWall.receiveShadow = true;
     scene.add(leftWall);
 
-    const wallLight = new THREE.PointLight(0xfff1d6, 3.2, 14, 1.4);
-    wallLight.position.set(-3.6, 5.4, 0.5);
+    const wallLight = new THREE.PointLight(0xfff1d6, 3.4, 16, 1.3);
+    wallLight.position.set(-2.6, 5.4, 2.325);
     scene.add(wallLight);
 
     const wallOfFameGroup = new THREE.Group();
@@ -899,10 +899,10 @@
     wctx.fillText('4x IRJET · 3x INSPIRE MANAK · INDIA & ASIA BOOK OF RECORDS', 384, 114);
     const wofTex = new THREE.CanvasTexture(wofC); wofTex.colorSpace = THREE.SRGBColorSpace;
     const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.72), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
-    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-6.74, 6.0, 0.5);
+    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-6.74, 5.75, 2.325);
     wallOfFameGroup.add(wofSign);
 
-    // 24 Framed Real Certificates Mounted Across the Left-Side Wall (6 cols x 4 rows)
+    // 24 Framed Real Certificates Mounted Across the Left-Side Wall (6 cols x 4 rows, z = -0.8 .. +5.45)
     const wallCertFiles = [
       'inspire-2023-24.jpg', 'inspire-2024-25.jpg', 'inspire-2025-26.jpg', 'inspire-district.jpg', 'iris-cert.jpg', 'cbse-national.jpg',
       'afs.jpg', 'witblox.jpg', 'ideathon23.jpg', 'ideathon23-top1000.jpg', 'lps.jpg', 'iic.jpg',
@@ -911,28 +911,28 @@
     ];
     wallCertFiles.forEach((fname, idx) => {
       const col = idx % 6, row = Math.floor(idx / 6);
-      const cz = -2.75 + col * 1.3;
-      const cy = 4.95 - row * 0.92;
-      const fr = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.74, 1.05, 2, 0.01), matGold);
+      const cz = -0.8 + col * 1.25;
+      const cy = 4.85 - row * 0.88;
+      const fr = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.72, 1.02, 2, 0.01), matGold);
       fr.position.set(-6.76, cy, cz);
       const tex = texLoader.load('images/thumb/' + fname); tex.colorSpace = THREE.SRGBColorSpace;
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.65), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 }));
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.64), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 }));
       face.rotation.y = Math.PI / 2; face.position.set(-6.735, cy, cz);
       wallOfFameGroup.add(fr, face);
     });
 
     // Trophy Shelf on Left-Side Wall below certificates with 3 Trophies
     const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.55, 0.08, 7.6, 2, 0.02), matDarkDesk);
-    wofShelf.position.set(-6.5, 1.48, 0.5);
+    wofShelf.position.set(-6.5, 1.48, 2.325);
     wallOfFameGroup.add(wofShelf);
-    [-1.8, 0.5, 2.8].forEach(tz => {
+    [0.0, 2.325, 4.65].forEach(tz => {
       const wt = buildTrophy(-6.5, 1.52, tz, 0.85);
       wt.rotation.y = Math.PI / 2;
       wallOfFameGroup.add(wt);
     });
 
     scene.add(wallOfFameGroup);
-    registerInteractive(wallOfFameGroup, 'wallOfFame', 'Wall of Fame — Open Full Archive', new THREE.Vector3(-0.4, 3.65, 0.5), new THREE.Vector3(-6.7, 3.55, 0.5));
+    registerInteractive(wallOfFameGroup, 'wallOfFame', 'Wall of Fame — Open Full Archive', new THREE.Vector3(2.2, 3.7, 2.325), new THREE.Vector3(-6.7, 3.55, 2.325));
 
     // Mini AEROPATH VTOL Drone (Left Desk) & Manzil Wheelchair (Beside Desk)
     const aeroGroup = new THREE.Group();
