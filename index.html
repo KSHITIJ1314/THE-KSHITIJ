@@ -1599,8 +1599,13 @@
     window.addEventListener('pointerup', (e) => {
       if (e.target.closest('header, nav, aside, button, a, .wled-dot')) return;
       const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-      if (dist < 6 && hoveredKey) {
-        focusAndOpen(hoveredKey);
+      if (dist < 6) {
+        pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const ch = raycaster.intersectObjects(interactables, true);
+        const ck = ch.length > 0 ? ch[0].object.userData.interactiveRoot.userData.key : hoveredKey;
+        if (ck) focusAndOpen(ck);
       }
     });
 
