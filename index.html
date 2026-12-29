@@ -47,7 +47,7 @@
   }
 
     let sfxOn = false, actx = null;
-    const playClick = (freq = 520) => {
+    function playClick(freq = 520) {
       if (!sfxOn) return;
       try {
         actx = actx || new (window.AudioContext || window.webkitAudioContext)();
@@ -57,7 +57,7 @@
         g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.08);
         o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.085);
       } catch (e) {}
-    };
+    }
     const sfxBtn = document.getElementById('sfx-btn');
     if (sfxBtn) {
       sfxBtn.addEventListener('click', () => {
@@ -953,10 +953,10 @@
     });
     const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.46, 6, 12), matHoodie);
     leftArm.position.set(-0.37, 1.24, 0.1); leftArm.rotation.set(0.95, 0, 0.15); character.add(leftArm);
-    const rightArmPivot = new THREE.Group(); rightArmPivot.position.set(0.35, 1.48, -0.02);
+    const armRPivot = new THREE.Group(); armRPivot.position.set(0.35, 1.48, -0.02);
     const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.46, 6, 12), matHoodie);
     rightArm.position.set(0.02, -0.22, 0.12); rightArm.rotation.set(0.95, 0, -0.12);
-    rightArmPivot.add(rightArm); character.add(rightArmPivot);
+    armRPivot.add(rightArm); character.add(armRPivot);
     const headPivot = new THREE.Group(); headPivot.position.set(0, 1.66, -0.02); character.add(headPivot);
     const head = new THREE.Mesh(new RoundedBoxGeometry(0.41, 0.43, 0.41, 4, 0.12), matSkin); head.position.y = 0.2; head.castShadow = true; headPivot.add(head);
     const hair = new THREE.Mesh(new RoundedBoxGeometry(0.43, 0.18, 0.43, 4, 0.06), matHair); hair.position.set(0, 0.4, -0.01); headPivot.add(hair);
