@@ -886,7 +886,7 @@
     const liveMonC = document.createElement('canvas'); liveMonC.width = 640; liveMonC.height = 360;
     const liveCtx = liveMonC.getContext('2d');
     const liveTex = crispTex(liveMonC);
-    let lastMonDraw = -1;
+    let lastMonDraw = -1, lastRayTick = -1;
     function drawLiveMonitor(t, accentHex) {
       liveCtx.save(); liveCtx.scale(640 / 1024, 360 / 576);
       liveCtx.fillStyle = '#080e1a'; liveCtx.fillRect(0, 0, 1024, 576);
