@@ -792,19 +792,19 @@
 
     // Plush Woven Area Rug under Battlestation
     const rug = new THREE.Mesh(
-      new RoundedBoxGeometry(9.6, 0.035, 5.8, 3, 0.015),
+      new RoundedBoxGeometry(10.2, 0.035, 5.8, 3, 0.015),
       new THREE.MeshStandardMaterial({ color: 0x0d1320, roughness: 0.96 })
     );
     rug.position.set(0, 0.018, -3.5); rug.receiveShadow = true; scene.add(rug);
 
-    // Main Carbon-Walnut Beveled Standing Desk (7.6m x 2.4m)
-    const deskTop = new THREE.Mesh(new RoundedBoxGeometry(7.6, 0.16, 2.4, 5, 0.04), matDarkDesk);
+    // Main Carbon-Walnut Beveled Standing Desk (8.4m x 2.4m)
+    const deskTop = new THREE.Mesh(new RoundedBoxGeometry(8.4, 0.16, 2.4, 5, 0.04), matDarkDesk);
     deskTop.position.set(0, 1.45, DZ); deskTop.castShadow = true; deskTop.receiveShadow = true; deskGroup.add(deskTop);
     const deskMat = new THREE.Mesh(new RoundedBoxGeometry(3.8, 0.025, 1.18, 3, 0.01), new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.92 }));
     deskMat.position.set(-0.15, 1.54, DZ + 0.45); deskMat.receiveShadow = true; deskGroup.add(deskMat);
 
     // Heavy Dual-Column Motorized Standing Legs + Crossbeam + Cable Tray
-    [-3.15, 3.15].forEach((x) => {
+    [-3.6, 3.6].forEach((x) => {
       const legOuter = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.85, 0.22, 3, 0.03), matMetal);
       legOuter.position.set(x, 0.45, DZ); legOuter.castShadow = true;
       const legInner = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.72, 0.16, 3, 0.025), matChairBlack);
@@ -813,15 +813,15 @@
       foot.position.set(x, 0.04, DZ); foot.castShadow = true;
       deskGroup.add(legOuter, legInner, foot);
     });
-    const underCrossbeam = new THREE.Mesh(new RoundedBoxGeometry(6.2, 0.1, 0.12, 2, 0.02), matMetal);
+    const underCrossbeam = new THREE.Mesh(new RoundedBoxGeometry(7.0, 0.1, 0.12, 2, 0.02), matMetal);
     underCrossbeam.position.set(0, 1.28, DZ - 0.35);
-    const cableTray = new THREE.Mesh(new RoundedBoxGeometry(4.8, 0.12, 0.24, 2, 0.02), matChairBlack);
+    const cableTray = new THREE.Mesh(new RoundedBoxGeometry(5.2, 0.12, 0.24, 2, 0.02), matChairBlack);
     cableTray.position.set(0, 1.25, DZ - 0.75);
     deskGroup.add(underCrossbeam, cableTray);
 
     // Acoustic Wood-Slat & Hex Clean Back Wall Behind Monitors (z = -6.5)
-    for (let sx = -4.2; sx <= 4.2; sx += 0.28) {
-      if (Math.abs(sx) < 2.2) continue;
+    for (let sx = -4.6; sx <= 4.6; sx += 0.28) {
+      if (Math.abs(sx) < 2.6) continue;
       const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 6.2, 0.06, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x2a1e16, roughness: 0.72 }));
       slat.position.set(sx, 3.3, -6.46); scene.add(slat);
     }
@@ -831,47 +831,47 @@
       scene.add(hex);
     }
 
-    // Dual Studio Monitor Speakers flanking the 6-Monitor Array
-    [-2.75, 2.75].forEach((sx) => {
+    // Dual Studio Monitor Speakers cleanly flanking Monitors & clear of PC Tower
+    [-2.72, 2.72].forEach((sx) => {
       const spk = new THREE.Group();
       spk.position.set(sx, 1.92, DZ - 0.58);
-      spk.rotation.y = sx < 0 ? 0.28 : -0.28;
-      const cab = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.66, 0.42, 4, 0.03), matChairBlack);
+      spk.rotation.y = sx < 0 ? 0.22 : -0.22;
+      const cab = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.64, 0.4, 4, 0.03), matChairBlack);
       cab.castShadow = true;
-      const woofer = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.04, 24), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.4 }));
-      woofer.rotation.x = Math.PI / 2; woofer.position.set(0, -0.09, 0.2);
-      const tweeter = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), matMetal);
-      tweeter.position.set(0, 0.15, 0.2);
-      const isoPad = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.06, 0.44, 2, 0.015), matMetal);
-      isoPad.position.set(0, -0.36, 0);
+      const woofer = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.04, 24), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.4 }));
+      woofer.rotation.x = Math.PI / 2; woofer.position.set(0, -0.09, 0.19);
+      const tweeter = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 12), matMetal);
+      tweeter.position.set(0, 0.15, 0.19);
+      const isoPad = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.06, 0.42, 2, 0.015), matMetal);
+      isoPad.position.set(0, -0.35, 0);
       spk.add(cab, woofer, tweeter, isoPad);
       deskGroup.add(spk);
     });
 
-    // Articulated Studio Architect Lamp (Left Desk)
+    // Articulated Studio Architect Lamp (Far Left Desk)
     const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.06, 28), matMetal);
-    lampBase.position.set(-3.35, 1.56, DZ - 0.6);
-    const armCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.35, 1.59, DZ - 0.6), new THREE.Vector3(-3.55, 2.35, DZ - 0.4), new THREE.Vector3(-2.7, 2.85, DZ + 0.05)]);
+    lampBase.position.set(-3.65, 1.56, DZ - 0.6);
+    const armCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.65, 1.59, DZ - 0.6), new THREE.Vector3(-3.85, 2.35, DZ - 0.4), new THREE.Vector3(-3.15, 2.85, DZ - 0.05)]);
     const armTube = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 24, 0.03, 12, false), matMetal);
     const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.34, 24, 1, true), matChairBlack);
-    lampShade.position.set(-2.65, 2.75, DZ + 0.1); lampShade.rotation.set(0.45, 0, -0.55);
+    lampShade.position.set(-3.1, 2.75, DZ); lampShade.rotation.set(0.45, 0, -0.55);
     const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfef3c7 }));
-    lampBulb.position.set(-2.62, 2.7, DZ + 0.12);
-    const lampSpot = new THREE.PointLight(0xfff1d6, 1.8, 7, 1.8); lampSpot.position.set(-2.5, 2.45, DZ + 0.2);
+    lampBulb.position.set(-3.07, 2.7, DZ + 0.02);
+    const lampSpot = new THREE.PointLight(0xfff1d6, 1.8, 7, 1.8); lampSpot.position.set(-2.95, 2.45, DZ + 0.1);
     deskGroup.add(lampBase, armTube, lampShade, lampBulb, lampSpot);
 
     // WLED Strip + Back-Wall Cove + ESP8266 Controller
     const wledGroup = new THREE.Group();
-    const ledStrip = new THREE.Mesh(new RoundedBoxGeometry(7.5, 0.05, 0.05, 2, 0.02), matWledEmissive);
+    const ledStrip = new THREE.Mesh(new RoundedBoxGeometry(8.3, 0.05, 0.05, 2, 0.02), matWledEmissive);
     ledStrip.position.set(0, 1.48, DZ - 1.18);
-    const ledWallGlow = new THREE.Mesh(new RoundedBoxGeometry(7.8, 0.04, 0.04, 2, 0.01), matWledEmissive);
+    const ledWallGlow = new THREE.Mesh(new RoundedBoxGeometry(8.6, 0.04, 0.04, 2, 0.01), matWledEmissive);
     ledWallGlow.position.set(0, 1.68, -6.44);
     const espBox = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.13, 0.28, 3, 0.025), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.5 }));
-    espBox.position.set(-2.7, 1.6, DZ - 0.65); espBox.castShadow = true;
+    espBox.position.set(-2.72, 1.6, DZ + 0.05); espBox.castShadow = true;
     const espAnt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 10), matMetal);
-    espAnt.position.set(-2.85, 1.76, DZ - 0.72);
+    espAnt.position.set(-2.87, 1.76, DZ - 0.02);
     const espLed = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.02, 0.08, 2, 0.005), matWledEmissive);
-    espLed.position.set(-2.7, 1.665, DZ - 0.65);
+    espLed.position.set(-2.72, 1.665, DZ + 0.05);
     wledGroup.add(ledStrip, ledWallGlow, espBox, espAnt, espLed);
     scene.add(wledGroup);
     registerInteractive(wledGroup, 'wled', 'ESP8266 + WLED Ambience Controller', new THREE.Vector3(-2.6, 2.5, DZ + 2.1), new THREE.Vector3(-2.5, 1.6, DZ - 0.7));
@@ -1133,7 +1133,7 @@
     }
 
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
-    const deskTrophy = buildTrophy(-2.55, 1.53, DZ + 0.45, 0.95);
+    const deskTrophy = buildTrophy(-3.15, 1.53, DZ + 0.52, 0.95);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
 
@@ -1209,19 +1209,29 @@
       } else {
         const p = idx - 19;
         cy = 1.62;
-        cz = p < 6 ? (7.20 - p * 0.86) : (0.10 - (p - 6) * 0.86);
-        fw = 0.76; fh = 1.04;
+        cz = p < 6 ? (7.45 - p * 0.92) : (0.15 - (p - 6) * 0.92);
+        fw = 0.78; fh = 1.04;
       }
       const certItem = new THREE.Group();
       const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, fh + 0.08, fw + 0.08, 2, 0.015), matGold);
       fr.position.set(-8.96, cy, cz);
-      const tex = texLoader.load('images/thumb/' + fname);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), new THREE.MeshBasicMaterial({ color: 0xe6edf5, toneMapped: false }));
+      face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
+      const tex = texLoader.load('images/thumb/' + fname, (lt) => {
+        if (idx >= 19 && lt.image && lt.image.width && lt.image.height) {
+          const ar = lt.image.width / lt.image.height;
+          if (ar > 0.92) {
+            const adjH = Math.min(fh, fw / ar);
+            face.scale.set(1, adjH / fh, 1);
+            fr.scale.set(1, (adjH + 0.08) / (fh + 0.08), 1);
+          }
+        }
+      });
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = MAX_ANISO;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), new THREE.MeshBasicMaterial({ map: tex, color: 0xe6edf5, toneMapped: false }));
-      face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
+      face.material.map = tex; face.material.needsUpdate = true;
       certItem.add(fr, face);
       wallOfFameGroup.add(certItem);
       registerInteractive(certItem, 'cert_' + idx, title, new THREE.Vector3(-4.2, cy, cz), new THREE.Vector3(-8.9, cy, cz));
@@ -1416,8 +1426,8 @@
     const mug = new THREE.Mesh(new THREE.LatheGeometry(mugPts, 24), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 }));
     mug.position.set(1.12, 1.54, DZ + 0.72); mug.castShadow = true; deskGroup.add(mug);
 
-    // Tempered-Glass Gaming PC Rig (Right Rear of Desk)
-    const PX = 3.15, PZ = DZ - 0.08;
+    // Tempered-Glass Gaming PC Rig (Right Rear of Desk — cleanly separated from Right Speaker)
+    const PX = 3.55, PZ = DZ - 0.08;
     const pcFrame = new THREE.Mesh(new RoundedBoxGeometry(0.8, 1.58, 1.48, 3, 0.03), matChairBlack);
     pcFrame.position.set(PX, 2.32, PZ); pcFrame.castShadow = true; pcGroup.add(pcFrame);
     const psuShroud = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.28, 1.4, 2, 0.015), matMetal);
