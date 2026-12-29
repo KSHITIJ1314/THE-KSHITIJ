@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kshitij Kumar Singh — 3D Interactive Gaming Desk &amp; Portfolio</title>
+  <title>Kshitij Kumar Singh — 3D Interactive Gaming &amp; Builder Room</title>
   <meta name="description" content="Kshitij Kumar Singh — Innovator of the Manzil Smart Wheelchair, 3x INSPIRE MANAK &amp; IRIS National Fair Awardee, 4x IRJET Published Researcher, Hardware &amp; Embedded AI Builder from Varanasi, India." />
   <meta name="keywords" content="Kshitij Kumar Singh, THE KSHITIJ, Manzil Smart Wheelchair, NeuroComm, AEROPATH, SHAKTI, SWASTH, INSPIRE MANAK, IRIS National Fair, India Book of Records, Asia Book of Records, IRJET, Varanasi, STM32, ESP32-S3" />
   <meta name="author" content="Kshitij Kumar Singh" />
@@ -180,6 +180,12 @@
     }
 
     #drawer { max-width: min(820px, 100vw); }
+    .no-sb::-webkit-scrollbar { display: none; }
+    .no-sb { scrollbar-width: none; }
+    @media (max-width: 640px) {
+      .hud-left { max-width: 50vw !important; }
+      .hud-left h1 { font-size: 12px !important; }
+    }
     .rich-dossier h2 { font-size: 1.45rem; font-weight: 700; color: #fff; margin: 16px 0 8px; }
     .rich-dossier h3 { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 18px 0 8px; }
     .rich-dossier h4 { font-size: .98rem; font-weight: 600; color: var(--accent); margin: 12px 0 6px; }
@@ -250,13 +256,13 @@
   </div>
 
   <!-- TOP-LEFT HUD: Brand & Hint -->
-  <header class="fixed top-4 left-4 sm:top-5 sm:left-6 z-20 pointer-events-none max-w-[60vw]">
+  <header class="hud-left fixed top-4 left-3 sm:top-5 sm:left-6 z-20 pointer-events-none max-w-[52vw]">
     <div class="glass-panel rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 inline-block pointer-events-auto">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full animate-pulse" id="status-dot" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
         <h1 class="font-mono-tech text-sm sm:text-base font-bold tracking-wider text-white">KSHITIJ <span class="accent-text">//</span> 3D DESK</h1>
       </div>
-      <p class="text-[11px] sm:text-xs text-slate-400 mt-1 font-mono-tech">Hover the chair • Click any object • Drag to orbit</p>
+      <p class="hide-xs text-[11px] sm:text-xs text-slate-400 mt-1 font-mono-tech">Hover the chair • Click any object • Drag to orbit</p>
     </div>
   </header>
 
@@ -279,14 +285,14 @@
 
   <!-- BOTTOM HUD: Quick-Jump Pill Bar -->
   <nav class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 max-w-[95vw]">
-    <div class="glass-panel rounded-full p-1.5 flex items-center gap-1.5 overflow-x-auto">
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-2 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="chair">About</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-2 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="monitors">Manzil</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-2 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="aeropath">AEROPATH</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-2 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="neurocom">NeuroComm</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-2 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="trophy">Awards &amp; Papers</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-2 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="wled">WLED &amp; Lab</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-2 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="pc">Connect</button>
+    <div class="glass-panel rounded-full p-1.5 flex items-center gap-1 overflow-x-auto no-sb">
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="chair">About</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="monitors">Manzil</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="aeropath">AEROPATH</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="neurocom">NeuroComm</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="trophy">Awards &amp; Papers</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="wled">WLED &amp; Lab</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="pc">PC &amp; Connect</button>
     </div>
   </nav>
 
@@ -297,7 +303,7 @@
         <div id="drawer-eyebrow" class="font-mono-tech text-[11px] uppercase tracking-[0.14em] accent-text mb-1.5">DOSSIER</div>
         <h2 id="drawer-title" class="text-2xl font-bold tracking-tight text-white">Kshitij Kumar Singh</h2>
       </div>
-      <button id="drawer-close" class="w-9 h-9 rounded-xl border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-white/40 transition-colors font-mono-tech text-lg" aria-label="Close dossier">×</button>
+      <div class="flex items-center gap-2"><button id="drawer-reset" class="px-2.5 h-9 rounded-xl border border-white/15 text-xs font-mono-tech text-slate-300 hover:text-white hover:border-cyan-400">Reset</button><button id="drawer-close" class="w-9 h-9 rounded-xl border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-white/40 transition-colors font-mono-tech text-lg" aria-label="Close dossier">×</button></div>
     </div>
 
     <div class="p-6 flex-1 overflow-y-auto scrollbar-thin space-y-5">
@@ -965,6 +971,124 @@
       new THREE.Vector3(1.8, 2.0, -0.15)
     );
 
+    
+    /* =========================================================================
+       9B. ULTRA-DETAILED ROOM & HARDWARE PROPS (DRONE, EEG, GLASS PC, KEYCAPS, RUG, SHELF, GLASSES)
+       ========================================================================= */
+    // Cozy Desk Rug under chair & desk
+    const rug = new THREE.Mesh(
+      new THREE.BoxGeometry(6.6, 0.02, 4.2),
+      new THREE.MeshStandardMaterial({ color: 0x101726, roughness: 0.95 })
+    );
+    rug.position.set(0, 0.01, 0.45);
+    rug.receiveShadow = true;
+    scene.add(rug);
+
+    // Wall Acoustic Hex Panels & Floating Shelf
+    for (let hx = -2.2; hx <= 2.2; hx += 0.72) {
+      const hex = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.28, 0.05, 6),
+        new THREE.MeshStandardMaterial({ color: 0x131b2b, roughness: 0.85 })
+      );
+      hex.rotation.x = Math.PI / 2;
+      hex.position.set(hx, 3.3 + (Math.abs(hx) % 1 > 0.4 ? 0.25 : 0), -1.61);
+      if (hx > 0.4) scene.add(hex);
+    }
+    const wallShelf = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.07, 0.45), matDarkDesk);
+    wallShelf.position.set(1.55, 2.95, -1.4);
+    wallShelf.castShadow = true;
+    scene.add(wallShelf);
+
+    // Mini 3D AEROPATH VTOL Drone on Left Desk / Stand (Interactive!)
+    const aeroGroup = new THREE.Group();
+    const droneStand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.14, 0.26, 12), matMetal);
+    droneStand.position.set(-2.35, 1.66, 0.18);
+    aeroGroup.add(droneStand);
+    const droneBody = new THREE.Group();
+    droneBody.position.set(-2.35, 1.84, 0.18);
+    const fuse = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.07, 0.48), matChairBlack);
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.025, 0.16), matMetal);
+    droneBody.add(fuse, wing);
+    const droneRotors = [];
+    [[-0.32, 0.04, -0.06], [0.32, 0.04, -0.06], [-0.32, 0.04, 0.14], [0.32, 0.04, 0.14]].forEach(([rx, ry, rz]) => {
+      const rotor = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.01, 0.03), matWledEmissive);
+      rotor.position.set(rx, ry, rz);
+      droneBody.add(rotor);
+      droneRotors.push(rotor);
+    });
+    aeroGroup.add(droneBody);
+    scene.add(aeroGroup);
+    registerInteractive(
+      aeroGroup,
+      'aeropath',
+      'AEROPATH Medical VTOL UAV',
+      new THREE.Vector3(-3.3, 2.6, 1.9),
+      new THREE.Vector3(-2.35, 1.8, 0.18)
+    );
+
+    // Mini 3D NeuroComm EEG Headset on Wall Shelf (Interactive!)
+    const neuroGroup = new THREE.Group();
+    const eegStand = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.22, 14), matMetal);
+    eegStand.position.set(1.35, 3.1, -1.38);
+    const eegHead = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), matChairBlack);
+    eegHead.position.set(1.35, 3.28, -1.38);
+    const eegBand = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.02, 10, 24), matWledEmissive);
+    eegBand.rotation.x = Math.PI / 2;
+    eegBand.position.set(1.35, 3.31, -1.38);
+    neuroGroup.add(eegStand, eegHead, eegBand);
+    scene.add(neuroGroup);
+    registerInteractive(
+      neuroGroup,
+      'neurocom',
+      'NeuroComm P300 EEG BCI',
+      new THREE.Vector3(1.5, 3.7, 0.8),
+      new THREE.Vector3(1.35, 3.25, -1.38)
+    );
+
+    // Glasses on 3D Kshitij Character
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.9, roughness: 0.2 });
+    [-0.1, 0.1].forEach((gx) => {
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.01, 8, 16), glassMat);
+      rim.position.set(gx, 0.21, 0.225);
+      headPivot.add(rim);
+    });
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.015, 0.015), glassMat);
+    bridge.position.set(0, 0.21, 0.225);
+    headPivot.add(bridge);
+
+    // Mechanical Keycap Rows on Keyboard
+    const keyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 12; c++) {
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.025, 0.065), keyMat);
+        cap.position.set(-0.68 + c * 0.088, 1.63, -0.01 + r * 0.085);
+        pcGroup.add(cap);
+      }
+    }
+
+    // Internal GPU + Tempered Glass Glow inside PC Tower
+    const gpuBar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.72), matWledEmissive);
+    gpuBar.position.set(2.15, 2.15, -0.25);
+    pcGroup.add(gpuBar);
+
+    // Coffee Mug on Desk
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.22, 16), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+    mug.position.set(1.45, 1.64, 0.28);
+    mug.castShadow = true;
+    deskGroup.add(mug);
+
+    // Floating Ambient Dust Motes
+    const moteGeo = new THREE.BufferGeometry();
+    const motePos = new Float32Array(180 * 3);
+    for (let i = 0; i < 180; i++) {
+      motePos[i * 3] = (Math.random() - 0.5) * 10;
+      motePos[i * 3 + 1] = Math.random() * 4.5 + 0.4;
+      motePos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+    }
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+    const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ color: 0x22d3ee, size: 0.035, transparent: true, opacity: 0.5 }));
+    scene.add(motes);
+
     /* =========================================================================
        10. LIVE WLED LIGHTING SWITCHER
        ========================================================================= */
@@ -1072,6 +1196,7 @@
 
     document.getElementById('drawer-close').addEventListener('click', closeDrawer);
     document.getElementById('reset-btn').addEventListener('click', resetView);
+    document.getElementById('drawer-reset')?.addEventListener('click', resetView);
     document.querySelectorAll('.quick-pill').forEach((btn) => {
       btn.addEventListener('click', () => focusAndOpen(btn.dataset.target));
     });
@@ -1186,6 +1311,9 @@
         }
       }
 
+      droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.45 : 0.08) * (idx % 2 === 0 ? 1 : -1); });
+      droneBody.position.y = 1.84 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
+      motes.rotation.y = t * 0.025;
       controls.update();
       renderer.render(scene, camera);
     }
