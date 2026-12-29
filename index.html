@@ -55,20 +55,6 @@
         if (sfxOn) playClick(660);
       });
     }
-    const lb = document.getElementById('lb'), li = lb.querySelector('img'), lp = lb.querySelector('p');
-    var lbList = [], lbIdx = 0;
-    function showLb(k) { lbIdx = (k + lbList.length) % lbList.length; li.src = lbList[lbIdx].href; lp.textContent = lbList[lbIdx].dataset.cap || ''; lb.classList.add('on'); }
-    document.addEventListener('click', e => {
-      const a = e.target.closest('#drawer-rich .gal a');
-      if (!a) return;
-      e.preventDefault();
-      lbList = [...document.querySelectorAll('#drawer-rich .gal a')];
-      showLb(lbList.indexOf(a));
-    });
-    lb.querySelector('.x').onclick = () => lb.classList.remove('on');
-    lb.querySelector('.pv').onclick = () => showLb(lbIdx - 1);
-    lb.querySelector('.nx').onclick = () => showLb(lbIdx + 1);
-    lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
 
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1376,6 +1362,21 @@
         o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.085);
       } catch (e) {}
     }
+
+    const lb = document.getElementById('lb'), li = lb.querySelector('img'), lp = lb.querySelector('p');
+    let lbList = [], lbIdx = 0;
+    function showLb(k) { lbIdx = (k + lbList.length) % lbList.length; li.src = lbList[lbIdx].href; lp.textContent = lbList[lbIdx].dataset.cap || ''; lb.classList.add('on'); }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('#drawer-rich .gal a');
+      if (!a) return;
+      e.preventDefault();
+      lbList = [...document.querySelectorAll('#drawer-rich .gal a')];
+      showLb(lbList.indexOf(a));
+    });
+    lb.querySelector('.x').onclick = () => lb.classList.remove('on');
+    lb.querySelector('.pv').onclick = () => showLb(lbIdx - 1);
+    lb.querySelector('.nx').onclick = () => showLb(lbIdx + 1);
+    lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
 
     function focusAndOpen(key) {
       if (key.startsWith('cert_')) {
