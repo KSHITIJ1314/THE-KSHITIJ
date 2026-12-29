@@ -78,11 +78,13 @@
   --pcb2:#0c1117;
   --mask:#0f161f;
   --copper:#b87333;
-  --copper-dim:rgba(184,115,51,.28);
+  --copper-dim:rgba(184,115,51,.3);
   --silk:#e6edf3;
+  --body-txt:#cbd5e1;
   --muted:#8b9bb0;
   --line:rgba(230,237,243,.11);
   --led:#00e5ff;
+  --led-ink:#070a0d;
   --led-soft:rgba(0,229,255,.16);
   --led-glow:0 0 22px rgba(0,229,255,.45);
   --sans:"Space Grotesk",system-ui,sans-serif;
@@ -92,6 +94,22 @@
 html[data-wled="amber"]{--led:#ff922b;--led-soft:rgba(255,146,43,.16);--led-glow:0 0 22px rgba(255,146,43,.48)}
 html[data-wled="red"]{--led:#ff3355;--led-soft:rgba(255,51,85,.16);--led-glow:0 0 22px rgba(255,51,85,.48)}
 html[data-wled="rainbow"]{animation:wledHue 6s linear infinite}
+html[data-wled="light"]{
+  color-scheme:light;
+  --pcb:#f3f6fa;
+  --pcb2:#ffffff;
+  --mask:#e7edf5;
+  --copper:#9a581c;
+  --copper-dim:rgba(154,88,28,.35);
+  --silk:#0f172a;
+  --body-txt:#334155;
+  --muted:#475569;
+  --line:rgba(15,23,42,.13);
+  --led:#0284c7;
+  --led-ink:#ffffff;
+  --led-soft:rgba(2,132,199,.12);
+  --led-glow:0 4px 16px rgba(2,132,199,.22);
+}
 @keyframes wledHue{
   0%{--led:#00e5ff;--led-soft:rgba(0,229,255,.16)}
   25%{--led:#a855f7;--led-soft:rgba(168,85,247,.16)}
@@ -102,86 +120,88 @@ html[data-wled="rainbow"]{animation:wledHue 6s linear infinite}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden;background:var(--pcb);color-scheme:dark}
-body{background:var(--pcb);color:var(--silk);font:400 1rem/1.6 var(--sans);overflow-x:hidden;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body{background:var(--pcb);color:var(--silk);font:400 1rem/1.6 var(--sans);overflow-x:hidden;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
 img{max-width:100%;display:block}
 a{color:var(--led);text-decoration:none;transition:all .2s var(--ease)}
-a:hover{color:#fff}
+a:hover{color:var(--silk)}
 button{font-family:inherit;color:inherit}
 
 /* Top-Down PCB Silkscreen Grid & Solder-Mask Vias */
 .pcb-grid{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
   background-image:
-    radial-gradient(circle at 1px 1px,rgba(184,115,51,.35) 1px,transparent 0),
-    linear-gradient(rgba(230,237,243,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(230,237,243,.06) 1px,transparent 1px);
+    radial-gradient(circle at 1px 1px,var(--copper-dim) 1px,transparent 0),
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:28px 28px,56px 56px,56px 56px}
 
 .wrap{max-width:1280px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
 @media(max-width:640px){.wrap{padding:0 16px}}
 
 /* Header Silkscreen Bar */
-.hdr{position:sticky;top:0;z-index:90;background:rgba(7,10,13,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:90;background:var(--pcb2);opacity:.96;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hdr-in{max-width:1280px;margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 @media(max-width:640px){.hdr-in{padding:0 16px}}
-.brand{display:inline-flex;align-items:center;gap:10px;font:700 .86rem var(--mono);color:#fff;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font:700 .86rem var(--mono);color:var(--silk);white-space:nowrap}
 .via{width:10px;height:10px;border-radius:50%;border:2px solid var(--led);box-shadow:var(--led-glow)}
 .nav{display:flex;align-items:center;gap:18px}
 .nav a{font:500 .74rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 .nav a:hover{color:var(--led)}
-.mbtn{display:none;background:var(--mask);border:1px solid var(--line);color:#fff;padding:5px 10px;border-radius:6px;cursor:pointer}
+.mbtn{display:none;background:var(--mask);border:1px solid var(--line);color:var(--silk);padding:5px 10px;border-radius:6px;cursor:pointer}
 @media(max-width:860px){
-  .nav{display:none;position:fixed;top:58px;left:0;right:0;background:rgba(7,10,13,.98);border-bottom:1px solid var(--line);padding:16px;flex-direction:column;align-items:flex-start;gap:12px}
+  .nav{display:none;position:fixed;top:58px;left:0;right:0;background:var(--pcb2);border-bottom:1px solid var(--line);padding:16px;flex-direction:column;align-items:flex-start;gap:12px}
   .nav.open{display:flex}
   .mbtn{display:inline-flex}
 }
 
-/* Floating Live WLED Theme Controller Widget */
-.wled-box{position:fixed;right:20px;bottom:20px;z-index:120;width:242px;border-radius:14px;background:rgba(12,17,23,.92);backdrop-filter:blur(16px);
-  border:1px solid var(--led);box-shadow:var(--led-glow),0 18px 40px rgba(0,0,0,.65);padding:12px 14px}
-@media(max-width:640px){.wled-box{right:12px;bottom:12px;width:214px;padding:10px 12px}}
+/* Floating Live WLED Theme Controller Widget (Fixed on Desktop, Inline above PCB on Mobile!) */
+.wled-box{position:fixed;right:20px;bottom:20px;z-index:120;width:254px;border-radius:14px;background:var(--pcb2);
+  border:1px solid var(--led);box-shadow:var(--led-glow),0 18px 40px rgba(0,0,0,.35);padding:12px 14px}
+@media(max-width:760px){.wled-box{position:static;width:100%;margin:0 0 16px;box-shadow:var(--led-glow)}}
 .wled-head{display:flex;justify-content:space-between;align-items:center;font:700 .68rem var(--mono);color:var(--led);letter-spacing:.08em;margin-bottom:8px}
 .wled-head span{display:inline-flex;align-items:center;gap:6px}
 .wled-head i{width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:var(--led-glow);display:inline-block}
 .wled-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.wled-btn{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--mask);font:500 .66rem var(--mono);color:var(--muted);cursor:pointer;text-align:left;transition:.18s}
-.wled-btn:hover{color:#fff;border-color:var(--led)}
-.wled-btn.on{background:var(--led-soft);border-color:var(--led);color:#fff;font-weight:700}
+.wled-btn{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--mask);font:500 .65rem var(--mono);color:var(--muted);cursor:pointer;text-align:left;transition:.18s}
+.wled-btn:hover{color:var(--silk);border-color:var(--led)}
+.wled-btn.on{background:var(--led-soft);border-color:var(--led);color:var(--silk);font-weight:700}
+.wled-btn[data-wled="light"]{grid-column:span 2;text-align:center}
 
 /* Top Workbench Identity Header */
-.wb-hero{padding:36px 0 24px;position:relative;z-index:2}
+.wb-hero{padding:32px 0 24px;position:relative;z-index:2}
 .wb-top{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;padding:24px;border-radius:18px;border:1px solid var(--line);
-  background:linear-gradient(145deg,rgba(15,22,31,.92),rgba(10,14,20,.88));box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  background:var(--pcb2);box-shadow:0 20px 50px rgba(0,0,0,.18)}
 @media(max-width:860px){.wb-top{grid-template-columns:1fr;padding:18px}}
 .wb-kicker{font:600 .72rem var(--mono);color:var(--led);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
 .wb-h1{font-size:clamp(2.1rem,4.5vw,3.7rem);font-weight:700;letter-spacing:-.035em;line-height:1.02}
-.wb-quote{margin-top:12px;color:#cbd5e1;font-size:1rem;border-left:2px solid var(--led);padding-left:12px;max-width:52ch}
+.wb-quote{margin-top:12px;color:var(--body-txt);font-size:1rem;border-left:2px solid var(--led);padding-left:12px;max-width:52ch}
 .wb-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn-led{padding:10px 18px;border-radius:8px;background:var(--led);color:#070a0d;font:700 .78rem var(--mono);border:none;cursor:pointer;box-shadow:var(--led-glow)}
-.btn-led:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn-pcb{padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--mask);color:#fff;font:600 .76rem var(--mono);cursor:pointer}
+.btn-led{padding:10px 18px;border-radius:8px;background:var(--led);color:var(--led-ink);font:700 .78rem var(--mono);border:none;cursor:pointer;box-shadow:var(--led-glow)}
+.btn-led:hover{filter:brightness(1.08);transform:translateY(-1px);color:var(--led-ink)}
+.btn-pcb{padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--mask);color:var(--silk);font:600 .76rem var(--mono);cursor:pointer}
 .btn-pcb:hover{border-color:var(--led);color:var(--led)}
 
-.wb-portrait{display:flex;align-items:center;gap:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--pcb2)}
+.wb-portrait{display:flex;align-items:center;gap:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--mask)}
 .wb-portrait img{width:104px;height:126px;object-fit:cover;object-position:center 20%;border-radius:10px;border:1px solid var(--led);flex-shrink:0}
 .wb-pmeta{display:grid;gap:6px}
-.wb-pmeta b{font:700 .88rem var(--mono);color:#fff}
+.wb-pmeta b{font:700 .88rem var(--mono);color:var(--silk)}
 .wb-pmeta span{font:400 .74rem var(--mono);color:var(--muted)}
 .wb-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.wb-badges em{font-style:normal;padding:3px 8px;border-radius:4px;background:var(--led-soft);border:1px solid var(--led);font:600 .64rem var(--mono);color:#fff}
+.wb-badges em{font-style:normal;padding:3px 8px;border-radius:4px;background:var(--led-soft);border:1px solid var(--led);font:600 .64rem var(--mono);color:var(--silk)}
 
 /* INTERACTIVE TOP-DOWN PCB SCHEMATIC WORKBENCH */
-.pcb-board{position:relative;margin:18px 0 36px;padding:32px 24px;border-radius:20px;border:1px solid var(--copper-dim);
+.pcb-board{position:relative;margin:18px 0 36px;padding:30px 24px;border-radius:20px;border:1px solid var(--copper-dim);
   background:radial-gradient(circle at 50% 50%,rgba(184,115,51,.06),transparent 70%),var(--pcb2);overflow:hidden}
-.pcb-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font:500 .7rem var(--mono);color:var(--copper);margin-bottom:22px}
+@media(max-width:640px){.pcb-board{padding:18px 14px}}
+.pcb-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font:500 .7rem var(--mono);color:var(--copper);margin-bottom:20px}
 .pcb-label b{color:var(--led)}
 
-.pcb-canvas{position:relative;display:grid;grid-template-columns:1fr 250px 1fr;grid-template-rows:repeat(3,auto);gap:24px 36px;align-items:center}
+.pcb-canvas{position:relative;display:grid;grid-template-columns:1fr 240px 1fr;grid-template-rows:repeat(3,auto);gap:22px 34px;align-items:center}
 @media(max-width:960px){.pcb-canvas{grid-template-columns:1fr;gap:16px}}
 
 /* SVG Copper & Animated LED Circuit Traces */
 .pcb-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media(max-width:960px){.pcb-svg{display:none}}
-.trace-base{fill:none;stroke:rgba(184,115,51,.32);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.trace-base{fill:none;stroke:var(--copper-dim);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .trace-glow{fill:none;stroke:var(--led);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.22;transition:opacity .25s,filter .25s}
 .trace-glow.hot{opacity:1;filter:drop-shadow(0 0 8px var(--led))}
 .trace-pulse{fill:none;stroke:var(--led);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:18 140;animation:pulseRun 2.4s linear infinite;opacity:.45}
@@ -190,25 +210,26 @@ button{font-family:inherit;color:inherit}
 
 /* Central MCU IC Chip */
 .mcu-core{grid-column:2;grid-row:1 / span 3;position:relative;z-index:2;border-radius:16px;border:2px solid var(--led);
-  background:linear-gradient(160deg,#121923,#090d12);padding:22px 18px;text-align:center;box-shadow:var(--led-glow),inset 0 0 28px var(--led-soft)}
+  background:var(--mask);padding:22px 18px;text-align:center;box-shadow:var(--led-glow)}
 @media(max-width:960px){.mcu-core{grid-column:1;grid-row:1}}
 .mcu-notch{width:28px;height:8px;border-radius:0 0 14px 14px;background:var(--led);margin:-22px auto 14px;opacity:.85}
 .mcu-id{font:700 .72rem var(--mono);color:var(--led);letter-spacing:.12em}
-.mcu-core h2{font-size:1.25rem;font-weight:700;margin:6px 0}
+.mcu-core h2{font-size:1.22rem;font-weight:700;margin:6px 0;color:var(--silk)}
 .mcu-core p{font:400 .76rem var(--mono);color:var(--muted);margin-bottom:14px}
 .mcu-pins{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;text-align:left}
-.mcu-pins span{padding:4px 7px;border-radius:4px;background:var(--mask);border:1px solid var(--line);font:500 .64rem var(--mono);color:#cbd5e1}
+.mcu-pins span{padding:4px 7px;border-radius:4px;background:var(--pcb2);border:1px solid var(--line);font:500 .64rem var(--mono);color:var(--body-txt)}
 
-/* PCB Project Nodes */
-.node{position:relative;z-index:2;text-align:left;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:rgba(15,22,31,.92);
+/* PCB Project Nodes + Inline Hardware Thumbnails */
+.node{position:relative;z-index:2;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--mask);
   cursor:pointer;transition:transform .22s var(--ease),border-color .22s,box-shadow .22s}
 .node:hover,.node.hot{transform:translateY(-3px);border-color:var(--led);box-shadow:var(--led-glow)}
-.node-pin{display:flex;justify-content:space-between;align-items:center;font:600 .66rem var(--mono);color:var(--copper);margin-bottom:6px}
+.node-pin{display:flex;justify-content:space-between;align-items:center;font:600 .66rem var(--mono);color:var(--copper);margin-bottom:8px}
 .node-pin b{color:var(--led)}
-.node h3{font-size:1.18rem;font-weight:700;color:#fff;margin-bottom:4px}
+.node-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin-bottom:10px}
+.node h3{font-size:1.15rem;font-weight:700;color:var(--silk);margin-bottom:4px}
 .node p{font-size:.86rem;color:var(--muted);line-height:1.45;margin-bottom:10px}
 .node-tags{display:flex;flex-wrap:wrap;gap:6px}
-.node-tags span{padding:3px 8px;border-radius:4px;background:var(--pcb);border:1px solid var(--line);font:500 .64rem var(--mono);color:#cbd5e1}
+.node-tags span{padding:3px 8px;border-radius:4px;background:var(--pcb);border:1px solid var(--line);font:500 .64rem var(--mono);color:var(--body-txt)}
 
 .n-manzil{grid-column:1;grid-row:1}.n-aero{grid-column:3;grid-row:1}
 .n-neuro{grid-column:1;grid-row:2}.n-shakti{grid-column:3;grid-row:2}
@@ -218,7 +239,7 @@ button{font-family:inherit;color:inherit}
 /* Below-Board Quick Sections: 4 IRJET Papers + Contact */
 .sec{padding:56px 0;border-top:1px solid var(--line);position:relative;z-index:2;scroll-margin-top:64px}
 .sec-tag{font:600 .72rem var(--mono);color:var(--led);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
-.sec h2{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:700;margin-bottom:22px}
+.sec h2{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:700;margin-bottom:22px;color:var(--silk)}
 
 .papers-4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 @media(max-width:820px){.papers-4{grid-template-columns:1fr}}
@@ -226,47 +247,48 @@ button{font-family:inherit;color:inherit}
 .p-card:hover{border-color:var(--led)}
 @media(max-width:500px){.p-card{grid-template-columns:1fr}}
 .p-card img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
-.p-card h3{font-size:1rem;font-weight:600;margin-bottom:4px}
+.p-card h3{font-size:1rem;font-weight:600;margin-bottom:4px;color:var(--silk)}
 .p-card .meta{font:400 .68rem var(--mono);color:var(--muted);margin-bottom:10px}
 .p-links{display:flex;flex-wrap:wrap;gap:6px}
 .p-links a{padding:4px 9px;border-radius:5px;border:1px solid var(--line);background:var(--mask);font:600 .66rem var(--mono);color:var(--led)}
-.p-links a:hover{background:var(--led);color:#070a0d;border-color:var(--led)}
+.p-links a:hover{background:var(--led);color:var(--led-ink);border-color:var(--led)}
 
 .hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-top:20px}
-.hub a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--pcb2);font-size:.86rem;font-weight:600;color:#fff}
+.hub a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--pcb2);font-size:.86rem;font-weight:600;color:var(--silk)}
 .hub a:hover{border-color:var(--led);box-shadow:var(--led-glow)}
 .hub a span{font:400 .68rem var(--mono);color:var(--muted);text-align:right;overflow-wrap:anywhere}
 
-footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border-top:1px solid var(--line);position:relative;z-index:2}
+footer{padding:26px 0 76px;color:var(--muted);font:400 .74rem var(--mono);border-top:1px solid var(--line);position:relative;z-index:2}
+@media(max-width:760px){footer{padding-bottom:32px}}
 .ft-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 /* Slide-Over Hardware Dossier Drawer (100% of 55fbd04 Content) */
-.drawer{position:fixed;inset:0;z-index:240;background:rgba(7,10,13,.88);backdrop-filter:blur(12px);display:none;justify-content:flex-end}
+.drawer{position:fixed;inset:0;z-index:240;background:rgba(7,10,13,.82);backdrop-filter:blur(12px);display:none;justify-content:flex-end}
 .drawer.on{display:flex}
-.drawer-in{width:min(960px,100vw);height:100vh;overflow-y:auto;background:var(--pcb2);border-left:1px solid var(--led);padding:30px;position:relative;box-shadow:-20px 0 60px rgba(0,0,0,.75)}
+.drawer-in{width:min(960px,100vw);height:100vh;overflow-y:auto;background:var(--pcb2);border-left:1px solid var(--led);padding:30px;position:relative;box-shadow:-20px 0 60px rgba(0,0,0,.45)}
 @media(max-width:640px){.drawer-in{padding:18px 16px}}
-.drawer-x{position:sticky;top:0;float:right;z-index:10;padding:8px 16px;border-radius:8px;background:var(--led);color:#070a0d;border:none;font:700 .74rem var(--mono);cursor:pointer}
+.drawer-x{position:sticky;top:0;float:right;z-index:10;padding:8px 16px;border-radius:8px;background:var(--led);color:var(--led-ink);border:none;font:700 .74rem var(--mono);cursor:pointer}
 .drawer-panel[hidden]{display:none}
 
 .drawer-in .cn{font:600 .72rem var(--mono);color:var(--led);text-transform:uppercase;margin-bottom:6px}
-.drawer-in h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;margin-bottom:14px}
-.drawer-in h3{font-size:1.3rem;font-weight:600;margin:22px 0 10px}
+.drawer-in h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;margin-bottom:14px;color:var(--silk)}
+.drawer-in h3{font-size:1.3rem;font-weight:600;margin:22px 0 10px;color:var(--silk)}
 .drawer-in h4{font-size:1.05rem;font-weight:600;margin:16px 0 8px;color:var(--led)}
-.drawer-in p,.drawer-in li{color:#cbd5e1;font-size:.94rem}
+.drawer-in p,.drawer-in li{color:var(--body-txt);font-size:.94rem}
 .drawer-in ul{padding-left:20px;display:grid;gap:6px;margin-bottom:14px}
-.drawer-in .lede{font-size:1.02rem;color:#f1f5f9;margin-bottom:18px}
+.drawer-in .lede{font-size:1.02rem;color:var(--silk);margin-bottom:18px}
 .drawer-in .gens,.drawer-in .cols,.drawer-in .press,.drawer-in .papers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:18px 0}
 @media(max-width:760px){.drawer-in .gens,.drawer-in .cols,.drawer-in .press,.drawer-in .papers{grid-template-columns:1fr}}
 .drawer-in .gens article,.drawer-in .press article,.drawer-in .papers>div,.drawer-in .panel{border:1px solid var(--line);border-radius:12px;background:var(--mask);padding:18px}
 .drawer-in .chips,.drawer-in .tabs,.drawer-in .flt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.drawer-in .chip{padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--pcb);font:500 .72rem var(--mono)}
-.drawer-in .chip.glow,.drawer-in .tabs button[aria-selected="true"],.drawer-in .flt button[aria-pressed="true"]{background:var(--led);border-color:var(--led);color:#070a0d;font-weight:700}
+.drawer-in .chip{padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--pcb);font:500 .72rem var(--mono);color:var(--silk)}
+.drawer-in .chip.glow,.drawer-in .tabs button[aria-selected="true"],.drawer-in .flt button[aria-pressed="true"]{background:var(--led);border-color:var(--led);color:var(--led-ink);font-weight:700}
 .drawer-in .tabs button,.drawer-in .flt button{padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--pcb);color:var(--muted);font:600 .72rem var(--mono);cursor:pointer}
 .drawer-in .panel[hidden],.drawer-in .grp[hidden]{display:none}
 .drawer-in .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin:16px 0}
 .drawer-in .gal figure{border:1px solid var(--line);border-radius:10px;background:var(--pcb);overflow:hidden}
 .drawer-in .gal img{width:100%;height:145px;object-fit:cover}
-.drawer-in .gal.cert img{height:185px;object-fit:contain;background:#070a0d;padding:6px}
+.drawer-in .gal.cert img{height:185px;object-fit:contain;background:var(--pcb2);padding:6px}
 .drawer-in .gal figcaption{padding:7px 9px;font:400 .68rem var(--mono);color:var(--muted);border-top:1px solid var(--line)}
 .drawer-in .diag{border:1px solid var(--line);border-radius:12px;padding:12px;margin:18px 0}
 .drawer-in .diag svg{width:100%;height:auto}
@@ -277,7 +299,7 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
 .drawer-in .stage img.on{opacity:1}
 .drawer-in .beats{display:grid;gap:8px}
 .drawer-in .beats p{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--pcb);cursor:pointer}
-.drawer-in .beats p.on{border-color:var(--led);color:#fff}
+.drawer-in .beats p.on{border-color:var(--led);color:var(--silk)}
 .drawer-in .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 @media(max-width:680px){.drawer-in .facts{grid-template-columns:repeat(2,1fr)}}
 .drawer-in .fact{border:1px solid var(--line);border-radius:10px;background:var(--mask);padding:12px}
@@ -285,16 +307,16 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
 .drawer-in .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
 @media(max-width:680px){.drawer-in .skills{grid-template-columns:1fr}}
 .drawer-in details{border:1px solid var(--line);border-radius:10px;background:var(--mask);padding:12px}
-.drawer-in summary{font-weight:600;cursor:pointer;color:#fff}
+.drawer-in summary{font-weight:600;cursor:pointer;color:var(--silk)}
 .drawer-in .tl{list-style:none;border-left:2px solid var(--led);padding-left:18px;display:grid;gap:12px}
 .drawer-in .tl .y{font:600 .72rem var(--mono);color:var(--led);display:block}
 
 /* Lightbox */
-.lb{position:fixed;inset:0;background:rgba(7,10,13,.97);z-index:300;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+.lb{position:fixed;inset:0;background:rgba(7,10,13,.96);z-index:300;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
 .lb.on{display:flex}
 .lb img{max-width:92vw;max-height:78vh;border-radius:10px;border:1px solid var(--led)}
 .lb p{color:#fff;margin-top:14px;font:400 .84rem var(--mono);text-align:center;max-width:68ch}
-.lb button{position:fixed;background:var(--mask);border:1px solid var(--line);border-radius:50%;color:#fff;width:44px;height:44px;cursor:pointer;font-size:1.3rem}
+.lb button{position:fixed;background:var(--mask);border:1px solid var(--line);border-radius:50%;color:var(--silk);width:44px;height:44px;cursor:pointer;font-size:1.3rem}
 .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
 </style>
 </head>
@@ -313,17 +335,6 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
     <button class="mbtn" id="mbtn" type="button" aria-label="Menu">&#9776;</button>
   </div>
 </header>
-
-<!-- FLOATING WLED LIVE THEME CONTROLLER WIDGET -->
-<aside class="wled-box" aria-label="Live WLED PCB Theme Controller">
-  <div class="wled-head"><span><i></i>WLED_CTRL v2.6</span><b id="wledMode">CYAN</b></div>
-  <div class="wled-btns">
-    <button class="wled-btn on" type="button" data-wled="cyan">Cyberpunk Cyan</button>
-    <button class="wled-btn" type="button" data-wled="amber">Warm Amber</button>
-    <button class="wled-btn" type="button" data-wled="red">Debug Red</button>
-    <button class="wled-btn" type="button" data-wled="rainbow">Rainbow Chase</button>
-  </div>
-</aside>
 
 <main id="top">
   <section class="wb-hero">
@@ -362,37 +373,43 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
           <b>BUS: 25.6V LIFEPO4 + 3.3V LOGIC</b>
         </div>
 
+        <!-- LIVE WLED + DATASHEET LIGHT THEME CONTROLLER (Fixed Desktop, Inline Mobile!) -->
+        <aside class="wled-box" aria-label="Live WLED PCB Theme Controller">
+          <div class="wled-head"><span><i></i>WLED_CTRL v2.7</span><b id="wledMode">CYAN</b></div>
+          <div class="wled-btns">
+            <button class="wled-btn on" type="button" data-wled="cyan">Cyberpunk Cyan</button>
+            <button class="wled-btn" type="button" data-wled="amber">Warm Amber</button>
+            <button class="wled-btn" type="button" data-wled="red">Debug Red</button>
+            <button class="wled-btn" type="button" data-wled="rainbow">Rainbow Chase</button>
+            <button class="wled-btn" type="button" data-wled="light">Datasheet Light (Blueprint)</button>
+          </div>
+        </aside>
+
         <div class="pcb-canvas">
-          <svg class="pcb-svg" viewBox="0 0 1200 540" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Top Left: Manzil -->
-            <path id="t-manzil" class="trace-base" d="M 480 200 L 420 200 L 380 90 L 310 90"/>
-            <path class="trace-glow" data-for="manzil" d="M 480 200 L 420 200 L 380 90 L 310 90"/>
-            <path class="trace-pulse" data-for="manzil" d="M 480 200 L 420 200 L 380 90 L 310 90"/>
+          <svg class="pcb-svg" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+            <path class="trace-base" d="M 480 260 L 420 260 L 380 120 L 310 120"/>
+            <path class="trace-glow" data-for="manzil" d="M 480 260 L 420 260 L 380 120 L 310 120"/>
+            <path class="trace-pulse" data-for="manzil" d="M 480 260 L 420 260 L 380 120 L 310 120"/>
 
-            <!-- Top Right: AEROPATH -->
-            <path class="trace-base" d="M 720 200 L 780 200 L 820 90 L 890 90"/>
-            <path class="trace-glow" data-for="aeropath" d="M 720 200 L 780 200 L 820 90 L 890 90"/>
-            <path class="trace-pulse" data-for="aeropath" d="M 720 200 L 780 200 L 820 90 L 890 90"/>
+            <path class="trace-base" d="M 720 260 L 780 260 L 820 120 L 890 120"/>
+            <path class="trace-glow" data-for="aeropath" d="M 720 260 L 780 260 L 820 120 L 890 120"/>
+            <path class="trace-pulse" data-for="aeropath" d="M 720 260 L 780 260 L 820 120 L 890 120"/>
 
-            <!-- Mid Left: NeuroComm -->
-            <path class="trace-base" d="M 480 270 L 310 270"/>
-            <path class="trace-glow" data-for="neurocom" d="M 480 270 L 310 270"/>
-            <path class="trace-pulse" data-for="neurocom" d="M 480 270 L 310 270"/>
+            <path class="trace-base" d="M 480 360 L 310 360"/>
+            <path class="trace-glow" data-for="neurocom" d="M 480 360 L 310 360"/>
+            <path class="trace-pulse" data-for="neurocom" d="M 480 360 L 310 360"/>
 
-            <!-- Mid Right: SHAKTI -->
-            <path class="trace-base" d="M 720 270 L 890 270"/>
-            <path class="trace-glow" data-for="shakti" d="M 720 270 L 890 270"/>
-            <path class="trace-pulse" data-for="shakti" d="M 720 270 L 890 270"/>
+            <path class="trace-base" d="M 720 360 L 890 360"/>
+            <path class="trace-glow" data-for="shakti" d="M 720 360 L 890 360"/>
+            <path class="trace-pulse" data-for="shakti" d="M 720 360 L 890 360"/>
 
-            <!-- Bottom Left: WLED & Lab -->
-            <path class="trace-base" d="M 480 340 L 420 340 L 380 450 L 310 450"/>
-            <path class="trace-glow" data-for="lab" d="M 480 340 L 420 340 L 380 450 L 310 450"/>
-            <path class="trace-pulse" data-for="lab" d="M 480 340 L 420 340 L 380 450 L 310 450"/>
+            <path class="trace-base" d="M 480 460 L 420 460 L 380 600 L 310 600"/>
+            <path class="trace-glow" data-for="lab" d="M 480 460 L 420 460 L 380 600 L 310 600"/>
+            <path class="trace-pulse" data-for="lab" d="M 480 460 L 420 460 L 380 600 L 310 600"/>
 
-            <!-- Bottom Right: Awards & Records -->
-            <path class="trace-base" d="M 720 340 L 780 340 L 820 450 L 890 450"/>
-            <path class="trace-glow" data-for="awards" d="M 720 340 L 780 340 L 820 450 L 890 450"/>
-            <path class="trace-pulse" data-for="awards" d="M 720 340 L 780 340 L 820 450 L 890 450"/>
+            <path class="trace-base" d="M 720 460 L 780 460 L 820 600 L 890 600"/>
+            <path class="trace-glow" data-for="awards" d="M 720 460 L 780 460 L 820 600 L 890 600"/>
+            <path class="trace-pulse" data-for="awards" d="M 720 460 L 780 460 L 820 600 L 890 600"/>
           </svg>
 
           <!-- CENTRAL MCU CORE -->
@@ -410,6 +427,7 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
 
           <button class="node n-manzil" type="button" data-node="manzil" data-open="manzil">
             <div class="node-pin"><span>NODE_01 // GPIO_A</span><b>95.4% DRIFT CUT</b></div>
+            <img class="node-thumb" src="images/thumb/m-prod-3q.jpg" alt="Manzil Gen 2 Smart Wheelchair" loading="lazy">
             <h3>Manzil Smart Wheelchair</h3>
             <p>Gen 1 Arduino &amp; Gen 2 Dual-MCU chair with ToF cliff protection, ECG/SpO2 &amp; SWASTH walker.</p>
             <div class="node-tags"><span>9-TAB DOSSIER</span><span>16 PHOTOS</span><span>IRJET VOL 9</span></div>
@@ -417,6 +435,7 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
 
           <button class="node n-aero" type="button" data-node="aeropath" data-open="aeropath">
             <div class="node-pin"><span>NODE_02 // UART_TX</span><b>50 KM RANGE</b></div>
+            <img class="node-thumb" src="images/thumb/a-vtol.jpg" alt="AEROPATH Medical VTOL UAV" loading="lazy">
             <h3>AEROPATH Medical UAV</h3>
             <p>SOS-launched LiDAR survey quadcopter, climate-controlled base station &amp; 80 km/h VTOL.</p>
             <div class="node-tags"><span>PIPELINE SVG</span><span>12 PHOTOS</span><span>IRJET VOL 11</span></div>
@@ -424,6 +443,7 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
 
           <button class="node n-neuro" type="button" data-node="neurocom" data-open="neurocom">
             <div class="node-pin"><span>NODE_03 // ADC_EEG</span><b>IRIS '24 PUBLIC CHOICE</b></div>
+            <img class="node-thumb" src="images/thumb/n-1.jpg" alt="NeuroComm P300 BCI at IRIS 2024" loading="lazy">
             <h3>NeuroComm P300 BCI</h3>
             <p>Non-invasive scalp EEG speller with EEGNet CNN, Bayesian fusion &amp; user-confirmed authorship.</p>
             <div class="node-tags"><span>IRJET DEC '26</span><span>ZENODO DOI</span><span>5 PHOTOS</span></div>
@@ -431,6 +451,7 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
 
           <button class="node n-shakti" type="button" data-node="shakti" data-open="shakti">
             <div class="node-pin"><span>NODE_04 // GPS_SOS</span><b>HARDWARE LEAD</b></div>
+            <img class="node-thumb" src="images/thumb/shakti-3.jpg" alt="SHAKTI GPS Safety Necklace" loading="lazy">
             <h3>SHAKTI Safety System</h3>
             <p>Discreet GPS jewellery, heart-rate SOS bracelet &amp; concealed safety kit from Sunbeam ATL.</p>
             <div class="node-tags"><span>5 PHOTOS</span><span>IRJET VOL 11</span></div>
@@ -690,21 +711,21 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
 <p><b>Publication:</b> IRJET, Vol. 11, Issue 11, Nov 2024, <a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">"AEROPATH"</a></p>
 </div></div>
 
-<div class="diag" style="background:#090d11;color:#e6edf3">
+<div class="diag" style="background:var(--pcb2,#0c1117);color:var(--silk,#e6edf3)">
 <svg viewBox="0 0 900 250" role="img" aria-label="AEROPATH system: the quadcopter surveys the disaster zone, the central base station plans routes, and the VTOL aircraft delivers medical payloads.">
 <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--led,#00e5ff)"/></marker></defs>
 <g fill="none" stroke="var(--led,#00e5ff)" stroke-width="2.5" marker-end="url(#ar)">
 <path class="flow" d="M250 125 H330"/><path class="flow" d="M570 125 H650"/></g>
 <g font-family="Space Grotesk,sans-serif" text-anchor="middle">
-<rect x="30" y="50" width="220" height="150" rx="14" fill="#0e141b" stroke="#ffffff33"/>
-<text x="140" y="95" font-size="22" font-weight="700" fill="#fff">Quadcopter</text>
-<text x="140" y="125" font-size="15" fill="#8b9bb0">Surveys disaster zones</text><text x="140" y="148" font-size="15" fill="#8b9bb0">autonomously, assesses</text><text x="140" y="171" font-size="15" fill="#8b9bb0">damage, builds 3D maps</text>
-<rect x="340" y="50" width="220" height="150" rx="14" fill="#131c26" stroke="var(--led,#00e5ff)"/>
-<text x="450" y="95" font-size="19" font-weight="700" fill="#fff">Central base station</text>
+<rect x="30" y="50" width="220" height="150" rx="14" fill="var(--mask,#0e141b)" stroke="var(--silk,#fff)fff33"/>
+<text x="140" y="95" font-size="22" font-weight="700" fill="var(--silk,#fff)">Quadcopter</text>
+<text x="140" y="125" font-size="15" fill="var(--muted,#8b9bb0)">Surveys disaster zones</text><text x="140" y="148" font-size="15" fill="var(--muted,#8b9bb0)">autonomously, assesses</text><text x="140" y="171" font-size="15" fill="var(--muted,#8b9bb0)">damage, builds 3D maps</text>
+<rect x="340" y="50" width="220" height="150" rx="14" fill="var(--pcb,#131c26)" stroke="var(--led,#00e5ff)"/>
+<text x="450" y="95" font-size="19" font-weight="700" fill="var(--silk,#fff)">Central base station</text>
 <text x="450" y="125" font-size="15" fill="var(--led,#00e5ff)">Processes SOS signals,</text><text x="450" y="148" font-size="15" fill="var(--led,#00e5ff)">manages medical inventory,</text><text x="450" y="171" font-size="15" fill="var(--led,#00e5ff)">plans delivery routes</text>
-<rect x="660" y="50" width="220" height="150" rx="14" fill="#0e141b" stroke="#ffffff33"/>
-<text x="770" y="95" font-size="22" font-weight="700" fill="#fff">VTOL aircraft</text>
-<text x="770" y="125" font-size="15" fill="#8b9bb0">Transports prioritized</text><text x="770" y="148" font-size="15" fill="#8b9bb0">medical payloads to</text><text x="770" y="171" font-size="15" fill="#8b9bb0">affected locations</text>
+<rect x="660" y="50" width="220" height="150" rx="14" fill="var(--mask,#0e141b)" stroke="var(--silk,#fff)fff33"/>
+<text x="770" y="95" font-size="22" font-weight="700" fill="var(--silk,#fff)">VTOL aircraft</text>
+<text x="770" y="125" font-size="15" fill="var(--muted,#8b9bb0)">Transports prioritized</text><text x="770" y="148" font-size="15" fill="var(--muted,#8b9bb0)">medical payloads to</text><text x="770" y="171" font-size="15" fill="var(--muted,#8b9bb0)">affected locations</text>
 </g></svg></div>
 
 <div class="gal "><figure><a href="images/full/a-quad.jpg" data-cap="First AEROPATH quadcopter with transmitter and GSM electronics"><img src="images/thumb/a-quad.jpg" alt="First AEROPATH quadcopter with transmitter and GSM electronics" loading="lazy"><figcaption>First AEROPATH quadcopter with transmitter and GSM electronics</figcaption></a></figure><figure><a href="images/full/a-vtol.jpg" data-cap="AEROPATH VTOL aircraft"><img src="images/thumb/a-vtol.jpg" alt="AEROPATH VTOL aircraft" loading="lazy"><figcaption>AEROPATH VTOL aircraft</figcaption></a></figure><figure><a href="images/full/a-box.jpg" data-cap="AEROPATH central base station"><img src="images/thumb/a-box.jpg" alt="AEROPATH central base station" loading="lazy"><figcaption>AEROPATH central base station</figcaption></a></figure><figure><a href="images/full/a-1.jpg" data-cap="AEROPATH stall at CBSE Regional Science Exhibition 2024"><img src="images/thumb/a-1.jpg" alt="AEROPATH stall at CBSE Regional Science Exhibition 2024" loading="lazy"><figcaption>AEROPATH stall at CBSE Regional Science Exhibition 2024</figcaption></a></figure><figure><a href="images/full/a-2.jpg" data-cap="AEROPATH poster and the &quot;Aerial Disaster Relief Mission&quot; panel"><img src="images/thumb/a-2.jpg" alt="AEROPATH poster and the &quot;Aerial Disaster Relief Mission&quot; panel" loading="lazy"><figcaption>AEROPATH poster and the &quot;Aerial Disaster Relief Mission&quot; panel</figcaption></a></figure><figure><a href="images/full/a-3.jpg" data-cap="AEROPATH at Sustainable Innovators Season 2"><img src="images/thumb/a-3.jpg" alt="AEROPATH at Sustainable Innovators Season 2" loading="lazy"><figcaption>AEROPATH at Sustainable Innovators Season 2</figcaption></a></figure><figure><a href="images/full/a-4.jpg" data-cap="Drone, robotic arm and rover on the AEROPATH table"><img src="images/thumb/a-4.jpg" alt="Drone, robotic arm and rover on the AEROPATH table" loading="lazy"><figcaption>Drone, robotic arm and rover on the AEROPATH table</figcaption></a></figure><figure><a href="images/full/a-5.jpg" data-cap="Explaining the system to visitors"><img src="images/thumb/a-5.jpg" alt="Explaining the system to visitors" loading="lazy"><figcaption>Explaining the system to visitors</figcaption></a></figure><figure><a href="images/full/a-6.jpg" data-cap="AEROPATH team at the stall"><img src="images/thumb/a-6.jpg" alt="AEROPATH team at the stall" loading="lazy"><figcaption>AEROPATH team at the stall</figcaption></a></figure><figure><a href="images/full/a-7.jpg" data-cap="Sunbeam team at Amrita Sustainable Innovators Season 2"><img src="images/thumb/a-7.jpg" alt="Sunbeam team at Amrita Sustainable Innovators Season 2" loading="lazy"><figcaption>Sunbeam team at Amrita Sustainable Innovators Season 2</figcaption></a></figure><figure><a href="images/full/x-media.jpg" data-cap="AEROPATH drone and the media wall at an exhibition stall"><img src="images/thumb/x-media.jpg" alt="AEROPATH drone and the media wall at an exhibition stall" loading="lazy"><figcaption>AEROPATH drone and the media wall at an exhibition stall</figcaption></a></figure><figure><a href="images/full/x-drone.jpg" data-cap="Indoor drone demo with the lab team"><img src="images/thumb/x-drone.jpg" alt="Indoor drone demo with the lab team" loading="lazy"><figcaption>Indoor drone demo with the lab team</figcaption></a></figure></div>
@@ -732,31 +753,31 @@ footer{padding:26px 0 96px;color:var(--muted);font:400 .74rem var(--mono);border
 </ul>
 </div></div>
 
-<div class="diag" style="background:#090d11;color:#e6edf3">
+<div class="diag" style="background:var(--pcb2,#0c1117);color:var(--silk,#e6edf3)">
 <svg viewBox="0 0 960 190" role="img" aria-label="Proposed NeuroComm pipeline: EEG acquisition, Preprocessing, Neural decoding and language fusion, Language assistance, User edits picks a tone and confirms, and Output text and synthetic speech.">
 <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--led,#00e5ff)"/></marker></defs>
 <g fill="none" stroke="var(--led,#00e5ff)" stroke-width="2" marker-end="url(#ar2)">
 <path class="flow" d="M150 95 H175"/><path class="flow" d="M305 95 H330"/><path class="flow" d="M460 95 H485"/><path class="flow" d="M615 95 H640"/><path class="flow" d="M770 95 H795"/>
 </g>
 <g font-family="Space Grotesk,sans-serif" text-anchor="middle">
-<rect x="20" y="45" width="130" height="100" rx="12" fill="#0e141b" stroke="#ffffff33"/>
-<text x="85" y="85" font-size="13" font-weight="700" fill="#fff">EEG acquisition</text>
-<text x="85" y="106" font-size="11" fill="#8b9bb0">Scalp signals</text><text x="85" y="122" font-size="11" fill="#8b9bb0">during P300</text>
-<rect x="175" y="45" width="130" height="100" rx="12" fill="#0e141b" stroke="#ffffff33"/>
-<text x="240" y="85" font-size="13" font-weight="700" fill="#fff">Preprocessing</text>
-<text x="240" y="106" font-size="11" fill="#8b9bb0">0.5-30 Hz filter,</text><text x="240" y="122" font-size="11" fill="#8b9bb0">artifact checks</text>
-<rect x="330" y="45" width="130" height="100" rx="12" fill="#0e141b" stroke="#ffffff33"/>
-<text x="395" y="82" font-size="12.5" font-weight="700" fill="#fff">EEG + LM fusion</text>
-<text x="395" y="104" font-size="11" fill="#8b9bb0">LDA / EEGNet +</text><text x="395" y="120" font-size="11" fill="#8b9bb0">text probabilities</text>
-<rect x="485" y="45" width="130" height="100" rx="12" fill="#0e141b" stroke="#ffffff33"/>
-<text x="550" y="82" font-size="12.5" font-weight="700" fill="#fff">Language assist</text>
-<text x="550" y="104" font-size="11" fill="#8b9bb0">Suggestions</text><text x="550" y="120" font-size="11" fill="#8b9bb0">shown separately</text>
-<rect x="640" y="45" width="130" height="100" rx="12" fill="#131c26" stroke="var(--led,#00e5ff)"/>
-<text x="705" y="80" font-size="12.5" font-weight="700" fill="#fff">User confirms</text>
+<rect x="20" y="45" width="130" height="100" rx="12" fill="var(--mask,#0e141b)" stroke="var(--silk,#fff)fff33"/>
+<text x="85" y="85" font-size="13" font-weight="700" fill="var(--silk,#fff)">EEG acquisition</text>
+<text x="85" y="106" font-size="11" fill="var(--muted,#8b9bb0)">Scalp signals</text><text x="85" y="122" font-size="11" fill="var(--muted,#8b9bb0)">during P300</text>
+<rect x="175" y="45" width="130" height="100" rx="12" fill="var(--mask,#0e141b)" stroke="var(--silk,#fff)fff33"/>
+<text x="240" y="85" font-size="13" font-weight="700" fill="var(--silk,#fff)">Preprocessing</text>
+<text x="240" y="106" font-size="11" fill="var(--muted,#8b9bb0)">0.5-30 Hz filter,</text><text x="240" y="122" font-size="11" fill="var(--muted,#8b9bb0)">artifact checks</text>
+<rect x="330" y="45" width="130" height="100" rx="12" fill="var(--mask,#0e141b)" stroke="var(--silk,#fff)fff33"/>
+<text x="395" y="82" font-size="12.5" font-weight="700" fill="var(--silk,#fff)">EEG + LM fusion</text>
+<text x="395" y="104" font-size="11" fill="var(--muted,#8b9bb0)">LDA / EEGNet +</text><text x="395" y="120" font-size="11" fill="var(--muted,#8b9bb0)">text probabilities</text>
+<rect x="485" y="45" width="130" height="100" rx="12" fill="var(--mask,#0e141b)" stroke="var(--silk,#fff)fff33"/>
+<text x="550" y="82" font-size="12.5" font-weight="700" fill="var(--silk,#fff)">Language assist</text>
+<text x="550" y="104" font-size="11" fill="var(--muted,#8b9bb0)">Suggestions</text><text x="550" y="120" font-size="11" fill="var(--muted,#8b9bb0)">shown separately</text>
+<rect x="640" y="45" width="130" height="100" rx="12" fill="var(--pcb,#131c26)" stroke="var(--led,#00e5ff)"/>
+<text x="705" y="80" font-size="12.5" font-weight="700" fill="var(--silk,#fff)">User confirms</text>
 <text x="705" y="102" font-size="11" fill="var(--led,#00e5ff)">Edits, picks tone</text><text x="705" y="118" font-size="11" fill="var(--led,#00e5ff)">(neutral default)</text>
-<rect x="795" y="45" width="145" height="100" rx="12" fill="#0e141b" stroke="#ffffff33"/>
-<text x="867" y="85" font-size="13" font-weight="700" fill="#fff">Output</text>
-<text x="867" y="106" font-size="11" fill="#8b9bb0">Text &amp; synthetic</text><text x="867" y="122" font-size="11" fill="#8b9bb0">speech</text>
+<rect x="795" y="45" width="145" height="100" rx="12" fill="var(--mask,#0e141b)" stroke="var(--silk,#fff)fff33"/>
+<text x="867" y="85" font-size="13" font-weight="700" fill="var(--silk,#fff)">Output</text>
+<text x="867" y="106" font-size="11" fill="var(--muted,#8b9bb0)">Text &amp; synthetic</text><text x="867" y="122" font-size="11" fill="var(--muted,#8b9bb0)">speech</text>
 </g></svg></div>
 
 <div class="cols"><div>
@@ -922,13 +943,12 @@ window.addEventListener('DOMContentLoaded', () => {
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
-  // Mobile nav
   const mb = $('#mbtn'), nav = $('#nav');
   mb?.addEventListener('click', () => nav.classList.toggle('open'));
   $$('a', nav).forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 
-  // Live WLED Theme Controller
-  const wledLabels = { cyan: 'CYAN', amber: 'AMBER', red: 'DEBUG_RED', rainbow: 'RAINBOW' };
+  // Live WLED + Datasheet Light Theme Controller
+  const wledLabels = { cyan: 'CYAN', amber: 'AMBER', red: 'DEBUG_RED', rainbow: 'RAINBOW', light: 'DATASHEET' };
   $$('.wled-btn').forEach(btn => btn.addEventListener('click', () => {
     const mode = btn.dataset.wled;
     document.documentElement.setAttribute('data-wled', mode);
@@ -959,7 +979,6 @@ window.addEventListener('DOMContentLoaded', () => {
   $('#drawerClose')?.addEventListener('click', () => drawer.classList.remove('on'));
   drawer?.addEventListener('click', e => { if (e.target === drawer) drawer.classList.remove('on'); });
 
-  // Story beats, Manzil tabs, Awards filter inside drawer
   const beats = $$('.beats p'), imgs = $$('.stage img');
   const showBeat = i => { imgs.forEach((m, k) => m.classList.toggle('on', k === i)); beats.forEach((b, k) => b.classList.toggle('on', k === i)); };
   if (beats.length) { showBeat(0); beats.forEach((b, i) => b.addEventListener('click', () => showBeat(i))); }
