@@ -1035,6 +1035,7 @@
       'sunfest.jpg', 'tx-combat.jpg', 'tx-line.jpg', 'tx-innov.jpg', 'tx-race.jpg', 'tx-drone.jpg',
       'compsci.jpg', 'ardent.jpg', 'ncsc.jpg', 'impetus22.jpg', 'mic23.jpg', 'pragyan.jpg'
     ];
+    const texLoader = new THREE.TextureLoader();
     wallCertFiles.forEach((fname, idx) => {
       const col = idx % 6, row = Math.floor(idx / 6);
       const cz = -2.0 + col * 1.4;
