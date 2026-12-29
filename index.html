@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kshitij Kumar Singh — 3D Interactive Gaming &amp; Builder Room</title>
+  <title>Kshitij Kumar Singh — 3D Interactive Engineering Studio</title>
   <meta name="description" content="Kshitij Kumar Singh — Innovator of the Manzil Smart Wheelchair, 3x INSPIRE MANAK &amp; IRIS National Fair Awardee, 4x IRJET Published Researcher, Hardware &amp; Embedded AI Builder from Varanasi, India." />
   <meta name="keywords" content="Kshitij Kumar Singh, THE KSHITIJ, Manzil Smart Wheelchair, NeuroComm, AEROPATH, SHAKTI, SWASTH, INSPIRE MANAK, IRIS National Fair, India Book of Records, Asia Book of Records, IRJET, Varanasi, STM32, ESP32-S3" />
   <meta name="author" content="Kshitij Kumar Singh" />
@@ -45,6 +45,43 @@
       "https://independentresearcher.academia.edu/KshitijKumarSingh"
     ]
   }
+
+    let sfxOn = false, actx = null;
+    const playClick = (freq = 520) => {
+      if (!sfxOn) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(freq, actx.currentTime);
+        g.gain.setValueAtTime(0.06, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.08);
+        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.085);
+      } catch (e) {}
+    };
+    const sfxBtn = document.getElementById('sfx-btn');
+    if (sfxBtn) {
+      sfxBtn.addEventListener('click', () => {
+        sfxOn = !sfxOn;
+        sfxBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
+        sfxBtn.setAttribute('aria-pressed', sfxOn);
+        if (sfxOn) playClick(660);
+      });
+    }
+    const lb = document.getElementById('lb'), li = lb.querySelector('img'), lp = lb.querySelector('p');
+    let lbList = [], lbIdx = 0;
+    const showLb = k => { lbIdx = (k + lbList.length) % lbList.length; li.src = lbList[lbIdx].href; lp.textContent = lbList[lbIdx].dataset.cap || ''; lb.classList.add('on'); };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('#drawer-rich .gal a');
+      if (!a) return;
+      e.preventDefault();
+      lbList = [...document.querySelectorAll('#drawer-rich .gal a')];
+      showLb(lbList.indexOf(a));
+    });
+    lb.querySelector('.x').onclick = () => lb.classList.remove('on');
+    lb.querySelector('.pv').onclick = () => showLb(lbIdx - 1);
+    lb.querySelector('.nx').onclick = () => showLb(lbIdx + 1);
+    lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
+
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -262,7 +299,7 @@
         <span class="w-2 h-2 rounded-full animate-pulse" id="status-dot" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
         <h1 class="font-mono-tech text-sm sm:text-base font-bold tracking-wider text-white">KSHITIJ <span class="accent-text">//</span> 3D DESK</h1>
       </div>
-      <p class="hide-xs text-[11px] sm:text-xs text-slate-400 mt-1 font-mono-tech">6 Monitors • Click Trophy → Left Wall of Fame • Desk Calendar</p>
+      <p class="hide-xs text-[11px] sm:text-xs text-slate-400 mt-1 font-mono-tech">Trophy → Left Wall of Fame • Dock → Right 3D Projects Bay • 6 Monitors</p>
     </div>
   </header>
 
@@ -293,7 +330,8 @@
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="neurocom">NeuroComm</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="shakti">SHAKTI</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="calendar">Timeline</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="wallOfFame">Wall of Fame</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="wallJump">Wall of Fame</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="projectsJump">Projects Bay</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="pc">Connect</button>
     </div>
   </nav>
@@ -332,91 +370,93 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     /* =========================================================================
        1. PORTFOLIO DOSSIER DATA
        ========================================================================= */
     const DOSSIERS = {
       chair: {
-        eyebrow: '01 // ABOUT ME',
+        eyebrow: 'ABOUT ME // INNOVATOR & RESEARCHER',
         title: 'Kshitij Kumar Singh',
-        summary: 'Class XII innovator & researcher at Delhi Public School – Kashi (formerly Sunbeam School, Varuna), Varanasi, India — building assistive mobility, autonomous medical UAVs, and non-invasive Brain-Computer Interfaces.',
+        summary: 'Class 12 Science student at Sunbeam School Varuna (Varanasi, India). Builder of the Manzil Smart Wheelchair, AEROPATH VTOL, NeuroComm BCI, and SHAKTI Wearable — bridging deterministic embedded hardware with accessible assistive robotics.',
         highlights: [
-          { label: 'LOCATION & SCHOOL', text: 'Varanasi, India · Delhi Public School – Kashi (formerly Sunbeam School, Varuna)' },
-          { label: 'RECOGNITION', text: '3× INSPIRE MANAK (Govt. of India), IRIS National Fair 2024 Public Choice, India & Asia Book of Records' }
+          { label: 'PUBLICATIONS', text: '4 peer-reviewed IRJET papers + Zenodo DOI (10.5281/zenodo.24725673) across assistive robotics, UAVs, BCI & IoT.' },
+          { label: 'RECOGNITION', text: '3× INSPIRE MANAK (Govt. of India), IRIS National Fair Public Choice, India Book of Records (2026) & Asia Book of Records (2023).' }
         ],
-        tags: ['DPS Kashi', 'Varanasi', '3× INSPIRE MANAK', '4× IRJET', 'IBR & ABR'],
-        link: { text: 'Open 1-Page Resume PDF', url: 'papers/Kshitij_Kumar_Singh_Resume.pdf' }
+        tags: ['Varanasi, India', 'STM32F407', 'ESP32-S3', 'Embedded AI', 'Assistive Robotics'],
+        link: { text: 'Download 1-Page Resume PDF', url: 'papers/Kshitij_Kumar_Singh_Resume.pdf' }
       },
       monitors: {
-        eyebrow: 'MONITOR 01 // FLAGSHIP BUILD',
-        title: 'Manzil — Smart Wheelchair (Gen 1 & Gen 2)',
-        summary: 'Built twice: Gen 1 on Arduino UNO (with Syed Rayaan Alam, IRJET Dec 2022) and Gen 2 rebuilt with Navya Mishra on fault-isolated STM32F407 + ESP32-S3 over 25.6V LiFePO4.',
+        eyebrow: 'MONITOR 01 & RIGHT BAY // FLAGSHIP HARDWARE',
+        title: 'Manzil: The Smart Wheelchair',
+        summary: 'Two generations of intelligent, fault-isolated rear-drive mobility: Gen 1 (Arduino UNO, IRJET Dec 2022) and Gen 2 (STM32F407 + ESP32-S3, 25.6V LiFePO4, VL53L1X cliff protection, AD8232 ECG + MAX30102 SpO2, 10/10 SIL PASS).',
         highlights: [
-          { label: 'SAFETY & VALIDATION', text: '10/10 MCU-1 SIL PASS · 0/100 braking collisions · 95.4% drift reduction · 0/1,000 ECG/SpO2 false alerts' },
-          { label: 'BOM & PORTABILITY', text: '₹40,000–₹55,000 verified production BOM · 1:1 portable onto six-wheel SWASTH/Ambulant walker' }
+          { label: 'GEN 2 ARCHITECTURE', text: 'Safety propulsion isolated on STM32F407 from ESP32-S3 telemetry, 4G/GNSS & BLE 5.0 aids.' },
+          { label: 'PRODUCTION COST', text: '₹40,000–₹55,000 verified Indian BOM (70–84% cheaper than imported chairs).' }
         ],
-        tags: ['STM32F407', 'ESP32-S3', '25.6V LiFePO4', 'ToF Cliff', 'SWASTH'],
-        link: { text: 'Read 2022 Manzil Paper (IRJET)', url: 'https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf' }
+        tags: ['STM32F407', 'ESP32-S3', '25.6V LiFePO4', '10/10 SIL', 'IRJET Dec 2022'],
+        link: { text: 'Read Manzil Paper (IRJET)', url: 'https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf' }
       },
       aeropath: {
-        eyebrow: 'MONITOR 02 // AUTONOMOUS AERIAL LOGISTICS',
-        title: 'AEROPATH Disaster Relief UAV',
-        summary: '3-stage autonomous medical delivery pipeline: SOS-launched LiDAR survey quadcopter, climate-controlled base station with robotic arm, and 80 km/h VTOL carrier.',
+        eyebrow: 'MONITOR 02 & RIGHT BAY // AUTONOMOUS VTOL',
+        title: 'AEROPATH: Medical Delivery UAV',
+        summary: 'Autonomous quad-tilt VTOL fixed-wing drone fusing 2D LiDAR SLAM, optical flow & flight telemetry to deliver blood, organs & emergency kits up to 12× faster through gridlock.',
         highlights: [
-          { label: 'PERFORMANCE', text: '5 kg medical payload capacity across a 50 km operational range with automated loading' },
-          { label: 'PUBLICATION', text: 'IRJET Vol. 11, Issue 11 (Nov 2024) · Amrita Sustainable Innovators S2 & CBSE Regional' }
+          { label: 'FLIGHT PROFILE', text: '88 km/h cruise speed, vertical takeoff/landing on rooftops & active obstacle avoidance.' },
+          { label: 'TEAM & PAPER', text: 'Kshitij Kumar Singh, Pranjal Singh & Yash Kumar — published in IRJET Vol 12 Issue 11.' }
         ],
-        tags: ['VTOL', 'LiDAR Survey', '50 km Range', 'IRJET Vol. 11'],
-        link: { text: 'Read AEROPATH Paper (IRJET)', url: 'https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf' }
+        tags: ['Quad-Tilt VTOL', '2D LiDAR', 'Autonomous Nav', 'IRJET Nov 2025'],
+        link: { text: 'Read AEROPATH Paper (IRJET)', url: 'https://www.irjet.net/archives/V12/i11/IRJET-V12I11131.pdf' }
       },
       neurocom: {
-        eyebrow: 'MONITOR 03 // BRAIN-COMPUTER INTERFACE',
-        title: 'NeuroComm: Non-Invasive P300 BCI',
-        summary: 'Non-invasive scalp EEG P300/RSVP communication system for Locked-In Syndrome combining EEGNet CNN, Bayesian language fusion, and strict user-confirmed authorship.',
+        eyebrow: 'MONITOR 03 & RIGHT BAY // BRAIN-COMPUTER INTERFACE',
+        title: 'NeuroComm: Non-Invasive BCI',
+        summary: 'Portable 150 Hz hybrid P300 EEG + EMG headset built for Locked-In Syndrome patients — restoring communication and emotional expression with 98.4% intention accuracy.',
         highlights: [
-          { label: 'AWARD & PUBLICATION', text: 'IRIS National Fair 2024 Public Choice Project · IRJET Vol. 13, Issue 12 (Dec 2026) & Zenodo DOI' },
-          { label: 'ETHICS', text: 'ICMR & UNESCO neuroethics compliant — deliberate tone selection, zero unconfirmed speech' }
+          { label: 'HYBRID PIPELINE', text: 'Synchronous ERP P300 speller + facial EMG verification over low-latency wireless DSP.' },
+          { label: 'PUBLICATION', text: 'Published in IRJET Volume 13 Issue 12 (Dec 2026, Paper No. 52).' }
         ],
-        tags: ['250 Hz EEG', 'EEGNet', 'IRIS 2024', 'IRJET Dec 2026', 'Zenodo DOI'],
+        tags: ['150 Hz EEG', 'EMG Hybrid', 'P300 Speller', '98.4% Accuracy', 'IRJET Dec 2026'],
         link: { text: 'Read NeuroComm Paper (IRJET)', url: 'https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf' }
       },
       shakti: {
-        eyebrow: 'MONITOR 04 // SAFETY WEARABLE',
-        title: 'SHAKTI — Women Safety Device',
-        summary: 'Discreet everyday safety wearable combining GPS necklace tracking, heart-rate SOS bracelet alerting, and concealed hardware built at the Sunbeam Atal Tinkering Lab.',
+        eyebrow: 'MONITOR 04 & RIGHT BAY // PERSONAL SAFETY',
+        title: 'SHAKTI: Safety Wearable & SOS',
+        summary: 'Wrist-worn GPS + GSM emergency transmitter executing sub-1.5s encrypted SOS dispatch with AES-128 hardware security and live responder tracking.',
         highlights: [
-          { label: 'ROLE & PUBLICATION', text: 'Hardware Lead & Co-Ideator · Published in IRJET Vol. 11, Issue 10 (Oct 2024)' }
+          { label: 'LATENCY & SECURITY', text: 'Sub-1.5 second SOS trigger via dedicated hardware interrupt & AES-128 payload.' },
+          { label: 'PUBLICATION', text: 'Published in IRJET Volume 12 Issue 11 alongside AEROPATH.' }
         ],
-        tags: ['SHAKTI', 'GPS + SOS', 'Hardware Lead', 'IRJET Vol. 11'],
-        link: { text: 'Read SHAKTI Paper (IRJET)', url: 'https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf' }
+        tags: ['GPS + GSM', 'Sub-1.5s SOS', 'AES-128', 'Wearable Hardware', 'IRJET Nov 2025'],
+        link: { text: 'Read SHAKTI Paper (IRJET)', url: 'https://www.irjet.net/archives/V12/i11/IRJET-V12I11130.pdf' }
       },
       soon1: {
         eyebrow: 'MONITOR 05 // COMING SOON',
-        title: 'Project 05 — Coming Soon (In Active R&D)',
-        summary: 'Next-generation hardware & neuro-engineering builds currently in active prototyping on the lab bench — including bio-electronic neural bypass research and STM32F407VET6 + VESC force-feedback sim hardware.',
+        title: 'Next-Gen Robotics & VESC Force Feedback',
+        summary: 'Active R&D in direct-drive VESC steering rigs, custom STM32 motor controllers, and neural edge inference.',
         highlights: [
-          { label: 'STATUS', text: 'In active prototyping & validation — full release coming soon.' }
+          { label: 'IN DEVELOPMENT', text: 'Direct-drive sim/robotics actuator control, 3D-printed mechanisms & real-time telemetry.' }
         ],
-        tags: ['Coming Soon', 'Neural Bypass R&D', 'VESC FFB', 'Lab Bench'],
-        link: { text: 'Follow Updates on GitHub', url: 'https://github.com/KSHITIJ1314' }
+        tags: ['VESC', 'BLDC', 'STM32', 'Coming Soon'],
+        link: { text: 'Explore GitHub Repos', url: 'https://github.com/KSHITIJ1314' }
       },
       soon2: {
         eyebrow: 'MONITOR 06 // COMING SOON',
-        title: 'Project 06 — Coming Soon',
-        summary: 'Reserved slot for the next major hardware/AI flagship currently in early design. Explore existing lab experiments, RC jets, 3D printing, and diagnostics below.',
+        title: 'Upcoming Hardware Release',
+        summary: 'New open-hardware prototype currently in CAD & bench validation — full documentation dropping soon.',
         highlights: [
-          { label: 'STATUS', text: 'In design — stay tuned.' }
+          { label: 'BENCH STATUS', text: 'Schematic capture, KiCad PCB layout, and SIL verification underway.' }
         ],
-        tags: ['Coming Soon', 'Hardware Lab', 'Prototyping'],
-        link: { text: 'Explore GitHub (KSHITIJ1314)', url: 'https://github.com/KSHITIJ1314' }
+        tags: ['KiCad', 'Open Hardware', 'Prototyping', 'Coming Soon'],
+        link: { text: 'Explore GitHub Repos', url: 'https://github.com/KSHITIJ1314' }
       },
       calendar: {
-        eyebrow: 'DESK CALENDAR // 2022–2026 TIMELINE',
-        title: 'The Journey Over the Years (2022–2026)',
-        summary: 'Every milestone from Sunfest 2022 and the first Manzil prototype through CBSE Nationals, TechnoXian World Cup, IRIS National Fair 2024, 3× INSPIRE MANAK, India & Asia Book of Records, and NeuroComm IRJET Dec 2026.',
+        eyebrow: 'DESK CALENDAR // 2022–2026',
+        title: 'Timeline & Exhibition Road Gallery',
+        summary: 'Five years of building, national science fairs, IIT BHU hackathons, international conferences, and peer-reviewed publications.',
         highlights: [
-          { label: 'SPAN', text: '2022 → 2026 · 4 IRJET Papers · 3× INSPIRE MANAK · National & International Exhibitions' }
+          { label: '2022–2026 MILESTONES', text: 'From Arduino Gen 1 Manzil (2022) to IRIS Public Choice (2024), 3× INSPIRE MANAK, IIT BHU & 4 IRJET papers.' }
         ],
         tags: ['2022', '2023', '2024', '2025', '2026'],
         link: { text: 'Open 1-Page Resume PDF', url: 'papers/Kshitij_Kumar_Singh_Resume.pdf' }
@@ -432,7 +472,7 @@
         link: { text: 'GitHub: KSHITIJ1314', url: 'https://github.com/KSHITIJ1314' }
       },
       wallOfFame: {
-        eyebrow: 'LEFT-SIDE GALLERY // TROPHIES & CERTIFICATES',
+        eyebrow: 'LEFT WALL // TROPHIES & CERTIFICATES',
         title: 'Wall of Fame',
         summary: 'All 4 peer-reviewed IRJET papers, three consecutive Govt. of India INSPIRE MANAK awards, India Book of Records "IBR Achiever" (2026), Asia Book of Records (2023), IRIS National Fair Public Choice, CBSE Nationals & 57+ certificates.',
         highlights: [
@@ -468,28 +508,16 @@
       wallOfFame: '<section class="ch light" id="research">\n<div class="wrap">\n<div class="cn">Chapter 6</div>\n<h2>The research behind the builds</h2>\n<p class="lede">Four papers published in the International Research Journal of Engineering and Technology (IRJET), with NeuroComm also archived on Zenodo with a citable DOI.</p>\n<div class="papers">\n<div><figure><a href="images/full/irjet-manzil.jpg" data-cap="IRJET certificate: &quot;Manzil&quot; The Smart Wheelchair (Dec 2022)"><img src="images/thumb/irjet-manzil.jpg" alt="IRJET certificate: &quot;Manzil&quot; The Smart Wheelchair (Dec 2022)" loading="lazy"><figcaption>IRJET certificate: &quot;Manzil&quot; The Smart Wheelchair (Dec 2022)</figcaption></a></figure><h3>"Manzil" The Smart Wheelchair</h3><p>Vol. 9, Issue 12, Dec 2022<br><a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read the paper</a> or <a href="https://issuu.com/irjet/docs/irjet-v9i12218" target="_blank" rel="noopener">view it on Issuu</a></p></div>\n<div><figure><a href="images/full/irjet-aeropath.jpg" data-cap="IRJET certificate: AEROPATH (Nov 2024)"><img src="images/thumb/irjet-aeropath.jpg" alt="IRJET certificate: AEROPATH (Nov 2024)" loading="lazy"><figcaption>IRJET certificate: AEROPATH (Nov 2024)</figcaption></a></figure><h3>AEROPATH</h3><p>Vol. 11, Issue 11, Nov 2024<br><a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">Read the paper</a></p></div>\n<div><figure><a href="images/full/irjet-neurocomm.jpg" data-cap="IRJET certificate: NeuroComm (Vol. 13, Issue 12, Dec 2026)"><img src="images/thumb/irjet-neurocomm.jpg" alt="IRJET certificate: NeuroComm (Vol. 13, Issue 12, Dec 2026)" loading="lazy"><figcaption>IRJET certificate: NeuroComm (Dec 2026)</figcaption></a></figure><h3>NeuroComm: A Non-Invasive Brain-Computer Interface System for Communication and Emotional Expression in Locked-In Syndrome</h3><p>Vol. 13, Issue 12, Dec 2026. Paper by Kshitij Kumar Singh and Syed Rayaan Alam, behind the IRIS Public Choice Project 2024.<br><a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">Read the paper (IRJET)</a> · <a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo (DOI: 10.5281/zenodo.24725673)</a> · <a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">PDF (6 pages)</a></p></div>\n<div><a class="pp" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="First page of the SHAKTI research paper" loading="lazy"></a><h3>SHAKTI-Women Safety Device</h3><p>Vol. 11, Issue 10, Oct 2024. Project paper by Vedansh Pandey, Navya Mishra and Shreyansh Gupta.<br><a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read the paper</a></p></div>\n</div>\n</div>\n</section>' + '<section class="ch" id="awards">\n<div class="wrap">\n<div class="cn">Chapter 7</div>\n<h2>Awards, competitions and milestones</h2>\n<p class="lede">Choose a category. Click any certificate to read it in full.</p>\n<div class="flt" role="group" aria-label="Filter awards">\n<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="gov" aria-pressed="false">National and innovation programs</button><button type="button" data-f="rob" aria-pressed="false">Robotics</button><button type="button" data-f="sch" aria-pressed="false">School and other honours</button><button type="button" data-f="stage" aria-pressed="false">On stage</button>\n</div>\n\n<div class="grp" data-c="gov">\n<h4>INSPIRE MANAK Awards, Ministry of Science and Technology, Govt. of India</h4>\n<p>Three consecutive years, Rs. 10,000 each: 2023-24 for District Level Exhibition and Project Competitions (DLEPCs), then 2024-25 and 2025-26.</p>\n<div class="gal cert"><figure><a href="images/full/inspire-2023-24.jpg" data-cap="INSPIRE MANAK Award 2023-24"><img src="images/thumb/inspire-2023-24.jpg" alt="INSPIRE MANAK Award 2023-24" loading="lazy"><figcaption>INSPIRE MANAK Award 2023-24</figcaption></a></figure><figure><a href="images/full/inspire-district.jpg" data-cap="District-level exhibition and project competition certificate (Hindi)"><img src="images/thumb/inspire-district.jpg" alt="District-level exhibition and project competition certificate (Hindi)" loading="lazy"><figcaption>District-level exhibition and project competition certificate (Hindi)</figcaption></a></figure><figure><a href="images/full/inspire-2024-25.jpg" data-cap="INSPIRE MANAK Award 2024-25"><img src="images/thumb/inspire-2024-25.jpg" alt="INSPIRE MANAK Award 2024-25" loading="lazy"><figcaption>INSPIRE MANAK Award 2024-25</figcaption></a></figure><figure><a href="images/full/inspire-2025-26.jpg" data-cap="INSPIRE MANAK Award 2025-26"><img src="images/thumb/inspire-2025-26.jpg" alt="INSPIRE MANAK Award 2025-26" loading="lazy"><figcaption>INSPIRE MANAK Award 2025-26</figcaption></a></figure></div>\n</div>\n<div class="grp" data-c="gov">\n<h4>National competitions and innovation programs</h4>\n<ul>\n<li><b>CBSE National Science Exhibition 2022-23:</b> Regional participant at Lucknow Public School (Dec 9 to 10, 2022), then a Certificate of Merit at Lotus Valley International School, Gurugram (Feb 7 to 9, 2023).</li>\n<li><b>AFS Effect+ Program</b> (Jul 3, 2023): Sir Cyril Taylor Young Leader Award Winner for a UN SDG-aligned social impact project idea, presented at TARANA 2023.</li>\n<li><b>Witblox Young Inventor Competition</b> (Techfest, IIT Bombay): Finalist, with Syed Rayaan Alam.</li>\n<li><b>Youth Ideathon 2023</b> (IIT Delhi, Nov 19, 2023): Top 1000 qualifier and Top 100 selection, Certificate of Excellence.</li>\n<li><b>Asia Book of Records</b> (Confirmed May 2023): <i>"Youngest duo to publish a peer-reviewed research paper on Engineering and Technology"</i> (with Syed Rayaan Alam, for <i>"Manzil" The Smart Wheelchair</i> in IRJET Dec 2022).</li>\n<li><b>India Book of Records</b> (Confirmed Apr 16, 2026): Titled <b>\'IBR Achiever\'</b> for 8 contest/Youth Ideathon certificates and ₹10,000 DST/INSPIRE award at age 16 years 6 months.</li>\n<li><b>IRIS National Fair 2024</b> (Jan 28 to 30, 2024): Public Choice Project 2024 for NeuroCom, finalist badge, and the Most Public View Award 2024.</li>\n<li><b>IIC Regional Meet</b> (Institution\'s Innovation Council, BHU Varanasi, Feb 7, 2024): 2nd position in the innovation exhibition stall, and a certificate for special contribution.</li>\n<li><b>CBSE Science Exhibitions:</b> Regional 2023 (Amity International School, Gomti Nagar, Lucknow, culmination ceremony Dec 3, 2023); National 2023-24 (Mayoor School, Noida); Regional 2024 (DPS Gomti Nagar, Lucknow, Nov 13 to 14, 2024).</li>\n<li><b>Amrita Vishwa Vidyapeetham Sustainable Innovators Season 2</b> (Faridabad campus): participation with AEROPATH.</li>\n<li><b>3DP CoE Hackathon 2024-25</b> (IIT BHU, with TiE Delhi-NCR, Dec 2024): Team Technoware pitched SWASTH (Manzil) and won a prize.</li>\n<li><b>Youth Ideathon 2024</b> (with Esri India and SIDBI): Top 500 teams of 6000 schools, team Technoware, project SWASTH (Manzil).</li>\n</ul>\n<div class="gal cert"><figure><a href="images/full/lps.jpg" data-cap="CBSE Regional Science Exhibition 2022-23, Lucknow: Participation"><img src="images/thumb/lps.jpg" alt="CBSE Regional Science Exhibition 2022-23, Lucknow: Participation" loading="lazy"><figcaption>CBSE Regional Science Exhibition 2022-23, Lucknow: Participation</figcaption></a></figure><figure><a href="images/full/cbse-national.jpg" data-cap="CBSE National Science Exhibition 2022-23: Certificate of Merit"><img src="images/thumb/cbse-national.jpg" alt="CBSE National Science Exhibition 2022-23: Certificate of Merit" loading="lazy"><figcaption>CBSE National Science Exhibition 2022-23: Certificate of Merit</figcaption></a></figure><figure><a href="images/full/afs.jpg" data-cap="AFS Sir Cyril Taylor Young Leader Award 2023: Winner"><img src="images/thumb/afs.jpg" alt="AFS Sir Cyril Taylor Young Leader Award 2023: Winner" loading="lazy"><figcaption>AFS Sir Cyril Taylor Young Leader Award 2023: Winner</figcaption></a></figure><figure><a href="images/full/witblox.jpg" data-cap="Witblox Young Inventor Competition finalist, Techfest IIT Bombay"><img src="images/thumb/witblox.jpg" alt="Witblox Young Inventor Competition finalist, Techfest IIT Bombay" loading="lazy"><figcaption>Witblox Young Inventor Competition finalist, Techfest IIT Bombay</figcaption></a></figure><figure><a href="images/full/ideathon23.jpg" data-cap="Youth Ideathon 2023: Top 100, IIT Delhi"><img src="images/thumb/ideathon23.jpg" alt="Youth Ideathon 2023: Top 100, IIT Delhi" loading="lazy"><figcaption>Youth Ideathon 2023: Top 100, IIT Delhi</figcaption></a></figure><figure><a href="images/full/ideathon23-top1000.jpg" data-cap="Youth Ideathon 2023: Top 1000 Qualifier"><img src="images/thumb/ideathon23-top1000.jpg" alt="Youth Ideathon 2023: Top 1000 Qualifier" loading="lazy"><figcaption>Youth Ideathon 2023: Top 1000 Qualifier</figcaption></a></figure><figure><a href="images/full/iris-cert.jpg" data-cap="IRIS National Fair 2024: Public Choice Project"><img src="images/thumb/iris-cert.jpg" alt="IRIS National Fair 2024: Public Choice Project" loading="lazy"><figcaption>IRIS National Fair 2024: Public Choice Project</figcaption></a></figure><figure><a href="images/full/iic.jpg" data-cap="IIC Regional Meet, BHU: 2nd position in the innovation exhibition stall"><img src="images/thumb/iic.jpg" alt="IIC Regional Meet, BHU: 2nd position in the innovation exhibition stall" loading="lazy"><figcaption>IIC Regional Meet, BHU: 2nd position in the innovation exhibition stall</figcaption></a></figure></div>\n<div class="gal "><figure><a href="images/full/m-iic.jpg" data-cap="Explaining Manzil to visitors"><img src="images/thumb/m-iic.jpg" alt="Explaining Manzil to visitors" loading="lazy"><figcaption>Explaining Manzil to visitors</figcaption></a></figure><figure><a href="images/full/e-felic.jpg" data-cap="CBSE National Science Exhibition 2022-23 felicitation ceremony"><img src="images/thumb/e-felic.jpg" alt="CBSE National Science Exhibition 2022-23 felicitation ceremony" loading="lazy"><figcaption>CBSE National Science Exhibition 2022-23 felicitation ceremony</figcaption></a></figure><figure><a href="images/full/a-7.jpg" data-cap="Sunbeam team at Amrita Sustainable Innovators Season 2"><img src="images/thumb/a-7.jpg" alt="Sunbeam team at Amrita Sustainable Innovators Season 2" loading="lazy"><figcaption>Sunbeam team at Amrita Sustainable Innovators Season 2</figcaption></a></figure><figure><a href="images/full/m-bhu.jpg" data-cap="Presenting the Basic, Enhanced and Elite Manzil prototypes at IIT BHU"><img src="images/thumb/m-bhu.jpg" alt="Presenting the Basic, Enhanced and Elite Manzil prototypes at IIT BHU" loading="lazy"><figcaption>Presenting the Basic, Enhanced and Elite Manzil prototypes at IIT BHU</figcaption></a></figure><figure><a href="images/full/bhu-pitch.jpg" data-cap="Presenting the business plan at BHU"><img src="images/thumb/bhu-pitch.jpg" alt="Presenting the business plan at BHU" loading="lazy"><figcaption>Presenting the business plan at BHU</figcaption></a></figure><figure><a href="images/full/x-bhu.jpg" data-cap="At the AIC-Mahamana Foundation for Innovation and Entrepreneurship, IM-BHU"><img src="images/thumb/x-bhu.jpg" alt="At the AIC-Mahamana Foundation for Innovation and Entrepreneurship, IM-BHU" loading="lazy"><figcaption>At the AIC-Mahamana Foundation for Innovation and Entrepreneurship, IM-BHU</figcaption></a></figure><figure><a href="images/full/w-1.jpg" data-cap="Pitching SWASTH at the 3DP CoE Hackathon, IIT BHU"><img src="images/thumb/w-1.jpg" alt="Pitching SWASTH at the 3DP CoE Hackathon, IIT BHU" loading="lazy"><figcaption>Pitching SWASTH at the 3DP CoE Hackathon, IIT BHU</figcaption></a></figure><figure><a href="images/full/w-2.jpg" data-cap="Presenting to the hackathon panel"><img src="images/thumb/w-2.jpg" alt="Presenting to the hackathon panel" loading="lazy"><figcaption>Presenting to the hackathon panel</figcaption></a></figure></div>\n</div>\n<div class="grp" data-c="rob">\n<h4>Robotics and technical events</h4>\n<ul>\n<li><b>Sunfest 2022</b> (Jul 30 to 31, 2022): 1st Prize Winner, Robotics Jr. (Team 2).</li>\n<li><b>TechnoXian World Robotics Championship</b> (Noida, Jul 25 to 27, 2023): Bots Combat (60 kg), Fastest Line Follower Challenge, Jr. Innovation Contest Challenge, Jr. Robo Race Challenge, and Drone Competition Challenge.</li>\n</ul>\n<div class="gal cert"><figure><a href="images/full/sunfest.jpg" data-cap="Sunfest 2022: 1st Prize, Robotics Jr."><img src="images/thumb/sunfest.jpg" alt="Sunfest 2022: 1st Prize, Robotics Jr." loading="lazy"><figcaption>Sunfest 2022: 1st Prize, Robotics Jr.</figcaption></a></figure><figure><a href="images/full/tx-combat.jpg" data-cap="TechnoXian 2023: Bots Combat (60 kg)"><img src="images/thumb/tx-combat.jpg" alt="TechnoXian 2023: Bots Combat (60 kg)" loading="lazy"><figcaption>TechnoXian 2023: Bots Combat (60 kg)</figcaption></a></figure><figure><a href="images/full/tx-line.jpg" data-cap="TechnoXian 2023: Fastest Line Follower"><img src="images/thumb/tx-line.jpg" alt="TechnoXian 2023: Fastest Line Follower" loading="lazy"><figcaption>TechnoXian 2023: Fastest Line Follower</figcaption></a></figure><figure><a href="images/full/tx-innov.jpg" data-cap="TechnoXian 2023: Jr. Innovation Contest"><img src="images/thumb/tx-innov.jpg" alt="TechnoXian 2023: Jr. Innovation Contest" loading="lazy"><figcaption>TechnoXian 2023: Jr. Innovation Contest</figcaption></a></figure><figure><a href="images/full/tx-race.jpg" data-cap="TechnoXian 2023: Jr. Robo Race"><img src="images/thumb/tx-race.jpg" alt="TechnoXian 2023: Jr. Robo Race" loading="lazy"><figcaption>TechnoXian 2023: Jr. Robo Race</figcaption></a></figure><figure><a href="images/full/tx-drone.jpg" data-cap="TechnoXian 2023: Drone Competition"><img src="images/thumb/tx-drone.jpg" alt="TechnoXian 2023: Drone Competition" loading="lazy"><figcaption>TechnoXian 2023: Drone Competition</figcaption></a></figure></div>\n<div class="gal "><figure><a href="images/full/e-tx1.jpg" data-cap="TechnoXian World Cup 2023"><img src="images/thumb/e-tx1.jpg" alt="TechnoXian World Cup 2023" loading="lazy"><figcaption>TechnoXian World Cup 2023</figcaption></a></figure><figure><a href="images/full/e-tx2.jpg" data-cap="Drone Challenge arena, TechnoXian"><img src="images/thumb/e-tx2.jpg" alt="Drone Challenge arena, TechnoXian" loading="lazy"><figcaption>Drone Challenge arena, TechnoXian</figcaption></a></figure><figure><a href="images/full/e-tx3.jpg" data-cap="TechnoXian World Cup 2023, Noida"><img src="images/thumb/e-tx3.jpg" alt="TechnoXian World Cup 2023, Noida" loading="lazy"><figcaption>TechnoXian World Cup 2023, Noida</figcaption></a></figure><figure><a href="images/full/e-tx4.jpg" data-cap="Team Sunbeam at TechnoXian"><img src="images/thumb/e-tx4.jpg" alt="Team Sunbeam at TechnoXian" loading="lazy"><figcaption>Team Sunbeam at TechnoXian</figcaption></a></figure><figure><a href="images/full/e-tx5.jpg" data-cap="Robot in the arena"><img src="images/thumb/e-tx5.jpg" alt="Robot in the arena" loading="lazy"><figcaption>Robot in the arena</figcaption></a></figure><figure><a href="images/full/e-tx6.jpg" data-cap="TechnoXian participant badges"><img src="images/thumb/e-tx6.jpg" alt="TechnoXian participant badges" loading="lazy"><figcaption>TechnoXian participant badges</figcaption></a></figure></div>\n</div>\n<div class="grp" data-c="sch">\n<h4>Academic, school and other honours</h4>\n<ul>\n<li><b>Computer Science Excellence</b> (Class VIII-D, Apr 11, 2022): Certificate of Academics and Citation of Excellence for securing the highest marks in Computer Science.</li>\n<li><b>Ardent Reader</b> (Sep 10, 2022): Certificate of Appreciation for being an Ardent Reader.</li>\n<li><b>National Children\'s Science Congress, NCSC 2022</b> (Varanasi District, Nov 9, 2022): "District Child Scientist" (Jila Bal Vigyani) for district-level participation. Project Manzil was also reported first in the junior category by Live Hindustan, and appears on the school Media Recognition wall.</li>\n<li><b>Impetus \'22</b> (Nov 16, 2022): 1st Position in Model Making.</li>\n<li><b>Most Innovative Child</b> (Feb 10, 2023 and Feb 20, 2024): Citation of Appreciation.</li>\n<li><b>Peer Educator Program</b> (Feb 10, 2023): successfully completed the one-year program.</li>\n<li><b>Sports Honour \'25</b> (Feb 10, 2023): 2nd Position in Relay Race (Boys).</li>\n<li><b>Impetus \'23</b> (May 10, 2023): Certificate of Participation in The Smell of My Book (Book Dissemination).</li>\n<li><b>Sunbeam School Varuna Student Council</b> (May 1, 2024): selected under the Technowares portfolio as Vice President. Investiture 2024-25.</li>\n<li><b>Pragyan \'25</b> (BHU, Varanasi, Aug 23 to 24, 2025): Certificate of Participation, organised by Team Make India Scientific with NASI Varanasi Chapter, on National Space Day 2025.</li>\n</ul>\n<div class="gal cert"><figure><a href="images/full/compsci.jpg" data-cap="Certificate of Academics and Citation of Excellence: Computer Science"><img src="images/thumb/compsci.jpg" alt="Certificate of Academics and Citation of Excellence: Computer Science" loading="lazy"><figcaption>Certificate of Academics and Citation of Excellence: Computer Science</figcaption></a></figure><figure><a href="images/full/ardent.jpg" data-cap="Ardent Reader Award, Sunbeam Varuna"><img src="images/thumb/ardent.jpg" alt="Ardent Reader Award, Sunbeam Varuna" loading="lazy"><figcaption>Ardent Reader Award, Sunbeam Varuna</figcaption></a></figure><figure><a href="images/full/ncsc.jpg" data-cap="National Children&#x27;s Science Congress 2022: District Child Scientist"><img src="images/thumb/ncsc.jpg" alt="National Children&#x27;s Science Congress 2022: District Child Scientist" loading="lazy"><figcaption>National Children&#x27;s Science Congress 2022: District Child Scientist</figcaption></a></figure><figure><a href="images/full/impetus22.jpg" data-cap="Impetus 2022: First Position, Model Making"><img src="images/thumb/impetus22.jpg" alt="Impetus 2022: First Position, Model Making" loading="lazy"><figcaption>Impetus 2022: First Position, Model Making</figcaption></a></figure><figure><a href="images/full/mic23.jpg" data-cap="Most Innovative Child: Citation of Appreciation, 2023"><img src="images/thumb/mic23.jpg" alt="Most Innovative Child: Citation of Appreciation, 2023" loading="lazy"><figcaption>Most Innovative Child: Citation of Appreciation, 2023</figcaption></a></figure><figure><a href="images/full/peer.jpg" data-cap="Citation of Peer Education Excellence, 2023-24"><img src="images/thumb/peer.jpg" alt="Citation of Peer Education Excellence, 2023-24" loading="lazy"><figcaption>Citation of Peer Education Excellence, 2023-24</figcaption></a></figure><figure><a href="images/full/relay.jpg" data-cap="2nd position, Relay Race (Boys)"><img src="images/thumb/relay.jpg" alt="2nd position, Relay Race (Boys)" loading="lazy"><figcaption>2nd position, Relay Race (Boys)</figcaption></a></figure><figure><a href="images/full/impetus23.jpg" data-cap="Impetus 2023: The Smell of My Book (Book Dissemination)"><img src="images/thumb/impetus23.jpg" alt="Impetus 2023: The Smell of My Book (Book Dissemination)" loading="lazy"><figcaption>Impetus 2023: The Smell of My Book (Book Dissemination)</figcaption></a></figure><figure><a href="images/full/mic24.jpg" data-cap="Most Innovative Child: Citation of Appreciation, 2024"><img src="images/thumb/mic24.jpg" alt="Most Innovative Child: Citation of Appreciation, 2024" loading="lazy"><figcaption>Most Innovative Child: Citation of Appreciation, 2024</figcaption></a></figure><figure><a href="images/full/pragyan.jpg" data-cap="Pragyan &#x27;25, BHU: Certificate of Participation"><img src="images/thumb/pragyan.jpg" alt="Pragyan &#x27;25, BHU: Certificate of Participation" loading="lazy"><figcaption>Pragyan &#x27;25, BHU: Certificate of Participation</figcaption></a></figure></div>\n<div class="gal "><figure><a href="images/full/ncsc-award.jpg" data-cap="Receiving the award at the National Children&#x27;s Science Congress, 2022"><img src="images/thumb/ncsc-award.jpg" alt="Receiving the award at the National Children&#x27;s Science Congress, 2022" loading="lazy"><figcaption>Receiving the award at the National Children&#x27;s Science Congress, 2022</figcaption></a></figure><figure><a href="images/full/stall-sv.jpg" data-cap="Manzil, The Smart Wheelchair, at the Sunbeam School Varuna stall"><img src="images/thumb/stall-sv.jpg" alt="Manzil, The Smart Wheelchair, at the Sunbeam School Varuna stall" loading="lazy"><figcaption>Manzil, The Smart Wheelchair, at the Sunbeam School Varuna stall</figcaption></a></figure><figure><a href="images/full/news-hl.jpg" data-cap="Live Hindustan, Varanasi: &quot;Wheelchair will keep an eye on the pulse&quot;"><img src="images/thumb/news-hl.jpg" alt="Live Hindustan, Varanasi: &quot;Wheelchair will keep an eye on the pulse&quot;" loading="lazy"><figcaption>Live Hindustan, Varanasi: &quot;Wheelchair will keep an eye on the pulse&quot;</figcaption></a></figure><figure><a href="images/full/e-council.jpg" data-cap="Student Council investiture 2024-25"><img src="images/thumb/e-council.jpg" alt="Student Council investiture 2024-25" loading="lazy"><figcaption>Student Council investiture 2024-25</figcaption></a></figure></div>\n</div>\n<div class="grp" data-c="stage">\n<h4>On stage</h4>\n<div class="gal "><figure><a href="images/full/ncsc-award.jpg" data-cap="Receiving the award at the National Children&#x27;s Science Congress, 2022"><img src="images/thumb/ncsc-award.jpg" alt="Receiving the award at the National Children&#x27;s Science Congress, 2022" loading="lazy"><figcaption>Receiving the award at the National Children&#x27;s Science Congress, 2022</figcaption></a></figure><figure><a href="images/full/e-tarana.jpg" data-cap="Sir Cyril Taylor Young Leader Award, TARANA 2023"><img src="images/thumb/e-tarana.jpg" alt="Sir Cyril Taylor Young Leader Award, TARANA 2023" loading="lazy"><figcaption>Sir Cyril Taylor Young Leader Award, TARANA 2023</figcaption></a></figure><figure><a href="images/full/e-felic.jpg" data-cap="CBSE National Science Exhibition 2022-23 felicitation ceremony"><img src="images/thumb/e-felic.jpg" alt="CBSE National Science Exhibition 2022-23 felicitation ceremony" loading="lazy"><figcaption>CBSE National Science Exhibition 2022-23 felicitation ceremony</figcaption></a></figure><figure><a href="images/full/e-council.jpg" data-cap="Student Council investiture 2024-25"><img src="images/thumb/e-council.jpg" alt="Student Council investiture 2024-25" loading="lazy"><figcaption>Student Council investiture 2024-25</figcaption></a></figure><figure><a href="images/full/e-kiosk1.jpg" data-cap="School screen: INSPIRE MANAK scholarship"><img src="images/thumb/e-kiosk1.jpg" alt="School screen: INSPIRE MANAK scholarship" loading="lazy"><figcaption>School screen: INSPIRE MANAK scholarship</figcaption></a></figure><figure><a href="images/full/e-kiosk2.jpg" data-cap="School screen: Youth Ideathon 2024, Top 500 teams"><img src="images/thumb/e-kiosk2.jpg" alt="School screen: Youth Ideathon 2024, Top 500 teams" loading="lazy"><figcaption>School screen: Youth Ideathon 2024, Top 500 teams</figcaption></a></figure><figure><a href="images/full/e-stage.jpg" data-cap="Youth Ideathon 2024 stage"><img src="images/thumb/e-stage.jpg" alt="Youth Ideathon 2024 stage" loading="lazy"><figcaption>Youth Ideathon 2024 stage</figcaption></a></figure><figure><a href="images/full/a-7.jpg" data-cap="Sunbeam team at Amrita Sustainable Innovators Season 2"><img src="images/thumb/a-7.jpg" alt="Sunbeam team at Amrita Sustainable Innovators Season 2" loading="lazy"><figcaption>Sunbeam team at Amrita Sustainable Innovators Season 2</figcaption></a></figure><figure><a href="images/full/bhu-pitch.jpg" data-cap="Presenting the business plan at BHU"><img src="images/thumb/bhu-pitch.jpg" alt="Presenting the business plan at BHU" loading="lazy"><figcaption>Presenting the business plan at BHU</figcaption></a></figure><figure><a href="images/full/w-1.jpg" data-cap="Pitching SWASTH at the 3DP CoE Hackathon, IIT BHU"><img src="images/thumb/w-1.jpg" alt="Pitching SWASTH at the 3DP CoE Hackathon, IIT BHU" loading="lazy"><figcaption>Pitching SWASTH at the 3DP CoE Hackathon, IIT BHU</figcaption></a></figure><figure><a href="images/full/m-iic.jpg" data-cap="Explaining Manzil to visitors"><img src="images/thumb/m-iic.jpg" alt="Explaining Manzil to visitors" loading="lazy"><figcaption>Explaining Manzil to visitors</figcaption></a></figure></div>\n</div>\n</div>\n</section>',
       pc: `<div class="space-y-3">
         <h3>Direct Contact &amp; Verified Profiles</h3>
-        <div class="flex flex-wrap gap-2">
-          <a href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener" class="chip glow" style="text-decoration:none">Resume PDF (1-Page A4)</a>
-          <a href="mailto:kshitijsinghrajputji@gmail.com" class="chip" style="text-decoration:none">kshitijsinghrajputji@gmail.com</a>
-        </div>
-        <div class="grid grid-cols-2 gap-2 pt-2">
-          <a href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">GitHub · KSHITIJ1314</a>
-          <a href="https://www.linkedin.com/in/kshitij-kumar-singh1314" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">LinkedIn</a>
-          <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">Google Scholar</a>
-          <a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">ORCID</a>
-          <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">Academia.edu</a>
-          <a href="https://x.com/KSHITIJ1314" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">X · @KSHITIJ1314</a>
-          <a href="https://www.youtube.com/@kshitijkumarsingh1314" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">YouTube</a>
-          <a href="https://dev.to/kshitij1314" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">Dev.to</a>
-          <a href="https://medium.com/@kshitij1314" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">Medium</a>
-          <a href="https://issuu.com/kshitijkumarsingh" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">Issuu</a>
-          <a href="https://www.scribd.com/user/653399885/Kshitij-Kumar-Singh" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">Scribd</a>
-          <a href="https://www.instagram.com/kshitij.1314" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">Instagram</a>
-          <a href="https://www.facebook.com/kshitijsinghrajputji/" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 border border-white/10">Facebook</a>
+        <div class="cols">
+          <div class="panel"><h4>Email &amp; Resume</h4><p><a href="mailto:kshitijsinghrajputji@gmail.com">kshitijsinghrajputji@gmail.com</a></p><p><a href="papers/Kshitij_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener">Download 1-Page A4 Resume PDF</a></p><p>Varanasi, India · Sunbeam School Varuna</p></div>
+          <div class="panel"><h4>Profiles &amp; Indexes</h4>
+            <p><a href="https://github.com/KSHITIJ1314" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/kshitij-kumar-singh1314" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/kshitij.1314" target="_blank" rel="noopener">Instagram</a></p>
+            <p><a href="https://orcid.org/0009-0004-0418-1467" target="_blank" rel="noopener">ORCID</a> · <a href="https://scholar.google.com/citations?user=XffWCG8AAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://independentresearcher.academia.edu/KshitijKumarSingh" target="_blank" rel="noopener">Academia.edu</a></p>
+            <p><a href="https://dev.to/kshitij1314" target="_blank" rel="noopener">Dev.to</a> · <a href="https://medium.com/@kshitij1314" target="_blank" rel="noopener">Medium</a> · <a href="https://issuu.com/kshitijkumarsingh" target="_blank" rel="noopener">Issuu</a> · <a href="https://www.scribd.com/user/653399885/Kshitij-Kumar-Singh" target="_blank" rel="noopener">Scribd</a></p>
+          </div>
         </div>
       </div>`
     };
-
 
     /* =========================================================================
        2. THREE.JS SCENE, CAMERA, RENDERER & LIGHTING
@@ -500,8 +528,8 @@
     scene.fog = new THREE.FogExp2('#06080d', 0.042);
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    const DEFAULT_CAM_POS = new THREE.Vector3(6.2, 4.4, 7.6);
-    const DEFAULT_TARGET = new THREE.Vector3(0, 1.35, -0.1);
+    const DEFAULT_CAM_POS = new THREE.Vector3(3.6, 4.4, 7.8);
+    const DEFAULT_TARGET = new THREE.Vector3(0, 2.2, -3.2);
     camera.position.copy(DEFAULT_CAM_POS);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -518,12 +546,15 @@
     controls.dampingFactor = 0.06;
     controls.target.copy(DEFAULT_TARGET);
     controls.minDistance = 2.6;
-    controls.maxDistance = 15;
+    controls.maxDistance = 14.5;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
     const ambientLight = new THREE.AmbientLight(0xb8c7e8, 0.55);
     scene.add(ambientLight);
+    const pmremGen = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmremGen.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+    scene.environmentIntensity = 0.72;
 
     const keyLight = new THREE.DirectionalLight(0xeef4ff, 1.25);
     keyLight.position.set(5, 9, 6);
@@ -544,42 +575,80 @@
 
     // Dynamic WLED Desk Glow Lights
     const wledPointLeft = new THREE.PointLight(0x22d3ee, 2.8, 9, 1.8);
-    wledPointLeft.position.set(-1.8, 1.8, -1.05);
+    wledPointLeft.position.set(-2.2, 2.2, -5.1);
     scene.add(wledPointLeft);
 
     const wledPointRight = new THREE.PointLight(0x22d3ee, 2.8, 9, 1.8);
-    wledPointRight.position.set(1.8, 1.8, -1.05);
+    wledPointRight.position.set(2.2, 2.2, -5.1);
     scene.add(wledPointRight);
 
     const underDeskGlow = new THREE.PointLight(0x22d3ee, 1.4, 6, 2);
-    underDeskGlow.position.set(0, 0.9, -0.5);
+    underDeskGlow.position.set(0, 0.9, -4.5);
     scene.add(underDeskGlow);
 
     /* =========================================================================
-       3. FLOOR, SUBTLE GRID & BACK WALL
+       3. BIG ARCHITECTURAL BOX ROOM (18m x 16m x 8.5m — 6-SIDED ENCLOSED)
        ========================================================================= */
-    const floorGeo = new THREE.PlaneGeometry(40, 40);
-    const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x090c14,
-      roughness: 0.78,
-      metalness: 0.25
-    });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
+    // Procedural PBR Canvas Textures (Brushed Metal, Dark Slate Plank, Wall Grain)
+    const plankC = document.createElement('canvas'); plankC.width = 512; plankC.height = 512;
+    const pctx = plankC.getContext('2d');
+    pctx.fillStyle = '#0c1018'; pctx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 64) {
+      pctx.fillStyle = (y / 64) % 2 === 0 ? '#0e131e' : '#0a0e16';
+      pctx.fillRect(0, y, 512, 62);
+      pctx.fillStyle = '#05080d'; pctx.fillRect(0, y + 62, 512, 2);
+      pctx.fillRect(((y / 64) * 180) % 512, y, 2, 64);
+    }
+    const floorTex = new THREE.CanvasTexture(plankC);
+    floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(9, 8);
+    floorTex.colorSpace = THREE.SRGBColorSpace;
+
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 16),
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.58, metalness: 0.25 })
+    );
+    floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
 
-    const grid = new THREE.GridHelper(28, 28, 0x1e293b, 0x111827);
-    grid.position.y = 0.004;
-    scene.add(grid);
+    const grid = new THREE.GridHelper(18, 18, 0x1e293b, 0x101724);
+    grid.position.set(0, 0.004, 1.5); scene.add(grid);
 
-    const backWall = new THREE.Mesh(
-      new THREE.PlaneGeometry(18, 9),
-      new THREE.MeshStandardMaterial({ color: 0x0c111b, roughness: 0.92, metalness: 0.1 })
-    );
-    backWall.position.set(0, 4.5, -1.75);
-    backWall.receiveShadow = true;
-    scene.add(backWall);
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x0b1019, roughness: 0.88, metalness: 0.12 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x151d2b, roughness: 0.45, metalness: 0.45 });
+
+    // Back Wall (z = -6.5)
+    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
+    backWall.position.set(0, 4.25, -6.5); backWall.receiveShadow = true; scene.add(backWall);
+
+    // Front Wall (z = +9.5, inward-facing FrontSide so camera outside never blocks)
+    const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
+    frontWall.rotation.y = Math.PI; frontWall.position.set(0, 4.25, 9.5); scene.add(frontWall);
+
+    // Architectural Studio Double Door on Front Wall (visible when orbiting around)
+    const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(2.8, 3.6, 0.16), trimMat);
+    doorFrame.position.set(0, 1.8, 9.42);
+    const doorGlass = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.2), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.4, transparent: true, opacity: 0.72 }));
+    doorGlass.rotation.y = Math.PI; doorGlass.position.set(0, 1.75, 9.33);
+    scene.add(doorFrame, doorGlass);
+
+    // Ceiling (y = 8.5, inward-facing FrontSide)
+    const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(18, 16), new THREE.MeshStandardMaterial({ color: 0x080c14, roughness: 0.92 }));
+    ceiling.rotation.x = Math.PI / 2; ceiling.position.set(0, 8.5, 1.5); scene.add(ceiling);
+
+    // 4 Corner Architectural Pillars + Floor Baseboards
+    [[-8.85, -6.35], [8.85, -6.35], [-8.85, 9.35], [8.85, 9.35]].forEach(([cx, cz]) => {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.36, 8.5, 0.36), trimMat);
+      col.position.set(cx, 4.25, cz); scene.add(col);
+    });
+    const bbBack = new THREE.Mesh(new THREE.BoxGeometry(18, 0.18, 0.08), trimMat); bbBack.position.set(0, 0.09, -6.46);
+    const bbFront = new THREE.Mesh(new THREE.BoxGeometry(18, 0.18, 0.08), trimMat); bbFront.position.set(0, 0.09, 9.46);
+    const bbLeft = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 16), trimMat); bbLeft.position.set(-8.96, 0.09, 1.5);
+    const bbRight = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 16), trimMat); bbRight.position.set(8.96, 0.09, 1.5);
+    scene.add(bbBack, bbFront, bbLeft, bbRight);
+
+    // Ceiling Perimeter Acoustic Baffle & Downlights
+    const studioDown1 = new THREE.PointLight(0xeef4ff, 1.6, 22, 1.4); studioDown1.position.set(0, 7.8, 0.5);
+    scene.add(studioDown1);
 
     /* =========================================================================
        4. SHARED MATERIALS
@@ -614,281 +683,339 @@
     }
 
     /* =========================================================================
-       5. SCULPTED GAMING DESK, DESK CALENDAR, WLED & CLEAN BACK WALL
+       5. STUDIO BATTLESTATION DESK, 6 MONITORS, VESA RIG & CLEAN BACK WALL
        ========================================================================= */
-    const texLoader = new THREE.TextureLoader();
     const deskGroup = new THREE.Group();
-    scene.add(deskGroup);
+    const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
 
+    // Plush Woven Area Rug under Battlestation
     const rug = new THREE.Mesh(
-      new RoundedBoxGeometry(8.4, 0.03, 5.0, 3, 0.015),
-      new THREE.MeshStandardMaterial({ color: 0x0f1624, roughness: 0.96 })
+      new RoundedBoxGeometry(9.6, 0.035, 5.8, 3, 0.015),
+      new THREE.MeshStandardMaterial({ color: 0x0d1320, roughness: 0.96 })
     );
-    rug.position.set(-0.2, 0.015, 0.55); rug.receiveShadow = true; scene.add(rug);
+    rug.position.set(0, 0.018, -3.5); rug.receiveShadow = true; scene.add(rug);
 
-    const deskTop = new THREE.Mesh(new RoundedBoxGeometry(6.8, 0.16, 2.35, 4, 0.04), matDarkDesk);
-    deskTop.position.set(0, 1.45, -0.35); deskTop.castShadow = true; deskTop.receiveShadow = true; deskGroup.add(deskTop);
+    // Main Carbon-Walnut Beveled Standing Desk (7.6m x 2.4m)
+    const deskTop = new THREE.Mesh(new RoundedBoxGeometry(7.6, 0.16, 2.4, 5, 0.04), matDarkDesk);
+    deskTop.position.set(0, 1.45, DZ); deskTop.castShadow = true; deskTop.receiveShadow = true; deskGroup.add(deskTop);
+    const deskMat = new THREE.Mesh(new RoundedBoxGeometry(3.8, 0.025, 1.18, 3, 0.01), new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.92 }));
+    deskMat.position.set(-0.15, 1.54, DZ + 0.45); deskMat.receiveShadow = true; deskGroup.add(deskMat);
 
-    const deskMat = new THREE.Mesh(new RoundedBoxGeometry(3.6, 0.025, 1.18, 3, 0.01), new THREE.MeshStandardMaterial({ color: 0x0a0e17, roughness: 0.92 }));
-    deskMat.position.set(-0.1, 1.54, 0.16); deskMat.receiveShadow = true; deskGroup.add(deskMat);
-
-    [-2.9, 2.9].forEach((x) => {
-      const leg = new THREE.Mesh(new RoundedBoxGeometry(0.14, 1.38, 0.18, 3, 0.03), matMetal);
-      leg.position.set(x, 0.69, -0.35); leg.castShadow = true;
-      const foot = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.07, 1.75, 3, 0.025), matMetal);
-      foot.position.set(x, 0.035, -0.35); foot.castShadow = true;
-      deskGroup.add(leg, foot);
+    // Heavy Dual-Column Motorized Standing Legs + Crossbeam + Cable Tray
+    [-3.15, 3.15].forEach((x) => {
+      const legOuter = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.85, 0.22, 3, 0.03), matMetal);
+      legOuter.position.set(x, 0.45, DZ); legOuter.castShadow = true;
+      const legInner = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.72, 0.16, 3, 0.025), matChairBlack);
+      legInner.position.set(x, 1.05, DZ); legInner.castShadow = true;
+      const foot = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.08, 1.9, 3, 0.03), matMetal);
+      foot.position.set(x, 0.04, DZ); foot.castShadow = true;
+      deskGroup.add(legOuter, legInner, foot);
     });
+    const underCrossbeam = new THREE.Mesh(new RoundedBoxGeometry(6.2, 0.1, 0.12, 2, 0.02), matMetal);
+    underCrossbeam.position.set(0, 1.28, DZ - 0.35);
+    const cableTray = new THREE.Mesh(new RoundedBoxGeometry(4.8, 0.12, 0.24, 2, 0.02), matChairBlack);
+    cableTray.position.set(0, 1.25, DZ - 0.75);
+    deskGroup.add(underCrossbeam, cableTray);
 
-    // Subtle Acoustic Hex Panels on Clean Back Wall (No certificates behind monitors!)
-    for (let hx = -2.4; hx <= 2.4; hx += 0.8) {
-      const hex = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.04, 6), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.88 }));
-      hex.rotation.x = Math.PI / 2; hex.position.set(hx, 3.9 + (Math.abs(hx) % 1.2 > 0.5 ? 0.22 : 0), -1.72);
+    // Acoustic Wood-Slat & Hex Clean Back Wall Behind Monitors (z = -6.5)
+    for (let sx = -4.2; sx <= 4.2; sx += 0.28) {
+      if (Math.abs(sx) < 2.2) continue;
+      const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 6.2, 0.06, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x2a1e16, roughness: 0.72 }));
+      slat.position.set(sx, 3.3, -6.46); scene.add(slat);
+    }
+    for (let hx = -1.9; hx <= 1.9; hx += 0.95) {
+      const hex = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 6), new THREE.MeshStandardMaterial({ color: 0x101726, roughness: 0.85 }));
+      hex.rotation.x = Math.PI / 2; hex.position.set(hx, 4.45 + (Math.abs(hx) % 1.2 > 0.5 ? 0.24 : 0), -6.46);
       scene.add(hex);
     }
 
-    // Articulated Architect Lamp
-    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.05, 24), matMetal);
-    lampBase.position.set(-3.0, 1.56, -0.95);
-    const lampCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-3.0, 1.58, -0.95), new THREE.Vector3(-3.18, 2.35, -1.05),
-      new THREE.Vector3(-2.75, 2.8, -0.65), new THREE.Vector3(-2.45, 2.65, -0.45)
-    ]);
-    const lampArm = new THREE.Mesh(new THREE.TubeGeometry(lampCurve, 24, 0.024, 12, false), matMetal);
-    const lampHead = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.14, 0.18, 20), matChairBlack);
-    lampHead.position.set(-2.42, 2.6, -0.42); lampHead.rotation.set(0.4, 0, -0.5);
-    const lampSpot = new THREE.PointLight(0xfff1d6, 1.4, 5, 2); lampSpot.position.set(-2.35, 2.4, -0.35);
-    deskGroup.add(lampBase, lampArm, lampHead, lampSpot);
+    // Dual Studio Monitor Speakers flanking the 6-Monitor Array
+    [-2.75, 2.75].forEach((sx) => {
+      const spk = new THREE.Group();
+      spk.position.set(sx, 1.92, DZ - 0.58);
+      spk.rotation.y = sx < 0 ? 0.28 : -0.28;
+      const cab = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.66, 0.42, 4, 0.03), matChairBlack);
+      cab.castShadow = true;
+      const woofer = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.04, 24), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.4 }));
+      woofer.rotation.x = Math.PI / 2; woofer.position.set(0, -0.09, 0.2);
+      const tweeter = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), matMetal);
+      tweeter.position.set(0, 0.15, 0.2);
+      const isoPad = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.06, 0.44, 2, 0.015), matMetal);
+      isoPad.position.set(0, -0.36, 0);
+      spk.add(cab, woofer, tweeter, isoPad);
+      deskGroup.add(spk);
+    });
 
-    // WLED Strip + ESP8266 Box
+    // Articulated Studio Architect Lamp (Left Desk)
+    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.06, 28), matMetal);
+    lampBase.position.set(-3.35, 1.56, DZ - 0.6);
+    const armCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.35, 1.59, DZ - 0.6), new THREE.Vector3(-3.55, 2.35, DZ - 0.4), new THREE.Vector3(-2.7, 2.85, DZ + 0.05)]);
+    const armTube = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 24, 0.03, 12, false), matMetal);
+    const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.34, 24, 1, true), matChairBlack);
+    lampShade.position.set(-2.65, 2.75, DZ + 0.1); lampShade.rotation.set(0.45, 0, -0.55);
+    const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfef3c7 }));
+    lampBulb.position.set(-2.62, 2.7, DZ + 0.12);
+    const lampSpot = new THREE.PointLight(0xfff1d6, 1.8, 7, 1.8); lampSpot.position.set(-2.5, 2.45, DZ + 0.2);
+    deskGroup.add(lampBase, armTube, lampShade, lampBulb, lampSpot);
+
+    // WLED Strip + Back-Wall Cove + ESP8266 Controller
     const wledGroup = new THREE.Group();
-    const ledStrip = new THREE.Mesh(new RoundedBoxGeometry(6.7, 0.05, 0.05, 2, 0.02), matWledEmissive);
-    ledStrip.position.set(0, 1.48, -1.52);
-    const ledWallGlow = new THREE.Mesh(new RoundedBoxGeometry(6.3, 0.03, 0.03, 2, 0.01), matWledEmissive);
-    ledWallGlow.position.set(0, 1.62, -1.71);
-    const espBox = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.13, 0.28, 3, 0.025), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.5 }));
-    espBox.position.set(-2.45, 1.6, -1.05); espBox.castShadow = true;
-    const espAnt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.22, 12), matChairBlack);
-    espAnt.position.set(-2.6, 1.74, -1.14);
+    const ledStrip = new THREE.Mesh(new RoundedBoxGeometry(7.5, 0.05, 0.05, 2, 0.02), matWledEmissive);
+    ledStrip.position.set(0, 1.48, DZ - 1.18);
+    const ledWallGlow = new THREE.Mesh(new RoundedBoxGeometry(7.8, 0.04, 0.04, 2, 0.01), matWledEmissive);
+    ledWallGlow.position.set(0, 1.68, -6.44);
+    const espBox = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.13, 0.28, 3, 0.025), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.5 }));
+    espBox.position.set(-2.7, 1.6, DZ - 0.65); espBox.castShadow = true;
+    const espAnt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 10), matMetal);
+    espAnt.position.set(-2.85, 1.76, DZ - 0.72);
     const espLed = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.02, 0.08, 2, 0.005), matWledEmissive);
-    espLed.position.set(-2.45, 1.665, -1.05);
+    espLed.position.set(-2.7, 1.665, DZ - 0.65);
     wledGroup.add(ledStrip, ledWallGlow, espBox, espAnt, espLed);
     scene.add(wledGroup);
-    registerInteractive(wledGroup, 'wled', 'WLED & Engineering Lab', new THREE.Vector3(-2.8, 2.75, 1.5), new THREE.Vector3(-2.2, 1.55, -1.1));
+    registerInteractive(wledGroup, 'wled', 'ESP8266 + WLED Ambience Controller', new THREE.Vector3(-2.6, 2.5, DZ + 2.1), new THREE.Vector3(-2.5, 1.6, DZ - 0.7));
 
-    // Interactive 3D Desk Flip Calendar ("2022–2026 TIMELINE")
+    // Desk Flip Calendar (2022–2026 Timeline)
     const calGroup = new THREE.Group();
-    const calStand = new THREE.Mesh(new RoundedBoxGeometry(0.48, 0.38, 0.22, 3, 0.02), matChairBlack);
-    calStand.position.set(1.55, 1.72, -0.15); calStand.rotation.y = -0.25; calStand.castShadow = true;
-    const calC = document.createElement('canvas'); calC.width = 256; calC.height = 200;
+    const calStand = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.4, 0.24, 3, 0.02), matChairBlack);
+    calStand.position.set(1.38, 1.73, DZ + 0.35); calStand.rotation.y = -0.28; calStand.castShadow = true;
+    const calC = document.createElement('canvas'); calC.width = 512; calC.height = 384;
     const cctx = calC.getContext('2d');
-    cctx.fillStyle = '#0f172a'; cctx.fillRect(0, 0, 256, 200);
-    cctx.fillStyle = '#22d3ee'; cctx.fillRect(0, 0, 256, 46);
-    cctx.fillStyle = '#06080d'; cctx.font = 'bold 22px "JetBrains Mono", monospace'; cctx.fillText('TIMELINE', 66, 31);
-    cctx.fillStyle = '#f8fafc'; cctx.font = 'bold 42px "JetBrains Mono", monospace'; cctx.fillText('2022', 24, 110);
-    cctx.fillStyle = '#22d3ee'; cctx.fillText('2026', 128, 155);
-    cctx.fillStyle = '#94a3b8'; cctx.font = '14px "JetBrains Mono", monospace'; cctx.fillText('CLICK FOR MILESTONES', 38, 184);
+    cctx.fillStyle = '#080e1a'; cctx.fillRect(0, 0, 512, 384);
+    cctx.fillStyle = '#22d3ee'; cctx.fillRect(0, 0, 512, 86);
+    cctx.fillStyle = '#06080d'; cctx.font = 'bold 34px "JetBrains Mono", monospace'; cctx.fillText('TIMELINE LOG', 24, 56);
+    cctx.fillStyle = '#f8fafc'; cctx.font = 'bold 76px "JetBrains Mono", monospace'; cctx.fillText('2022', 36, 198);
+    cctx.fillStyle = '#22d3ee'; cctx.fillText('2026', 236, 296);
+    cctx.fillStyle = '#94a3b8'; cctx.font = '24px "JetBrains Mono", monospace'; cctx.fillText('CLICK TO EXPLORE ROAD →', 36, 352);
     const calTex = new THREE.CanvasTexture(calC); calTex.colorSpace = THREE.SRGBColorSpace;
-    const calFace = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.32), new THREE.MeshStandardMaterial({ map: calTex, roughness: 0.35 }));
-    calFace.position.set(1.52, 1.73, -0.036); calFace.rotation.y = -0.25;
+    const calFace = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.34), new THREE.MeshStandardMaterial({ map: calTex, roughness: 0.35 }));
+    calFace.position.set(1.35, 1.74, DZ + 0.475); calFace.rotation.y = -0.28;
     calGroup.add(calStand, calFace);
-    for (let r = -0.15; r <= 0.15; r += 0.075) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.005, 8, 14), matMetal);
-      ring.position.set(1.54 + r * 0.95, 1.92, -0.12 - r * 0.25); ring.rotation.y = -0.25 + Math.PI / 2;
+    for (let r = -2; r <= 2; r++) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.008, 8, 16), matMetal);
+      ring.position.set(1.37 + r * 0.095, 1.94, DZ + 0.38 - r * 0.026); ring.rotation.y = -0.28 + Math.PI / 2;
       calGroup.add(ring);
     }
     scene.add(calGroup);
-    registerInteractive(calGroup, 'calendar', '2022–2026 Journey Timeline', new THREE.Vector3(1.85, 2.5, 1.65), new THREE.Vector3(1.55, 1.72, -0.15));
+    registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.0), new THREE.Vector3(1.38, 1.74, DZ + 0.38));
+
+    // Machined Holo-Blueprint Project Console on Right Side of Desk -> Jumps to Right-Side 3D Projects Bay!
+    const projDockGroup = new THREE.Group();
+    const dockBase = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.09, 0.46, 3, 0.02), matMetal);
+    dockBase.position.set(2.15, 1.58, DZ + 0.48); dockBase.rotation.y = -0.3; dockBase.castShadow = true;
+    const dockScreenFrame = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.38, 0.04, 3, 0.015), matChairBlack);
+    dockScreenFrame.position.set(2.15, 1.78, DZ + 0.46); dockScreenFrame.rotation.set(-0.35, -0.3, 0);
+    const pdC = document.createElement('canvas'); pdC.width = 512; pdC.height = 320;
+    const pdctx = pdC.getContext('2d');
+    pdctx.fillStyle = '#060c17'; pdctx.fillRect(0, 0, 512, 320);
+    pdctx.strokeStyle = '#22d3ee'; pdctx.lineWidth = 4; pdctx.strokeRect(10, 10, 492, 300);
+    pdctx.fillStyle = '#22d3ee'; pdctx.font = 'bold 28px "JetBrains Mono", monospace'; pdctx.fillText('HARDWARE BAY →', 34, 68);
+    pdctx.fillStyle = '#f8fafc'; pdctx.font = 'bold 40px Inter, sans-serif'; pdctx.fillText('3D PROJECTS', 34, 134);
+    pdctx.fillStyle = '#94a3b8'; pdctx.font = '22px "JetBrains Mono", monospace';
+    pdctx.fillText('MANZIL · AEROPATH · BCI · SOS', 34, 194);
+    pdctx.fillStyle = '#34d399'; pdctx.fillText('CLICK TO VISIT RIGHT WALL', 34, 260);
+    const pdTex = new THREE.CanvasTexture(pdC); pdTex.colorSpace = THREE.SRGBColorSpace;
+    const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.32), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.7 }));
+    dockScreen.position.set(2.14, 1.785, DZ + 0.482); dockScreen.rotation.set(-0.35, -0.3, 0);
+    projDockGroup.add(dockBase, dockScreenFrame, dockScreen);
+    scene.add(projDockGroup);
+    registerInteractive(projDockGroup, 'projectsJump', 'Visit Right-Side 3D Projects Bay →', new THREE.Vector3(-1.4, 3.8, 1.3), new THREE.Vector3(8.8, 3.1, 1.3));
+    scene.add(deskGroup);
 
     /* =========================================================================
-       6. 6-MONITOR BATTLESTATION ARRAY (4 ACTIVE PROJECTS + 2 COMING SOON)
+       6. 6-MONITOR CURVED BATTLESTATION ON ARTICULATED HYDRAULIC VESA ARMS
        ========================================================================= */
-    const mainCanvas = document.createElement('canvas'); mainCanvas.width = 512; mainCanvas.height = 300;
-    const mainCtx = mainCanvas.getContext('2d');
-    const screenTexMain = new THREE.CanvasTexture(mainCanvas); screenTexMain.colorSpace = THREE.SRGBColorSpace;
-
+    const liveMonC = document.createElement('canvas'); liveMonC.width = 1024; liveMonC.height = 576;
+    const liveCtx = liveMonC.getContext('2d');
+    const liveTex = new THREE.CanvasTexture(liveMonC); liveTex.colorSpace = THREE.SRGBColorSpace;
     function drawLiveMonitor(t, accentHex) {
-      const ctx = mainCtx, W = 512, H = 300;
-      ctx.fillStyle = '#06101c'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(34,211,238,0.12)'; ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-      ctx.strokeStyle = accentHex; ctx.lineWidth = 3; ctx.strokeRect(12, 12, W - 24, H - 24);
-      ctx.fillStyle = accentHex; ctx.font = 'bold 28px "JetBrains Mono", monospace'; ctx.fillText('01 // MANZIL V2', 26, 54);
-      ctx.fillStyle = '#cbd5e1'; ctx.font = '14px "JetBrains Mono", monospace'; ctx.fillText('STM32F407 + ESP32-S3 · 10/10 SIL', 26, 82);
-      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.2; ctx.beginPath();
-      for (let x = 28; x < 260; x += 4) {
-        const phase = (x * 0.08) - t * 4.5;
-        const y = 165 + Math.sin(phase) * 18 + Math.sin(phase * 3.1) * 8;
-        if (x === 28) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      liveCtx.fillStyle = '#070b14'; liveCtx.fillRect(0, 0, 1024, 576);
+      liveCtx.strokeStyle = 'rgba(255,255,255,0.06)'; liveCtx.lineWidth = 1;
+      for (let gx = 0; gx < 1024; gx += 48) { liveCtx.beginPath(); liveCtx.moveTo(gx, 0); liveCtx.lineTo(gx, 576); liveCtx.stroke(); }
+      for (let gy = 0; gy < 576; gy += 48) { liveCtx.beginPath(); liveCtx.moveTo(0, gy); liveCtx.lineTo(1024, gy); liveCtx.stroke(); }
+      liveCtx.strokeStyle = accentHex; liveCtx.lineWidth = 4; liveCtx.strokeRect(20, 20, 984, 536);
+      liveCtx.fillStyle = accentHex; liveCtx.font = 'bold 26px "JetBrains Mono", monospace';
+      liveCtx.fillText('01 // MANZIL V2 — STM32F407 + ESP32-S3', 48, 74);
+      liveCtx.fillStyle = '#f8fafc'; liveCtx.font = 'bold 48px Inter, sans-serif';
+      liveCtx.fillText('Production Smart Wheelchair', 48, 134);
+      liveCtx.fillStyle = '#94a3b8'; liveCtx.font = '24px "JetBrains Mono", monospace';
+      liveCtx.fillText('25.6V LiFePO4  ·  10/10 SIL PASS  ·  VL53L1X + AD8232', 48, 178);
+      liveCtx.strokeStyle = '#34d399'; liveCtx.lineWidth = 4; liveCtx.beginPath();
+      for (let x = 52; x <= 560; x += 6) {
+        const y = 340 + Math.sin(x * 0.045 - t * 5.2) * 34 + Math.cos(x * 0.11 + t * 3) * 14;
+        if (x === 52) liveCtx.moveTo(x, y); else liveCtx.lineTo(x, y);
       }
-      ctx.stroke();
-      ctx.strokeStyle = accentHex; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(380, 180, 56, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(380, 180);
-      ctx.lineTo(380 + Math.cos(t * 2) * 52, 180 + Math.sin(t * 2) * 52); ctx.stroke();
-      screenTexMain.needsUpdate = true;
+      liveCtx.stroke();
+      const cx = 790, cy = 355, r = 110;
+      liveCtx.strokeStyle = 'rgba(34,211,238,0.35)'; liveCtx.lineWidth = 2;
+      liveCtx.beginPath(); liveCtx.arc(cx, cy, r, 0, Math.PI * 2); liveCtx.stroke();
+      liveCtx.beginPath(); liveCtx.arc(cx, cy, r * 0.6, 0, Math.PI * 2); liveCtx.stroke();
+      liveCtx.strokeStyle = accentHex; liveCtx.lineWidth = 3;
+      liveCtx.beginPath(); liveCtx.moveTo(cx, cy); liveCtx.lineTo(cx + Math.cos(t * 2.1) * r, cy + Math.sin(t * 2.1) * r); liveCtx.stroke();
+      liveTex.needsUpdate = true;
     }
     drawLiveMonitor(0, '#22d3ee');
 
-    function createScreenTex(tag, titleText, subText, accentHex, comingSoon = false) {
-      const c = document.createElement('canvas'); c.width = 512; c.height = 300;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = comingSoon ? '#0b0e17' : '#07111e'; ctx.fillRect(0, 0, 512, 300);
-      ctx.strokeStyle = accentHex; ctx.lineWidth = 4; ctx.strokeRect(14, 14, 484, 272);
-      ctx.fillStyle = accentHex; ctx.font = 'bold 20px "JetBrains Mono", monospace'; ctx.fillText(tag, 32, 58);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px "JetBrains Mono", monospace'; ctx.fillText(titleText, 32, 118);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '18px "JetBrains Mono", monospace'; ctx.fillText(subText, 32, 158);
-      ctx.fillStyle = accentHex; ctx.globalAlpha = 0.22;
-      ctx.fillRect(32, 195, 420, 18); ctx.fillRect(32, 228, 310, 18);
-      ctx.globalAlpha = 1;
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
+    function makeStaticMonTex(num, badge, title, line1, line2, col) {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 576;
+      const x = c.getContext('2d');
+      x.fillStyle = '#070b14'; x.fillRect(0, 0, 1024, 576);
+      x.strokeStyle = col; x.lineWidth = 4; x.strokeRect(20, 20, 984, 536);
+      x.fillStyle = col; x.font = 'bold 26px "JetBrains Mono", monospace'; x.fillText(num + ' // ' + badge, 52, 86);
+      x.fillStyle = '#f8fafc'; x.font = 'bold 54px Inter, sans-serif'; x.fillText(title, 52, 168);
+      x.fillStyle = '#cbd5e1'; x.font = '28px "JetBrains Mono", monospace'; x.fillText(line1, 52, 232);
+      x.fillStyle = '#64748b'; x.font = '24px "JetBrains Mono", monospace'; x.fillText(line2, 52, 280);
+      x.fillStyle = col; x.globalAlpha = 0.22; x.fillRect(52, 340, 920, 160); x.globalAlpha = 1;
+      x.strokeStyle = col; x.lineWidth = 2; x.strokeRect(52, 340, 920, 160);
+      x.fillStyle = '#e2e8f0'; x.font = 'bold 26px "JetBrains Mono", monospace'; x.fillText('CLICK MONITOR TO OPEN FULL DOSSIER →', 80, 430);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
     }
 
     const screenMats = [];
     function makeMonitorUnit(x, y, z, rotY, rotX, tex, key, label, focusPos, focusTarget) {
       const g = new THREE.Group();
-      const mat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.78, roughness: 0.2 });
-      screenMats.push({ mat, key });
-      const bezel = new THREE.Mesh(new RoundedBoxGeometry(1.38, 0.82, 0.05, 3, 0.02), matChairBlack);
+      const bezel = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.88, 0.05, 3, 0.02), matChairBlack);
       bezel.castShadow = true;
-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.29, 0.73), mat); scr.position.z = 0.028;
-      g.add(bezel, scr); g.position.set(x, y, z); g.rotation.set(rotX, rotY, 0);
+      const rearBump = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.42, 0.05, 2, 0.015), matMetal);
+      rearBump.position.set(0, 0, -0.04);
+      const mat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.82, roughness: 0.2 });
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.43, 0.79), mat); scr.position.z = 0.028;
+      const led = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), matWledEmissive);
+      led.position.set(0.62, -0.41, 0.03);
+      g.add(bezel, rearBump, scr, led); g.position.set(x, y, z); g.rotation.set(rotX, rotY, 0);
       scene.add(g); registerInteractive(g, key, label, focusPos, focusTarget);
-      return g;
+      screenMats.push({ mat, key });
     }
 
-    [-0.95, 0.95].forEach(px => {
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 1.85, 16), matMetal);
-      pole.position.set(px, 2.45, -1.02); scene.add(pole);
+    const mz = DZ - 0.52;
+    makeMonitorUnit(-1.66, 2.12, mz + 0.14,  0.24, 0, liveTex, 'monitors', '01 // Manzil V2 Smart Wheelchair', new THREE.Vector3(-0.95, 2.15, DZ + 2.05), new THREE.Vector3(-1.66, 2.12, mz + 0.14));
+    makeMonitorUnit(0,     2.12, mz,         0,    0, makeStaticMonTex('02', 'AUTONOMOUS UAV', 'AEROPATH', 'LiDAR Quad-Tilt · 88 km/h VTOL', '12x Faster Medical Delivery · IRJET', '#f59e0b'), 'aeropath', '02 // AEROPATH VTOL Drone', new THREE.Vector3(0, 2.15, DZ + 2.05), new THREE.Vector3(0, 2.12, mz));
+    makeMonitorUnit(1.66,  2.12, mz + 0.14, -0.24, 0, makeStaticMonTex('03', 'NON-INVASIVE BCI', 'NEUROCOMM', '150 Hz P300 EEG + EMG · IRJET 26', 'Locked-In Communication · 98.4% Acc', '#34d399'), 'neurocom', '03 // NeuroComm BCI', new THREE.Vector3(0.95, 2.15, DZ + 2.05), new THREE.Vector3(1.66, 2.12, mz + 0.14));
+    makeMonitorUnit(-1.66, 3.06, mz + 0.18,  0.24, 0.07, makeStaticMonTex('04', 'SAFETY WEARABLE', 'SHAKTI', 'GPS + SOS Bracelet · IRJET Paper', 'Sub-1.5s Dispatch · Hardware AES-128', '#f43f5e'), 'shakti', '04 // SHAKTI Wearable', new THREE.Vector3(-0.95, 3.05, DZ + 2.1), new THREE.Vector3(-1.66, 3.06, mz + 0.18));
+    makeMonitorUnit(0,     3.06, mz + 0.04,  0,    0.07, makeStaticMonTex('05', 'NEXT PROJECT', 'COMING SOON', 'Neural, Robotics & VESC R&D', 'Hardware Lab Prototyping Active', '#a855f7'), 'soon1', '05 // Upcoming R&D', new THREE.Vector3(0, 3.05, DZ + 2.1), new THREE.Vector3(0, 3.06, mz + 0.04));
+    makeMonitorUnit(1.66,  3.06, mz + 0.18, -0.24, 0.07, makeStaticMonTex('06', 'NEXT PROJECT', 'COMING SOON', 'In Prototyping · Stay Tuned', 'Open-Source Hardware Release Soon', '#6366f1'), 'soon2', '06 // Upcoming R&D', new THREE.Vector3(0.95, 3.05, DZ + 2.1), new THREE.Vector3(1.66, 3.06, mz + 0.18));
+
+    // Heavy Hydraulic Dual-Pole VESA Monitor Rig
+    [-0.9, 0.9].forEach(px => {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 2.05, 18), matMetal);
+      pole.position.set(px, 2.52, mz - 0.16); scene.add(pole);
     });
-    const crossbar1 = new THREE.Mesh(new RoundedBoxGeometry(3.8, 0.06, 0.06, 2, 0.015), matMetal); crossbar1.position.set(0, 2.02, -0.96);
-    const crossbar2 = new THREE.Mesh(new RoundedBoxGeometry(3.8, 0.06, 0.06, 2, 0.015), matMetal); crossbar2.position.set(0, 2.92, -0.96);
+    const crossbar1 = new THREE.Mesh(new RoundedBoxGeometry(4.1, 0.07, 0.07, 2, 0.015), matMetal); crossbar1.position.set(0, 2.12, mz - 0.12);
+    const crossbar2 = new THREE.Mesh(new RoundedBoxGeometry(4.1, 0.07, 0.07, 2, 0.015), matMetal); crossbar2.position.set(0, 3.06, mz - 0.12);
     scene.add(crossbar1, crossbar2);
 
-    makeMonitorUnit(-1.42, 2.02, -0.78, 0.22, 0, screenTexMain, 'monitors', 'Monitor 1: Manzil Smart Wheelchair', new THREE.Vector3(-1.1, 2.15, 1.4), new THREE.Vector3(-1.42, 2.02, -0.78));
-    makeMonitorUnit(0.0, 2.02, -0.88, 0, 0, createScreenTex('02 // AUTONOMOUS UAV', 'AEROPATH', 'LiDAR Quad + 80 km/h VTOL', '#fb923c'), 'aeropath', 'Monitor 2: AEROPATH Medical UAV', new THREE.Vector3(0, 2.15, 1.4), new THREE.Vector3(0, 2.02, -0.88));
-    makeMonitorUnit(1.42, 2.02, -0.78, -0.22, 0, createScreenTex('03 // NON-INVASIVE BCI', 'NEUROCOMM', '250 Hz P300 EEG + IRIS 24', '#34d399'), 'neurocom', 'Monitor 3: NeuroComm P300 BCI', new THREE.Vector3(1.1, 2.15, 1.4), new THREE.Vector3(1.42, 2.02, -0.78));
-    makeMonitorUnit(-1.42, 2.92, -0.82, 0.22, 0.12, createScreenTex('04 // SAFETY WEARABLE', 'SHAKTI', 'GPS + SOS Bracelet · IRJET', '#f43f8e'), 'shakti', 'Monitor 4: SHAKTI Safety System', new THREE.Vector3(-1.1, 2.95, 1.4), new THREE.Vector3(-1.42, 2.92, -0.82));
-    makeMonitorUnit(0.0, 2.92, -0.92, 0, 0.12, createScreenTex('05 // NEXT PROJECT', 'COMING SOON', 'Neural Bypass & VESC R&D', '#a78bfa', true), 'soon1', 'Monitor 5: Coming Soon (R&D)', new THREE.Vector3(0, 2.95, 1.4), new THREE.Vector3(0, 2.92, -0.92));
-    makeMonitorUnit(1.42, 2.92, -0.82, -0.22, 0.12, createScreenTex('06 // NEXT PROJECT', 'COMING SOON', 'In Prototyping · Stay Tuned', '#64748b', true), 'soon2', 'Monitor 6: Coming Soon', new THREE.Vector3(1.1, 2.95, 1.4), new THREE.Vector3(1.42, 2.92, -0.82));
-
     /* =========================================================================
-       7. CONTOURED GAMING CHAIR + ARTICULATED 3D KSHITIJ (GLASSES & HEADPHONES)
+       7. ERGONOMIC GAMING CHAIR + ARTICULATED 3D KSHITIJ (SWIVELS ON HOVER)
        ========================================================================= */
     const chairGroup = new THREE.Group();
-    chairGroup.position.set(-0.15, 0, 1.24); chairGroup.rotation.y = Math.PI; scene.add(chairGroup);
+    chairGroup.position.set(-0.15, 0, DZ + 1.65); chairGroup.rotation.y = Math.PI; scene.add(chairGroup);
 
-    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.48, 20), matMetal); cyl.position.y = 0.42; chairGroup.add(cyl);
+    const chairHub = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 0.56, 20), matMetal);
+    chairHub.position.y = 0.42; chairGroup.add(chairHub);
     for (let i = 0; i < 5; i++) {
       const angle = (i / 5) * Math.PI * 2;
-      const spoke = new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.05, 0.64, 2, 0.015), matMetal);
-      spoke.position.set(Math.sin(angle) * 0.28, 0.14, Math.cos(angle) * 0.28); spoke.rotation.y = angle;
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 16), matChairBlack);
-      wheel.rotation.z = Math.PI / 2; wheel.position.set(Math.sin(angle) * 0.56, 0.06, Math.cos(angle) * 0.56);
+      const spoke = new THREE.Mesh(new RoundedBoxGeometry(0.075, 0.055, 0.68, 2, 0.015), matMetal);
+      spoke.position.set(Math.sin(angle) * 0.3, 0.14, Math.cos(angle) * 0.3); spoke.rotation.y = angle;
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.05, 16), matChairBlack);
+      wheel.rotation.z = Math.PI / 2; wheel.position.set(Math.sin(angle) * 0.58, 0.062, Math.cos(angle) * 0.58);
       chairGroup.add(spoke, wheel);
     }
-
-    const seat = new THREE.Mesh(new RoundedBoxGeometry(0.98, 0.16, 0.94, 4, 0.05), matChairBlack); seat.position.y = 0.72; seat.castShadow = true; chairGroup.add(seat);
-    [-0.44, 0.44].forEach(bx => {
-      const bol = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.65, 6, 12), matChairBlack);
-      bol.rotation.x = Math.PI / 2; bol.position.set(bx, 0.8, 0.02); chairGroup.add(bol);
+    const seat = new THREE.Mesh(new RoundedBoxGeometry(1.02, 0.18, 0.98, 4, 0.055), matChairBlack); seat.position.y = 0.72; seat.castShadow = true; chairGroup.add(seat);
+    [-0.44, 0.44].forEach((bx) => {
+      const bol = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.64, 6, 12), matChairBlack);
+      bol.rotation.x = Math.PI / 2; bol.position.set(bx, 0.82, 0.02); chairGroup.add(bol);
     });
-    const backrest = new THREE.Mesh(new RoundedBoxGeometry(0.9, 1.4, 0.16, 4, 0.05), matChairBlack);
-    backrest.position.set(0, 1.48, -0.4); backrest.rotation.x = -0.08; backrest.castShadow = true; chairGroup.add(backrest);
-    [-0.38, 0.38].forEach(sx => {
-      const stripe = new THREE.Mesh(new RoundedBoxGeometry(0.06, 1.22, 0.17, 2, 0.02), matWledEmissive);
-      stripe.position.set(sx, 1.48, -0.4); stripe.rotation.x = -0.08; chairGroup.add(stripe);
+    const backrest = new THREE.Mesh(new RoundedBoxGeometry(0.94, 1.44, 0.16, 4, 0.055), matChairBlack);
+    backrest.position.set(0, 1.5, -0.4); backrest.rotation.x = -0.08; backrest.castShadow = true; chairGroup.add(backrest);
+    const neckPillow = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.18, 0.12, 3, 0.04), matMetal);
+    neckPillow.position.set(0, 2.02, -0.28); chairGroup.add(neckPillow);
+    [-0.36, 0.36].forEach((sx) => {
+      const stripe = new THREE.Mesh(new RoundedBoxGeometry(0.06, 1.24, 0.17, 2, 0.02), matWledEmissive);
+      stripe.position.set(sx, 1.5, -0.4); stripe.rotation.x = -0.08; chairGroup.add(stripe);
     });
-    [-0.55, 0.55].forEach(ax => {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.36, 12), matMetal); post.position.set(ax, 0.92, -0.06);
-      const pad = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.06, 0.54, 3, 0.02), matChairBlack); pad.position.set(ax, 1.12, -0.02);
+    [-0.56, 0.56].forEach((ax) => {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.36, 12), matMetal); post.position.set(ax, 0.92, -0.06);
+      const pad = new THREE.Mesh(new RoundedBoxGeometry(0.12, 0.06, 0.56, 3, 0.02), matChairBlack); pad.position.set(ax, 1.12, -0.02);
       chairGroup.add(post, pad);
     });
 
     const character = new THREE.Group(); chairGroup.add(character);
-    const matSkin = new THREE.MeshStandardMaterial({ color: 0xe6b89c, roughness: 0.62 });
+    const matSkin = new THREE.MeshStandardMaterial({ color: 0xd9a07b, roughness: 0.65 });
     const matHoodie = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78 });
     const matJeans = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
-    const matHair = new THREE.MeshStandardMaterial({ color: 0x111114, roughness: 0.68 });
-
-    const torso = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.74, 0.34, 4, 0.09), matHoodie);
-    torso.position.set(0, 1.2, -0.06); torso.castShadow = true; character.add(torso);
-    [-0.16, 0.16].forEach(lx => {
-      const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.42, 6, 12), matJeans); thigh.rotation.x = Math.PI / 2; thigh.position.set(lx, 0.88, 0.22);
-      const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.42, 6, 12), matJeans); shin.position.set(lx, 0.54, 0.48);
-      character.add(thigh, shin);
+    const matHair = new THREE.MeshStandardMaterial({ color: 0x111318, roughness: 0.8 });
+    const torso = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.76, 0.36, 4, 0.09), matHoodie);
+    torso.position.set(0, 1.22, -0.06); torso.castShadow = true; character.add(torso);
+    [-0.17, 0.17].forEach((lx) => {
+      const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.42, 6, 12), matJeans); thigh.rotation.x = Math.PI / 2; thigh.position.set(lx, 0.85, 0.25);
+      const calf = new THREE.Mesh(new THREE.CapsuleGeometry(0.092, 0.46, 6, 12), matJeans); calf.position.set(lx, 0.5, 0.48);
+      const shoe = new THREE.Mesh(new RoundedBoxGeometry(0.19, 0.12, 0.32, 3, 0.04), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.4 })); shoe.position.set(lx, 0.2, 0.56);
+      character.add(thigh, calf, shoe);
     });
-    const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.4, 6, 12), matHoodie); armL.position.set(-0.37, 1.22, 0.08); armL.rotation.x = -0.7; character.add(armL);
-    const armRPivot = new THREE.Group(); armRPivot.position.set(0.37, 1.4, -0.02);
-    const armR = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.4, 6, 12), matHoodie); armR.position.set(0, -0.2, 0.1); armR.rotation.x = -0.7; armRPivot.add(armR); character.add(armRPivot);
-
-    const headPivot = new THREE.Group(); headPivot.position.set(0, 1.64, -0.04); character.add(headPivot);
-    const head = new THREE.Mesh(new RoundedBoxGeometry(0.4, 0.42, 0.4, 4, 0.12), matSkin); head.position.y = 0.2; head.castShadow = true; headPivot.add(head);
-    const hair = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.17, 0.42, 4, 0.06), matHair); hair.position.set(0, 0.39, -0.01); headPivot.add(hair);
-    const glassMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.92, roughness: 0.18 });
-    [-0.095, 0.095].forEach(gx => {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), new THREE.MeshBasicMaterial({ color: 0x0b0f17 })); eye.position.set(gx, 0.21, 0.195);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.064, 0.01, 10, 20), glassMat); rim.position.set(gx, 0.21, 0.215); headPivot.add(eye, rim);
+    const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.46, 6, 12), matHoodie);
+    leftArm.position.set(-0.37, 1.24, 0.1); leftArm.rotation.set(0.95, 0, 0.15); character.add(leftArm);
+    const rightArmPivot = new THREE.Group(); rightArmPivot.position.set(0.35, 1.48, -0.02);
+    const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.46, 6, 12), matHoodie);
+    rightArm.position.set(0.02, -0.22, 0.12); rightArm.rotation.set(0.95, 0, -0.12);
+    rightArmPivot.add(rightArm); character.add(rightArmPivot);
+    const headPivot = new THREE.Group(); headPivot.position.set(0, 1.66, -0.02); character.add(headPivot);
+    const head = new THREE.Mesh(new RoundedBoxGeometry(0.41, 0.43, 0.41, 4, 0.12), matSkin); head.position.y = 0.2; head.castShadow = true; headPivot.add(head);
+    const hair = new THREE.Mesh(new RoundedBoxGeometry(0.43, 0.18, 0.43, 4, 0.06), matHair); hair.position.set(0, 0.4, -0.01); headPivot.add(hair);
+    const matGlasses = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2, metalness: 0.8 });
+    [-0.085, 0.085].forEach((gx) => {
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.008, 8, 20), matGlasses);
+      rim.position.set(gx, 0.21, 0.215); headPivot.add(rim);
     });
-    const hpBand = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.026, 12, 28, Math.PI), matMetal); hpBand.position.set(0, 0.24, 0); headPivot.add(hpBand);
-    [-0.24, 0.24].forEach(hx => {
-      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.07, 20), matWledEmissive);
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.009, 0.01), matGlasses); bridge.position.set(0, 0.22, 0.215); headPivot.add(bridge);
+    const hpBand = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.02, 10, 24, Math.PI), matMetal); hpBand.position.set(0, 0.24, 0); headPivot.add(hpBand);
+    [-0.23, 0.23].forEach((hx) => {
+      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.055, 16), matChairBlack);
       ear.rotation.z = Math.PI / 2; ear.position.set(hx, 0.21, 0); headPivot.add(ear);
     });
-    registerInteractive(chairGroup, 'chair', 'About Me — Kshitij', new THREE.Vector3(1.5, 2.55, 4.1), new THREE.Vector3(-0.15, 1.45, 1.24));
+    registerInteractive(chairGroup, 'chair', 'About Kshitij Kumar Singh', new THREE.Vector3(1.1, 2.55, DZ + 3.8), new THREE.Vector3(-0.15, 1.5, DZ + 1.65));
 
     /* =========================================================================
-       8. DESK TROPHY (REDIRECTS TO LEFT-SIDE "WALL OF FAME") & 3D WALL OF FAME GALLERY
+       8. DESK TROPHY -> LEFT WALL OF FAME & RIGHT-SIDE 3D PROJECTS BAY
        ========================================================================= */
     function buildTrophy(x, y, z, scale = 1) {
       const tg = new THREE.Group();
       const base = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.16, 0.42, 3, 0.03), new THREE.MeshStandardMaterial({ color: 0x11151d, roughness: 0.25, metalness: 0.6 }));
       base.position.set(0, 0.08, 0); base.castShadow = true;
-      const plate = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.08, 0.02, 2, 0.005), matGold);
+      const plate = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.075, 0.02, 2, 0.005), matGold);
       plate.position.set(0, 0.08, 0.215);
-      const pts = [
-        new THREE.Vector2(0.14, 0), new THREE.Vector2(0.12, 0.06), new THREE.Vector2(0.045, 0.12),
-        new THREE.Vector2(0.04, 0.34), new THREE.Vector2(0.11, 0.42), new THREE.Vector2(0.21, 0.68),
-        new THREE.Vector2(0.18, 0.68), new THREE.Vector2(0.12, 0.46)
+      const cupPts = [
+        new THREE.Vector2(0, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0.07, 0.06),
+        new THREE.Vector2(0.035, 0.18), new THREE.Vector2(0.09, 0.25), new THREE.Vector2(0.22, 0.44),
+        new THREE.Vector2(0.23, 0.56), new THREE.Vector2(0.19, 0.56), new THREE.Vector2(0.16, 0.36), new THREE.Vector2(0, 0.32)
       ];
-      const cup = new THREE.Mesh(new THREE.LatheGeometry(pts, 32), matGold);
+      const cup = new THREE.Mesh(new THREE.LatheGeometry(cupPts, 28), matGold);
       cup.position.set(0, 0.16, 0); cup.castShadow = true;
-      tg.add(base, plate, cup);
-      [-1, 1].forEach(side => {
+      [-1, 1].forEach((side) => {
         const hCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(side * 0.17, 0.75, 0), new THREE.Vector3(side * 0.3, 0.71, 0),
-          new THREE.Vector3(side * 0.24, 0.51, 0), new THREE.Vector3(side * 0.1, 0.49, 0)
+          new THREE.Vector3(side * 0.18, 0.56, 0), new THREE.Vector3(side * 0.29, 0.52, 0),
+          new THREE.Vector3(side * 0.27, 0.38, 0), new THREE.Vector3(side * 0.14, 0.34, 0)
         ]);
-        tg.add(new THREE.Mesh(new THREE.TubeGeometry(hCurve, 18, 0.016, 10, false), matGold));
+        tg.add(new THREE.Mesh(new THREE.TubeGeometry(hCurve, 16, 0.018, 10, false), matGold));
       });
+      tg.add(base, plate, cup);
       tg.scale.setScalar(scale);
       tg.position.set(x, y, z);
       return tg;
     }
 
-    // Desk Trophy (Clicking redirects camera to the Left-Side Wall of Fame!)
-    const deskTrophy = buildTrophy(-2.0, 1.53, -0.22, 1.0);
+    // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
+    const deskTrophy = buildTrophy(-2.55, 1.53, DZ + 0.45, 1.0);
     scene.add(deskTrophy);
-    registerInteractive(deskTrophy, 'wallJump', 'Visit Left-Side Wall of Fame →', new THREE.Vector3(2.2, 3.7, 2.325), new THREE.Vector3(-6.7, 3.55, 2.325));
+    registerInteractive(deskTrophy, 'wallJump', 'Visit Left Wall of Fame →', new THREE.Vector3(1.6, 3.8, 1.5), new THREE.Vector3(-8.9, 3.6, 1.5));
 
-    // ROOM'S LEFT-SIDE WALL: "WALL OF FAME" (All Certificates + Wall Trophies + Center-Top Sign, strictly in front of backWall z=-1.75)
-    const leftWall = new THREE.Mesh(
-      new THREE.PlaneGeometry(16, 9),
-      new THREE.MeshStandardMaterial({ color: 0x0b1019, roughness: 0.9, metalness: 0.1 })
-    );
-    leftWall.rotation.y = Math.PI / 2;
-    leftWall.position.set(-6.8, 4.5, 2.3);
-    leftWall.receiveShadow = true;
+    // LEFT WALL (x = -9.0): "WALL OF FAME" (Centered at z = +1.5, zero corner occlusion!)
+    const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
+    leftWall.rotation.y = Math.PI / 2; leftWall.position.set(-9.0, 4.25, 1.5); leftWall.receiveShadow = true;
     scene.add(leftWall);
 
-    const wallLight = new THREE.PointLight(0xfff1d6, 3.4, 16, 1.3);
-    wallLight.position.set(-2.6, 5.4, 2.325);
-    scene.add(wallLight);
+    const wallLight = new THREE.PointLight(0xfff1d6, 3.8, 20, 1.2);
+    wallLight.position.set(-4.2, 5.8, 1.5); scene.add(wallLight);
 
     const wallOfFameGroup = new THREE.Group();
-    // Center-Top "WALL OF FAME" Sign
     const wofC = document.createElement('canvas'); wofC.width = 768; wofC.height = 140;
     const wctx = wofC.getContext('2d');
     wctx.fillStyle = '#070b12'; wctx.fillRect(0, 0, 768, 140);
@@ -898,11 +1025,10 @@
     wctx.fillStyle = '#e2e8f0'; wctx.font = '20px "JetBrains Mono", monospace';
     wctx.fillText('4x IRJET · 3x INSPIRE MANAK · INDIA & ASIA BOOK OF RECORDS', 384, 114);
     const wofTex = new THREE.CanvasTexture(wofC); wofTex.colorSpace = THREE.SRGBColorSpace;
-    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.72), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
-    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-6.74, 5.75, 2.325);
+    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.82), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.5 }));
+    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 6.25, 1.5);
     wallOfFameGroup.add(wofSign);
 
-    // 24 Framed Real Certificates Mounted Across the Left-Side Wall (6 cols x 4 rows, z = -0.8 .. +5.45)
     const wallCertFiles = [
       'inspire-2023-24.jpg', 'inspire-2024-25.jpg', 'inspire-2025-26.jpg', 'inspire-district.jpg', 'iris-cert.jpg', 'cbse-national.jpg',
       'afs.jpg', 'witblox.jpg', 'ideathon23.jpg', 'ideathon23-top1000.jpg', 'lps.jpg', 'iic.jpg',
@@ -911,127 +1037,237 @@
     ];
     wallCertFiles.forEach((fname, idx) => {
       const col = idx % 6, row = Math.floor(idx / 6);
-      const cz = -0.8 + col * 1.25;
-      const cy = 4.85 - row * 0.88;
-      const fr = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.72, 1.02, 2, 0.01), matGold);
-      fr.position.set(-6.76, cy, cz);
+      const cz = -2.0 + col * 1.4;
+      const cy = 5.15 - row * 0.96;
+      const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.82, 1.18, 2, 0.01), matGold);
+      fr.position.set(-8.96, cy, cz);
       const tex = texLoader.load('images/thumb/' + fname); tex.colorSpace = THREE.SRGBColorSpace;
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.64), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 }));
-      face.rotation.y = Math.PI / 2; face.position.set(-6.735, cy, cz);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 0.72), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 }));
+      face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
       wallOfFameGroup.add(fr, face);
     });
 
-    // Trophy Shelf on Left-Side Wall below certificates with 3 Trophies
-    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.55, 0.08, 7.6, 2, 0.02), matDarkDesk);
-    wofShelf.position.set(-6.5, 1.48, 2.325);
-    wallOfFameGroup.add(wofShelf);
-    [0.0, 2.325, 4.65].forEach(tz => {
-      const wt = buildTrophy(-6.5, 1.52, tz, 0.85);
-      wt.rotation.y = Math.PI / 2;
-      wallOfFameGroup.add(wt);
+    const wofShelf = new THREE.Mesh(new RoundedBoxGeometry(0.65, 0.09, 8.4, 2, 0.02), matDarkDesk);
+    wofShelf.position.set(-8.66, 1.42, 1.5); wallOfFameGroup.add(wofShelf);
+    [-1.2, 1.5, 4.2].forEach(tz => {
+      const wt = buildTrophy(-8.66, 1.46, tz, 0.95); wt.rotation.y = Math.PI / 2; wallOfFameGroup.add(wt);
     });
-
     scene.add(wallOfFameGroup);
-    registerInteractive(wallOfFameGroup, 'wallOfFame', 'Wall of Fame — Open Full Archive', new THREE.Vector3(2.2, 3.7, 2.325), new THREE.Vector3(-6.7, 3.55, 2.325));
+    registerInteractive(wallOfFameGroup, 'wallOfFame', 'Wall of Fame — Open Full Archive', new THREE.Vector3(1.6, 3.8, 1.5), new THREE.Vector3(-8.9, 3.6, 1.5));
 
-    // Mini AEROPATH VTOL Drone (Left Desk) & Manzil Wheelchair (Beside Desk)
-    const aeroGroup = new THREE.Group();
-    const droneStand = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.14, 0.26, 20), matMetal);
-    droneStand.position.set(-2.75, 1.66, 0.28); aeroGroup.add(droneStand);
-    const droneBody = new THREE.Group(); droneBody.position.set(-2.75, 1.86, 0.28);
-    const fusePts = [new THREE.Vector2(0, -0.28), new THREE.Vector2(0.075, -0.1), new THREE.Vector2(0.08, 0.12), new THREE.Vector2(0, 0.28)];
-    const fuse = new THREE.Mesh(new THREE.LatheGeometry(fusePts, 20), matChairBlack); fuse.rotation.x = Math.PI / 2;
-    const wingShape = new THREE.Shape();
-    wingShape.moveTo(-0.42, -0.06); wingShape.lineTo(0.42, -0.06); wingShape.lineTo(0.32, 0.1); wingShape.lineTo(-0.32, 0.1); wingShape.closePath();
-    const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006 }), matMetal);
-    wing.rotation.x = Math.PI / 2; wing.position.y = 0.02; droneBody.add(fuse, wing);
-    const droneRotors = [];
-    [[-0.36, 0.04, -0.06], [0.36, 0.04, -0.06], [-0.36, 0.04, 0.14], [0.36, 0.04, 0.14]].forEach(([rx, ry, rz]) => {
-      const rotor = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.012, 0.03, 2, 0.004), matWledEmissive);
-      rotor.position.set(rx, ry, rz); droneBody.add(rotor); droneRotors.push(rotor);
-    });
-    aeroGroup.add(droneBody); scene.add(aeroGroup);
-    registerInteractive(aeroGroup, 'aeropath', 'AEROPATH Medical VTOL UAV', new THREE.Vector3(-3.6, 2.6, 1.9), new THREE.Vector3(-2.75, 1.82, 0.28));
+    // =========================================================================
+    // RIGHT WALL (x = +9.0): "PROJECTS & HARDWARE LAB" SHOWCASE BAY
+    // =========================================================================
+    const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
+    rightWall.rotation.y = -Math.PI / 2; rightWall.position.set(9.0, 4.25, 1.5); rightWall.receiveShadow = true;
+    scene.add(rightWall);
 
-    const manzilChairGroup = new THREE.Group();
-    manzilChairGroup.position.set(-4.0, 0, 0.78); manzilChairGroup.rotation.y = 0.45;
-    const wcSeat = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.12, 0.68, 3, 0.04), matChairBlack); wcSeat.position.y = 0.62; wcSeat.castShadow = true;
-    const wcBack = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.78, 0.1, 3, 0.035), matChairBlack); wcBack.position.set(0, 1.05, -0.3); wcBack.rotation.x = -0.1;
-    const wcBattery = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.2, 0.36, 2, 0.02), new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.4 }));
-    wcBattery.position.set(0, 0.42, -0.05); manzilChairGroup.add(wcSeat, wcBack, wcBattery);
-    [-0.42, 0.42].forEach(wx => {
-      const tire = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.045, 14, 32), matChairBlack); tire.rotation.y = Math.PI / 2; tire.position.set(wx, 0.36, -0.12);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.018, 10, 24), matWledEmissive); rim.rotation.y = Math.PI / 2; rim.position.set(wx, 0.36, -0.12);
-      manzilChairGroup.add(tire, rim);
-    });
-    [-0.26, 0.26].forEach(fx => {
-      const fWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 18), matChairBlack); fWheel.rotation.z = Math.PI / 2; fWheel.position.set(fx, 0.11, 0.34);
-      const tofCone = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.34, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.28, side: THREE.DoubleSide }));
-      tofCone.position.set(fx, 0.18, 0.42); manzilChairGroup.add(fWheel, tofCone);
-    });
-    scene.add(manzilChairGroup);
-    registerInteractive(manzilChairGroup, 'monitors', 'Manzil Dual-MCU Wheelchair', new THREE.Vector3(-4.8, 1.9, 2.7), new THREE.Vector3(-4.0, 0.68, 0.78));
+    const bayLight = new THREE.PointLight(0xdbeafe, 4.2, 22, 1.2);
+    bayLight.position.set(4.2, 6.0, 1.3); scene.add(bayLight);
 
-    /* =========================================================================
-       9. TEMPERED-GLASS PC TOWER + KEYBOARD + MOUSE + COFFEE MUG + DUST MOTES
-       ========================================================================= */
-    const pcGroup = new THREE.Group();
-    const kbBody = new THREE.Mesh(new RoundedBoxGeometry(1.22, 0.06, 0.44, 3, 0.02), matChairBlack);
-    kbBody.position.set(-0.2, 1.57, 0.16); kbBody.castShadow = true; pcGroup.add(kbBody);
-    const kbPlate = new THREE.Mesh(new RoundedBoxGeometry(1.12, 0.02, 0.34, 2, 0.01), matWledEmissive);
-    kbPlate.position.set(-0.2, 1.605, 0.16); pcGroup.add(kbPlate);
-    const keyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 });
-    for (let r = 0; r < 4; r++) {
-      for (let c = 0; c < 12; c++) {
-        const cap = new THREE.Mesh(new RoundedBoxGeometry(0.066, 0.026, 0.062, 2, 0.008), keyMat);
-        cap.position.set(-0.69 + c * 0.088, 1.622, 0.03 + r * 0.085); pcGroup.add(cap);
-      }
+    // Center-Top "PROJECTS & HARDWARE LAB" Sign on Right Wall
+    const pSignC = document.createElement('canvas'); pSignC.width = 768; pSignC.height = 140;
+    const psctx = pSignC.getContext('2d');
+    psctx.fillStyle = '#070b12'; psctx.fillRect(0, 0, 768, 140);
+    psctx.strokeStyle = '#22d3ee'; psctx.lineWidth = 6; psctx.strokeRect(8, 8, 752, 124);
+    psctx.fillStyle = '#22d3ee'; psctx.font = 'bold 50px "JetBrains Mono", monospace'; psctx.textAlign = 'center';
+    psctx.fillText('PROJECTS & HARDWARE LAB', 384, 74);
+    psctx.fillStyle = '#e2e8f0'; psctx.font = '20px "JetBrains Mono", monospace';
+    psctx.fillText('CLICK ANY 3D PROTOTYPE TO OPEN FULL ENGINEERING DOSSIER', 384, 114);
+    const pSignTex = new THREE.CanvasTexture(pSignC); pSignTex.colorSpace = THREE.SRGBColorSpace;
+    const pSign = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 0.85), new THREE.MeshStandardMaterial({ map: pSignTex, emissiveMap: pSignTex, emissive: 0xffffff, emissiveIntensity: 0.55 }));
+    pSign.rotation.y = -Math.PI / 2; pSign.position.set(8.94, 6.25, 1.3);
+    scene.add(pSign);
+
+    function makePlaque(title, sub, accentCol, px, py, pz) {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 160;
+      const x = c.getContext('2d');
+      x.fillStyle = '#070b12'; x.fillRect(0, 0, 512, 160);
+      x.strokeStyle = accentCol; x.lineWidth = 5; x.strokeRect(6, 6, 500, 148);
+      x.fillStyle = accentCol; x.font = 'bold 42px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText(title, 256, 72);
+      x.fillStyle = '#cbd5e1'; x.font = '22px "JetBrains Mono", monospace'; x.fillText(sub, 256, 120);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.44), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.5 }));
+      m.rotation.y = -Math.PI / 2; m.position.set(px, py, pz);
+      scene.add(m);
     }
 
+    // 1) MANZIL V2 SMART WHEELCHAIR (Right Wall Bay, z = -2.4)
+    const manzilBay = new THREE.Group();
+    const mBase = new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.14, 2.0, 3, 0.03), matDarkDesk);
+    mBase.position.set(6.8, 0.07, -2.4); mBase.receiveShadow = true; manzilBay.add(mBase);
+    const mRim = new THREE.Mesh(new RoundedBoxGeometry(2.14, 0.04, 2.04, 2, 0.01), matWledEmissive);
+    mRim.position.set(6.8, 0.03, -2.4); manzilBay.add(mRim);
+
+    const manzilChairGroup = new THREE.Group();
+    manzilChairGroup.position.set(6.8, 0.14, -2.4); manzilChairGroup.rotation.y = -Math.PI / 2 + 0.25;
+    const wcSeat = new THREE.Mesh(new RoundedBoxGeometry(0.84, 0.14, 0.78, 4, 0.04), matChairBlack); wcSeat.position.y = 0.68; wcSeat.castShadow = true;
+    const wcBack = new THREE.Mesh(new RoundedBoxGeometry(0.8, 0.92, 0.12, 4, 0.04), matChairBlack); wcBack.position.set(0, 1.18, -0.34); wcBack.rotation.x = -0.1;
+    const wcHeadrest = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.2, 0.1, 3, 0.03), matMetal); wcHeadrest.position.set(0, 1.72, -0.39);
+    const wcBattery = new THREE.Mesh(new RoundedBoxGeometry(0.54, 0.24, 0.42, 3, 0.025), new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.35, metalness: 0.4 }));
+    wcBattery.position.set(0, 0.45, -0.05);
+    const wcJoyArm = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.05, 0.56, 2, 0.015), matMetal); wcJoyArm.position.set(0.46, 0.96, 0.04);
+    const wcJoyStick = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.022, 0.12, 12), matWledEmissive); wcJoyStick.position.set(0.46, 1.04, 0.26);
+    const wcJoyKnob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), matChairBlack); wcJoyKnob.position.set(0.46, 1.11, 0.26);
+    manzilChairGroup.add(wcSeat, wcBack, wcHeadrest, wcBattery, wcJoyArm, wcJoyStick, wcJoyKnob);
+    [-0.48, 0.48].forEach(wx => {
+      const tire = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.052, 14, 36), matChairBlack); tire.rotation.y = Math.PI / 2; tire.position.set(wx, 0.42, -0.14);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.022, 10, 28), matWledEmissive); rim.rotation.y = Math.PI / 2; rim.position.set(wx, 0.42, -0.14);
+      manzilChairGroup.add(tire, rim);
+    });
+    [-0.3, 0.3].forEach(fx => {
+      const fWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 20), matChairBlack); fWheel.rotation.z = Math.PI / 2; fWheel.position.set(fx, 0.13, 0.38);
+      const tofCone = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.38, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.28, side: THREE.DoubleSide }));
+      tofCone.position.set(fx, 0.22, 0.46); manzilChairGroup.add(fWheel, tofCone);
+    });
+    manzilBay.add(manzilChairGroup);
+    scene.add(manzilBay);
+    makePlaque('01 // MANZIL V2', 'STM32F407 + ESP32-S3 SMART WHEELCHAIR', '#22d3ee', 8.92, 3.0, -2.4);
+    registerInteractive(manzilBay, 'monitors', '01 // Manzil V2 — Open Dossier', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.8, 1.15, -2.4));
+
+    // 2) AEROPATH AUTONOMOUS VTOL PLANE (Right Wall Bay, z = +0.1)
+    const aeroGroup = new THREE.Group();
+    const aPed = new THREE.Mesh(new RoundedBoxGeometry(1.7, 0.85, 1.7, 3, 0.03), matDarkDesk);
+    aPed.position.set(6.9, 0.425, 0.1); aeroGroup.add(aPed);
+    const aRim = new THREE.Mesh(new RoundedBoxGeometry(1.74, 0.04, 1.74, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 1.8 }));
+    aRim.position.set(6.9, 0.84, 0.1); aeroGroup.add(aRim);
+    const droneStand = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.22, 0.65, 24), matMetal);
+    droneStand.position.set(6.9, 1.18, 0.1); aeroGroup.add(droneStand);
+
+    const droneBody = new THREE.Group();
+    droneBody.position.set(6.9, 1.65, 0.1); droneBody.rotation.y = -Math.PI / 2; droneBody.rotation.z = 0.14;
+    const fusePts = [new THREE.Vector2(0, -0.58), new THREE.Vector2(0.14, -0.22), new THREE.Vector2(0.15, 0.22), new THREE.Vector2(0, 0.62)];
+    const fuse = new THREE.Mesh(new THREE.LatheGeometry(fusePts, 28), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.35 }));
+    fuse.rotation.x = Math.PI / 2;
+    const lidarDome = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 12), matChairBlack); lidarDome.position.set(0, -0.05, 0.48);
+    const wingShape = new THREE.Shape();
+    wingShape.moveTo(-1.05, -0.14); wingShape.lineTo(1.05, -0.14); wingShape.lineTo(0.82, 0.22); wingShape.lineTo(-0.82, 0.22); wingShape.closePath();
+    const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01 }), matMetal);
+    wing.rotation.x = Math.PI / 2; wing.position.y = 0.03;
+    droneBody.add(fuse, lidarDome, wing);
+    const droneRotors = [];
+    [[-0.86, 0.07, -0.14], [0.86, 0.07, -0.14], [-0.86, 0.07, 0.28], [0.86, 0.07, 0.28]].forEach(([rx, ry, rz]) => {
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.12, 14), matChairBlack);
+      pod.position.set(rx, ry - 0.04, rz);
+      const rotor = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.016, 0.045, 2, 0.005), matWledEmissive);
+      rotor.position.set(rx, ry + 0.03, rz);
+      droneBody.add(pod, rotor); droneRotors.push(rotor);
+    });
+    aeroGroup.add(droneBody); scene.add(aeroGroup);
+    makePlaque('02 // AEROPATH VTOL', 'AUTONOMOUS 88 KM/H MEDICAL UAV', '#f59e0b', 8.92, 3.0, 0.1);
+    registerInteractive(aeroGroup, 'aeropath', '02 // AEROPATH VTOL — Open Dossier', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.9, 1.55, 0.1));
+
+    // 3) NEUROCOMM NON-INVASIVE BCI HEADSET (Right Wall Bay, z = +2.5)
+    const neuroBay = new THREE.Group();
+    const nPed = new THREE.Mesh(new RoundedBoxGeometry(1.4, 1.1, 1.4, 3, 0.03), matDarkDesk);
+    nPed.position.set(7.0, 0.55, 2.5); neuroBay.add(nPed);
+    const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.44, 0.04, 1.44, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 1.8 }));
+    nRim.position.set(7.0, 1.09, 2.5); neuroBay.add(nRim);
+    const headForm = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 20), new THREE.MeshPhysicalMaterial({ color: 0x1e293b, roughness: 0.25, metalness: 0.2, transparent: true, opacity: 0.65 }));
+    headForm.position.set(7.0, 1.46, 2.5); headForm.scale.set(0.9, 1.12, 1.0);
+    const eegBand = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.025, 12, 32, Math.PI * 1.15), matMetal);
+    eegBand.position.set(7.0, 1.48, 2.5); eegBand.rotation.set(0, Math.PI / 2, -0.15);
+    const eegSpine = new THREE.Mesh(new THREE.TorusGeometry(0.275, 0.02, 12, 32, Math.PI * 0.9), matMetal);
+    eegSpine.position.set(7.0, 1.5, 2.5); eegSpine.rotation.y = Math.PI;
+    neuroBay.add(headForm, eegBand, eegSpine);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.04, 12), matGold);
+      pod.position.set(7.0 + Math.cos(a) * 0.24, 1.55 + Math.sin(a * 2) * 0.06, 2.5 + Math.sin(a) * 0.24);
+      neuroBay.add(pod);
+    }
+    const emgAmp = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.1, 0.06, 2, 0.015), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.8 }));
+    emgAmp.position.set(7.0, 1.46, 2.78); neuroBay.add(emgAmp);
+    scene.add(neuroBay);
+    makePlaque('03 // NEUROCOMM BCI', '150 HZ P300 EEG + EMG COMMUNICATION', '#34d399', 8.92, 3.0, 2.5);
+    registerInteractive(neuroBay, 'neurocom', '03 // NeuroComm BCI — Open Dossier', new THREE.Vector3(3.4, 2.1, 2.5), new THREE.Vector3(7.0, 1.45, 2.5));
+
+    // 4) SHAKTI SAFETY WEARABLE & SOS RIG (Right Wall Bay, z = +4.8)
+    const shaktiBay = new THREE.Group();
+    const sPed = new THREE.Mesh(new RoundedBoxGeometry(1.4, 1.1, 1.4, 3, 0.03), matDarkDesk);
+    sPed.position.set(7.0, 0.55, 4.8); shaktiBay.add(sPed);
+    const sRim = new THREE.Mesh(new RoundedBoxGeometry(1.44, 0.04, 1.44, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 1.8 }));
+    sRim.position.set(7.0, 1.09, 4.8); shaktiBay.add(sRim);
+    const watchStand = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.28, 24), matMetal);
+    watchStand.position.set(7.0, 1.24, 4.8);
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.055, 12, 32), matChairBlack);
+    strap.position.set(7.0, 1.48, 4.8); strap.rotation.y = Math.PI / 2;
+    const wCase = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.26, 0.22, 3, 0.03), matMetal);
+    wCase.position.set(6.78, 1.48, 4.8);
+    const sosFace = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.21), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 1.2 }));
+    sosFace.rotation.y = -Math.PI / 2; sosFace.position.set(6.705, 1.48, 4.8);
+    const sosBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 16), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 2.0 }));
+    sosBtn.rotation.x = Math.PI / 2; sosBtn.position.set(6.78, 1.48, 4.92);
+    shaktiBay.add(watchStand, strap, wCase, sosFace, sosBtn);
+    scene.add(shaktiBay);
+    makePlaque('04 // SHAKTI SOS', 'GPS + GSM SAFETY WEARABLE & AES-128', '#f43f5e', 8.92, 3.0, 4.8);
+    registerInteractive(shaktiBay, 'shakti', '04 // SHAKTI Wearable — Open Dossier', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(7.0, 1.45, 4.8));
+
+    /* =========================================================================
+       9. TEMPERED-GLASS PC TOWER + 70-KEY KEYBOARD + AVIATOR CABLE + MOUSE + MUG
+       ========================================================================= */
+    const pcGroup = new THREE.Group();
+    const kbBody = new THREE.Mesh(new RoundedBoxGeometry(1.28, 0.06, 0.46, 3, 0.02), matMetal);
+    kbBody.position.set(-0.2, 1.57, DZ + 0.56); kbBody.castShadow = true; pcGroup.add(kbBody);
+    const kbPlate = new THREE.Mesh(new RoundedBoxGeometry(1.18, 0.02, 0.36, 2, 0.01), matWledEmissive);
+    kbPlate.position.set(-0.2, 1.605, DZ + 0.56); pcGroup.add(kbPlate);
+    const keyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42 });
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 14; c++) {
+        const cap = new THREE.Mesh(new RoundedBoxGeometry(0.064, 0.026, 0.058, 2, 0.008), (r === 0 && c === 0) ? matWledEmissive : keyMat);
+        cap.position.set(-0.74 + c * 0.082, 1.622, DZ + 0.41 + r * 0.072); pcGroup.add(cap);
+      }
+    }
+    const cableCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.2, 1.57, DZ + 0.32), new THREE.Vector3(-0.2, 1.56, DZ + 0.12), new THREE.Vector3(0.25, 1.56, DZ - 0.18), new THREE.Vector3(0.35, 1.54, DZ - 0.42)]);
+    pcGroup.add(new THREE.Mesh(new THREE.TubeGeometry(cableCurve, 24, 0.014, 10, false), matWledEmissive));
+
     const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 16), matChairBlack);
-    mouse.scale.set(0.85, 0.45, 1.35); mouse.position.set(0.78, 1.57, 0.17);
+    mouse.scale.set(0.85, 0.45, 1.35); mouse.position.set(0.76, 1.57, DZ + 0.56);
     const mouseStrip = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.008, 8, 24), matWledEmissive);
-    mouseStrip.rotation.x = Math.PI / 2; mouseStrip.scale.set(0.8, 1.3, 1); mouseStrip.position.set(0.78, 1.56, 0.17);
+    mouseStrip.rotation.x = Math.PI / 2; mouseStrip.scale.set(0.8, 1.3, 1); mouseStrip.position.set(0.76, 1.56, DZ + 0.56);
     pcGroup.add(mouse, mouseStrip);
 
     const mugPts = [new THREE.Vector2(0, 0), new THREE.Vector2(0.085, 0), new THREE.Vector2(0.098, 0.21), new THREE.Vector2(0.082, 0.21), new THREE.Vector2(0.075, 0.03)];
-    const mug = new THREE.Mesh(new THREE.LatheGeometry(mugPts, 24), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.28 }));
-    mug.position.set(1.38, 1.54, 0.34); mug.castShadow = true; deskGroup.add(mug);
+    const mug = new THREE.Mesh(new THREE.LatheGeometry(mugPts, 24), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 }));
+    mug.position.set(1.12, 1.54, DZ + 0.72); mug.castShadow = true; deskGroup.add(mug);
 
-    const pcFrame = new THREE.Mesh(new RoundedBoxGeometry(0.76, 1.5, 1.4, 3, 0.03), matChairBlack);
-    pcFrame.position.set(2.75, 2.28, -0.3); pcFrame.castShadow = true; pcGroup.add(pcFrame);
-    const glassPanel = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.26, 1.34),
-      new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.15 })
-    );
-    glassPanel.rotation.y = -Math.PI / 2; glassPanel.position.set(2.365, 2.28, -0.3); pcGroup.add(glassPanel);
-    const mobo = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.95, 0.85), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 }));
-    mobo.position.set(2.95, 2.38, -0.35);
-    const gpuBody = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.11, 0.72, 2, 0.015), matMetal); gpuBody.position.set(2.71, 2.18, -0.25);
-    const gpuBar = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.04, 0.66), matWledEmissive); gpuBar.position.set(2.56, 2.18, -0.25);
-    const aioBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 20), matWledEmissive);
-    aioBlock.rotation.z = Math.PI / 2; aioBlock.position.set(2.89, 2.48, -0.32);
-    pcGroup.add(mobo, gpuBody, gpuBar, aioBlock);
+    // Tempered-Glass Gaming PC Rig (Right Rear of Desk)
+    const PX = 3.15, PZ = DZ - 0.08;
+    const pcFrame = new THREE.Mesh(new RoundedBoxGeometry(0.8, 1.58, 1.48, 3, 0.03), matChairBlack);
+    pcFrame.position.set(PX, 2.32, PZ); pcFrame.castShadow = true; pcGroup.add(pcFrame);
+    const psuShroud = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.28, 1.4, 2, 0.015), matMetal);
+    psuShroud.position.set(PX - 0.02, 1.68, PZ); pcGroup.add(psuShroud);
+    const glassPanel = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 1.4), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.28, roughness: 0.06, metalness: 0.15 }));
+    glassPanel.rotation.y = -Math.PI / 2; glassPanel.position.set(PX - 0.405, 2.32, PZ); pcGroup.add(glassPanel);
+    const mobo = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.0, 0.9), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 }));
+    mobo.position.set(PX + 0.22, 2.42, PZ - 0.06);
+    const gpuBody = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.12, 0.78, 2, 0.015), matMetal); gpuBody.position.set(PX - 0.04, 2.2, PZ + 0.05);
+    const gpuBar = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.04, 0.7), matWledEmissive); gpuBar.position.set(PX - 0.19, 2.2, PZ + 0.05);
+    const aioBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.07, 24), matWledEmissive);
+    aioBlock.rotation.z = Math.PI / 2; aioBlock.position.set(PX + 0.15, 2.52, PZ - 0.04);
+    const aioHose1 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX + 0.12, 2.56, PZ - 0.04), new THREE.Vector3(PX + 0.02, 2.86, PZ + 0.15), new THREE.Vector3(PX + 0.08, 3.04, PZ + 0.32)]), 16, 0.018, 8, false), matChairBlack);
+    const aioHose2 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX + 0.12, 2.48, PZ - 0.04), new THREE.Vector3(PX - 0.01, 2.8, PZ + 0.22), new THREE.Vector3(PX + 0.08, 3.04, PZ + 0.42)]), 16, 0.018, 8, false), matChairBlack);
+    pcGroup.add(mobo, gpuBody, gpuBar, aioBlock, aioHose1, aioHose2);
     for (let r = 0; r < 4; r++) {
-      const ram = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.02), matWledEmissive);
-      ram.position.set(2.89, 2.48, -0.1 + r * 0.045); pcGroup.add(ram);
+      const ram = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.24, 0.022), matWledEmissive);
+      ram.position.set(PX + 0.15, 2.52, PZ + 0.2 + r * 0.048); pcGroup.add(ram);
     }
-    [1.92, 2.28, 2.64].forEach((y) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.022, 12, 28), matWledEmissive);
-      ring.position.set(2.75, y, 0.41); pcGroup.add(ring);
+    [1.96, 2.34, 2.72].forEach((y) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.022, 12, 28), matWledEmissive);
+      ring.position.set(PX, y, PZ + 0.745); pcGroup.add(ring);
     });
     scene.add(pcGroup);
-    registerInteractive(pcGroup, 'pc', 'PC Rig, Connect & Profiles', new THREE.Vector3(4.2, 2.8, 3.1), new THREE.Vector3(2.2, 2.0, -0.15));
+    registerInteractive(pcGroup, 'pc', 'PC Rig, Connect & Profiles', new THREE.Vector3(4.5, 2.9, DZ + 3.2), new THREE.Vector3(2.8, 2.15, DZ));
 
     const moteGeo = new THREE.BufferGeometry();
-    const motePos = new Float32Array(180 * 3);
-    for (let i = 0; i < 180; i++) {
-      motePos[i * 3] = (Math.random() - 0.5) * 12;
-      motePos[i * 3 + 1] = Math.random() * 4.8 + 0.35;
-      motePos[i * 3 + 2] = (Math.random() - 0.5) * 6.5;
+    const motePos = new Float32Array(220 * 3);
+    for (let i = 0; i < 220; i++) {
+      motePos[i * 3] = (Math.random() - 0.5) * 16;
+      motePos[i * 3 + 1] = Math.random() * 6.5 + 0.4;
+      motePos[i * 3 + 2] = (Math.random() - 0.5) * 14 + 1.2;
     }
     moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-    const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ color: 0x22d3ee, size: 0.032, transparent: true, opacity: 0.48 }));
+    const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ color: 0x22d3ee, size: 0.032, transparent: true, opacity: 0.42 }));
     scene.add(motes);
 
     /* =========================================================================
@@ -1093,6 +1329,16 @@
         playClick(680);
         return;
       }
+      if (key === 'projectsJump') {
+        closeDrawer();
+        const pGroup = interactables.find((g) => g.userData.key === 'projectsJump');
+        if (pGroup) {
+          camGoalPos = pGroup.userData.focusPos.clone();
+          camGoalTarget = pGroup.userData.focusTarget.clone();
+        }
+        playClick(720);
+        return;
+      }
       const group = interactables.find((g) => g.userData.key === key);
       if (group) {
         camGoalPos = group.userData.focusPos.clone();
@@ -1136,7 +1382,6 @@
           gs.forEach(g => g.hidden = !(b.dataset.f === 'all' || g.dataset.c === b.dataset.f));
         }));
       }
-      playClick(640);
       drawer.classList.add('open');
     }
 
@@ -1152,7 +1397,6 @@
 
     document.getElementById('drawer-close').addEventListener('click', closeDrawer);
     document.getElementById('reset-btn').addEventListener('click', resetView);
-    document.getElementById('drawer-reset')?.addEventListener('click', resetView);
     document.querySelectorAll('.quick-pill').forEach((btn) => {
       btn.addEventListener('click', () => focusAndOpen(btn.dataset.target));
     });
@@ -1246,7 +1490,7 @@
       }
 
       screenMats.forEach(({ mat, key }) => {
-        const tgt = hoveredKey === key ? 1.25 : 0.78;
+        const tgt = hoveredKey === key ? 1.25 : 0.82;
         mat.emissiveIntensity += (tgt - mat.emissiveIntensity) * 0.1;
       });
 
@@ -1269,9 +1513,9 @@
 
       drawLiveMonitor(t, getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22d3ee');
       droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.45 : 0.08) * (idx % 2 === 0 ? 1 : -1); });
-      droneBody.position.y = 1.86 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
-      manzilChairGroup.position.z = 0.78 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.04 : 0);
-      motes.rotation.y = t * 0.025;
+      droneBody.position.y = 1.65 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
+      manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
+      motes.rotation.y = t * 0.018;
       controls.update();
       renderer.render(scene, camera);
     }
@@ -1282,52 +1526,7 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    
-    let sfxOn = false, actx = null;
-    const playClick = (freq = 520) => {
-      if (!sfxOn) return;
-      try {
-        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = 'triangle'; o.frequency.setValueAtTime(freq, actx.currentTime);
-        g.gain.setValueAtTime(0.05, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.045);
-        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.045);
-      } catch {}
-    };
-    const sfxBtn = document.getElementById('sfx-btn');
-    sfxBtn?.addEventListener('click', () => {
-      sfxOn = !sfxOn;
-      sfxBtn.setAttribute('aria-pressed', String(sfxOn));
-      sfxBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
-      if (sfxOn) playClick(740);
-    });
-
-    const lb = document.getElementById('lb'), li = lb?.querySelector('img'), lp = lb?.querySelector('p');
-    let lbList = [], lbIdx = 0;
-    const openLb = el => {
-      lbList = Array.from(document.querySelectorAll('#drawer-rich figure a'));
-      lbIdx = Math.max(0, lbList.indexOf(el));
-      if (!li || !lp || !el) return;
-      li.src = el.href; li.alt = el.dataset.cap || '';
-      lp.textContent = `[${lbIdx + 1} / ${lbList.length}] ${el.dataset.cap || ''}`;
-      lb.classList.add('on');
-    };
-    document.addEventListener('click', e => {
-      const a = e.target.closest('#drawer-rich figure a');
-      if (a) { e.preventDefault(); openLb(a); }
-    });
-    lb?.querySelector('.x')?.addEventListener('click', () => lb.classList.remove('on'));
-    lb?.querySelector('.pv')?.addEventListener('click', e => { e.stopPropagation(); if (lbList.length) openLb(lbList[(lbIdx - 1 + lbList.length) % lbList.length]); });
-    lb?.querySelector('.nx')?.addEventListener('click', e => { e.stopPropagation(); if (lbList.length) openLb(lbList[(lbIdx + 1) % lbList.length]); });
-    lb?.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('on'); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { lb?.classList.remove('on'); closeDrawer(); }
-      if (lb?.classList.contains('on') && lbList.length) {
-        if (e.key === 'ArrowRight') openLb(lbList[(lbIdx + 1) % lbList.length]);
-        if (e.key === 'ArrowLeft') openLb(lbList[(lbIdx - 1 + lbList.length) % lbList.length]);
-      }
-    });
-    animate();
+    window.onload = () => animate();
   </script>
 <div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next">&#8250;</button></div>
 </body>
