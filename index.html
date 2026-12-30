@@ -867,7 +867,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=6ff9a79', (gltf) => {
+      gltfLoader.load(url + '?v=8b4cf94', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -959,22 +959,11 @@
       deskGroup.add(spk);
     });
 
-    // Articulated Dual-Rod Studio Architect Lamp (Lathe Spun Shade + Knurled Elbow)
-    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.06, 32), matMetal);
-    lampBase.position.set(-3.65, 1.56, DZ - 0.6);
-    const armCurve1 = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.65, 1.59, DZ - 0.6), new THREE.Vector3(-3.88, 2.25, DZ - 0.42), new THREE.Vector3(-3.18, 2.82, DZ - 0.05)]);
-    const armCurve2 = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.6, 1.59, DZ - 0.56), new THREE.Vector3(-3.83, 2.25, DZ - 0.38), new THREE.Vector3(-3.13, 2.82, DZ - 0.01)]);
-    const armTube1 = new THREE.Mesh(new THREE.TubeGeometry(armCurve1, 24, 0.018, 10, false), matMetal);
-    const armTube2 = new THREE.Mesh(new THREE.TubeGeometry(armCurve2, 24, 0.018, 10, false), matMetal);
-    const elbowJoint = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.08, 16), matChairBlack);
-    elbowJoint.rotation.x = Math.PI / 2; elbowJoint.position.set(-3.85, 2.25, DZ - 0.4);
-    const shadePts = [new THREE.Vector2(0.04, 0.16), new THREE.Vector2(0.08, 0.12), new THREE.Vector2(0.16, 0.02), new THREE.Vector2(0.24, -0.14), new THREE.Vector2(0.22, -0.14), new THREE.Vector2(0.07, 0.11)];
-    const lampShade = new THREE.Mesh(new THREE.LatheGeometry(shadePts, 32), matChairBlack);
-    lampShade.position.set(-3.1, 2.75, DZ); lampShade.rotation.set(0.45, 0, -0.55);
-    const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfef3c7 }));
-    lampBulb.position.set(-3.07, 2.7, DZ + 0.02);
-    const lampSpot = new THREE.PointLight(0xfff1d6, 2.6, 8, 1.6); lampSpot.position.set(-2.95, 2.45, DZ + 0.1);
-    deskGroup.add(lampBase, armTube1, armTube2, elbowJoint, lampShade, lampBulb, lampSpot);
+    // Modern Studio Architect Linear Task Lamp (Blender GLB + Warm PointLight)
+    const lampGroup = new THREE.Group();
+    loadGLB('./models/lamp.glb', lampGroup, null, { scale: 1.0, x: -3.65, y: 1.54, z: DZ - 0.58 });
+    const lampSpot = new THREE.PointLight(0xfff1d6, 2.6, 8, 1.6); lampSpot.position.set(-3.12, 2.52, DZ - 0.22);
+    deskGroup.add(lampGroup, lampSpot);
 
     // WLED Strip + Back-Wall Cove + ESP8266 Controller
     const wledGroup = new THREE.Group();
