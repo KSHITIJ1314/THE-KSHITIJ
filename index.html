@@ -288,6 +288,7 @@
     body.mode-2d nav, body.mode-2d #reset-btn, body.mode-2d #entry-hint, body.mode-2d #drawer { display: none !important; }
     body.mode-2d #classic-2d-frame { display: block !important; }
     body.mode-2d #top-right-hud { right: 4.5rem !important; }
+    body.drawer-open #top-right-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s ease; }
     #mode-toggle button.active { background: rgba(34, 211, 238, 0.2); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
     body.entered #entry-hint { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
     #entry-hint { transition: opacity .4s ease, transform .4s ease; }
@@ -343,7 +344,7 @@
   </nav>
 
   <!-- SLIDE-OVER DOSSIER DRAWER -->
-  <aside id="drawer" class="fixed top-0 right-0 h-full w-full max-w-md z-40 glass-panel border-l border-white/15 flex flex-col">
+  <aside id="drawer" class="fixed top-0 right-0 h-full w-full max-w-md z-[70] glass-panel border-l border-white/15 flex flex-col">
     <div class="p-6 pb-4 border-b border-white/10 flex items-start justify-between gap-4">
       <div>
         <div id="drawer-eyebrow" class="font-mono-tech text-[11px] uppercase tracking-[0.14em] accent-text mb-1.5">DOSSIER</div>
@@ -2089,11 +2090,11 @@
           gs.forEach(g => g.hidden = !(b.dataset.f === 'all' || g.dataset.c === b.dataset.f));
         }));
       }
-      drawer.classList.add('open');
+      drawer.classList.add('open'); document.body.classList.add('drawer-open');
     }
 
     function closeDrawer() {
-      drawer.classList.remove('open');
+      drawer.classList.remove('open'); document.body.classList.remove('drawer-open');
     }
 
     function resetView() {
