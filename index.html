@@ -941,6 +941,9 @@
       ring.position.set(1.37 + r * 0.095, 1.94, DZ + 0.38 - r * 0.026); ring.rotation.y = -0.28 + Math.PI / 2;
       calGroup.add(ring);
     }
+    const calClickMarker = makeClickMarker(0.76, 0.42);
+    calClickMarker.position.set(1.38, 2.22, DZ + 0.35);
+    calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.0), new THREE.Vector3(1.38, 1.74, DZ + 0.38));
 
@@ -1186,12 +1189,13 @@
       const c = document.createElement('canvas'); c.width = 512; c.height = 280;
       const x = c.getContext('2d');
       x.clearRect(0, 0, 512, 280);
-      x.shadowColor = 'rgba(0,0,0,0.85)'; x.shadowBlur = 12;
-      x.fillStyle = '#ffffff'; x.font = 'bold 58px "JetBrains Mono", monospace';
+      x.shadowColor = 'rgba(0,0,0,0.9)'; x.shadowBlur = 14;
+      x.font = '900 68px Inter, system-ui, sans-serif';
       x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText('CLICK HERE', 256, 108);
-      x.strokeStyle = '#ffffff'; x.lineWidth = 14; x.lineCap = 'round'; x.lineJoin = 'round';
-      x.beginPath(); x.moveTo(212, 168); x.lineTo(256, 214); x.lineTo(300, 168); x.stroke();
+      x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.strokeText('CLICK HERE', 256, 104);
+      x.fillStyle = '#ffffff'; x.fillText('CLICK HERE', 256, 104);
+      x.strokeStyle = '#ffffff'; x.lineWidth = 18; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.beginPath(); x.moveTo(210, 166); x.lineTo(256, 214); x.lineTo(302, 166); x.stroke();
       const tex = crispTex(c);
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
       sp.scale.set(scaleW, scaleH, 1);
@@ -1997,6 +2001,7 @@
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
       deskClickMarker.position.y = 1.28 + Math.sin(t * 3.0) * 0.05;
       wallClickMarker.position.y = 2.34 + Math.sin(t * 3.0 + 1.0) * 0.05;
+      calClickMarker.position.y = 2.22 + Math.sin(t * 3.0 + 2.0) * 0.04;
       controls.update();
       if (enteredRoom) {
         camera.position.x = THREE.MathUtils.clamp(camera.position.x, -8.2, 8.2);
