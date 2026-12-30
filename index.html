@@ -1142,6 +1142,9 @@
     loadGLB('./models/chair.glb', chairVisual, chairGroup, { scale: 1.08, ry: 0 });
 
     const character = new THREE.Group();
+    const headPivot = new THREE.Group();
+    const armRPivot = new THREE.Group();
+    character.add(headPivot, armRPivot);
     chairGroup.add(character);
     loadGLB('./models/kshitij.glb', character, chairGroup, { scale: 1.0 });
     registerInteractive(chairGroup, 'chair', 'About Kshitij Kumar Singh', new THREE.Vector3(1.1, 2.55, DZ + 3.8), new THREE.Vector3(-0.15, 1.5, DZ + 1.65));
