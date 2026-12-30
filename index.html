@@ -2256,21 +2256,27 @@
           }
         }
       }
-      droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.65 : 0.22) * (idx % 2 === 0 ? 1 : -1); });
+      if (hoveredKey === 'aeropath') {
+        droneRotors.forEach((r, idx) => { r.rotation.y += 0.65 * (idx % 2 === 0 ? 1 : -1); });
+      }
       pcFans.forEach((f) => { f.rotation.x += 0.18; });
       if (neuroHalo) neuroHalo.rotation.z += (hoveredKey === 'neurocom' ? 0.06 : 0.015);
       if (holoRing) { holoRing.rotation.z += (hoveredKey === 'projectsJump' ? 0.07 : 0.02); holoRing.position.y = 0.52 + Math.sin(t * 2.5) * 0.008; }
-      const aeroTargetY = (hoveredKey === 'aeropath' ? 2.55 : 1.56) + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
+      const aeroTargetY = hoveredKey === 'aeropath' ? (2.55 + Math.sin(t * 2.5) * 0.06) : 1.56;
       droneBody.position.y += (aeroTargetY - droneBody.position.y) * 0.08;
       droneBody.rotation.x += ((hoveredKey === 'aeropath' ? Math.sin(t * 2.0) * 0.05 : 0) - droneBody.rotation.x) * 0.08;
+      if (typeof window._wcPhase === 'undefined') window._wcPhase = 0;
+      if (hoveredKey === 'monitors') {
+        window._wcPhase += 0.02;
+        manzilWheels.forEach((w) => { w.rotation.x += 0.095; });
+      }
       {
-        const wt = t * (hoveredKey === 'monitors' ? 1.15 : 0.65);
+        const wt = window._wcPhase;
         const rx = 0.56, rz = 0.52;
         const px = 6.75 + Math.cos(wt) * rx, pz = -2.4 + Math.sin(wt) * rz;
         const vx = -Math.sin(wt) * rx, vz = Math.cos(wt) * rz;
         manzilChairGroup.position.set(px, 0.14, pz);
         manzilChairGroup.rotation.y = Math.atan2(vx, vz);
-        manzilWheels.forEach((w) => { w.rotation.x += (hoveredKey === 'monitors' ? 0.095 : 0.055); });
       }
       deskClickMarker.position.y = 1.26 + Math.sin(t * 3.0) * 0.03;
       wallClickMarker.position.y = 2.58 + Math.sin(t * 3.0 + 1.0) * 0.04;
