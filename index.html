@@ -588,7 +588,8 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.92;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -601,13 +602,13 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.14);
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x05080f, 0.2);
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.18);
+    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x070a12, 0.32);
     scene.add(hemiLight);
     scene.add(ambientLight);
     const pmremGen = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGen.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.environmentIntensity = 0.36;
+    scene.environmentIntensity = 0.78;
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
     function crispTex(c) {
       const tex = new THREE.CanvasTexture(c);
@@ -632,10 +633,11 @@
       });
     }
 
-    const keyLight = new THREE.DirectionalLight(0xf8fafc, 1.05);
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.85);
     keyLight.position.set(5, 9, 6);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.bias = -0.0005;
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 25;
     keyLight.shadow.camera.left = -8;
@@ -645,16 +647,16 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.95);
     rimLight.position.set(-6, 5, -6);
     scene.add(rimLight);
 
     // Dynamic WLED Desk Glow Lights
-    const wledPointLeft = new THREE.PointLight(0x22d3ee, 1.2, 8, 1.8);
+    const wledPointLeft = new THREE.PointLight(0x22d3ee, 1.6, 8, 1.6);
     wledPointLeft.position.set(-2.2, 2.2, -5.1);
     scene.add(wledPointLeft);
 
-    const wledPointRight = new THREE.PointLight(0x22d3ee, 1.2, 8, 1.8);
+    const wledPointRight = new THREE.PointLight(0x22d3ee, 1.6, 8, 1.6);
     wledPointRight.position.set(2.2, 2.2, -5.1);
     scene.add(wledPointRight);
 
@@ -834,8 +836,11 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const studioDown1 = new THREE.PointLight(0xeef4ff, 0.85, 22, 1.4); studioDown1.position.set(0, 7.8, 0.5);
-    scene.add(studioDown1);
+    const studioDown1 = new THREE.PointLight(0xeef4ff, 1.35, 24, 1.2); studioDown1.position.set(0, 7.8, 0.5);
+    const deskKeySpot = new THREE.SpotLight(0xfff7ed, 22, 16, 0.72, 0.65, 1.2);
+    deskKeySpot.position.set(0, 7.6, -1.2);
+    deskKeySpot.target.position.set(0, 1.6, -4.4);
+    scene.add(studioDown1, deskKeySpot, deskKeySpot.target);
 
     /* =========================================================================
        4. SHARED MATERIALS
