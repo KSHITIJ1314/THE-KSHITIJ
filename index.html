@@ -373,6 +373,10 @@
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
     /* =========================================================================
        1. PORTFOLIO DOSSIER DATA
@@ -607,13 +611,14 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.shadowMap.autoUpdate = true;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.06;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -626,13 +631,18 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.03);
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x03060d, 0.14);
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.02);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x03060d, 0.11);
     scene.add(hemiLight);
     scene.add(ambientLight);
     const pmremGen = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGen.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.environmentIntensity = 0.22;
+    scene.environmentIntensity = 0.20;
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.30, 0.55, 0.88);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
     function crispTex(c) {
       const tex = new THREE.CanvasTexture(c);
@@ -657,7 +667,7 @@
       });
     }
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.35);
+    const keyLight = new THREE.DirectionalLight(0xfff5e6, 0.45);
     keyLight.position.set(5, 9, 6);
     keyLight.castShadow = true;
     keyLight.position.set(5.0, 8.2, 4.0);
@@ -677,16 +687,16 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.72);
     rimLight.position.set(-6, 5, -6);
     scene.add(rimLight);
 
     // Dynamic WLED Desk Glow Lights
-    const wledPointLeft = new THREE.PointLight(0x22d3ee, 1.6, 6.5, 2.0);
+    const wledPointLeft = new THREE.PointLight(0x22d3ee, 2.2, 7.0, 1.8);
     wledPointLeft.position.set(-2.2, 2.2, -5.1);
     scene.add(wledPointLeft);
 
-    const wledPointRight = new THREE.PointLight(0x22d3ee, 1.6, 6.5, 2.0);
+    const wledPointRight = new THREE.PointLight(0x22d3ee, 2.2, 7.0, 1.8);
     wledPointRight.position.set(2.2, 2.2, -5.1);
     scene.add(wledPointRight);
 
@@ -717,12 +727,12 @@
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.36, metalness: 0.35 })
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.24, metalness: 0.45 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
 
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x0c111b, roughness: 0.78, metalness: 0.18 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x070a12, roughness: 0.72, metalness: 0.22 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1a2234, roughness: 0.32, metalness: 0.65 });
 
     // Back Wall (z = -6.5)
@@ -867,7 +877,7 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const deskKeySpot = new THREE.SpotLight(0xfff7ed, 28, 16, 0.58, 0.72, 1.4);
+    const deskKeySpot = new THREE.SpotLight(0xfff7ed, 34, 16, 0.56, 0.78, 1.35);
     deskKeySpot.position.set(-0.8, 7.2, -0.2);
     deskKeySpot.target.position.set(0, 1.5, -4.4);
     deskKeySpot.castShadow = true;
@@ -875,7 +885,10 @@
     deskKeySpot.shadow.bias = -0.0004;
     deskKeySpot.shadow.normalBias = 0.02;
     deskKeySpot.shadow.radius = 2.5;
-    scene.add(deskKeySpot, deskKeySpot.target);
+    const screenBounce = new THREE.SpotLight(0x38bdf8, 8.5, 5.5, 0.95, 0.9, 1.5);
+    screenBounce.position.set(0, 2.55, -5.05);
+    screenBounce.target.position.set(0, 1.55, -4.55);
+    scene.add(deskKeySpot, deskKeySpot.target, screenBounce, screenBounce.target);
 
     /* =========================================================================
        4. SHARED MATERIALS
@@ -2242,13 +2255,14 @@
         camera.position.y = THREE.MathUtils.clamp(camera.position.y, 0.65, 7.8);
         camera.position.z = THREE.MathUtils.clamp(camera.position.z, -5.8, 8.7);
       }
-      renderer.render(scene, camera);
+      composer.render();
     }
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
     });
 
     window.onload = () => animate();
