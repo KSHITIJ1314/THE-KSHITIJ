@@ -1245,34 +1245,36 @@
     wctx.fillStyle = '#cbd5e1'; wctx.font = 'bold 36px "JetBrains Mono", monospace';
     wctx.fillText('4× IRJET  ·  3× INSPIRE MANAK  ·  INDIA & ASIA BOOK OF RECORDS', 768, 226);
     const wofTex = crispTex(wofC);
-    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 0.84), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
-    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 7.45, 1.5);
+    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.78), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
+    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 7.35, 1.5);
     wallOfFameGroup.add(wofSign);
 
     const wallCertData = [
-      // Rows 1-3: Exact 7 x 3 = 21 Uniform Gallery Frames (Left-to-Right = +Z to -Z)
+      // Row 1 (7): 4x INSPIRE MANAK (year-wise, 4th = District) + 3x IRJET (year-wise: 2022, 2024, 2026)
       ['inspire-2023-24.jpg', 'INSPIRE MANAK State Award (2023-24)', 1.29],
       ['inspire-2024-25.jpg', 'INSPIRE MANAK State Award (2024-25)', 1.30],
       ['inspire-2025-26.jpg', 'INSPIRE MANAK State Award (2025-26)', 1.40],
       ['inspire-district.jpg', 'INSPIRE MANAK District Certificate', 1.42],
-      ['iris-cert.jpg', 'IRIS National Science Fair — Public Choice Award (2024)', 1.42],
-      ['cbse-national.jpg', 'CBSE National Science Exhibition Certificate (2022-23)', 1.31],
       ['irjet-manzil.jpg', 'IRJET Publication — Manzil Smart Wheelchair (Dec 2022)', 1.42],
-
       ['irjet-aeropath.jpg', 'IRJET Publication — AEROPATH VTOL UAV (Nov 2024)', 1.42],
       ['irjet-neurocomm.jpg', 'IRJET Publication — NeuroComm BCI (Dec 2026)', 1.42],
-      ['lps.jpg', 'CBSE Lucknow Regional Science Exhibition', 1.39],
-      ['sunfest.jpg', 'Sunfest Innovation Exhibition (2022)', 1.42],
+
+      // Row 2 (7): 5x Technoxian + 2x CBSE Science Exhibition
       ['tx-combat.jpg', 'Technoxian WRC — Robo Combat (2023)', 1.30],
       ['tx-line.jpg', 'Technoxian WRC — Line Follower (2023)', 1.30],
       ['tx-innov.jpg', 'Technoxian WRC — Jr. Innovation (2023)', 1.41],
-
       ['tx-race.jpg', 'Technoxian WRC — Jr. Robo Race (2023)', 1.30],
       ['tx-drone.jpg', 'Technoxian WRC — Drone Competition (2023)', 1.30],
+      ['cbse-national.jpg', 'CBSE National Science Exhibition Certificate (2022-23)', 1.31],
+      ['lps.jpg', 'CBSE Regional Science Exhibition — LPS (2022-23)', 1.39],
+
+      // Row 3 (7): IRIS, NCSC, Pragyan, Sunfest, Peer Educator, Witblox, IIC
+      ['iris-cert.jpg', 'IRIS National Science Fair — Public Choice Award (2024)', 1.42],
       ['ncsc.jpg', 'National Children Science Congress (2022)', 1.27],
-      ['witblox.jpg', 'Witblox Robotics & Innovation Award', 1.00],
       ['pragyan.jpg', 'Pragyan Innovation & Science Award (2025)', 1.41],
+      ['sunfest.jpg', 'Sunfest Innovation Exhibition (2022)', 1.42],
       ['peer.jpg', 'CBSE Peer Educator Certificate (2023-24)', 1.37],
+      ['witblox.jpg', 'Witblox Robotics & Innovation Award', 1.00],
       ['iic.jpg', 'Institution Innovation Council (IIC) Showcase', 0.82],
 
       // Row 4: Exact 5 Left + Center Trophy + 5 Right = 10 Uniform Frames
