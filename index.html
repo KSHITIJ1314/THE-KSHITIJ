@@ -617,7 +617,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     renderer.shadowMap.autoUpdate = true;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -654,7 +654,7 @@
     scene.environmentIntensity = 0.58;
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.26, 0.48, 0.90);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.24, 0.45, 0.90);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
@@ -687,17 +687,10 @@
     keyLight.position.set(5.0, 8.2, 4.0);
     keyLight.target.position.set(0, 1.5, -3.0);
     scene.add(keyLight.target);
-    keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.bias = -0.0004;
-    keyLight.shadow.normalBias = 0.02;
-    keyLight.shadow.radius = 2.5;
+    keyLight.castShadow = false;
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 25;
     keyLight.shadow.camera.far = 28;
-    keyLight.shadow.camera.left = -9;
-    keyLight.shadow.camera.right = 9;
-    keyLight.shadow.camera.top = 9;
-    keyLight.shadow.camera.bottom = -9;
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
@@ -902,7 +895,10 @@
     const screenBounce = new THREE.SpotLight(0x38bdf8, 8.5, 5.5, 0.95, 0.9, 1.5);
     screenBounce.position.set(0, 2.55, -5.05);
     screenBounce.target.position.set(0, 1.55, -4.55);
-    scene.add(deskKeySpot, deskKeySpot.target, screenBounce, screenBounce.target);
+    const deskFillSpot = new THREE.SpotLight(0xffe8cc, 14, 15, 0.85, 0.95, 1.4);
+    deskFillSpot.position.set(-4.5, 5.2, 2.5);
+    deskFillSpot.target.position.set(0, 1.6, -4.0);
+    scene.add(deskKeySpot, deskKeySpot.target, screenBounce, screenBounce.target, deskFillSpot, deskFillSpot.target);
 
     /* =========================================================================
        4. SHARED MATERIALS
@@ -944,10 +940,6 @@
     function loadGLB(url, parent, targetRoot, opts = {}) {
       gltfLoader.load(url + '?v=neuro250', (gltf) => {
         const root = gltf.scene;
-        const s = opts.scale !== undefined ? opts.scale : 1;
-        root.scale.setScalar(s);
-        root.position.set(opts.x || 0, opts.y || 0, opts.z || 0);
-        root.rotation.set(opts.rx || 0, opts.ry || 0, opts.rz || 0);
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
           let p = parent;
@@ -957,13 +949,36 @@
             p = p.parent;
           }
         }
-        root.traverse((child) => {
-          if (child.isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-            if (resolvedRoot) child.userData.interactiveRoot = resolvedRoot;
-          }
-        });
+        if (resolvedRoot) {
+          const box = new THREE.Box3().setFromObject(root);
+          const sz = new THREE.Vector3(), ctr = new THREE.Vector3();
+          box.getSize(sz); box.getCenter(ctr);
+          const proxy = new THREE.Mesh(
+            new THREE.BoxGeometry(Math.max(sz.x, 0.12), Math.max(sz.y, 0.12), Math.max(sz.z, 0.12)),
+            new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+          );
+          proxy.position.copy(ctr);
+          proxy.userData.interactiveRoot = resolvedRoot;
+          root.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+              child.raycast = () => {};
+            }
+          });
+          root.add(proxy);
+        } else {
+          root.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+            }
+          });
+        }
+        const s = opts.scale !== undefined ? opts.scale : 1;
+        root.scale.setScalar(s);
+        root.position.set(opts.x || 0, opts.y || 0, opts.z || 0);
+        root.rotation.set(opts.rx || 0, opts.ry || 0, opts.rz || 0);
         parent.add(root);
         if (opts.onLoad) opts.onLoad(root);
       });
@@ -1057,9 +1072,7 @@
     const lampSpot = new THREE.SpotLight(0xffedd5, 16.0, 7.0, 0.74, 0.88, 1.5);
     lampSpot.position.set(-3.12, 2.50, DZ - 0.22);
     lampSpot.target.position.set(-3.15, 1.53, DZ + 0.35);
-    lampSpot.castShadow = true;
-    lampSpot.shadow.mapSize.set(1024, 1024);
-    lampSpot.shadow.bias = -0.0004;
+    lampSpot.castShadow = false;
     deskGroup.add(lampGroup, lampSpot, lampSpot.target);
 
     // WLED Strip + Back-Wall Cove + ESP8266 Controller
@@ -1677,7 +1690,7 @@
     [-2.5, 1.5, 5.5].forEach((sz) => {
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
       can.position.set(-6.6, 8.28, sz); can.rotation.z = 0.48;
-      const gSpot = new THREE.SpotLight(0xfff7ed, 24, 13, 0.65, 0.85, 1.35);
+      const gSpot = new THREE.SpotLight(0xfff7ed, 28, 13, 0.65, 0.90, 1.35);
       gSpot.position.set(-6.5, 8.18, sz);
       gSpot.target.position.set(-8.95, 4.2, sz);
       scene.add(can, gSpot, gSpot.target);
@@ -1766,7 +1779,7 @@
         new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
       );
       alcove.position.set(8.95, 2.35, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 22, 8.5, 0.52, 0.82, 1.35);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 26, 8.5, 0.54, 0.88, 1.35);
       baySpot.position.set(6.4, 4.9, bz);
       baySpot.target.position.set(6.95, 1.1, bz);
       scene.add(alcove, baySpot, baySpot.target);
@@ -2244,11 +2257,10 @@
       }
 
       if (typeof window._wledAccent === 'undefined') { window._wledAccent = '#22d3ee'; }
-    if (t - window._lastMonT > 0.032) {
+    if (t - window._lastMonT > 0.065 && camera.position.x > -4.8 && camera.position.x < 4.8) {
       window._lastMonT = t;
       window._monCycle = ((window._monCycle || 0) + 1) % 6;
       drawMonitorScreen(window._monCycle, t, window._wledAccent);
-      drawMonitorScreen((window._monCycle + 3) % 6, t, window._wledAccent);
     }
       if (!enteredRoom) {
         const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.32 : -0.23);
