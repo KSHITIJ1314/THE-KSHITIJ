@@ -941,7 +941,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=06cf079b', (gltf) => {
+      gltfLoader.load(url + '?v=e305manz', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -1771,20 +1771,26 @@
       scene.add(alcove, baySpot, baySpot.target);
     });
 
-    // 1) MANZIL V2 SMART WHEELCHAIR (Right Wall Bay, z = -2.4)
+    // 1) MANZIL V2 SMART WHEELCHAIR (Right Wall Bay, z = -2.4 — Drives Around Podium!)
     const manzilBay = new THREE.Group();
-    const mBase = new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.14, 2.0, 3, 0.03), matDarkDesk);
-    mBase.position.set(6.8, 0.07, -2.4); mBase.receiveShadow = true; manzilBay.add(mBase);
-    const mRim = new THREE.Mesh(new RoundedBoxGeometry(2.14, 0.025, 2.04, 2, 0.01), matWledEmissive);
-    mRim.position.set(6.8, 0.025, -2.4); manzilBay.add(mRim);
+    const mBase = new THREE.Mesh(new RoundedBoxGeometry(2.65, 0.14, 2.55, 3, 0.03), matDarkDesk);
+    mBase.position.set(6.75, 0.07, -2.4); mBase.receiveShadow = true; manzilBay.add(mBase);
+    const mRim = new THREE.Mesh(new RoundedBoxGeometry(2.69, 0.025, 2.59, 2, 0.01), matWledEmissive);
+    mRim.position.set(6.75, 0.025, -2.4); manzilBay.add(mRim);
 
     const manzilChairGroup = new THREE.Group();
-    manzilChairGroup.position.set(6.8, 0.14, -2.4); manzilChairGroup.rotation.y = -Math.PI / 2 + 0.25;
-    loadGLB('./models/manzil.glb', manzilChairGroup, manzilBay, { scale: 1.0 });
+    manzilChairGroup.position.set(6.75, 0.14, -2.4);
+    const manzilWheels = [];
+    loadGLB('./models/manzil.glb', manzilChairGroup, manzilBay, {
+      scale: 0.92,
+      onLoad: (root) => {
+        root.traverse((c) => { if (c.name && c.name.startsWith('WheelGroup_')) manzilWheels.push(c); });
+      }
+    });
     manzilBay.add(manzilChairGroup);
     scene.add(manzilBay);
     makePlaque('01 · MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.91, 3.45, -2.4);
-    registerInteractive(manzilBay, 'monitors', 'Manzil V2', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.8, 1.15, -2.4));
+    registerInteractive(manzilBay, 'monitors', 'Manzil V2', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.75, 1.15, -2.4));
 
     // 2) AEROPATH AUTONOMOUS VTOL PLANE (Right Wall Bay, z = +0.1)
     const aeroGroup = new THREE.Group();
@@ -1802,9 +1808,7 @@
       scale: 1.0,
       onLoad: (root) => {
         root.traverse((c) => {
-          if (c.isMesh && (c.name.startsWith('PropBlade') || c.name.startsWith('RearProp'))) {
-            droneRotors.push(c);
-          }
+          if (c.name && c.name.startsWith('Rotor_')) droneRotors.push(c);
         });
       }
     });
@@ -2252,12 +2256,20 @@
           }
         }
       }
-      droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.45 : 0.08) * (idx % 2 === 0 ? 1 : -1); });
+      droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.65 : 0.22) * (idx % 2 === 0 ? 1 : -1); });
       pcFans.forEach((f) => { f.rotation.x += 0.18; });
       if (neuroHalo) neuroHalo.rotation.z += (hoveredKey === 'neurocom' ? 0.06 : 0.015);
       if (holoRing) { holoRing.rotation.z += (hoveredKey === 'projectsJump' ? 0.07 : 0.02); holoRing.position.y = 0.52 + Math.sin(t * 2.5) * 0.008; }
       droneBody.position.y = 1.56 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
-      manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
+      {
+        const wt = t * (hoveredKey === 'monitors' ? 1.15 : 0.65);
+        const rx = 0.56, rz = 0.52;
+        const px = 6.75 + Math.cos(wt) * rx, pz = -2.4 + Math.sin(wt) * rz;
+        const vx = -Math.sin(wt) * rx, vz = Math.cos(wt) * rz;
+        manzilChairGroup.position.set(px, 0.14, pz);
+        manzilChairGroup.rotation.y = Math.atan2(vx, vz);
+        manzilWheels.forEach((w) => { w.rotation.x += (hoveredKey === 'monitors' ? 0.095 : 0.055); });
+      }
       deskClickMarker.position.y = 1.26 + Math.sin(t * 3.0) * 0.03;
       wallClickMarker.position.y = 2.58 + Math.sin(t * 3.0 + 1.0) * 0.04;
       calClickMarker.position.y = 2.08 + Math.sin(t * 3.0 + 2.0) * 0.02;
