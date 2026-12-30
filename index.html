@@ -1031,7 +1031,7 @@
     // Modern A-Frame Spiral Flip Desk Calendar (Blender GLB + 2x Crisp Face)
     const calGroup = new THREE.Group();
     const calStandGroup = new THREE.Group();
-    calStandGroup.position.set(1.38, 1.535, DZ + 0.68); calStandGroup.rotation.y = -0.28;
+    calStandGroup.position.set(1.38, 1.535, DZ + 0.78); calStandGroup.rotation.y = -0.28;
     loadGLB('./models/calendar.glb', calStandGroup, calGroup, { scale: 1.0 });
     const calC = document.createElement('canvas'); calC.width = 1024; calC.height = 768;
     const cctx = calC.getContext('2d');
@@ -1044,15 +1044,15 @@
     calFace.position.set(0, 0.20, 0.092); calFace.rotation.x = -0.28;
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
-    const calClickMarker = makeClickMarker(0.7, 0.38, '#facc15');
-    calClickMarker.position.set(1.38, 1.98, DZ + 0.72);
+    const calClickMarker = makeClickMarker(0.54, 0.28, '#facc15');
+    calClickMarker.position.set(1.38, 2.08, DZ + 0.80);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
-    registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.3), new THREE.Vector3(1.38, 1.74, DZ + 0.7));
+    registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.3), new THREE.Vector3(1.38, 1.74, DZ + 0.78));
 
     // Machined Holo-Blueprint Project Console on Left Side of Keyboard -> Jumps to Right-Side 3D Projects Bay!
     const projDockGroup = new THREE.Group();
-    projDockGroup.position.set(-1.55, 1.54, DZ + 0.56);
+    projDockGroup.position.set(-1.55, 1.54, DZ + 0.72);
     projDockGroup.rotation.y = 0.25;
     const dockBase = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.08, 0.44, 3, 0.02), matMetal);
     dockBase.position.set(0, 0.04, 0); dockBase.castShadow = true;
@@ -1074,8 +1074,8 @@
     const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.32), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreenFrame, dockScreen);
-    const projClickMarker = makeClickMarker(0.7, 0.38, '#facc15');
-    projClickMarker.position.set(0, 0.56, 0);
+    const projClickMarker = makeClickMarker(0.54, 0.28, '#facc15');
+    projClickMarker.position.set(0, 0.56, 0.04);
     projDockGroup.add(dockBase, dockRim, dockStem, dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Projects Bay', new THREE.Vector3(-3.8, 3.15, 1.2), new THREE.Vector3(8.8, 2.65, 1.2));
@@ -1944,8 +1944,8 @@
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
       deskClickMarker.position.y = 1.26 + Math.sin(t * 3.0) * 0.03;
       wallClickMarker.position.y = 2.58 + Math.sin(t * 3.0 + 1.0) * 0.04;
-      calClickMarker.position.y = 1.98 + Math.sin(t * 3.0 + 2.0) * 0.025;
-      projClickMarker.position.y = 0.56 + Math.sin(t * 3.0 + 3.0) * 0.025;
+      calClickMarker.position.y = 2.08 + Math.sin(t * 3.0 + 2.0) * 0.02;
+      projClickMarker.position.y = 0.56 + Math.sin(t * 3.0 + 3.0) * 0.02;
       controls.update();
       if (enteredRoom) {
         camera.position.x = THREE.MathUtils.clamp(camera.position.x, -8.2, 8.2);
