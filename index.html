@@ -867,7 +867,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=1cafcdf', (gltf) => {
+      gltfLoader.load(url + '?v=841f644', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -1124,68 +1124,8 @@
     loadGLB('./models/chair.glb', chairVisual, chairGroup, { scale: 1.08, ry: 0 });
 
     const character = new THREE.Group();
-    character.position.set(0, 0.06, 0.06);
     chairGroup.add(character);
-    const matSkin = new THREE.MeshStandardMaterial({ color: 0xd9a07b, roughness: 0.58 });
-    const matHoodie = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78 });
-    const matJeans = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
-    const matHair = new THREE.MeshStandardMaterial({ color: 0x111318, roughness: 0.82 });
-    const torso = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.74, 0.34, 4, 0.1), matHoodie);
-    torso.position.set(0, 1.22, -0.06); torso.castShadow = true; character.add(torso);
-    const hoodieHood = new THREE.Mesh(new RoundedBoxGeometry(0.36, 0.18, 0.22, 4, 0.06), matHoodie);
-    hoodieHood.position.set(0, 1.58, -0.2); character.add(hoodieHood);
-    [-0.08, 0.08].forEach((dx) => {
-      const dString = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
-      dString.position.set(dx, 1.44, 0.12); character.add(dString);
-    });
-    [-0.17, 0.17].forEach((lx) => {
-      const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.42, 6, 12), matJeans); thigh.rotation.x = Math.PI / 2; thigh.position.set(lx, 0.85, 0.25);
-      const calf = new THREE.Mesh(new THREE.CapsuleGeometry(0.092, 0.46, 6, 12), matJeans); calf.position.set(lx, 0.5, 0.48);
-      const shoe = new THREE.Mesh(new RoundedBoxGeometry(0.19, 0.11, 0.32, 3, 0.04), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.4 })); shoe.position.set(lx, 0.21, 0.56);
-      const sole = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.035, 0.33, 2, 0.01), matChairBlack); sole.position.set(lx, 0.15, 0.56);
-      character.add(thigh, calf, shoe, sole);
-    });
-    const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.44, 6, 12), matHoodie);
-    leftArm.position.set(-0.31, 1.24, 0.12); leftArm.rotation.set(0.95, 0, 0.08); character.add(leftArm);
-    const armRPivot = new THREE.Group(); armRPivot.position.set(0.31, 1.48, 0.0);
-    const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.44, 6, 12), matHoodie);
-    rightArm.position.set(0.0, -0.22, 0.12); rightArm.rotation.set(0.95, 0, -0.06);
-    armRPivot.add(rightArm); character.add(armRPivot);
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.14, 16), matSkin);
-    neck.position.set(0, 1.63, -0.02); character.add(neck);
-    // Organic Sculpted Anatomical Head + Ears + Nose + Layered Hair + Glasses + Studio Headphones
-    const headPivot = new THREE.Group(); headPivot.position.set(0, 1.68, -0.02); character.add(headPivot);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.215, 28, 24), matSkin);
-    head.scale.set(0.9, 1.08, 0.98); head.position.y = 0.21; head.castShadow = true; headPivot.add(head);
-    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.065, 10), matSkin);
-    nose.rotation.x = Math.PI / 2.2; nose.position.set(0, 0.2, 0.215); headPivot.add(nose);
-    [-0.19, 0.19].forEach((ex) => {
-      const earA = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), matSkin);
-      earA.scale.set(0.45, 1, 0.75); earA.position.set(ex, 0.2, -0.01); headPivot.add(earA);
-    });
-    const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.222, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.56), matHair);
-    hairTop.scale.set(0.92, 1.02, 1.02); hairTop.position.set(0, 0.23, -0.02);
-    const hairSwoop = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.09, 0.14, 4, 0.04), matHair);
-    hairSwoop.position.set(0, 0.39, 0.1); hairSwoop.rotation.x = -0.22;
-    headPivot.add(hairTop, hairSwoop);
-    const matGlasses = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2, metalness: 0.8 });
-    const matEye = new THREE.MeshBasicMaterial({ color: 0x0f172a });
-    [-0.075, 0.075].forEach((gx) => {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 10), matEye);
-      eye.position.set(gx, 0.22, 0.205); headPivot.add(eye);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.007, 8, 20), matGlasses);
-      rim.position.set(gx, 0.22, 0.215); headPivot.add(rim);
-      const temple = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.22), matGlasses);
-      temple.position.set(gx * 1.9, 0.22, 0.1); headPivot.add(temple);
-    });
-    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.008, 0.01), matGlasses); bridge.position.set(0, 0.23, 0.215); headPivot.add(bridge);
-    const hpBand = new THREE.Mesh(new THREE.TorusGeometry(0.245, 0.022, 12, 28, Math.PI), matMetal); hpBand.position.set(0, 0.24, -0.01); headPivot.add(hpBand);
-    [-0.225, 0.225].forEach((hx) => {
-      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.055, 20), matChairBlack);
-      ear.rotation.z = Math.PI / 2; ear.position.set(hx, 0.21, -0.01); headPivot.add(ear);
-      const earLed = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.008, 8, 20), matWledEmissive);
-      earLed.rotation.y = Math.PI / 2; earLed.position.set(hx + (hx < 0 ? -0.028 : 0.028), 0.21, -0.01); headPivot.add(earLed);
-    });
+    loadGLB('./models/kshitij.glb', character, chairGroup, { scale: 1.0 });
     registerInteractive(chairGroup, 'chair', 'About Kshitij Kumar Singh', new THREE.Vector3(1.1, 2.55, DZ + 3.8), new THREE.Vector3(-0.15, 1.5, DZ + 1.65));
 
     /* =========================================================================
