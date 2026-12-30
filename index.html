@@ -867,7 +867,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=46e2be6', (gltf) => {
+      gltfLoader.load(url + '?v=ee82508', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -1571,28 +1571,19 @@
     const pcChassisGroup = new THREE.Group();
     loadGLB('./models/pc_cabinet.glb', pcChassisGroup, pcGroup, { scale: 1.0, x: PX, y: 1.54, z: PZ });
     pcGroup.add(pcChassisGroup);
-    const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.44), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.18, roughness: 0.05, metalness: 0.15 }));
-    glassSide.rotation.y = -Math.PI / 2; glassSide.position.set(PX - 0.4, 2.36, PZ);
-    const glassFront = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 1.44), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.18, roughness: 0.05, metalness: 0.15 }));
-    glassFront.position.set(PX, 2.36, PZ + 0.74);
-    pcGroup.add(glassSide, glassFront);
-    // Right-Side Panel (+X): Full-Cabinet Framed Portrait Photo of Kshitij
-    const pcPhotoFrame = new THREE.Mesh(new RoundedBoxGeometry(0.028, 1.44, 1.36, 2, 0.015), matMetal);
-    pcPhotoFrame.position.set(PX + 0.405, 2.36, PZ);
+    const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.46), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0.15 }));
+    glassSide.rotation.y = -Math.PI / 2; glassSide.position.set(PX - 0.37, 2.38, PZ);
+    pcGroup.add(glassSide);
+    // Backpanel (+X): Full-Cabinet Framed Portrait Photo of Kshitij
+    const pcPhotoFrame = new THREE.Mesh(new RoundedBoxGeometry(0.028, 1.42, 1.40, 2, 0.015), matMetal);
+    pcPhotoFrame.position.set(PX + 0.39, 2.37, PZ);
     const pcPhotoTex = texLoader.load('images/thumb/profile.jpg');
     pcPhotoTex.colorSpace = THREE.SRGBColorSpace; pcPhotoTex.anisotropy = MAX_ANISO;
-    const pcPhotoPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 1.36), new THREE.MeshStandardMaterial({ map: pcPhotoTex, roughness: 0.35, metalness: 0.1 }));
-    pcPhotoPlane.rotation.y = Math.PI / 2; pcPhotoPlane.position.set(PX + 0.422, 2.36, PZ);
-    const pcPhotoTrim = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.025, 1.36, 1, 0.005), matWledEmissive);
-    pcPhotoTrim.position.set(PX + 0.41, 1.625, PZ);
+    const pcPhotoPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.32, 1.34), new THREE.MeshStandardMaterial({ map: pcPhotoTex, roughness: 0.35, metalness: 0.1 }));
+    pcPhotoPlane.rotation.y = Math.PI / 2; pcPhotoPlane.position.set(PX + 0.408, 2.37, PZ);
+    const pcPhotoTrim = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.025, 1.40, 1, 0.005), matWledEmissive);
+    pcPhotoTrim.position.set(PX + 0.395, 1.65, PZ);
     pcGroup.add(pcPhotoFrame, pcPhotoPlane, pcPhotoTrim);
-    const aioC = document.createElement('canvas'); aioC.width = 128; aioC.height = 128;
-    const aioCtx = aioC.getContext('2d'); aioCtx.fillStyle = '#05080f'; aioCtx.fillRect(0, 0, 128, 128);
-    aioCtx.strokeStyle = '#38bdf8'; aioCtx.lineWidth = 8; aioCtx.beginPath(); aioCtx.arc(64, 64, 54, 0, Math.PI * 2); aioCtx.stroke();
-    aioCtx.fillStyle = '#ffffff'; aioCtx.font = 'bold 38px "JetBrains Mono", monospace'; aioCtx.textAlign = 'center'; aioCtx.fillText('42°C', 64, 76);
-    const aioScreen = new THREE.Mesh(new THREE.CircleGeometry(0.072, 24), new THREE.MeshStandardMaterial({ map: crispTex(aioC), emissiveMap: crispTex(aioC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
-    aioScreen.rotation.y = -Math.PI / 2; aioScreen.position.set(PX + 0.095, 2.56, PZ - 0.08);
-    pcGroup.add(aioScreen);
     const pcFans = [];
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
     underLedBar.position.set(0, 1.35, DZ + 1.12); deskGroup.add(underLedBar);
