@@ -638,13 +638,15 @@
 
     // Studio Lighting
     const ambientLight = new THREE.AmbientLight(0x000000, 0.0);
-    const hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x020306, 0.05);
+    const hemiLight = new THREE.HemisphereLight(0x94a3b8, 0x08101a, 0.12);
     scene.add(hemiLight);
     scene.add(ambientLight);
     RectAreaLightUniformsLib.init();
     const pmremGen = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x010205);
+    envScene.background = new THREE.Color(0x020408);
+    const envCeilingWhite = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.35), new THREE.MeshBasicMaterial({ color: 0xf8fafc, side: THREE.DoubleSide }));
+    envCeilingWhite.position.set(0, 8.4, -2.5); envCeilingWhite.rotation.x = Math.PI / 2;
     const envMon = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 2.0), new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
     envMon.position.set(0, 2.6, -5.5);
     const envNeonL = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 6.2), new THREE.MeshBasicMaterial({ color: 0x22d3ee, side: THREE.DoubleSide }));
@@ -653,14 +655,14 @@
     envNeonR.position.set(4.8, 3.3, -6.4);
     const envLamp = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshBasicMaterial({ color: 0xffedd5, side: THREE.DoubleSide }));
     envLamp.position.set(-3.2, 2.8, -5.2); envLamp.rotation.x = Math.PI / 2;
-    const envPC = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.4), new THREE.MeshBasicMaterial({ color: 0xff9e44, side: THREE.DoubleSide }));
+    const envPC = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.4), new THREE.MeshBasicMaterial({ color: 0xffb366, side: THREE.DoubleSide }));
     envPC.position.set(3.2, 2.4, -4.8); envPC.rotation.y = -Math.PI / 2;
-    envScene.add(envMon, envNeonL, envNeonR, envLamp, envPC);
-    scene.environment = pmremGen.fromScene(envScene, 0.04).texture;
-    scene.environmentIntensity = 0.52;
+    envScene.add(envCeilingWhite, envMon, envNeonL, envNeonR, envLamp, envPC);
+    scene.environment = pmremGen.fromScene(envScene, 0.035).texture;
+    scene.environmentIntensity = 0.56;
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.28, 0.52, 0.88);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.42, 0.91);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
@@ -740,7 +742,7 @@
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.20, metalness: 0.48 })
+      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.26, metalness: 0.15, clearcoat: 0.42, clearcoatRoughness: 0.22, envMapIntensity: 1.1 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
@@ -892,20 +894,23 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const upperWhiteLight = new THREE.SpotLight(0xf8fafc, 36, 18, 0.68, 0.85, 1.4);
+    const upperWhiteLight = new THREE.SpotLight(0xf8fafc, 42, 18, 0.78, 0.92, 1.4);
     upperWhiteLight.position.set(0, 8.2, -2.5);
     upperWhiteLight.target.position.set(0, 1.4, -3.2);
     upperWhiteLight.castShadow = true;
     upperWhiteLight.shadow.mapSize.set(2048, 2048);
     upperWhiteLight.shadow.bias = -0.0004;
     upperWhiteLight.shadow.normalBias = 0.02;
-    upperWhiteLight.shadow.radius = 2.5;
+    upperWhiteLight.shadow.radius = 3.0;
     scene.add(upperWhiteLight, upperWhiteLight.target);
-    // Physical System Area Light from 6-Monitor Array (casts real screen reflections & bounce)
-    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.8, 4.8, 1.9);
+    // Physical System Area Light from 6-Monitor Array + Desk Radiosity Bounce
+    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.4, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
-    scene.add(monitorAreaLight);
+    const deskBounceLight = new THREE.RectAreaLight(0x67e8f9, 1.4, 4.2, 1.2);
+    deskBounceLight.position.set(0, 1.62, -4.65);
+    deskBounceLight.lookAt(0, 3.2, -3.1);
+    scene.add(monitorAreaLight, deskBounceLight);
 
     /* =========================================================================
        4. SHARED MATERIALS
@@ -943,8 +948,9 @@
        5. STUDIO BATTLESTATION DESK, 6 MONITORS, VESA RIG & CLEAN BACK WALL
        ========================================================================= */
     const deskGroup = new THREE.Group();
-    matDarkDesk.roughness = 0.22;
-    matDarkDesk.metalness = 0.32;
+    matDarkDesk.roughness = 0.28;
+    matDarkDesk.metalness = 0.20;
+    matDarkDesk.envMapIntensity = 1.15;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
       gltfLoader.load(url + '?v=neuro250', (gltf) => {
