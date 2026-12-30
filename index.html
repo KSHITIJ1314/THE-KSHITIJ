@@ -1528,9 +1528,7 @@
     sctx.fillStyle = '#f8fafc'; sctx.font = '24px "JetBrains Mono", monospace'; sctx.fillText('GPS + GSM', 128, 282);
     const sosFace = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.22), new THREE.MeshStandardMaterial({ map: crispTex(sosC), emissiveMap: crispTex(sosC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
     sosFace.rotation.y = -Math.PI / 2; sosFace.position.set(6.648, 1.32, 4.72);
-    const sosBtn = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), matMetal); sosBtn.visible = false;
-    const fobBody = sosBtn, fobLed = sosBtn;
-    shaktiBay.add(watchStand, strap, wCase, sosFace, sosBtn, fobBody, fobLed);
+    shaktiBay.add(sosFace);
     scene.add(shaktiBay);
     makePlaque('04 // SHAKTI SOS', 'WEARABLE SAFETY RIG', 'GPS + GSM + HR TRIGGER', 'IRJET OCT 2024', '#f43f5e', 8.91, 3.45, 4.8);
     registerInteractive(shaktiBay, 'shakti', 'SHAKTI Wearable', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(6.95, 1.45, 4.8));
