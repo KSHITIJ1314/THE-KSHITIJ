@@ -873,11 +873,20 @@
         root.scale.setScalar(s);
         root.position.set(opts.x || 0, opts.y || 0, opts.z || 0);
         root.rotation.set(opts.rx || 0, opts.ry || 0, opts.rz || 0);
+        let resolvedRoot = targetRoot;
+        if (!resolvedRoot) {
+          let p = parent;
+          while (p && !resolvedRoot) {
+            if (p.userData && p.userData.interactiveRoot) resolvedRoot = p.userData.interactiveRoot;
+            else if (p.userData && p.userData.key) resolvedRoot = p;
+            p = p.parent;
+          }
+        }
         root.traverse((child) => {
           if (child.isMesh) {
             child.castShadow = true;
             child.receiveShadow = true;
-            if (targetRoot) child.userData.interactiveRoot = targetRoot;
+            if (resolvedRoot) child.userData.interactiveRoot = resolvedRoot;
           }
         });
         parent.add(root);
