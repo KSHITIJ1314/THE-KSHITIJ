@@ -925,21 +925,30 @@
     cableTray.position.set(0, 1.25, DZ - 0.75);
     deskGroup.add(underCrossbeam, cableTray);
 
-    // Acoustic Wood-Slat & Illuminated Studio Emblem Back Wall Behind Monitors (z = -6.5)
+    // Acoustic Wood-Slat & Framed Kshitij Portrait Above Monitors (z = -6.5)
     for (let sx = -4.6; sx <= 4.6; sx += 0.28) {
       if (Math.abs(sx) < 2.6) continue;
       const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 6.2, 0.06, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x2a1e16, roughness: 0.72 }));
       slat.position.set(sx, 3.3, -6.46); scene.add(slat);
     }
-    const bwC = document.createElement('canvas'); bwC.width = 1536; bwC.height = 288;
+    const wallPhotoFrame = new THREE.Mesh(new RoundedBoxGeometry(1.98, 2.22, 0.05, 3, 0.02), matChairBlack);
+    wallPhotoFrame.position.set(0, 4.92, -6.46);
+    const wallPhotoRim = new THREE.Mesh(new RoundedBoxGeometry(2.02, 2.26, 0.02, 2, 0.01), matWledEmissive);
+    wallPhotoRim.position.set(0, 4.92, -6.475);
+    const wallPhotoTex = new THREE.TextureLoader().load('images/thumb/profile.jpg');
+    wallPhotoTex.colorSpace = THREE.SRGBColorSpace; wallPhotoTex.anisotropy = MAX_ANISO;
+    const wallPhotoPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.82, 2.06), new THREE.MeshStandardMaterial({ map: wallPhotoTex, roughness: 0.35, metalness: 0.08 }));
+    wallPhotoPlane.position.set(0, 4.92, -6.43);
+    const bwC = document.createElement('canvas'); bwC.width = 1024; bwC.height = 180;
     const bwctx = bwC.getContext('2d');
-    drawStudioCard(bwctx, 1536, 288, '#38bdf8', false);
-    bwctx.fillStyle = '#f8fafc'; bwctx.font = 'bold 92px Inter, sans-serif'; bwctx.textAlign = 'center';
-    bwctx.fillText('KSHITIJ // LABS', 768, 146);
-    bwctx.fillStyle = '#38bdf8'; bwctx.font = 'bold 30px "JetBrains Mono", monospace';
-    bwctx.fillText('EMBEDDED SYSTEMS  ·  ROBOTICS  ·  ASSISTIVE AI', 768, 220);
-    const bwPanel = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.82), new THREE.MeshStandardMaterial({ map: crispTex(bwC), emissiveMap: crispTex(bwC), emissive: 0xffffff, emissiveIntensity: 0.68, roughness: 0.3 }));
-    bwPanel.position.set(0, 4.55, -6.45); scene.add(bwPanel);
+    drawStudioCard(bwctx, 1024, 180, '#38bdf8', false);
+    bwctx.fillStyle = '#f8fafc'; bwctx.font = 'bold 82px Inter, sans-serif'; bwctx.textAlign = 'center';
+    bwctx.fillText('KSHITIJ', 512, 106);
+    bwctx.fillStyle = '#38bdf8'; bwctx.font = 'bold 24px "JetBrains Mono", monospace';
+    bwctx.fillText('EMBEDDED SYSTEMS  ·  ROBOTICS  ·  ASSISTIVE AI', 512, 152);
+    const bwPanel = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.42), new THREE.MeshStandardMaterial({ map: crispTex(bwC), emissiveMap: crispTex(bwC), emissive: 0xffffff, emissiveIntensity: 0.72, roughness: 0.3 }));
+    bwPanel.position.set(0, 6.32, -6.45);
+    scene.add(wallPhotoRim, wallPhotoFrame, wallPhotoPlane, bwPanel);
 
     // Dual Studio Monitor Speakers (Blender GLB)
     [-2.72, 2.72].forEach((sx) => {
