@@ -991,7 +991,7 @@
       ring.position.set(1.37 + r * 0.095, 1.94, DZ + 0.71 - r * 0.026); ring.rotation.y = -0.28 + Math.PI / 2;
       calGroup.add(ring);
     }
-    const calClickMarker = makeClickMarker(0.68, 0.37);
+    const calClickMarker = makeClickMarker(0.7, 0.38, '#facc15');
     calClickMarker.position.set(1.38, 2.09, DZ + 0.72);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
@@ -1021,7 +1021,7 @@
     const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.32), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreenFrame, dockScreen);
-    const projClickMarker = makeClickMarker(0.68, 0.37);
+    const projClickMarker = makeClickMarker(0.7, 0.38, '#facc15');
     projClickMarker.position.set(0, 0.65, 0);
     projDockGroup.add(dockBase, dockRim, dockStem, dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
@@ -1277,16 +1277,26 @@
       return tg;
     }
 
-    function makeClickMarker(scaleW, scaleH) {
+    function makeClickMarker(scaleW, scaleH, col = '#ffffff') {
       const c = document.createElement('canvas'); c.width = 512; c.height = 280;
       const x = c.getContext('2d');
       x.clearRect(0, 0, 512, 280);
-      x.shadowColor = 'rgba(0,0,0,0.9)'; x.shadowBlur = 14;
+      x.shadowColor = 'rgba(0,0,0,0.95)'; x.shadowBlur = 16;
       x.font = '900 68px Inter, system-ui, sans-serif';
       x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.strokeText('CLICK HERE', 256, 104);
-      x.fillStyle = '#ffffff'; x.fillText('CLICK HERE', 256, 104);
-      x.strokeStyle = '#ffffff'; x.lineWidth = 18; x.lineCap = 'round'; x.lineJoin = 'round';
+      if (col !== '#ffffff') {
+        x.strokeStyle = '#05080f'; x.lineWidth = 14; x.lineJoin = 'round';
+        x.strokeText('CLICK HERE', 256, 104);
+      } else {
+        x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.strokeText('CLICK HERE', 256, 104);
+      }
+      x.fillStyle = col; x.fillText('CLICK HERE', 256, 104);
+      x.lineCap = 'round'; x.lineJoin = 'round';
+      if (col !== '#ffffff') {
+        x.strokeStyle = '#05080f'; x.lineWidth = 28;
+        x.beginPath(); x.moveTo(210, 166); x.lineTo(256, 214); x.lineTo(302, 166); x.stroke();
+      }
+      x.strokeStyle = col; x.lineWidth = 18;
       x.beginPath(); x.moveTo(210, 166); x.lineTo(256, 214); x.lineTo(302, 166); x.stroke();
       const tex = crispTex(c);
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
