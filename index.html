@@ -913,7 +913,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=c88145e', (gltf) => {
+      gltfLoader.load(url + '?v=aab5236', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -1142,19 +1142,10 @@
     const screenMats = [];
     function makeMonitorUnit(x, y, z, rotY, rotX, tex, key, label, focusPos, focusTarget) {
       const g = new THREE.Group();
-      const bezel = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.88, 0.036, 3, 0.014), matChairBlack);
-      bezel.castShadow = true;
-      const chin = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.036, 0.042, 2, 0.008), matMetal);
-      chin.position.set(0, -0.425, 0.004);
-      const rearHub = new THREE.Mesh(new RoundedBoxGeometry(0.56, 0.36, 0.055, 3, 0.015), matMetal);
-      rearHub.position.set(0, 0, -0.038);
-      const rearGlow = new THREE.Mesh(new RoundedBoxGeometry(1.36, 0.72, 0.014, 2, 0.006), matWledEmissive);
-      rearGlow.position.set(0, 0, -0.025);
+      loadGLB('./models/monitor.glb', g, g, { scale: 1.0 });
       const mat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.88, roughness: 0.16, metalness: 0.08 });
-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 0.80), mat); scr.position.set(0, 0.012, 0.020);
-      const led = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.008, 0.008), matWledEmissive);
-      led.position.set(0, -0.425, 0.026);
-      g.add(bezel, chin, rearHub, rearGlow, scr, led); g.position.set(x, y, z); g.rotation.set(rotX, rotY, 0);
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.47, 0.80), mat); scr.position.set(0, 0.015, 0.008);
+      g.add(scr); g.position.set(x, y, z); g.rotation.set(rotX, rotY, 0);
       scene.add(g); registerInteractive(g, key, label, focusPos, focusTarget);
       screenMats.push({ mat, key });
     }
