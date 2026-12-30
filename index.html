@@ -548,7 +548,7 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -560,13 +560,13 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.45);
-    const hemiLight = new THREE.HemisphereLight(0xcbd5e1, 0x0f172a, 0.45);
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.22);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x05080f, 0.28);
     scene.add(hemiLight);
     scene.add(ambientLight);
     const pmremGen = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGen.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.environmentIntensity = 0.52;
+    scene.environmentIntensity = 0.65;
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
     function crispTex(c) {
       const tex = new THREE.CanvasTexture(c);
@@ -578,7 +578,7 @@
       return tex;
     }
 
-    const keyLight = new THREE.DirectionalLight(0xf8fafc, 1.15);
+    const keyLight = new THREE.DirectionalLight(0xf8fafc, 1.35);
     keyLight.position.set(5, 9, 6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -591,7 +591,7 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.6);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.78);
     rimLight.position.set(-6, 5, -6);
     scene.add(rimLight);
 
@@ -611,14 +611,14 @@
     /* =========================================================================
        3. BIG ARCHITECTURAL BOX ROOM (18m x 16m x 8.5m — 6-SIDED ENCLOSED)
        ========================================================================= */
-    // Procedural PBR Canvas Textures (Brushed Metal, Dark Slate Plank, Wall Grain)
+    // Procedural PBR Canvas Textures (Sleek Dark Obsidian Architectural Slate)
     const plankC = document.createElement('canvas'); plankC.width = 512; plankC.height = 512;
     const pctx = plankC.getContext('2d');
-    pctx.fillStyle = '#0c1018'; pctx.fillRect(0, 0, 512, 512);
+    pctx.fillStyle = '#06080e'; pctx.fillRect(0, 0, 512, 512);
     for (let y = 0; y < 512; y += 64) {
-      pctx.fillStyle = (y / 64) % 2 === 0 ? '#0e131e' : '#0a0e16';
+      pctx.fillStyle = (y / 64) % 2 === 0 ? '#080b12' : '#05070c';
       pctx.fillRect(0, y, 512, 62);
-      pctx.fillStyle = '#05080d'; pctx.fillRect(0, y + 62, 512, 2);
+      pctx.fillStyle = '#030408'; pctx.fillRect(0, y + 62, 512, 2);
       pctx.fillRect(((y / 64) * 180) % 512, y, 2, 64);
     }
     const floorTex = new THREE.CanvasTexture(plankC);
@@ -627,16 +627,16 @@
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.58, metalness: 0.25 })
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.28, metalness: 0.45 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
 
-    const grid = new THREE.GridHelper(18, 18, 0x1e293b, 0x101724);
+    const grid = new THREE.GridHelper(18, 18, 0x0f172a, 0x090d16);
     grid.position.set(0, 0.004, 1.5); scene.add(grid);
 
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x141c2b, roughness: 0.82, metalness: 0.14 });
-    const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.38, metalness: 0.55 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x0c111b, roughness: 0.78, metalness: 0.18 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x1a2234, roughness: 0.32, metalness: 0.65 });
 
     // Back Wall (z = -6.5)
     const backWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
@@ -646,29 +646,37 @@
     const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
     frontWall.rotation.y = Math.PI; frontWall.position.set(0, 4.25, 9.5); scene.add(frontWall);
 
-    // Architectural Entrance Doorway (Ajar on Load with Light Spill & Glowing "ENTER" Sign)
+    // Architectural Entrance Doorway (Recessed Titanium Portal + Vertical Jamb LEDs + Kickplate)
     const entryGroup = new THREE.Group();
-    const extWallMat = new THREE.MeshStandardMaterial({ color: 0x121926, roughness: 0.8, metalness: 0.2 });
+    const extWallMat = new THREE.MeshStandardMaterial({ color: 0x0a0f18, roughness: 0.78, metalness: 0.22 });
     const extFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 10),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.5, metalness: 0.3 })
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.26, metalness: 0.45 })
     );
     extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 14.5); extFloor.receiveShadow = true;
     const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallL.position.set(-5.0, 4.25, 9.51);
     const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallR.position.set(5.0, 4.25, 9.51);
     const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51);
-    // Brushed Steel Door Jamb Frame & Threshold Sill (Well-Proportioned 1.9m x 3.1m Door)
+    // Brushed Steel Door Jamb Frame, Architectural Portal Pillars & Vertical Cyan Jamb LEDs
     const jambL = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambL.position.set(-1.02, 1.62, 9.48);
     const jambR = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambR.position.set(1.02, 1.62, 9.48);
     const jambT = new THREE.Mesh(new RoundedBoxGeometry(2.18, 0.14, 0.26, 2, 0.02), trimMat); jambT.position.set(0, 3.22, 9.48);
-    const threshold = new THREE.Mesh(new RoundedBoxGeometry(2.18, 0.03, 0.28, 2, 0.008), trimMat); threshold.position.set(0, 0.015, 9.48);
+    const portalLedMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x22d3ee, emissiveIntensity: 1.4 });
+    [-1.08, 1.08].forEach((lx) => {
+      const pPillar = new THREE.Mesh(new RoundedBoxGeometry(0.22, 3.85, 0.34, 2, 0.02), trimMat);
+      pPillar.position.set(lx * 1.1, 1.925, 9.56);
+      const pLed = new THREE.Mesh(new RoundedBoxGeometry(0.025, 3.16, 0.025, 1, 0.005), portalLedMat);
+      pLed.position.set(lx * 0.96, 1.6, 9.61);
+      entryGroup.add(pPillar, pLed);
+    });
+    const threshold = new THREE.Mesh(new RoundedBoxGeometry(2.42, 0.035, 0.34, 2, 0.008), trimMat); threshold.position.set(0, 0.018, 9.5);
     // Exterior Vertical Wood-Slat Porch Accent Panels Flanking the Door
-    const extSlatMat = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.65, metalness: 0.08 });
+    const extSlatMat = new THREE.MeshStandardMaterial({ color: 0x331f13, roughness: 0.62, metalness: 0.1 });
     [-1, 1].forEach((side) => {
       for (let i = 0; i < 6; i++) {
-        const sx = side * (1.26 + i * 0.18);
-        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 3.3, 0.06, 2, 0.01), extSlatMat);
-        slat.position.set(sx, 1.65, 9.54);
+        const sx = side * (1.38 + i * 0.18);
+        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 3.6, 0.08, 2, 0.01), extSlatMat);
+        slat.position.set(sx, 1.8, 9.54);
         entryGroup.add(slat);
       }
     });
@@ -714,6 +722,8 @@
     const intSign = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 0.34), new THREE.MeshStandardMaterial({ map: entTex, emissiveMap: entTex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
     intSign.rotation.y = Math.PI; intSign.position.set(0, 3.58, 9.41);
     scene.add(intJambL, intJambR, intJambT, intDoorPanel, intHandle, intSign);
+    const kickPlate = new THREE.Mesh(new RoundedBoxGeometry(1.86, 0.22, 0.11, 2, 0.01), trimMat);
+    kickPlate.position.set(0.95, 0.12, 0); doorPivot.add(kickPlate);
     doorPivot.add(handlePlate, handleLever);
     const doorBrassMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.2, metalness: 0.9 });
     [0.5, 1.56, 2.62].forEach((hy) => {
@@ -830,17 +840,22 @@
     cableTray.position.set(0, 1.25, DZ - 0.75);
     deskGroup.add(underCrossbeam, cableTray);
 
-    // Acoustic Wood-Slat & Hex Clean Back Wall Behind Monitors (z = -6.5)
+    // Acoustic Wood-Slat & Illuminated Studio Emblem Back Wall Behind Monitors (z = -6.5)
     for (let sx = -4.6; sx <= 4.6; sx += 0.28) {
       if (Math.abs(sx) < 2.6) continue;
       const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 6.2, 0.06, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x2a1e16, roughness: 0.72 }));
       slat.position.set(sx, 3.3, -6.46); scene.add(slat);
     }
-    for (let hx = -1.9; hx <= 1.9; hx += 0.95) {
-      const hex = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 6), new THREE.MeshStandardMaterial({ color: 0x101726, roughness: 0.85 }));
-      hex.rotation.x = Math.PI / 2; hex.position.set(hx, 4.45 + (Math.abs(hx) % 1.2 > 0.5 ? 0.24 : 0), -6.46);
-      scene.add(hex);
-    }
+    const bwC = document.createElement('canvas'); bwC.width = 1536; bwC.height = 288;
+    const bwctx = bwC.getContext('2d');
+    bwctx.fillStyle = '#070b14'; bwctx.fillRect(0, 0, 1536, 288);
+    bwctx.strokeStyle = 'rgba(56,189,248,0.45)'; bwctx.lineWidth = 6; bwctx.strokeRect(12, 12, 1512, 264);
+    bwctx.fillStyle = '#f8fafc'; bwctx.font = 'bold 88px "JetBrains Mono", monospace'; bwctx.textAlign = 'center';
+    bwctx.fillText('KSHITIJ // LABS', 768, 148);
+    bwctx.fillStyle = '#38bdf8'; bwctx.font = '34px "JetBrains Mono", monospace';
+    bwctx.fillText('EMBEDDED SYSTEMS · ROBOTICS · ASSISTIVE AI', 768, 224);
+    const bwPanel = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.82), new THREE.MeshStandardMaterial({ map: crispTex(bwC), emissiveMap: crispTex(bwC), emissive: 0xffffff, emissiveIntensity: 0.65, roughness: 0.3 }));
+    bwPanel.position.set(0, 4.55, -6.45); scene.add(bwPanel);
 
     // Dual Studio Monitor Speakers cleanly flanking Monitors & clear of PC Tower
     [-2.72, 2.72].forEach((sx) => {
@@ -868,7 +883,7 @@
     lampShade.position.set(-3.1, 2.75, DZ); lampShade.rotation.set(0.45, 0, -0.55);
     const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfef3c7 }));
     lampBulb.position.set(-3.07, 2.7, DZ + 0.02);
-    const lampSpot = new THREE.PointLight(0xfff1d6, 1.8, 7, 1.8); lampSpot.position.set(-2.95, 2.45, DZ + 0.1);
+    const lampSpot = new THREE.PointLight(0xfff1d6, 2.6, 8, 1.6); lampSpot.position.set(-2.95, 2.45, DZ + 0.1);
     deskGroup.add(lampBase, armTube, lampShade, lampBulb, lampSpot);
 
     // WLED Strip + Back-Wall Cove + ESP8266 Controller
@@ -1039,7 +1054,7 @@
     const neckPillow = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.18, 0.12, 3, 0.04), matMetal);
     neckPillow.position.set(0, 2.02, -0.28); chairGroup.add(neckPillow);
     [-0.36, 0.36].forEach((sx) => {
-      const stripe = new THREE.Mesh(new RoundedBoxGeometry(0.06, 1.24, 0.17, 2, 0.02), matWledEmissive);
+      const stripe = new THREE.Mesh(new RoundedBoxGeometry(0.025, 1.2, 0.165, 2, 0.01), matWledEmissive);
       stripe.position.set(sx, 1.5, -0.4); stripe.rotation.x = -0.08; chairGroup.add(stripe);
     });
     [-0.56, 0.56].forEach((ax) => {
@@ -1055,6 +1070,8 @@
     const matHair = new THREE.MeshStandardMaterial({ color: 0x111318, roughness: 0.8 });
     const torso = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.76, 0.36, 4, 0.09), matHoodie);
     torso.position.set(0, 1.22, -0.06); torso.castShadow = true; character.add(torso);
+    const hoodieHood = new THREE.Mesh(new RoundedBoxGeometry(0.36, 0.18, 0.22, 4, 0.06), matHoodie);
+    hoodieHood.position.set(0, 1.58, -0.2); character.add(hoodieHood);
     [-0.17, 0.17].forEach((lx) => {
       const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.42, 6, 12), matJeans); thigh.rotation.x = Math.PI / 2; thigh.position.set(lx, 0.85, 0.25);
       const calf = new THREE.Mesh(new THREE.CapsuleGeometry(0.092, 0.46, 6, 12), matJeans); calf.position.set(lx, 0.5, 0.48);
@@ -1330,18 +1347,32 @@
       const c = document.createElement('canvas'); c.width = 1024; c.height = 610;
       const x = c.getContext('2d');
       x.fillStyle = '#070b12'; x.fillRect(0, 0, 1024, 610);
-      x.fillStyle = accentCol; x.fillRect(0, 0, 1024, 18);
+      x.fillStyle = accentCol; x.fillRect(0, 0, 1024, 22);
       x.strokeStyle = accentCol; x.lineWidth = 8; x.strokeRect(10, 10, 1004, 590);
-      x.fillStyle = accentCol; x.font = 'bold 74px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText(title, 512, 165);
-      x.fillStyle = '#e2e8f0'; x.font = '40px "JetBrains Mono", monospace'; x.fillText(line1, 512, 295);
-      x.fillStyle = '#94a3b8'; x.font = '36px "JetBrains Mono", monospace'; x.fillText(line2, 512, 370);
-      x.strokeStyle = accentCol; x.lineWidth = 4; x.strokeRect(232, 455, 560, 78);
-      x.fillStyle = '#f8fafc'; x.font = 'bold 34px "JetBrains Mono", monospace'; x.fillText(badge, 512, 506);
+      x.fillStyle = accentCol; x.font = 'bold 80px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText(title, 512, 165);
+      x.fillStyle = '#f8fafc'; x.font = 'bold 42px "JetBrains Mono", monospace'; x.fillText(line1, 512, 295);
+      x.fillStyle = '#cbd5e1'; x.font = '38px "JetBrains Mono", monospace'; x.fillText(line2, 512, 370);
+      x.fillStyle = 'rgba(255,255,255,0.04)'; x.fillRect(212, 452, 600, 82);
+      x.strokeStyle = accentCol; x.lineWidth = 4; x.strokeRect(212, 452, 600, 82);
+      x.fillStyle = '#ffffff'; x.font = 'bold 36px "JetBrains Mono", monospace'; x.fillText(badge, 512, 505);
       const tex = crispTex(c);
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.25), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.25), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
       m.rotation.y = -Math.PI / 2; m.position.set(px, py, pz);
       scene.add(m);
     }
+
+    // 4 Architectural Display Alcoves & Overhead Museum Spotlights for Right Projects Bay
+    [-2.4, 0.1, 2.5, 4.8].forEach((bz) => {
+      const alcove = new THREE.Mesh(
+        new RoundedBoxGeometry(0.05, 4.5, 2.25, 2, 0.015),
+        new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
+      );
+      alcove.position.set(8.95, 2.35, bz);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 18, 8, 0.48, 0.75, 1.4);
+      baySpot.position.set(6.4, 4.9, bz);
+      baySpot.target.position.set(6.95, 1.1, bz);
+      scene.add(alcove, baySpot, baySpot.target);
+    });
 
     // 1) MANZIL V2 SMART WHEELCHAIR (Right Wall Bay, z = -2.4)
     const manzilBay = new THREE.Group();
@@ -1360,9 +1391,11 @@
     const wcJoyArm = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.05, 0.62, 2, 0.015), matMetal); wcJoyArm.position.set(0.46, 0.94, 0.02);
     const wcLeftArm = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.05, 0.62, 2, 0.015), matMetal); wcLeftArm.position.set(-0.46, 0.94, 0.02);
     const wcFootrest = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.04, 0.32, 2, 0.01), matMetal); wcFootrest.position.set(0, 0.24, 0.44);
+    const wcLidarPuck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 20), matChairBlack); wcLidarPuck.position.set(0, 0.28, 0.52);
+    const wcLidarRing = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, 0.016, 20), matWledEmissive); wcLidarRing.position.set(0, 0.28, 0.52);
     const wcJoyStick = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.022, 0.12, 12), matWledEmissive); wcJoyStick.position.set(0.46, 1.02, 0.26);
     const wcJoyKnob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), matChairBlack); wcJoyKnob.position.set(0.46, 1.09, 0.26);
-    manzilChairGroup.add(wcSeat, wcBack, wcHeadrest, wcBattery, wcJoyArm, wcLeftArm, wcFootrest, wcJoyStick, wcJoyKnob);
+    manzilChairGroup.add(wcSeat, wcBack, wcHeadrest, wcBattery, wcJoyArm, wcLeftArm, wcFootrest, wcLidarPuck, wcLidarRing, wcJoyStick, wcJoyKnob);
     [-0.3, 0.3].forEach((hx) => {
       const pushHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.26, 12), matMetal);
       pushHandle.rotation.x = Math.PI / 2; pushHandle.position.set(hx, 1.56, -0.5);
@@ -1379,7 +1412,7 @@
     });
     manzilBay.add(manzilChairGroup);
     scene.add(manzilBay);
-    makePlaque('01 // MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.92, 3.45, -2.4);
+    makePlaque('01 // MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.91, 3.45, -2.4);
     registerInteractive(manzilBay, 'monitors', 'Manzil V2', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.8, 1.15, -2.4));
 
     // 2) AEROPATH AUTONOMOUS VTOL PLANE (Right Wall Bay, z = +0.1)
@@ -1393,25 +1426,36 @@
 
     const droneBody = new THREE.Group();
     droneBody.position.set(6.95, 1.56, 0.1); droneBody.rotation.y = -Math.PI / 2; droneBody.rotation.z = 0.14;
-    const fusePts = [new THREE.Vector2(0, -0.58), new THREE.Vector2(0.14, -0.22), new THREE.Vector2(0.15, 0.22), new THREE.Vector2(0, 0.62)];
-    const fuse = new THREE.Mesh(new THREE.LatheGeometry(fusePts, 28), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.35 }));
+    const fusePts = [new THREE.Vector2(0, -0.68), new THREE.Vector2(0.09, -0.45), new THREE.Vector2(0.14, -0.15), new THREE.Vector2(0.15, 0.25), new THREE.Vector2(0.09, 0.55), new THREE.Vector2(0, 0.72)];
+    const fuse = new THREE.Mesh(new THREE.LatheGeometry(fusePts, 28), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.4 }));
     fuse.rotation.x = Math.PI / 2;
-    const lidarDome = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 12), matChairBlack); lidarDome.position.set(0, -0.05, 0.48);
+    const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 14), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.6 }));
+    canopy.scale.set(0.85, 0.55, 1.6); canopy.position.set(0, 0.08, 0.24);
+    const lidarDome = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), matChairBlack); lidarDome.position.set(0, -0.06, 0.52);
     const wingShape = new THREE.Shape();
-    wingShape.moveTo(-1.05, -0.14); wingShape.lineTo(1.05, -0.14); wingShape.lineTo(0.82, 0.22); wingShape.lineTo(-0.82, 0.22); wingShape.closePath();
-    const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01 }), matMetal);
-    wing.rotation.x = Math.PI / 2; wing.position.y = 0.03;
-    droneBody.add(fuse, lidarDome, wing);
+    wingShape.moveTo(-1.12, -0.08); wingShape.lineTo(1.12, -0.08); wingShape.lineTo(0.86, 0.22); wingShape.lineTo(-0.86, 0.22); wingShape.closePath();
+    const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth: 0.032, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01 }), matMetal);
+    wing.rotation.x = Math.PI / 2; wing.position.y = 0.02;
+    droneBody.add(fuse, canopy, lidarDome, wing);
+    [-1, 1].forEach((s) => {
+      const vTail = new THREE.Mesh(new RoundedBoxGeometry(0.025, 0.24, 0.18, 2, 0.005), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.3 }));
+      vTail.position.set(s * 0.14, 0.13, -0.52); vTail.rotation.z = -s * 0.38;
+      const skid = new THREE.Mesh(new RoundedBoxGeometry(0.022, 0.022, 0.72, 2, 0.005), matChairBlack);
+      skid.position.set(s * 0.22, -0.18, 0.05);
+      droneBody.add(vTail, skid);
+    });
     const droneRotors = [];
-    [[-0.86, 0.07, -0.14], [0.86, 0.07, -0.14], [-0.86, 0.07, 0.28], [0.86, 0.07, 0.28]].forEach(([rx, ry, rz]) => {
-      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.12, 14), matChairBlack);
+    [[-0.88, 0.06, -0.14], [0.88, 0.06, -0.14], [-0.88, 0.06, 0.28], [0.88, 0.06, 0.28]].forEach(([rx, ry, rz]) => {
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.12, 14), matChairBlack);
       pod.position.set(rx, ry - 0.04, rz);
-      const rotor = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.016, 0.045, 2, 0.005), matWledEmissive);
-      rotor.position.set(rx, ry + 0.03, rz);
-      droneBody.add(pod, rotor); droneRotors.push(rotor);
+      const duct = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.014, 8, 24), matMetal);
+      duct.rotation.x = Math.PI / 2; duct.position.set(rx, ry + 0.02, rz);
+      const rotor = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.016, 0.045, 2, 0.005), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 1.4 }));
+      rotor.position.set(rx, ry + 0.02, rz);
+      droneBody.add(pod, duct, rotor); droneRotors.push(rotor);
     });
     aeroGroup.add(droneBody); scene.add(aeroGroup);
-    makePlaque('02 // AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.92, 3.45, 0.1);
+    makePlaque('02 // AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.91, 3.45, 0.1);
     registerInteractive(aeroGroup, 'aeropath', 'AEROPATH VTOL', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.95, 1.55, 0.1));
 
     // 3) NEUROCOMM NON-INVASIVE BCI HEADSET (Right Wall Bay, z = +2.5)
@@ -1420,23 +1464,25 @@
     nPed.position.set(6.95, 0.475, 2.5); neuroBay.add(nPed);
     const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.95 }));
     nRim.position.set(6.95, 0.93, 2.5); neuroBay.add(nRim);
-    const headForm = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 20), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.15 }));
-    headForm.position.set(6.95, 1.32, 2.5); headForm.scale.set(0.9, 1.12, 1.0);
-    const eegBand = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.025, 12, 32, Math.PI * 1.15), matMetal);
-    eegBand.position.set(6.95, 1.34, 2.5); eegBand.rotation.set(0, Math.PI / 2, -0.15);
-    const eegSpine = new THREE.Mesh(new THREE.TorusGeometry(0.265, 0.02, 12, 32, Math.PI * 0.9), matMetal);
-    eegSpine.position.set(6.95, 1.36, 2.5); eegSpine.rotation.y = Math.PI;
-    neuroBay.add(headForm, eegBand, eegSpine);
+    const neckStand = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 0.28, 20), matMetal);
+    neckStand.position.set(6.95, 1.09, 2.5);
+    const headForm = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 20), new THREE.MeshStandardMaterial({ color: 0x263147, roughness: 0.35, metalness: 0.25 }));
+    headForm.position.set(6.95, 1.4, 2.5); headForm.scale.set(0.88, 1.12, 0.98);
+    const eegBand = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.026, 12, 32, Math.PI * 1.25), matMetal);
+    eegBand.position.set(6.95, 1.42, 2.5); eegBand.rotation.set(0, Math.PI / 2, -0.15);
+    const neuralHalo = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.01, 10, 36), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 1.5 }));
+    neuralHalo.position.set(6.95, 1.48, 2.5); neuralHalo.rotation.x = Math.PI / 2 - 0.18;
+    neuroBay.add(neckStand, headForm, eegBand, neuralHalo);
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2;
       const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.04, 12), matGold);
-      pod.position.set(6.95 + Math.cos(a) * 0.23, 1.41 + Math.sin(a * 2) * 0.05, 2.5 + Math.sin(a) * 0.23);
+      pod.position.set(6.95 + Math.cos(a) * 0.23, 1.48 + Math.sin(a * 2) * 0.05, 2.5 + Math.sin(a) * 0.23);
       neuroBay.add(pod);
     }
-    const emgAmp = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.1, 0.06, 2, 0.015), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.7 }));
-    emgAmp.position.set(6.95, 1.32, 2.77); neuroBay.add(emgAmp);
+    const emgAmp = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.1, 0.06, 2, 0.015), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.9 }));
+    emgAmp.position.set(6.95, 1.4, 2.76); neuroBay.add(emgAmp);
     scene.add(neuroBay);
-    makePlaque('03 // NEUROCOMM BCI', '150 HZ P300 EEG + EMG', 'LOCKED-IN COMMUNICATION', 'IRJET DEC 2026', '#34d399', 8.92, 3.45, 2.5);
+    makePlaque('03 // NEUROCOMM BCI', '150 HZ P300 EEG + EMG', 'LOCKED-IN COMMUNICATION', 'IRJET DEC 2026', '#34d399', 8.91, 3.45, 2.5);
     registerInteractive(neuroBay, 'neurocom', 'NeuroComm BCI', new THREE.Vector3(3.4, 2.1, 2.5), new THREE.Vector3(6.95, 1.45, 2.5));
 
     // 4) SHAKTI SAFETY WEARABLE & SOS RIG (Right Wall Bay, z = +4.8)
@@ -1445,25 +1491,31 @@
     sPed.position.set(6.95, 0.475, 4.8); shaktiBay.add(sPed);
     const sRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.95 }));
     sRim.position.set(6.95, 0.93, 4.8); shaktiBay.add(sRim);
-    const watchStand = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.28, 24), matMetal);
-    watchStand.position.set(6.95, 1.09, 4.8);
+    const watchStand = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.19, 0.26, 24), matMetal);
+    watchStand.position.set(6.95, 1.08, 4.72);
     const strap = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.055, 12, 32), matChairBlack);
-    strap.position.set(6.95, 1.33, 4.8); strap.rotation.y = Math.PI / 2;
-    const wCase = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.26, 0.22, 3, 0.03), matMetal);
-    wCase.position.set(6.73, 1.33, 4.8);
+    strap.position.set(6.95, 1.32, 4.72); strap.rotation.y = Math.PI / 2;
+    const wCase = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.27, 0.23, 3, 0.03), matMetal);
+    wCase.position.set(6.73, 1.32, 4.72);
     const sosC = document.createElement('canvas'); sosC.width = 256; sosC.height = 320;
     const sctx = sosC.getContext('2d');
     sctx.fillStyle = '#090d16'; sctx.fillRect(0, 0, 256, 320);
     sctx.strokeStyle = '#f43f5e'; sctx.lineWidth = 10; sctx.strokeRect(12, 12, 232, 296);
-    sctx.fillStyle = '#f43f5e'; sctx.font = 'bold 88px "JetBrains Mono", monospace'; sctx.textAlign = 'center'; sctx.fillText('SOS', 128, 178);
-    sctx.fillStyle = '#f8fafc'; sctx.font = '24px "JetBrains Mono", monospace'; sctx.fillText('GPS + GSM', 128, 248);
-    const sosFace = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.21), new THREE.MeshStandardMaterial({ map: crispTex(sosC), emissiveMap: crispTex(sosC), emissive: 0xffffff, emissiveIntensity: 0.9 }));
-    sosFace.rotation.y = -Math.PI / 2; sosFace.position.set(6.655, 1.33, 4.8);
+    sctx.fillStyle = '#f43f5e'; sctx.font = 'bold 88px "JetBrains Mono", monospace'; sctx.textAlign = 'center'; sctx.fillText('SOS', 128, 165);
+    sctx.strokeStyle = '#34d399'; sctx.lineWidth = 5; sctx.beginPath();
+    sctx.moveTo(32, 224); sctx.lineTo(84, 224); sctx.lineTo(104, 192); sctx.lineTo(124, 248); sctx.lineTo(146, 206); sctx.lineTo(168, 224); sctx.lineTo(224, 224); sctx.stroke();
+    sctx.fillStyle = '#f8fafc'; sctx.font = '24px "JetBrains Mono", monospace'; sctx.fillText('GPS + GSM', 128, 282);
+    const sosFace = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.22), new THREE.MeshStandardMaterial({ map: crispTex(sosC), emissiveMap: crispTex(sosC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
+    sosFace.rotation.y = -Math.PI / 2; sosFace.position.set(6.655, 1.32, 4.72);
     const sosBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 16), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 1.5 }));
-    sosBtn.rotation.x = Math.PI / 2; sosBtn.position.set(6.73, 1.33, 4.92);
-    shaktiBay.add(watchStand, strap, wCase, sosFace, sosBtn);
+    sosBtn.rotation.x = Math.PI / 2; sosBtn.position.set(6.73, 1.32, 4.84);
+    const fobBody = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.06, 0.2, 3, 0.02), matMetal);
+    fobBody.position.set(6.78, 0.98, 5.14);
+    const fobLed = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 16), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 1.6 }));
+    fobLed.position.set(6.78, 1.01, 5.14);
+    shaktiBay.add(watchStand, strap, wCase, sosFace, sosBtn, fobBody, fobLed);
     scene.add(shaktiBay);
-    makePlaque('04 // SHAKTI SOS', 'WEARABLE SAFETY RIG', 'GPS + GSM + HR TRIGGER', 'IRJET OCT 2024', '#f43f5e', 8.92, 3.45, 4.8);
+    makePlaque('04 // SHAKTI SOS', 'WEARABLE SAFETY RIG', 'GPS + GSM + HR TRIGGER', 'IRJET OCT 2024', '#f43f5e', 8.91, 3.45, 4.8);
     registerInteractive(shaktiBay, 'shakti', 'SHAKTI Wearable', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(6.95, 1.45, 4.8));
 
     /* =========================================================================
@@ -1529,17 +1581,19 @@
     }
     const pcFans = [];
     [1.96, 2.34, 2.72].forEach((y) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.022, 12, 28), matWledEmissive);
-      ring.position.set(PX, y, PZ + 0.745); pcGroup.add(ring);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.009, 10, 28), matWledEmissive);
+      ring.position.set(PX, y, PZ + 0.758); pcGroup.add(ring);
       const fanHub = new THREE.Group();
-      fanHub.position.set(PX, y, PZ + 0.73);
+      fanHub.position.set(PX, y, PZ + 0.742);
       for (let b = 0; b < 3; b++) {
-        const blade = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.035, 0.012, 1, 0.004), matMetal);
+        const blade = new THREE.Mesh(new RoundedBoxGeometry(0.23, 0.032, 0.01, 1, 0.004), matMetal);
         blade.rotation.z = (b / 3) * Math.PI;
         fanHub.add(blade);
       }
       pcGroup.add(fanHub); pcFans.push(fanHub);
     });
+    const pcAccentStrip = new THREE.Mesh(new RoundedBoxGeometry(0.018, 1.44, 0.018, 1, 0.004), matWledEmissive);
+    pcAccentStrip.position.set(PX - 0.37, 2.32, PZ + 0.745); pcGroup.add(pcAccentStrip);
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
     underLedBar.position.set(0, 1.35, DZ + 1.12); deskGroup.add(underLedBar);
     scene.add(pcGroup);
