@@ -348,6 +348,7 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     /* =========================================================================
        1. PORTFOLIO DOSSIER DATA
@@ -1114,83 +1115,28 @@
     const chairGroup = new THREE.Group();
     chairGroup.position.set(-0.15, 0, DZ + 1.65); chairGroup.rotation.y = Math.PI; scene.add(chairGroup);
 
-    const gsFabricMat = new THREE.MeshStandardMaterial({ color: 0x11161f, roughness: 0.88, metalness: 0.05 });
-    const gsRedMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45, metalness: 0.15 });
-    const gsBaseMat = new THREE.MeshStandardMaterial({ color: 0x181e29, roughness: 0.35, metalness: 0.72 });
-
-    // Heavy-Duty Metal 5-Star Base + Class-4 Gas Lift + Frog-Tilt Mechanism + 60mm Dual Casters
-    const chairHub = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 0.52, 20), gsBaseMat);
-    chairHub.position.y = 0.4; chairGroup.add(chairHub);
-    const frogTilt = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.1, 0.46, 2, 0.015), gsBaseMat);
-    frogTilt.position.set(0, 0.62, -0.02); chairGroup.add(frogTilt);
-    const tiltLever = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.28, 10), matMetal);
-    tiltLever.rotation.z = Math.PI / 2; tiltLever.position.set(0.32, 0.61, 0.06); chairGroup.add(tiltLever);
-    for (let i = 0; i < 5; i++) {
-      const angle = (i / 5) * Math.PI * 2;
-      const spoke = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.055, 0.7, 2, 0.015), gsBaseMat);
-      spoke.position.set(Math.sin(angle) * 0.31, 0.14, Math.cos(angle) * 0.31); spoke.rotation.y = angle;
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.06, 18), matChairBlack);
-      wheel.rotation.z = Math.PI / 2; wheel.position.set(Math.sin(angle) * 0.6, 0.065, Math.cos(angle) * 0.6);
-      chairGroup.add(spoke, wheel);
+    const gltfLoader = new GLTFLoader();
+    function loadGLB(url, parent, targetRoot, opts = {}) {
+      gltfLoader.load(url, (gltf) => {
+        const root = gltf.scene;
+        const s = opts.scale !== undefined ? opts.scale : 1;
+        root.scale.setScalar(s);
+        root.position.set(opts.x || 0, opts.y || 0, opts.z || 0);
+        root.rotation.set(opts.rx || 0, opts.ry || 0, opts.rz || 0);
+        root.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            if (targetRoot) child.userData.interactiveRoot = targetRoot;
+          }
+        });
+        parent.add(root);
+      });
     }
-    // Wide Breathable Spandex Seat + Red Side Bolster Wings
-    const seat = new THREE.Mesh(new RoundedBoxGeometry(1.04, 0.18, 0.98, 4, 0.055), gsFabricMat); seat.position.y = 0.73; seat.castShadow = true; chairGroup.add(seat);
-    [-0.46, 0.46].forEach((bx) => {
-      const bol = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.64, 6, 12), gsFabricMat);
-      bol.rotation.x = Math.PI / 2; bol.position.set(bx, 0.83, 0.02); chairGroup.add(bol);
-      const redTrim = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, 0.62, 4, 10), gsRedMat);
-      redTrim.rotation.x = Math.PI / 2; redTrim.position.set(bx * 0.96, 0.89, 0.02); chairGroup.add(redTrim);
-    });
-    // Monster Ultimate (T) Contoured Backrest with Dual Racing Harness Cutout Slots
-    const backShape = new THREE.Shape();
-    backShape.moveTo(-0.37, -0.7); backShape.lineTo(0.37, -0.7);
-    backShape.quadraticCurveTo(0.54, -0.2, 0.48, 0.28);
-    backShape.quadraticCurveTo(0.52, 0.56, 0.3, 0.76);
-    backShape.lineTo(-0.3, 0.76);
-    backShape.quadraticCurveTo(-0.52, 0.56, -0.48, 0.28);
-    backShape.quadraticCurveTo(-0.54, -0.2, -0.37, -0.7);
-    [-0.14, 0.14].forEach((hx) => {
-      const slot = new THREE.Path();
-      slot.moveTo(hx - 0.055, 0.44); slot.lineTo(hx + 0.055, 0.44);
-      slot.lineTo(hx + 0.045, 0.56); slot.lineTo(hx - 0.045, 0.56); slot.closePath();
-      backShape.holes.push(slot);
-    });
-    const backrest = new THREE.Mesh(new THREE.ExtrudeGeometry(backShape, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.03, bevelSegments: 4 }), gsFabricMat);
-    backrest.position.set(0, 1.5, -0.44); backrest.rotation.x = -0.08; backrest.castShadow = true; chairGroup.add(backrest);
-    // Signature Crimson Wing Piping & Rear Green Soul Emblem
-    [-0.39, 0.39].forEach((sx) => {
-      const wingStripe = new THREE.Mesh(new RoundedBoxGeometry(0.045, 1.24, 0.155, 2, 0.015), gsRedMat);
-      wingStripe.position.set(sx, 1.48, -0.39); wingStripe.rotation.x = -0.08; chairGroup.add(wingStripe);
-    });
-    [-0.14, 0.14].forEach((hx) => {
-      const grommet = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.14, 0.14, 2, 0.015), gsRedMat);
-      grommet.position.set(hx, 1.98, -0.44); grommet.rotation.x = -0.08;
-      const holeFill = new THREE.Mesh(new RoundedBoxGeometry(0.09, 0.1, 0.15, 1, 0.01), new THREE.MeshStandardMaterial({ color: 0x05080f }));
-      holeFill.position.set(hx, 1.98, -0.44); holeFill.rotation.x = -0.08;
-      chairGroup.add(grommet, holeFill);
-    });
-    // Rear Green Soul Monster Ultimate (T) Crest Badge (visible from Desk Overview)
-    const gsC = document.createElement('canvas'); gsC.width = 512; gsC.height = 160;
-    const gsCtx = gsC.getContext('2d'); gsCtx.fillStyle = '#0c1018'; gsCtx.fillRect(0, 0, 512, 160);
-    gsCtx.strokeStyle = '#dc2626'; gsCtx.lineWidth = 6; gsCtx.strokeRect(8, 8, 496, 144);
-    gsCtx.fillStyle = '#ffffff'; gsCtx.font = 'bold 46px Inter, sans-serif'; gsCtx.textAlign = 'center';
-    gsCtx.fillText('GREEN SOUL', 256, 74);
-    gsCtx.fillStyle = '#dc2626'; gsCtx.font = 'bold 28px "JetBrains Mono", monospace';
-    gsCtx.fillText('MONSTER ULTIMATE (T)', 256, 124);
-    const gsBadge = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.14), new THREE.MeshStandardMaterial({ map: crispTex(gsC), roughness: 0.4 }));
-    gsBadge.rotation.y = Math.PI; gsBadge.rotation.x = 0.08; gsBadge.position.set(0, 1.72, -0.48);
-    chairGroup.add(gsBadge);
-    // Velour Lumbar & Neck Pillows with Red Trim
-    const lumbarPillow = new THREE.Mesh(new RoundedBoxGeometry(0.56, 0.22, 0.12, 4, 0.05), gsFabricMat);
-    lumbarPillow.position.set(0, 1.06, -0.28); chairGroup.add(lumbarPillow);
-    const neckPillow = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.19, 0.12, 4, 0.055), gsFabricMat);
-    neckPillow.position.set(0, 2.08, -0.27); chairGroup.add(neckPillow);
-    // 4D Adjustable Armrests
-    [-0.57, 0.57].forEach((ax) => {
-      const post = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.38, 0.08, 2, 0.015), gsBaseMat); post.position.set(ax, 0.92, -0.06);
-      const pad = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.055, 0.58, 3, 0.02), matChairBlack); pad.position.set(ax, 1.13, -0.02);
-      chairGroup.add(post, pad);
-    });
+
+    const chairVisual = new THREE.Group();
+    chairGroup.add(chairVisual);
+    loadGLB('./models/chair.glb', chairVisual, chairGroup, { scale: 1.35, ry: 0 });
 
     const character = new THREE.Group(); chairGroup.add(character);
     const matSkin = new THREE.MeshStandardMaterial({ color: 0xd9a07b, roughness: 0.58 });
@@ -1636,41 +1582,8 @@
 
     const droneBody = new THREE.Group();
     droneBody.position.set(6.95, 1.56, 0.1); droneBody.rotation.y = -Math.PI / 2; droneBody.rotation.z = 0.14;
-    const fusePts = [new THREE.Vector2(0, -0.68), new THREE.Vector2(0.09, -0.45), new THREE.Vector2(0.14, -0.15), new THREE.Vector2(0.15, 0.25), new THREE.Vector2(0.09, 0.55), new THREE.Vector2(0, 0.72)];
-    const fuse = new THREE.Mesh(new THREE.LatheGeometry(fusePts, 28), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.4 }));
-    fuse.rotation.x = Math.PI / 2;
-    const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 14), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.6 }));
-    canopy.scale.set(0.85, 0.55, 1.6); canopy.position.set(0, 0.08, 0.24);
-    const lidarDome = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), matChairBlack); lidarDome.position.set(0, -0.06, 0.52);
-    const wingShape = new THREE.Shape();
-    wingShape.moveTo(-1.12, -0.08); wingShape.lineTo(1.12, -0.08); wingShape.lineTo(0.86, 0.22); wingShape.lineTo(-0.86, 0.22); wingShape.closePath();
-    const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth: 0.032, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01 }), matMetal);
-    wing.rotation.x = Math.PI / 2; wing.position.y = 0.02;
-    const podBody = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.1, 0.34, 3, 0.025), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
-    podBody.position.set(0, -0.13, 0.04);
-    const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.01, 0.025), new THREE.MeshBasicMaterial({ color: 0xef4444 })); crossH.position.set(0, -0.182, 0.04);
-    const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.01, 0.08), new THREE.MeshBasicMaterial({ color: 0xef4444 })); crossV.position.set(0, -0.182, 0.04);
-    const pitot = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 0.18, 8), matMetal); pitot.rotation.x = Math.PI / 2; pitot.position.set(0, 0, 0.78);
-    droneBody.add(fuse, canopy, lidarDome, wing, podBody, crossH, crossV, pitot);
-    [-1, 1].forEach((s) => {
-      const vTail = new THREE.Mesh(new RoundedBoxGeometry(0.025, 0.24, 0.18, 2, 0.005), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.3 }));
-      vTail.position.set(s * 0.14, 0.13, -0.52); vTail.rotation.z = -s * 0.38;
-      const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.62, 10), matChairBlack);
-      boom.rotation.x = Math.PI / 2; boom.position.set(s * 0.88, 0.02, 0.07);
-      const skid = new THREE.Mesh(new RoundedBoxGeometry(0.022, 0.022, 0.72, 2, 0.005), matChairBlack);
-      skid.position.set(s * 0.22, -0.18, 0.05);
-      droneBody.add(vTail, boom, skid);
-    });
     const droneRotors = [];
-    [[-0.88, 0.06, -0.14], [0.88, 0.06, -0.14], [-0.88, 0.06, 0.28], [0.88, 0.06, 0.28]].forEach(([rx, ry, rz]) => {
-      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.12, 14), matChairBlack);
-      pod.position.set(rx, ry - 0.04, rz);
-      const duct = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.014, 8, 24), matMetal);
-      duct.rotation.x = Math.PI / 2; duct.position.set(rx, ry + 0.02, rz);
-      const rotor = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.016, 0.045, 2, 0.005), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 1.4 }));
-      rotor.position.set(rx, ry + 0.02, rz);
-      droneBody.add(pod, duct, rotor); droneRotors.push(rotor);
-    });
+    loadGLB('./models/aeropath.glb', droneBody, aeroGroup, { scale: 1.0 });
     aeroGroup.add(droneBody); scene.add(aeroGroup);
     makePlaque('02 // AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.91, 3.45, 0.1);
     registerInteractive(aeroGroup, 'aeropath', 'AEROPATH VTOL', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.95, 1.55, 0.1));
@@ -1681,23 +1594,9 @@
     nPed.position.set(6.95, 0.475, 2.5); neuroBay.add(nPed);
     const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.95 }));
     nRim.position.set(6.95, 0.93, 2.5); neuroBay.add(nRim);
-    const neckStand = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 0.28, 20), matMetal);
-    neckStand.position.set(6.95, 1.09, 2.5);
-    const headForm = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 20), new THREE.MeshStandardMaterial({ color: 0x263147, roughness: 0.35, metalness: 0.25 }));
-    headForm.position.set(6.95, 1.4, 2.5); headForm.scale.set(0.88, 1.12, 0.98);
-    const eegBand = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.026, 12, 32, Math.PI * 1.25), matMetal);
-    eegBand.position.set(6.95, 1.42, 2.5); eegBand.rotation.set(0, Math.PI / 2, -0.15);
-    const neuralHalo = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.01, 10, 36), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 1.5 }));
-    neuralHalo.position.set(6.95, 1.48, 2.5); neuralHalo.rotation.x = Math.PI / 2 - 0.18;
-    neuroBay.add(neckStand, headForm, eegBand, neuralHalo);
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.04, 12), matGold);
-      pod.position.set(6.95 + Math.cos(a) * 0.23, 1.48 + Math.sin(a * 2) * 0.05, 2.5 + Math.sin(a) * 0.23);
-      neuroBay.add(pod);
-    }
-    const emgAmp = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.1, 0.06, 2, 0.015), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.9 }));
-    emgAmp.position.set(6.95, 1.4, 2.76); neuroBay.add(emgAmp);
+    const neuroModelGroup = new THREE.Group();
+    loadGLB('./models/neurocomm.glb', neuroModelGroup, neuroBay, { scale: 1.0, x: 6.95, y: 0.95, z: 2.5, ry: -Math.PI / 2 });
+    neuroBay.add(neuroModelGroup);
     scene.add(neuroBay);
     makePlaque('03 // NEUROCOMM BCI', '150 HZ P300 EEG + EMG', 'LOCKED-IN COMMUNICATION', 'IRJET DEC 2026', '#34d399', 8.91, 3.45, 2.5);
     registerInteractive(neuroBay, 'neurocom', 'NeuroComm BCI', new THREE.Vector3(3.4, 2.1, 2.5), new THREE.Vector3(6.95, 1.45, 2.5));
@@ -1766,29 +1665,10 @@
     const wristRest = new THREE.Mesh(new RoundedBoxGeometry(1.28, 0.045, 0.18, 3, 0.018), matChairBlack);
     wristRest.position.set(-0.2, 1.565, DZ + 0.90); pcGroup.add(wristRest);
 
-    // Logitech Superstrike X3 White Wireless Gaming Mouse (Matte Pearl Shell, Visible Scroll Wheel & Split Paddles)
+    // Logitech Superstrike X3 White Wireless Gaming Mouse (Blender GLB)
     const mouseGroup = new THREE.Group();
     mouseGroup.position.set(0.76, 1.56, DZ + 0.56);
-    const whiteShellMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.44, metalness: 0.04 });
-    const mouseBody = new THREE.Mesh(new THREE.SphereGeometry(0.105, 28, 20), whiteShellMat);
-    mouseBody.scale.set(0.76, 0.46, 1.32); mouseBody.position.set(0, 0.028, 0.01); mouseBody.castShadow = true;
-    const mouseFrontL = new THREE.Mesh(new RoundedBoxGeometry(0.062, 0.022, 0.115, 3, 0.008), whiteShellMat);
-    mouseFrontL.position.set(-0.036, 0.048, -0.062); mouseFrontL.rotation.x = 0.16;
-    const mouseFrontR = new THREE.Mesh(new RoundedBoxGeometry(0.062, 0.022, 0.115, 3, 0.008), whiteShellMat);
-    mouseFrontR.position.set(0.036, 0.048, -0.062); mouseFrontR.rotation.x = 0.16;
-    const wheelWell = new THREE.Mesh(new RoundedBoxGeometry(0.022, 0.018, 0.052, 1, 0.004), new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.85 }));
-    wheelWell.position.set(0, 0.056, -0.058);
-    const mouseWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.014, 18), matChairBlack);
-    mouseWheel.rotation.z = Math.PI / 2; mouseWheel.position.set(0, 0.066, -0.058);
-    const paddleSeam = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.008, 0.11), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
-    paddleSeam.position.set(0, 0.056, -0.065); paddleSeam.rotation.x = 0.16;
-    [-0.042, -0.002].forEach((sz) => {
-      const sideBtn = new THREE.Mesh(new RoundedBoxGeometry(0.012, 0.015, 0.032, 1, 0.004), matChairBlack);
-      sideBtn.position.set(-0.08, 0.036, sz); mouseGroup.add(sideBtn);
-    });
-    const dpiDot = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.006, 10), matWledEmissive);
-    dpiDot.position.set(0, 0.072, -0.012);
-    mouseGroup.add(mouseBody, mouseFrontL, mouseFrontR, wheelWell, mouseWheel, paddleSeam, dpiDot);
+    loadGLB('./models/mouse.glb', mouseGroup, pcGroup, { scale: 1.35, ry: Math.PI });
     pcGroup.add(mouseGroup);
 
     // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Machined Feet, Top I/O, Triple-Fan GPU, LCD AIO & Right-Side Portrait)
