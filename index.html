@@ -288,7 +288,7 @@
     <span id="tooltip-text" class="font-mono-tech text-xs font-semibold tracking-wide text-white whitespace-nowrap">About Me</span>
   </div>
 
-  <div id="studio-badge" class="fixed top-4 left-4 z-30 glass-panel rounded-full px-3.5 py-1.5 flex items-center gap-2 pointer-events-none"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span><span class="font-mono-tech text-[11px] tracking-widest text-slate-200 uppercase">Kshitij // Studio</span></div>
+  <div id="studio-badge" class="fixed top-4 left-4 z-30 glass-panel rounded-full px-3.5 py-1.5 flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span><span class="font-mono-tech text-[11px] tracking-widest text-slate-200 uppercase">Kshitij // Studio</span><span class="h-3 w-px bg-white/15"></span><div id="wled-swatches" class="flex items-center gap-1.5" title="Live WLED Studio Lighting"><button class="w-3 h-3 rounded-full ring-1 ring-white/40 transition-transform hover:scale-125" style="background:#22d3ee" data-wled="#22d3ee" aria-label="Cyan WLED"></button><button class="w-3 h-3 rounded-full ring-1 ring-white/25 transition-transform hover:scale-125" style="background:#f59e0b" data-wled="#f59e0b" aria-label="Amber WLED"></button><button class="w-3 h-3 rounded-full ring-1 ring-white/25 transition-transform hover:scale-125" style="background:#34d399" data-wled="#34d399" aria-label="Emerald WLED"></button><button class="w-3 h-3 rounded-full ring-1 ring-white/25 transition-transform hover:scale-125" style="background:#f43f5e" data-wled="#f43f5e" aria-label="Rose WLED"></button><button class="w-3 h-3 rounded-full ring-1 ring-white/25 transition-transform hover:scale-125" style="background:#a855f7" data-wled="#a855f7" aria-label="Violet WLED"></button></div></div>
 
   <!-- TOP-RIGHT HUD: Live WLED Switcher & Reset View -->
   <div class="fixed top-4 right-4 sm:top-5 sm:right-6 z-20 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
@@ -956,7 +956,10 @@
     bwctx.fillText('EMBEDDED SYSTEMS  ·  ROBOTICS  ·  ASSISTIVE AI', 512, 152);
     const bwPanel = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.42), new THREE.MeshStandardMaterial({ map: crispTex(bwC), emissiveMap: crispTex(bwC), emissive: 0xffffff, emissiveIntensity: 0.72, roughness: 0.3 }));
     bwPanel.position.set(0, 6.32, -6.45);
-    scene.add(wallPhotoRim, wallPhotoFrame, wallPhotoPlane, bwPanel);
+    const wallPortraitGroup = new THREE.Group();
+    wallPortraitGroup.add(wallPhotoRim, wallPhotoFrame, wallPhotoPlane, bwPanel);
+    scene.add(wallPortraitGroup);
+    registerInteractive(wallPortraitGroup, 'chair', 'About Kshitij Kumar Singh', new THREE.Vector3(0, 4.9, -1.6), new THREE.Vector3(0, 4.95, -6.4));
 
     // Dual Studio Monitor Speakers (Blender GLB)
     [-2.72, 2.72].forEach((sx) => {
@@ -1000,7 +1003,7 @@
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
     const calClickMarker = makeClickMarker(0.7, 0.38, '#facc15');
-    calClickMarker.position.set(1.38, 2.09, DZ + 0.72);
+    calClickMarker.position.set(1.38, 1.98, DZ + 0.72);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.3), new THREE.Vector3(1.38, 1.74, DZ + 0.7));
@@ -1030,7 +1033,7 @@
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreenFrame, dockScreen);
     const projClickMarker = makeClickMarker(0.7, 0.38, '#facc15');
-    projClickMarker.position.set(0, 0.65, 0);
+    projClickMarker.position.set(0, 0.56, 0);
     projDockGroup.add(dockBase, dockRim, dockStem, dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Projects Bay', new THREE.Vector3(-3.8, 3.15, 1.2), new THREE.Vector3(8.8, 2.65, 1.2));
@@ -1543,6 +1546,9 @@
     const pcPhotoTrim = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.025, 1.40, 1, 0.005), matWledEmissive);
     pcPhotoTrim.position.set(PX + 0.395, 1.65, PZ);
     pcGroup.add(pcPhotoFrame, pcPhotoPlane, pcPhotoTrim);
+    const pcInteriorLight = new THREE.PointLight(0xffedd5, 1.6, 3.6, 1.4);
+    pcInteriorLight.position.set(PX - 0.35, 2.35, PZ);
+    pcGroup.add(pcInteriorLight);
     const pcFans = [];
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
     underLedBar.position.set(0, 1.35, DZ + 1.12); deskGroup.add(underLedBar);
@@ -1864,7 +1870,22 @@
         }
       }
 
-      if (t - window._lastMonT > 0.065) { window._lastMonT = t; drawLiveMonitor(t, '#22d3ee'); }
+      if (typeof window._wledAccent === 'undefined') {
+      window._wledAccent = '#22d3ee';
+      document.querySelectorAll('#wled-swatches button').forEach((btn) => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const hex = btn.dataset.wled || '#22d3ee';
+          window._wledAccent = hex;
+          matWledEmissive.color.set(hex);
+          matWledEmissive.emissive.set(hex);
+          if (typeof wledPointLeft !== 'undefined') wledPointLeft.color.set(hex);
+          if (typeof wledPointRight !== 'undefined') wledPointRight.color.set(hex);
+          document.querySelectorAll('#wled-swatches button').forEach((b) => { b.style.outline = b === btn ? '2px solid #fff' : 'none'; b.style.outlineOffset = '2px'; });
+        });
+      });
+    }
+    if (t - window._lastMonT > 0.065) { window._lastMonT = t; drawLiveMonitor(t, window._wledAccent); }
       if (!enteredRoom) {
         const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.32 : -0.23);
         doorPivot.rotation.y += (doorTargetRot - doorPivot.rotation.y) * 0.08;
@@ -1890,8 +1911,8 @@
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
       deskClickMarker.position.y = 1.26 + Math.sin(t * 3.0) * 0.03;
       wallClickMarker.position.y = 2.58 + Math.sin(t * 3.0 + 1.0) * 0.04;
-      calClickMarker.position.y = 2.09 + Math.sin(t * 3.0 + 2.0) * 0.03;
-      projClickMarker.position.y = 0.65 + Math.sin(t * 3.0 + 3.0) * 0.03;
+      calClickMarker.position.y = 1.98 + Math.sin(t * 3.0 + 2.0) * 0.025;
+      projClickMarker.position.y = 0.56 + Math.sin(t * 3.0 + 3.0) * 0.025;
       controls.update();
       if (enteredRoom) {
         camera.position.x = THREE.MathUtils.clamp(camera.position.x, -8.2, 8.2);
