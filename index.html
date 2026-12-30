@@ -1829,7 +1829,7 @@
     for (let r = 0; r < 4; r++) {
       const ramBody = new THREE.Mesh(new RoundedBoxGeometry(0.055, 0.24, 0.022, 1, 0.003), matMetal);
       ramBody.position.set(PX + 0.15, 2.56, PZ + 0.16 + r * 0.048);
-      const ramTop = new THREE.Mesh(new BoxGeometry(0.015, 0.24, 0.018), matWledEmissive);
+      const ramTop = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.24, 0.018), matWledEmissive);
       ramTop.position.set(PX + 0.12, 2.56, PZ + 0.16 + r * 0.048); pcGroup.add(ramBody, ramTop);
     }
     const pcFans = [];
