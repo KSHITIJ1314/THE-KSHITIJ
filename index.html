@@ -913,7 +913,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=aab5236', (gltf) => {
+      gltfLoader.load(url + '?v=b54d26c', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -943,12 +943,17 @@
     registerInteractive(enterSign, 'enterDoor', 'Open Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
 
-    // Plush Woven Area Rug under Battlestation
+    // Plush Woven Area Rug under Battlestation + Subtle WLED Perimeter Trim
     const rug = new THREE.Mesh(
       new RoundedBoxGeometry(10.2, 0.035, 5.8, 3, 0.015),
       new THREE.MeshStandardMaterial({ color: 0x0d1320, roughness: 0.96 })
     );
     rug.position.set(0, 0.018, -3.5); rug.receiveShadow = true; scene.add(rug);
+    const rugTrim = new THREE.Mesh(
+      new RoundedBoxGeometry(10.26, 0.014, 5.86, 2, 0.006),
+      matWledEmissive
+    );
+    rugTrim.position.set(0, 0.008, -3.5); scene.add(rugTrim);
 
     // Main Carbon-Walnut Beveled Standing Desk (8.4m x 2.4m)
     const deskTop = new THREE.Mesh(new RoundedBoxGeometry(8.4, 0.16, 2.4, 5, 0.04), matDarkDesk);
@@ -1517,7 +1522,13 @@
     const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.95 }));
     nRim.position.set(6.95, 0.93, 2.5); neuroBay.add(nRim);
     const neuroModelGroup = new THREE.Group();
-    loadGLB('./models/neurocomm.glb', neuroModelGroup, neuroBay, { scale: 1.0, x: 6.95, y: 0.95, z: 2.5, ry: -Math.PI / 2 });
+    let neuroHalo = null;
+    loadGLB('./models/neurocomm.glb', neuroModelGroup, neuroBay, {
+      scale: 1.0, x: 6.95, y: 0.95, z: 2.5, ry: -Math.PI / 2,
+      onLoad: (root) => {
+        root.traverse((c) => { if (c.name && c.name.startsWith('NeuralHalo')) neuroHalo = c; });
+      }
+    });
     neuroBay.add(neuroModelGroup);
     scene.add(neuroBay);
     makePlaque('03 · NEUROCOMM BCI', '150 HZ P300 EEG + EMG', 'LOCKED-IN COMMUNICATION', 'IRJET DEC 2026', '#34d399', 8.91, 3.45, 2.5);
@@ -1574,7 +1585,13 @@
     // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Blender GLB + Tempered Glass + Full-Cabinet Right-Side Portrait)
     const PX = 3.55, PZ = DZ - 0.08;
     const pcChassisGroup = new THREE.Group();
-    loadGLB('./models/pc_cabinet.glb', pcChassisGroup, pcGroup, { scale: 1.0, x: PX, y: 1.54, z: PZ });
+    const pcFans = [];
+    loadGLB('./models/pc_cabinet.glb', pcChassisGroup, pcGroup, {
+      scale: 1.0, x: PX, y: 1.54, z: PZ,
+      onLoad: (root) => {
+        root.traverse((c) => { if (c.name && c.name.startsWith('FanRotor_')) pcFans.push(c); });
+      }
+    });
     pcGroup.add(pcChassisGroup);
     const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.46), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0.15 }));
     glassSide.rotation.y = -Math.PI / 2; glassSide.position.set(PX - 0.37, 2.38, PZ);
@@ -1592,7 +1609,6 @@
     const pcInteriorLight = new THREE.PointLight(0xffedd5, 1.6, 3.6, 1.4);
     pcInteriorLight.position.set(PX - 0.35, 2.35, PZ);
     pcGroup.add(pcInteriorLight);
-    const pcFans = [];
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
     underLedBar.position.set(0, 1.35, DZ + 1.12); deskGroup.add(underLedBar);
     scene.add(pcGroup);
@@ -1949,7 +1965,8 @@
         }
       }
       droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.45 : 0.08) * (idx % 2 === 0 ? 1 : -1); });
-      pcFans.forEach((f) => { f.rotation.z += 0.14; });
+      pcFans.forEach((f) => { f.rotation.x += 0.18; });
+      if (neuroHalo) neuroHalo.rotation.z += (hoveredKey === 'neurocom' ? 0.06 : 0.015);
       droneBody.position.y = 1.56 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
       deskClickMarker.position.y = 1.26 + Math.sin(t * 3.0) * 0.03;
