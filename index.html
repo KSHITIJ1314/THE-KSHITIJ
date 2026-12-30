@@ -966,7 +966,7 @@
       calGroup.add(ring);
     }
     const calClickMarker = makeClickMarker(0.68, 0.37);
-    calClickMarker.position.set(1.38, 2.02, DZ + 0.72);
+    calClickMarker.position.set(1.38, 2.09, DZ + 0.72);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.3), new THREE.Vector3(1.38, 1.74, DZ + 0.7));
@@ -2004,7 +2004,7 @@
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
       deskClickMarker.position.y = 1.12 + Math.sin(t * 3.0) * 0.04;
       wallClickMarker.position.y = 2.34 + Math.sin(t * 3.0 + 1.0) * 0.05;
-      calClickMarker.position.y = 2.02 + Math.sin(t * 3.0 + 2.0) * 0.03;
+      calClickMarker.position.y = 2.09 + Math.sin(t * 3.0 + 2.0) * 0.03;
       controls.update();
       if (enteredRoom) {
         camera.position.x = THREE.MathUtils.clamp(camera.position.x, -8.2, 8.2);
