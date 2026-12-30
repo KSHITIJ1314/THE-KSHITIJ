@@ -1242,7 +1242,7 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.15, 1.53, DZ + 0.52, 0.72);
     const deskClickMarker = makeClickMarker(0.95, 0.52);
-    deskClickMarker.position.set(0, 1.12, 0);
+    deskClickMarker.position.set(0, 1.42, 0);
     deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
@@ -1400,7 +1400,7 @@
     const centerTrophy = buildTrophy(-8.52, 0.98, 1.5, 1.32);
     centerTrophy.rotation.y = Math.PI / 2;
     const wallClickMarker = makeClickMarker(0.92, 0.5);
-    wallClickMarker.position.set(-8.52, 2.34, 1.5);
+    wallClickMarker.position.set(-8.52, 2.78, 1.5);
     wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, wofShelfGlow, centerTrophy, wallClickMarker);
     scene.add(wallCenterTrophyGroup);
     registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
@@ -1929,8 +1929,8 @@
       pcFans.forEach((f) => { f.rotation.z += 0.14; });
       droneBody.position.y = 1.56 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
-      deskClickMarker.position.y = 1.12 + Math.sin(t * 3.0) * 0.04;
-      wallClickMarker.position.y = 2.34 + Math.sin(t * 3.0 + 1.0) * 0.05;
+      deskClickMarker.position.y = 1.42 + Math.sin(t * 3.0) * 0.04;
+      wallClickMarker.position.y = 2.78 + Math.sin(t * 3.0 + 1.0) * 0.05;
       calClickMarker.position.y = 2.09 + Math.sin(t * 3.0 + 2.0) * 0.03;
       projClickMarker.position.y = 0.65 + Math.sin(t * 3.0 + 3.0) * 0.03;
       controls.update();
