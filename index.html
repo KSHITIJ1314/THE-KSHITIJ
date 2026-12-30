@@ -1789,6 +1789,12 @@
       }
     });
     manzilBay.add(manzilChairGroup);
+    const manzilHoverBox = new THREE.Mesh(
+      new THREE.BoxGeometry(2.65, 1.85, 2.55),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    manzilHoverBox.position.set(6.75, 1.0, -2.4);
+    manzilBay.add(manzilHoverBox);
     scene.add(manzilBay);
     makePlaque('01 · MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.91, 3.45, -2.4);
     registerInteractive(manzilBay, 'monitors', 'Manzil V2', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.75, 1.15, -2.4));
@@ -1813,6 +1819,12 @@
         });
       }
     });
+    const aeroHoverBox = new THREE.Mesh(
+      new THREE.BoxGeometry(1.9, 2.1, 1.9),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    aeroHoverBox.position.set(6.95, 1.95, 0.1);
+    aeroGroup.add(aeroHoverBox);
     aeroGroup.add(droneBody); scene.add(aeroGroup);
     makePlaque('02 · AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.91, 3.45, 0.1);
     registerInteractive(aeroGroup, 'aeropath', 'AEROPATH VTOL', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.95, 1.55, 0.1));
