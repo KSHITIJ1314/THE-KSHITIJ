@@ -1673,9 +1673,9 @@
     const gpuCable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX - 0.1, 2.18, PZ + 0.24), new THREE.Vector3(PX - 0.16, 2.02, PZ + 0.32), new THREE.Vector3(PX - 0.08, 1.88, PZ + 0.28)]), 14, 0.016, 8, false), matChairBlack);
     // LCD AIO CPU Cooler + 360mm Top Radiator + Braided Hoses
     const aioC = document.createElement('canvas'); aioC.width = 128; aioC.height = 128;
-    const actx = aioC.getContext('2d'); actx.fillStyle = '#05080f'; actx.fillRect(0, 0, 128, 128);
-    actx.strokeStyle = '#38bdf8'; actx.lineWidth = 8; actx.beginPath(); actx.arc(64, 64, 54, 0, Math.PI * 2); actx.stroke();
-    actx.fillStyle = '#ffffff'; actx.font = 'bold 38px "JetBrains Mono", monospace'; actx.textAlign = 'center'; actx.fillText('42°C', 64, 76);
+    const aioCtx = aioC.getContext('2d'); aioCtx.fillStyle = '#05080f'; aioCtx.fillRect(0, 0, 128, 128);
+    aioCtx.strokeStyle = '#38bdf8'; aioCtx.lineWidth = 8; aioCtx.beginPath(); aioCtx.arc(64, 64, 54, 0, Math.PI * 2); aioCtx.stroke();
+    aioCtx.fillStyle = '#ffffff'; aioCtx.font = 'bold 38px "JetBrains Mono", monospace'; aioCtx.textAlign = 'center'; aioCtx.fillText('42°C', 64, 76);
     const aioBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.075, 24), matMetal);
     aioBlock.rotation.z = Math.PI / 2; aioBlock.position.set(PX + 0.15, 2.56, PZ - 0.08);
     const aioScreen = new THREE.Mesh(new THREE.CircleGeometry(0.078, 24), new THREE.MeshStandardMaterial({ map: crispTex(aioC), emissiveMap: crispTex(aioC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
