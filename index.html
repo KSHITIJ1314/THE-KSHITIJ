@@ -613,7 +613,7 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.02;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -626,13 +626,13 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.08);
-    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x05080f, 0.16);
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.03);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x03060d, 0.14);
     scene.add(hemiLight);
     scene.add(ambientLight);
     const pmremGen = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGen.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.environmentIntensity = 0.62;
+    scene.environmentIntensity = 0.22;
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
     function crispTex(c) {
       const tex = new THREE.CanvasTexture(c);
@@ -657,35 +657,36 @@
       });
     }
 
-    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.35);
     keyLight.position.set(5, 9, 6);
     keyLight.castShadow = true;
-    keyLight.position.set(4.5, 8.2, 2.5);
-    keyLight.target.position.set(0, 1.5, -3.5);
+    keyLight.position.set(5.0, 8.2, 4.0);
+    keyLight.target.position.set(0, 1.5, -3.0);
     scene.add(keyLight.target);
     keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.bias = -0.0003;
+    keyLight.shadow.bias = -0.0004;
     keyLight.shadow.normalBias = 0.02;
+    keyLight.shadow.radius = 2.5;
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 25;
-    keyLight.shadow.camera.far = 30;
-    keyLight.shadow.camera.left = -10;
-    keyLight.shadow.camera.right = 10;
-    keyLight.shadow.camera.top = 10;
-    keyLight.shadow.camera.bottom = -10;
+    keyLight.shadow.camera.far = 28;
+    keyLight.shadow.camera.left = -9;
+    keyLight.shadow.camera.right = 9;
+    keyLight.shadow.camera.top = 9;
+    keyLight.shadow.camera.bottom = -9;
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
     rimLight.position.set(-6, 5, -6);
     scene.add(rimLight);
 
     // Dynamic WLED Desk Glow Lights
-    const wledPointLeft = new THREE.PointLight(0x22d3ee, 1.3, 8, 1.8);
+    const wledPointLeft = new THREE.PointLight(0x22d3ee, 1.6, 6.5, 2.0);
     wledPointLeft.position.set(-2.2, 2.2, -5.1);
     scene.add(wledPointLeft);
 
-    const wledPointRight = new THREE.PointLight(0x22d3ee, 1.3, 8, 1.8);
+    const wledPointRight = new THREE.PointLight(0x22d3ee, 1.6, 6.5, 2.0);
     wledPointRight.position.set(2.2, 2.2, -5.1);
     scene.add(wledPointRight);
 
@@ -865,15 +866,15 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const studioDown1 = new THREE.PointLight(0xeef4ff, 0.45, 22, 1.5); studioDown1.position.set(0, 7.8, 0.5);
-    const deskKeySpot = new THREE.SpotLight(0xfff7ed, 38, 18, 0.68, 0.55, 1.35);
-    deskKeySpot.position.set(-1.2, 7.2, -0.6);
-    deskKeySpot.target.position.set(0, 1.5, -4.5);
+    const deskKeySpot = new THREE.SpotLight(0xfff7ed, 28, 16, 0.58, 0.72, 1.4);
+    deskKeySpot.position.set(-0.8, 7.2, -0.2);
+    deskKeySpot.target.position.set(0, 1.5, -4.4);
     deskKeySpot.castShadow = true;
     deskKeySpot.shadow.mapSize.set(2048, 2048);
-    deskKeySpot.shadow.bias = -0.0003;
+    deskKeySpot.shadow.bias = -0.0004;
     deskKeySpot.shadow.normalBias = 0.02;
-    scene.add(studioDown1, deskKeySpot, deskKeySpot.target);
+    deskKeySpot.shadow.radius = 2.5;
+    scene.add(deskKeySpot, deskKeySpot.target);
 
     /* =========================================================================
        4. SHARED MATERIALS
@@ -1014,15 +1015,16 @@
       deskGroup.add(spk);
     });
 
-    // Modern Studio Architect Linear Task Lamp (Blender GLB + Warm PointLight)
+    // Modern Studio Architect Linear Task Lamp (Blender GLB + Focused Warm Downward SpotLight)
     const lampGroup = new THREE.Group();
     loadGLB('./models/lamp.glb', lampGroup, null, { scale: 1.0, x: -3.65, y: 1.54, z: DZ - 0.58 });
-    const lampSpot = new THREE.PointLight(0xfff1d6, 3.2, 6, 1.8);
-    lampSpot.position.set(-3.12, 2.52, DZ - 0.22);
+    const lampSpot = new THREE.SpotLight(0xffedd5, 9.5, 6.5, 0.65, 0.85, 1.6);
+    lampSpot.position.set(-3.12, 2.50, DZ - 0.22);
+    lampSpot.target.position.set(-3.15, 1.53, DZ + 0.35);
     lampSpot.castShadow = true;
     lampSpot.shadow.mapSize.set(1024, 1024);
-    lampSpot.shadow.bias = -0.0005;
-    deskGroup.add(lampGroup, lampSpot);
+    lampSpot.shadow.bias = -0.0004;
+    deskGroup.add(lampGroup, lampSpot, lampSpot.target);
 
     // WLED Strip + Back-Wall Cove + ESP8266 Controller
     const wledGroup = new THREE.Group();
@@ -1516,9 +1518,6 @@
     leftWall.rotation.y = Math.PI / 2; leftWall.position.set(-9.0, 4.25, 1.5); leftWall.receiveShadow = true;
     scene.add(leftWall);
 
-    const wallLight = new THREE.PointLight(0xfffbeb, 1.8, 22, 1.2);
-    wallLight.position.set(-3.6, 5.8, 1.26); scene.add(wallLight);
-
     const wallOfFameGroup = new THREE.Group();
     // Architectural Museum Gallery Backing Panel & Top Cornice Track
     const wofBacking = new THREE.Mesh(
@@ -1642,7 +1641,7 @@
     [-2.5, 1.5, 5.5].forEach((sz) => {
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
       can.position.set(-6.6, 8.28, sz); can.rotation.z = 0.48;
-      const gSpot = new THREE.SpotLight(0xfff7ed, 26, 14, 0.62, 0.78, 1.2);
+      const gSpot = new THREE.SpotLight(0xfff7ed, 24, 13, 0.65, 0.85, 1.35);
       gSpot.position.set(-6.5, 8.18, sz);
       gSpot.target.position.set(-8.95, 4.2, sz);
       scene.add(can, gSpot, gSpot.target);
@@ -1676,10 +1675,10 @@
     rightWall.rotation.y = -Math.PI / 2; rightWall.position.set(9.0, 4.25, 1.5); rightWall.receiveShadow = true;
     scene.add(rightWall);
 
-    const bayLight = new THREE.PointLight(0xe0f2fe, 2.2, 24, 1.15);
-    bayLight.position.set(3.8, 5.8, -1.2); scene.add(bayLight);
-    const bayLight2 = new THREE.PointLight(0xe0f2fe, 2.2, 24, 1.15);
-    bayLight2.position.set(3.8, 5.8, 3.8); scene.add(bayLight2);
+    const bayHeaderSpot = new THREE.SpotLight(0x38bdf8, 10, 9.5, 0.72, 0.85, 1.4);
+    bayHeaderSpot.position.set(4.5, 6.8, 1.2);
+    bayHeaderSpot.target.position.set(8.94, 4.8, 1.2);
+    scene.add(bayHeaderSpot, bayHeaderSpot.target);
 
     // Architectural Backing Panel & Top Cornice on Right Wall (matching Left Wall)
     const bayBacking = new THREE.Mesh(
@@ -1731,7 +1730,7 @@
         new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
       );
       alcove.position.set(8.95, 2.35, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 18, 8, 0.48, 0.75, 1.4);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 22, 8.5, 0.52, 0.82, 1.35);
       baySpot.position.set(6.4, 4.9, bz);
       baySpot.target.position.set(6.95, 1.1, bz);
       scene.add(alcove, baySpot, baySpot.target);
@@ -1869,7 +1868,7 @@
     const pcPhotoTrim = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.025, 1.40, 1, 0.005), matWledEmissive);
     pcPhotoTrim.position.set(PX + 0.395, 1.65, PZ);
     pcGroup.add(pcPhotoFrame, pcPhotoPlane, pcPhotoTrim);
-    const pcInteriorLight = new THREE.PointLight(0xffedd5, 1.6, 3.6, 1.4);
+    const pcInteriorLight = new THREE.PointLight(0xff9e44, 2.2, 2.8, 1.8);
     pcInteriorLight.position.set(PX - 0.35, 2.35, PZ);
     pcGroup.add(pcInteriorLight);
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
