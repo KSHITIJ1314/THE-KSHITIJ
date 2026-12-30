@@ -697,29 +697,30 @@
     /* =========================================================================
        3. BIG ARCHITECTURAL BOX ROOM (18m x 16m x 8.5m — 6-SIDED ENCLOSED)
        ========================================================================= */
-    // Procedural PBR Canvas Textures (Sleek Dark Obsidian Architectural Slate)
+    // Procedural PBR Canvas Textures (Sleek Matte Obsidian Architectural Slate)
     const plankC = document.createElement('canvas'); plankC.width = 512; plankC.height = 512;
     const pctx = plankC.getContext('2d');
-    pctx.fillStyle = '#06080e'; pctx.fillRect(0, 0, 512, 512);
-    for (let y = 0; y < 512; y += 64) {
-      pctx.fillStyle = (y / 64) % 2 === 0 ? '#080b12' : '#05070c';
-      pctx.fillRect(0, y, 512, 62);
-      pctx.fillStyle = '#030408'; pctx.fillRect(0, y + 62, 512, 2);
-      pctx.fillRect(((y / 64) * 180) % 512, y, 2, 64);
+    pctx.fillStyle = '#090d16'; pctx.fillRect(0, 0, 512, 512);
+    for (let ty = 0; ty < 512; ty += 128) {
+      for (let tx = 0; tx < 512; tx += 128) {
+        const shade = ((tx + ty) / 128) % 2 === 0 ? '#0b101b' : '#080c14';
+        pctx.fillStyle = shade;
+        pctx.fillRect(tx + 2, ty + 2, 124, 124);
+      }
     }
+    pctx.fillStyle = 'rgba(2, 4, 8, 0.75)';
+    for (let i = 0; i <= 512; i += 128) { pctx.fillRect(0, i, 512, 2); pctx.fillRect(i, 0, 2, 512); }
     const floorTex = new THREE.CanvasTexture(plankC);
     floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(9, 8);
     floorTex.colorSpace = THREE.SRGBColorSpace;
+    floorTex.anisotropy = MAX_ANISO;
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.28, metalness: 0.45 })
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.36, metalness: 0.35 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
-
-    const grid = new THREE.GridHelper(18, 18, 0x0f172a, 0x090d16);
-    grid.position.set(0, 0.004, 1.5); scene.add(grid);
 
     const wallMat = new THREE.MeshStandardMaterial({ color: 0x0c111b, roughness: 0.78, metalness: 0.18 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x1a2234, roughness: 0.32, metalness: 0.65 });
@@ -984,6 +985,14 @@
       const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 6.2, 0.06, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x2a1e16, roughness: 0.72 }));
       slat.position.set(sx, 3.3, -6.46); scene.add(slat);
     }
+    [-4.78, 4.78].forEach((cx) => {
+      const cove = new THREE.Mesh(new RoundedBoxGeometry(0.03, 6.1, 0.03, 1, 0.008), matWledEmissive);
+      cove.position.set(cx, 3.3, -6.46); scene.add(cove);
+    });
+    const portraitSpot = new THREE.SpotLight(0xfff7ed, 12, 8.5, 0.55, 0.85, 1.4);
+    portraitSpot.position.set(0, 7.6, -3.2);
+    portraitSpot.target.position.set(0, 4.9, -6.45);
+    scene.add(portraitSpot, portraitSpot.target);
     const wallPhotoFrame = new THREE.Mesh(new RoundedBoxGeometry(1.98, 2.22, 0.05, 3, 0.02), matChairBlack);
     wallPhotoFrame.position.set(0, 4.92, -6.46);
     const wallPhotoRim = new THREE.Mesh(new RoundedBoxGeometry(2.02, 2.26, 0.02, 2, 0.01), matWledEmissive);
@@ -1018,7 +1027,7 @@
     // Modern Studio Architect Linear Task Lamp (Blender GLB + Focused Warm Downward SpotLight)
     const lampGroup = new THREE.Group();
     loadGLB('./models/lamp.glb', lampGroup, null, { scale: 1.0, x: -3.65, y: 1.54, z: DZ - 0.58 });
-    const lampSpot = new THREE.SpotLight(0xffedd5, 9.5, 6.5, 0.65, 0.85, 1.6);
+    const lampSpot = new THREE.SpotLight(0xffedd5, 16.0, 7.0, 0.74, 0.88, 1.5);
     lampSpot.position.set(-3.12, 2.50, DZ - 0.22);
     lampSpot.target.position.set(-3.15, 1.53, DZ + 0.35);
     lampSpot.castShadow = true;
@@ -1868,7 +1877,7 @@
     const pcPhotoTrim = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.025, 1.40, 1, 0.005), matWledEmissive);
     pcPhotoTrim.position.set(PX + 0.395, 1.65, PZ);
     pcGroup.add(pcPhotoFrame, pcPhotoPlane, pcPhotoTrim);
-    const pcInteriorLight = new THREE.PointLight(0xff9e44, 2.2, 2.8, 1.8);
+    const pcInteriorLight = new THREE.PointLight(0xff9e44, 4.8, 4.0, 1.6);
     pcInteriorLight.position.set(PX - 0.35, 2.35, PZ);
     pcGroup.add(pcInteriorLight);
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
