@@ -332,7 +332,7 @@
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="shakti">SHAKTI</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="calendar">Timeline</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="wallJump">Wall of Fame</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="projectsJump">Projects Bay</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="projectsJump">Proto Vault</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="pc">Connect</button>
     </div>
   </nav>
@@ -1067,35 +1067,35 @@
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.3), new THREE.Vector3(1.38, 1.74, DZ + 0.78));
 
-    // Machined Holo-Blueprint Project Console on Left Side of Keyboard -> Jumps to Right-Side 3D Projects Bay!
+    // Machined CNC Holo-Console ("PROTO VAULT") on Left Side of Keyboard -> Jumps to Right-Side 3D Proto Vault!
     const projDockGroup = new THREE.Group();
     projDockGroup.position.set(-1.55, 1.54, DZ + 0.72);
     projDockGroup.rotation.y = 0.25;
-    const dockBase = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.08, 0.44, 3, 0.02), matMetal);
-    dockBase.position.set(0, 0.04, 0); dockBase.castShadow = true;
-    const dockRim = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.018, 0.46, 2, 0.008), matWledEmissive);
-    dockRim.position.set(0, 0.015, 0);
-    const dockStem = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.16, 0.08, 2, 0.012), matMetal);
-    dockStem.position.set(0, 0.14, -0.06);
+    let holoRing = null;
+    loadGLB('./models/proto_dock.glb', projDockGroup, projDockGroup, {
+      scale: 1.0,
+      onLoad: (root) => {
+        root.traverse((c) => { if (c.name === 'HoloRing') holoRing = c; });
+      }
+    });
     const dockScreenGroup = new THREE.Group();
-    dockScreenGroup.position.set(0, 0.3, 0);
+    dockScreenGroup.position.set(0, 0.305, 0.01);
     dockScreenGroup.rotation.x = -0.32;
-    const dockScreenFrame = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.38, 0.04, 3, 0.015), matChairBlack);
     const pdC = document.createElement('canvas'); pdC.width = 1024; pdC.height = 640;
     const pdctx = pdC.getContext('2d');
     drawStudioCard(pdctx, 1024, 640, '#38bdf8', true);
-    pdctx.fillStyle = '#38bdf8'; pdctx.font = 'bold 54px "JetBrains Mono", monospace'; pdctx.textAlign = 'center'; pdctx.fillText('PROJECTS BAY', 512, 210);
-    pdctx.fillStyle = '#ffffff'; pdctx.font = 'bold 104px Inter, sans-serif'; pdctx.fillText('HARDWARE LAB', 512, 355);
-    pdctx.fillStyle = '#94a3b8'; pdctx.font = 'bold 42px "JetBrains Mono", monospace'; pdctx.fillText('MANZIL · AEROPATH · BCI · SOS', 512, 475);
+    pdctx.fillStyle = '#38bdf8'; pdctx.font = 'bold 42px "JetBrains Mono", monospace'; pdctx.textAlign = 'center'; pdctx.fillText('HARDWARE & ROBOTICS LAB', 512, 185);
+    pdctx.fillStyle = '#ffffff'; pdctx.font = 'bold 116px Inter, sans-serif'; pdctx.fillText('PROTO VAULT', 512, 340);
+    pdctx.fillStyle = '#94a3b8'; pdctx.font = 'bold 38px "JetBrains Mono", monospace'; pdctx.fillText('MANZIL · AEROPATH · NEUROCOMM · SHAKTI', 512, 465);
     const pdTex = crispTex(pdC);
-    const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.32), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
+    const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.92 }));
     dockScreen.position.z = 0.022;
-    dockScreenGroup.add(dockScreenFrame, dockScreen);
+    dockScreenGroup.add(dockScreen);
     const projClickMarker = makeClickMarker(0.54, 0.28, '#facc15');
-    projClickMarker.position.set(0, 0.56, 0.04);
-    projDockGroup.add(dockBase, dockRim, dockStem, dockScreenGroup, projClickMarker);
+    projClickMarker.position.set(0, 0.64, 0.04);
+    projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
-    registerInteractive(projDockGroup, 'projectsJump', 'Projects Bay', new THREE.Vector3(-3.8, 3.15, 1.2), new THREE.Vector3(8.8, 2.65, 1.2));
+    registerInteractive(projDockGroup, 'projectsJump', 'Proto Vault', new THREE.Vector3(-3.8, 3.15, 1.2), new THREE.Vector3(8.8, 2.65, 1.2));
     scene.add(deskGroup);
 
     /* =========================================================================
@@ -1706,7 +1706,7 @@
     const psctx = pSignC.getContext('2d');
     drawStudioCard(psctx, 1536, 280, '#38bdf8', true);
     psctx.fillStyle = '#f8fafc'; psctx.font = 'bold 108px Inter, sans-serif'; psctx.textAlign = 'center';
-    psctx.fillText('PROJECTS BAY', 768, 150);
+    psctx.fillText('PROTO VAULT', 768, 150);
     psctx.fillStyle = '#38bdf8'; psctx.font = 'bold 34px "JetBrains Mono", monospace';
     psctx.fillText('MANZIL V2  ·  AEROPATH VTOL  ·  NEUROCOMM BCI  ·  SHAKTI SOS', 768, 224);
     const pSignTex = crispTex(pSignC);
@@ -2229,6 +2229,7 @@
       droneRotors.forEach((r, idx) => { r.rotation.y += (hoveredKey === 'aeropath' ? 0.45 : 0.08) * (idx % 2 === 0 ? 1 : -1); });
       pcFans.forEach((f) => { f.rotation.x += 0.18; });
       if (neuroHalo) neuroHalo.rotation.z += (hoveredKey === 'neurocom' ? 0.06 : 0.015);
+      if (holoRing) { holoRing.rotation.z += (hoveredKey === 'projectsJump' ? 0.07 : 0.02); holoRing.position.y = 0.52 + Math.sin(t * 2.5) * 0.012; }
       droneBody.position.y = 1.56 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
       deskClickMarker.position.y = 1.26 + Math.sin(t * 3.0) * 0.03;
