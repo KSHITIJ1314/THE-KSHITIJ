@@ -1090,60 +1090,323 @@
     /* =========================================================================
        6. 6-MONITOR CURVED BATTLESTATION ON ARTICULATED HYDRAULIC VESA ARMS
        ========================================================================= */
-    const liveMonC = document.createElement('canvas'); liveMonC.width = 960; liveMonC.height = 540;
-    const liveCtx = liveMonC.getContext('2d');
-    const liveTex = crispTex(liveMonC);
-    function drawLiveMonitor(t, accentHex) {
-      liveCtx.save(); liveCtx.scale(960 / 1024, 540 / 576);
-      liveCtx.fillStyle = '#080e1a'; liveCtx.fillRect(0, 0, 1024, 576);
-      liveCtx.strokeStyle = 'rgba(255,255,255,0.08)'; liveCtx.lineWidth = 1;
-      for (let gx = 0; gx < 1024; gx += 48) { liveCtx.beginPath(); liveCtx.moveTo(gx, 0); liveCtx.lineTo(gx, 576); liveCtx.stroke(); }
-      for (let gy = 0; gy < 576; gy += 48) { liveCtx.beginPath(); liveCtx.moveTo(0, gy); liveCtx.lineTo(1024, gy); liveCtx.stroke(); }
-      liveCtx.strokeStyle = accentHex; liveCtx.lineWidth = 5; liveCtx.strokeRect(20, 20, 984, 536);
-      liveCtx.fillStyle = accentHex; liveCtx.font = 'bold 34px "JetBrains Mono", monospace';
-      liveCtx.fillText('01 · MANZIL V2', 52, 84);
-      liveCtx.fillStyle = '#ffffff'; liveCtx.font = 'bold 74px Inter, sans-serif';
-      liveCtx.fillText('Smart Wheelchair', 52, 168);
-      liveCtx.fillStyle = '#94a3b8'; liveCtx.font = 'bold 28px "JetBrains Mono", monospace';
-      liveCtx.fillText('STM32F407 · ESP32-S3 · 10/10 SIL', 52, 224);
-      liveCtx.strokeStyle = '#34d399'; liveCtx.lineWidth = 4; liveCtx.beginPath();
-      for (let x = 52; x <= 560; x += 6) {
-        const y = 340 + Math.sin(x * 0.045 - t * 5.2) * 34 + Math.cos(x * 0.11 + t * 3) * 14;
-        if (x === 52) liveCtx.moveTo(x, y); else liveCtx.lineTo(x, y);
-      }
-      liveCtx.stroke();
-      const cx = 790, cy = 355, r = 110;
-      liveCtx.strokeStyle = 'rgba(56,189,248,0.45)'; liveCtx.lineWidth = 2;
-      liveCtx.beginPath(); liveCtx.arc(cx, cy, r, 0, Math.PI * 2); liveCtx.stroke();
-      liveCtx.beginPath(); liveCtx.arc(cx, cy, r * 0.6, 0, Math.PI * 2); liveCtx.stroke();
-      liveCtx.strokeStyle = accentHex; liveCtx.lineWidth = 3;
-      liveCtx.beginPath(); liveCtx.moveTo(cx, cy); liveCtx.lineTo(cx + Math.cos(t * 2.1) * r, cy + Math.sin(t * 2.1) * r); liveCtx.stroke();
-      liveCtx.restore();
-      liveTex.needsUpdate = true;
+    function makeMonCanvas() {
+      const c = document.createElement('canvas'); c.width = 960; c.height = 540;
+      return { c, x: c.getContext('2d'), tex: crispTex(c) };
     }
-    drawLiveMonitor(0, '#22d3ee');
+    const monScreens = [makeMonCanvas(), makeMonCanvas(), makeMonCanvas(), makeMonCanvas(), makeMonCanvas(), makeMonCanvas()];
 
-    function makeStaticMonTex(num, badge, title, line1, line2, col) {
-      const c = document.createElement('canvas'); c.width = 1920; c.height = 1080;
-      const x = c.getContext('2d'); x.scale(1920 / 1024, 1080 / 576);
+    function monFrameBase(x, col, tag, title, rightBadge) {
+      x.save(); x.scale(960 / 1024, 540 / 576);
       drawStudioCard(x, 1024, 576, col, true);
-      x.strokeStyle = 'rgba(255,255,255,0.06)'; x.lineWidth = 1;
-      for (let gx = 40; gx < 984; gx += 48) { x.beginPath(); x.moveTo(gx, 32); x.lineTo(gx, 544); x.stroke(); }
+      // Subtle engineering grid
+      x.strokeStyle = 'rgba(255,255,255,0.045)'; x.lineWidth = 1;
+      for (let gx = 48; gx < 984; gx += 48) { x.beginPath(); x.moveTo(gx, 32); x.lineTo(gx, 544); x.stroke(); }
       for (let gy = 32; gy < 544; gy += 48) { x.beginPath(); x.moveTo(40, gy); x.lineTo(984, gy); x.stroke(); }
-      x.fillStyle = col + '22'; x.fillRect(52, 66, 360, 44);
-      x.strokeStyle = col; x.lineWidth = 2; x.strokeRect(52, 66, 360, 44);
-      x.fillStyle = col; x.font = 'bold 24px "JetBrains Mono", monospace'; x.fillText(num + ' · ' + badge, 70, 96);
-      x.fillStyle = '#ffffff'; x.font = 'bold 92px Inter, sans-serif'; x.fillText(title, 56, 224);
-      x.fillStyle = col; x.fillRect(56, 264, 220, 6);
-      x.fillStyle = '#e2e8f0'; x.font = 'bold 34px "JetBrains Mono", monospace'; x.fillText(line1, 56, 344);
-      x.fillStyle = '#94a3b8'; x.font = '28px "JetBrains Mono", monospace'; x.fillText(line2, 56, 404);
-      // Sleek HUD telemetry footer bar
-      x.fillStyle = 'rgba(255,255,255,0.07)'; x.fillRect(56, 462, 912, 34);
-      x.fillStyle = col; x.fillRect(56, 462, num === '05' || num === '06' ? 320 : 760, 34);
-      x.fillStyle = '#060a12'; x.font = 'bold 20px "JetBrains Mono", monospace';
-      x.fillText(num === '05' || num === '06' ? 'R&D PROTOTYPING ACTIVE' : 'CLICK TO OPEN DOSSIER', 76, 486);
-      return crispTex(c);
+      // Top header bar
+      x.fillStyle = col + '18'; x.fillRect(36, 40, 952, 54);
+      x.fillStyle = col; x.fillRect(36, 40, 6, 54);
+      x.font = 'bold 21px "JetBrains Mono", monospace';
+      x.fillText(tag, 56, 74);
+      x.fillStyle = '#ffffff'; x.font = 'bold 34px Inter, sans-serif';
+      x.fillText(title, 330, 77);
+      // Right live status pill
+      x.fillStyle = col + '28'; x.fillRect(770, 50, 198, 34);
+      x.strokeStyle = col; x.lineWidth = 1.5; x.strokeRect(770, 50, 198, 34);
+      x.fillStyle = col; x.font = 'bold 17px "JetBrains Mono", monospace';
+      x.fillText(rightBadge, 788, 73);
+      // Bottom telemetry strip
+      x.fillStyle = 'rgba(15,23,42,0.85)'; x.fillRect(36, 500, 952, 42);
+      x.strokeStyle = col + '55'; x.lineWidth = 1.5; x.strokeRect(36, 500, 952, 42);
     }
+
+    function drawMonitorScreen(idx, t, accentHex) {
+      const m = monScreens[idx];
+      const x = m.x;
+      if (idx === 0) {
+        const col = accentHex || '#22d3ee';
+        monFrameBase(x, col, '01 · MANZIL V2', 'SMART WHEELCHAIR', 'SIL 10/10 · LIVE');
+        // Left: 360 LiDAR Polar Radar
+        const cx = 235, cy = 295, R = 158;
+        x.fillStyle = 'rgba(8,14,26,0.9)'; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fill();
+        [1, 0.66, 0.33].forEach(s => {
+          x.strokeStyle = col + '44'; x.lineWidth = 1.5;
+          x.beginPath(); x.arc(cx, cy, R * s, 0, Math.PI * 2); x.stroke();
+        });
+        x.strokeStyle = col + '28';
+        x.beginPath(); x.moveTo(cx - R, cy); x.lineTo(cx + R, cy); x.moveTo(cx, cy - R); x.lineTo(cx, cy + R); x.stroke();
+        const sweep = (t * 2.2) % (Math.PI * 2);
+        const grad = x.createRadialGradient(cx, cy, 10, cx, cy, R);
+        grad.addColorStop(0, col + '55'); grad.addColorStop(1, col + '05');
+        x.fillStyle = grad;
+        x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, R, sweep - 0.55, sweep); x.closePath(); x.fill();
+        x.strokeStyle = col; x.lineWidth = 3;
+        x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(sweep) * R, cy + Math.sin(sweep) * R); x.stroke();
+        // Obstacle blips
+        [[0.7, 0.65], [2.4, 0.48], [4.1, 0.78], [5.3, 0.55]].forEach(([a, d], bi) => {
+          const pulse = 5 + Math.sin(t * 4 + bi) * 2;
+          x.fillStyle = bi === 1 ? '#f43f5e' : '#34d399';
+          x.beginPath(); x.arc(cx + Math.cos(a) * R * d, cy + Math.sin(a) * R * d, pulse, 0, Math.PI * 2); x.fill();
+        });
+        x.fillStyle = '#94a3b8'; x.font = 'bold 17px "JetBrains Mono", monospace';
+        x.fillText('360° LIDAR + ULTRASONIC', 110, 480);
+
+        // Right: Active Tilt Attitude + Dual BLDC Torque
+        x.fillStyle = 'rgba(15,23,42,0.72)'; x.fillRect(438, 118, 548, 172);
+        x.strokeStyle = col + '44'; x.strokeRect(438, 118, 548, 172);
+        x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('ACTIVE TILT-RESPONSIVE STABILITY', 462, 150);
+        const tiltDeg = (Math.sin(t * 1.4) * 2.4).toFixed(1);
+        x.fillStyle = '#ffffff'; x.font = 'bold 42px "JetBrains Mono", monospace';
+        x.fillText((tiltDeg >= 0 ? '+' : '') + tiltDeg + '°', 462, 208);
+        x.fillStyle = '#34d399'; x.font = 'bold 20px "JetBrains Mono", monospace';
+        x.fillText('LEVEL LOCK: ENGAGED', 462, 250);
+        // Pitch horizon bar
+        x.save(); x.translate(825, 208); x.rotate(Math.sin(t * 1.4) * 0.08);
+        x.strokeStyle = col; x.lineWidth = 4; x.beginPath(); x.moveTo(-78, 0); x.lineTo(78, 0); x.stroke();
+        x.fillStyle = col; x.beginPath(); x.arc(0, 0, 8, 0, Math.PI * 2); x.fill();
+        x.restore();
+
+        // Dual Motor RPM & Battery Bars
+        x.fillStyle = 'rgba(15,23,42,0.72)'; x.fillRect(438, 308, 548, 172);
+        x.strokeStyle = col + '44'; x.strokeRect(438, 308, 548, 172);
+        const mL = 0.68 + Math.sin(t * 2.5) * 0.14, mR = 0.68 + Math.cos(t * 2.3) * 0.14;
+        [['MOTOR-L', mL, 348, col], ['MOTOR-R', mR, 396, '#34d399'], ['LiFePO4', 0.92, 444, '#f59e0b']].forEach(([lbl, val, yy, bc]) => {
+          x.fillStyle = '#cbd5e1'; x.font = 'bold 18px "JetBrains Mono", monospace'; x.fillText(lbl, 462, yy + 18);
+          x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(585, yy, 290, 22);
+          x.fillStyle = bc; x.fillRect(585, yy, 290 * val, 22);
+          x.fillStyle = '#fff'; x.fillText(Math.round(val * 100) + '%', 892, yy + 18);
+        });
+        x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('STM32F407 + ESP32-S3  ·  VOICE + JOYSTICK  ·  ASIA BOOK OF RECORDS', 56, 528);
+      } else if (idx === 1) {
+        const col = '#f59e0b';
+        monFrameBase(x, col, '02 · AEROPATH', 'AUTONOMOUS VTOL', '88 KM/H · AUTO');
+        // Left: Synthetic Artificial Horizon HUD
+        const hx = 240, hy = 295, hR = 152;
+        x.save();
+        x.beginPath(); x.arc(hx, hy, hR, 0, Math.PI * 2); x.clip();
+        const bank = Math.sin(t * 1.1) * 0.14, pitch = Math.sin(t * 1.7) * 14;
+        x.translate(hx, hy); x.rotate(bank);
+        x.fillStyle = '#0c2438'; x.fillRect(-hR * 1.5, -hR * 1.5, hR * 3, hR * 1.5 + pitch);
+        x.fillStyle = '#1c1409'; x.fillRect(-hR * 1.5, pitch, hR * 3, hR * 1.5);
+        x.strokeStyle = col; x.lineWidth = 3;
+        x.beginPath(); x.moveTo(-hR, pitch); x.lineTo(hR, pitch); x.stroke();
+        [-40, -20, 20, 40].forEach(py => {
+          x.strokeStyle = 'rgba(255,255,255,0.5)'; x.lineWidth = 2;
+          x.beginPath(); x.moveTo(-42, pitch + py); x.lineTo(-14, pitch + py);
+          x.moveTo(14, pitch + py); x.lineTo(42, pitch + py); x.stroke();
+        });
+        x.restore();
+        x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.arc(hx, hy, hR, 0, Math.PI * 2); x.stroke();
+        x.fillStyle = '#fff'; x.font = 'bold 20px "JetBrains Mono", monospace';
+        x.fillText('ALT 142m   GS 88km/h', 120, 480);
+
+        // Right: Autonomous Medical Corridor Route Map
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(438, 118, 548, 224);
+        x.strokeStyle = col + '44'; x.strokeRect(438, 118, 548, 224);
+        x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('AUTONOMOUS MEDICAL CORRIDOR', 462, 150);
+        const pts = [[490, 285, 'HUB-A'], [640, 205, 'WP-01'], [795, 250, 'WP-02'], [935, 185, 'CLINIC']];
+        x.strokeStyle = col + '88'; x.lineWidth = 3; x.setLineDash([8, 6]);
+        x.beginPath(); pts.forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.stroke();
+        x.setLineDash([]);
+        pts.forEach(([px, py, lbl]) => {
+          x.fillStyle = '#0f172a'; x.beginPath(); x.arc(px, py, 10, 0, Math.PI * 2); x.fill();
+          x.strokeStyle = col; x.lineWidth = 3; x.stroke();
+          x.fillStyle = '#cbd5e1'; x.font = 'bold 15px "JetBrains Mono", monospace'; x.fillText(lbl, px - 24, py + 28);
+        });
+        const prog = (t * 0.22) % 1;
+        const seg = Math.min(2, Math.floor(prog * 3)), f = prog * 3 - seg;
+        const ux = pts[seg][0] + (pts[seg + 1][0] - pts[seg][0]) * f;
+        const uy = pts[seg][1] + (pts[seg + 1][1] - pts[seg][1]) * f;
+        x.fillStyle = '#34d399'; x.beginPath(); x.arc(ux, uy, 8 + Math.sin(t * 8) * 2, 0, Math.PI * 2); x.fill();
+
+        // Bottom-Right: 4 Tilt-Rotor Gauges
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(438, 356, 548, 124);
+        x.strokeStyle = col + '44'; x.strokeRect(438, 356, 548, 124);
+        ['R1-FL', 'R2-FR', 'R3-RL', 'R4-RR'].forEach((rn, ri) => {
+          const rx = 505 + ri * 132, ry = 418, val = 0.78 + Math.sin(t * 5 + ri) * 0.08;
+          x.strokeStyle = 'rgba(255,255,255,0.12)'; x.lineWidth = 8;
+          x.beginPath(); x.arc(rx, ry, 34, 0, Math.PI * 2); x.stroke();
+          x.strokeStyle = col;
+          x.beginPath(); x.arc(rx, ry, 34, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * val); x.stroke();
+          x.fillStyle = '#fff'; x.font = 'bold 15px "JetBrains Mono", monospace'; x.fillText(rn, rx - 22, ry + 6);
+        });
+        x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('QUAD-TILT VTOL  ·  2D LIDAR SLAM  ·  12x FASTER MEDICAL DELIVERY', 56, 528);
+      } else if (idx === 2) {
+        const col = '#34d399';
+        monFrameBase(x, col, '03 · NEUROCOMM', 'NON-INVASIVE BCI', '98.4% ACC · 150HZ');
+        // Left: 4-Channel Live EEG/EMG Oscilloscope
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(38, 118, 520, 362);
+        x.strokeStyle = col + '44'; x.strokeRect(38, 118, 520, 362);
+        x.fillStyle = col; x.font = 'bold 18px "JetBrains Mono", monospace';
+        x.fillText('4-CH DRY EEG + EMG STREAM', 58, 148);
+        [['Fp1', '#34d399', 195], ['Cz', '#22d3ee', 265], ['Pz', '#a855f7', 335], ['EMG', '#f59e0b', 405]].forEach(([ch, cc, cy], ci) => {
+          x.fillStyle = cc; x.font = 'bold 17px "JetBrains Mono", monospace'; x.fillText(ch, 54, cy + 6);
+          x.strokeStyle = cc; x.lineWidth = 2.6; x.beginPath();
+          for (let px = 110; px <= 536; px += 5) {
+            const wave = Math.sin(px * 0.06 - t * (5 + ci)) * 14 + Math.cos(px * 0.14 + t * 3) * 7;
+            const spike = (Math.abs(((px + t * 90) % 210) - 105) < 10) ? -22 : 0;
+            const py = cy + wave + (ci === 2 ? spike : 0);
+            if (px === 110) x.moveTo(px, py); else x.lineTo(px, py);
+          }
+          x.stroke();
+        });
+
+        // Right: Live 6x6 P300 Speller Matrix
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(578, 118, 408, 362);
+        x.strokeStyle = col + '44'; x.strokeRect(578, 118, 408, 362);
+        x.fillStyle = col; x.font = 'bold 18px "JetBrains Mono", monospace';
+        x.fillText('P300 SPELLER MATRIX', 598, 148);
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        const flashRow = Math.floor(t * 4) % 6, flashCol = Math.floor(t * 3.1) % 6;
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 6; c++) {
+            const bx = 602 + c * 60, by = 168 + r * 42;
+            const active = (r === flashRow || c === flashCol);
+            x.fillStyle = (r === flashRow && c === flashCol) ? col : (active ? col + '33' : 'rgba(255,255,255,0.05)');
+            x.fillRect(bx, by, 52, 34);
+            x.fillStyle = (r === flashRow && c === flashCol) ? '#060a12' : '#e2e8f0';
+            x.font = 'bold 20px "JetBrains Mono", monospace';
+            x.fillText(chars[r * 6 + c], bx + 19, by + 24);
+          }
+        }
+        x.fillStyle = '#060a12'; x.fillRect(602, 428, 356, 36);
+        x.strokeStyle = col; x.strokeRect(602, 428, 356, 36);
+        x.fillStyle = col; x.font = 'bold 20px "JetBrains Mono", monospace';
+        x.fillText('> WATER PLEASE' + (Math.floor(t * 2) % 2 ? '_' : ''), 616, 453);
+        x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('150 HZ P300 EEG + EMG  ·  LOCKED-IN COMMUNICATION  ·  IRJET DEC 2026', 56, 528);
+      } else if (idx === 3) {
+        const col = '#f43f5e';
+        monFrameBase(x, col, '04 · SHAKTI', 'SAFETY WEARABLE', 'ARMED · <1.5S SOS');
+        // Left: Live ECG Heartbeat Waveform + BPM
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(38, 118, 490, 224);
+        x.strokeStyle = col + '44'; x.strokeRect(38, 118, 490, 224);
+        const bpm = 76 + Math.round(Math.sin(t * 0.9) * 3);
+        x.fillStyle = col; x.font = 'bold 20px "JetBrains Mono", monospace'; x.fillText('BIOMETRIC HEART RATE', 58, 150);
+        x.fillStyle = '#ffffff'; x.font = 'bold 46px "JetBrains Mono", monospace'; x.fillText(bpm + ' BPM', 340, 160);
+        x.strokeStyle = col; x.lineWidth = 3.5; x.beginPath();
+        for (let px = 58; px <= 506; px += 4) {
+          const ph = ((px * 0.035 - t * 2.2) % 1 + 1) % 1;
+          let ecg = 0;
+          if (ph > 0.42 && ph < 0.46) ecg = 14;
+          else if (ph >= 0.46 && ph < 0.50) ecg = -68;
+          else if (ph >= 0.50 && ph < 0.54) ecg = 26;
+          else if (ph > 0.62 && ph < 0.72) ecg = -14;
+          const py = 265 + ecg;
+          if (px === 58) x.moveTo(px, py); else x.lineTo(px, py);
+        }
+        x.stroke();
+
+        // Bottom-Left: 3-Axis Impact + Encryption
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(38, 356, 490, 124);
+        x.strokeStyle = col + '44'; x.strokeRect(38, 356, 490, 124);
+        x.fillStyle = '#cbd5e1'; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('IMU IMPACT TRIGGER: STANDBY (0.04G)', 58, 398);
+        x.fillStyle = '#34d399';
+        x.fillText('HARDWARE AES-128 LINK: ENCRYPTED', 58, 444);
+
+        // Right: Live GPS Beacon Radar
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(548, 118, 438, 362);
+        x.strokeStyle = col + '44'; x.strokeRect(548, 118, 438, 362);
+        const gx = 767, gy = 290;
+        [45, 90, 135].forEach(r => {
+          x.strokeStyle = col + '33'; x.lineWidth = 1.5;
+          x.beginPath(); x.arc(gx, gy, r, 0, Math.PI * 2); x.stroke();
+        });
+        const pingR = ((t * 55) % 135);
+        x.strokeStyle = col; x.lineWidth = 3;
+        x.beginPath(); x.arc(gx, gy, pingR, 0, Math.PI * 2); x.stroke();
+        x.fillStyle = col; x.beginPath(); x.arc(gx, gy, 10, 0, Math.PI * 2); x.fill();
+        x.fillStyle = '#fff'; x.font = 'bold 18px "JetBrains Mono", monospace';
+        x.fillText('25.3176° N · 82.9739° E', 645, 456);
+        x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('GPS + GSM + HR TRIGGER  ·  SUB-1.5S DISPATCH  ·  IRJET OCT 2024', 56, 528);
+      } else if (idx === 4) {
+        const col = '#a855f7';
+        monFrameBase(x, col, '05 · R&D LAB', 'COMING SOON', 'FOC · PROTOTYPING');
+        // Left: Rotating 3D Wireframe Rotor + 3-Phase FOC Currents
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(38, 118, 470, 362);
+        x.strokeStyle = col + '44'; x.strokeRect(38, 118, 470, 362);
+        const rx = 272, ry = 248;
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2 + t * 1.3;
+          const x1 = rx + Math.cos(a) * 92, y1 = ry + Math.sin(a) * 42;
+          const x2 = rx + Math.cos(a + Math.PI) * 92, y2 = ry + Math.sin(a + Math.PI) * 42;
+          x.strokeStyle = i % 2 === 0 ? col : '#38bdf8'; x.lineWidth = 2;
+          x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
+        }
+        x.strokeStyle = col; x.lineWidth = 3;
+        x.beginPath(); x.ellipse(rx, ry, 94, 44, 0, 0, Math.PI * 2); x.stroke();
+        // 3-phase FOC waves
+        [0, 2.09, 4.18].forEach((ph, wi) => {
+          x.strokeStyle = ['#a855f7', '#38bdf8', '#34d399'][wi]; x.lineWidth = 2.5; x.beginPath();
+          for (let px = 64; px <= 480; px += 6) {
+            const py = 408 + Math.sin(px * 0.045 - t * 4.5 + ph) * 32;
+            if (px === 64) x.moveTo(px, py); else x.lineTo(px, py);
+          }
+          x.stroke();
+        });
+        // Right: R&D Milestone Checklist
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(528, 118, 458, 362);
+        x.strokeStyle = col + '44'; x.strokeRect(528, 118, 458, 362);
+        x.fillStyle = '#ffffff'; x.font = 'bold 38px Inter, sans-serif'; x.fillText('NEXT-GEN VESC', 556, 180);
+        x.fillStyle = col; x.font = 'bold 20px "JetBrains Mono", monospace'; x.fillText('NEURAL + ROBOTICS ACTUATION', 556, 218);
+        [['[DONE] CUSTOM BLDC STATOR', '#34d399', 284], ['[LIVE] VESC FOC TUNING', col, 338], ['[NEXT] FIELD BENCHMARK', '#94a3b8', 392], ['[Q2]   OPEN RELEASE', '#64748b', 446]].forEach(([st, sc, sy]) => {
+          x.fillStyle = sc; x.font = 'bold 22px "JetBrains Mono", monospace'; x.fillText(st, 556, sy);
+        });
+        x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('R&D BENCH ACTIVE  ·  VESC FOC + HIGH-TORQUE ROBOTICS', 56, 528);
+      } else {
+        const col = '#6366f1';
+        monFrameBase(x, col, '06 · OPEN HW', 'COMING SOON', 'KICAD 8 · BUILD');
+        // Left: Animated PCB Trace Routing
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(38, 118, 470, 362);
+        x.strokeStyle = col + '44'; x.strokeRect(38, 118, 470, 362);
+        x.fillStyle = '#1e1b4b'; x.fillRect(218, 240, 110, 110);
+        x.strokeStyle = col; x.lineWidth = 3; x.strokeRect(218, 240, 110, 110);
+        x.fillStyle = '#fff'; x.font = 'bold 20px "JetBrains Mono", monospace'; x.fillText('STM32', 242, 302);
+        const traces = [
+          [[218, 265], [140, 265], [90, 200]],
+          [[218, 325], [140, 325], [88, 395]],
+          [[328, 265], [405, 265], [456, 195]],
+          [[328, 325], [405, 325], [456, 405]],
+          [[273, 240], [273, 160]], [[273, 350], [273, 435]]
+        ];
+        traces.forEach((tr, ti) => {
+          x.strokeStyle = col + '88'; x.lineWidth = 3; x.beginPath();
+          tr.forEach(([tx, ty], i) => i ? x.lineTo(tx, ty) : x.moveTo(tx, ty)); x.stroke();
+          const last = tr[tr.length - 1];
+          x.fillStyle = '#38bdf8'; x.beginPath(); x.arc(last[0], last[1], 7, 0, Math.PI * 2); x.fill();
+          const p = (t * 0.9 + ti * 0.25) % 1;
+          const px = tr[0][0] + (last[0] - tr[0][0]) * p, py = tr[0][1] + (last[1] - tr[0][1]) * p;
+          x.fillStyle = '#ffffff'; x.beginPath(); x.arc(px, py, 5, 0, Math.PI * 2); x.fill();
+        });
+        // Right: Engineering Build Terminal
+        x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(528, 118, 458, 362);
+        x.strokeStyle = col + '44'; x.strokeRect(528, 118, 458, 362);
+        x.fillStyle = '#ffffff'; x.font = 'bold 36px Inter, sans-serif'; x.fillText('OPEN HARDWARE', 556, 178);
+        const logs = [
+          ['[OK] KiCad 8 4-Layer PCB', '#34d399'],
+          ['[OK] DRC 0 Errors / 0 Warn', '#34d399'],
+          ['[OK] CAN-FD + USB-C PD', '#38bdf8'],
+          ['[..] Firmware Bring-Up', '#f59e0b'],
+          ['[..] Repo Release Soon', col]
+        ];
+        logs.forEach(([ln, lc], li) => {
+          x.fillStyle = lc; x.font = 'bold 20px "JetBrains Mono", monospace';
+          x.fillText(ln, 556, 245 + li * 48);
+        });
+        x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
+        x.fillText('IN PROTOTYPING  ·  OPEN-SOURCE SCHEMATICS & FIRMWARE COMING SOON', 56, 528);
+      }
+      x.restore();
+      m.tex.needsUpdate = true;
+    }
+    for (let mi = 0; mi < 6; mi++) drawMonitorScreen(mi, 0, '#22d3ee');
 
     const screenMats = [];
     function makeMonitorUnit(x, y, z, rotY, rotX, tex, key, label, focusPos, focusTarget) {
@@ -1157,12 +1420,12 @@
     }
 
     const mz = DZ - 0.52;
-    makeMonitorUnit(-1.66, 2.12, mz + 0.14,  0.24, 0, liveTex, 'monitors', '01 · Manzil V2 Smart Wheelchair', new THREE.Vector3(-0.95, 2.15, DZ + 2.05), new THREE.Vector3(-1.66, 2.12, mz + 0.14));
-    makeMonitorUnit(0,     2.12, mz,         0,    0, makeStaticMonTex('02', 'AUTONOMOUS UAV', 'AEROPATH', 'LiDAR Quad-Tilt · 88 km/h VTOL', '12x Faster Medical Delivery · IRJET', '#f59e0b'), 'aeropath', '02 · AEROPATH VTOL Drone', new THREE.Vector3(0, 2.15, DZ + 2.05), new THREE.Vector3(0, 2.12, mz));
-    makeMonitorUnit(1.66,  2.12, mz + 0.14, -0.24, 0, makeStaticMonTex('03', 'NON-INVASIVE BCI', 'NEUROCOMM', '150 Hz P300 EEG + EMG · IRJET 26', 'Locked-In Communication · 98.4% Acc', '#34d399'), 'neurocom', '03 · NeuroComm BCI', new THREE.Vector3(0.95, 2.15, DZ + 2.05), new THREE.Vector3(1.66, 2.12, mz + 0.14));
-    makeMonitorUnit(-1.66, 3.06, mz + 0.18,  0.24, 0.07, makeStaticMonTex('04', 'SAFETY WEARABLE', 'SHAKTI', 'GPS + SOS Bracelet · IRJET Paper', 'Sub-1.5s Dispatch · Hardware AES-128', '#f43f5e'), 'shakti', '04 · SHAKTI Wearable', new THREE.Vector3(-0.95, 3.05, DZ + 2.1), new THREE.Vector3(-1.66, 3.06, mz + 0.18));
-    makeMonitorUnit(0,     3.06, mz + 0.04,  0,    0.07, makeStaticMonTex('05', 'NEXT PROJECT', 'COMING SOON', 'Neural, Robotics & VESC R&D', 'Hardware Lab Prototyping Active', '#a855f7'), 'soon1', '05 · Upcoming R&D', new THREE.Vector3(0, 3.05, DZ + 2.1), new THREE.Vector3(0, 3.06, mz + 0.04));
-    makeMonitorUnit(1.66,  3.06, mz + 0.18, -0.24, 0.07, makeStaticMonTex('06', 'NEXT PROJECT', 'COMING SOON', 'In Prototyping · Stay Tuned', 'Open-Source Hardware Release Soon', '#6366f1'), 'soon2', '06 · Upcoming R&D', new THREE.Vector3(0.95, 3.05, DZ + 2.1), new THREE.Vector3(1.66, 3.06, mz + 0.18));
+    makeMonitorUnit(-1.66, 2.12, mz + 0.14,  0.24, 0, monScreens[0].tex, 'monitors', '01 · Manzil V2 Smart Wheelchair', new THREE.Vector3(-0.95, 2.15, DZ + 2.05), new THREE.Vector3(-1.66, 2.12, mz + 0.14));
+    makeMonitorUnit(0,     2.12, mz,         0,    0, monScreens[1].tex, 'aeropath', '02 · AEROPATH VTOL Drone', new THREE.Vector3(0, 2.15, DZ + 2.05), new THREE.Vector3(0, 2.12, mz));
+    makeMonitorUnit(1.66,  2.12, mz + 0.14, -0.24, 0, monScreens[2].tex, 'neurocom', '03 · NeuroComm BCI', new THREE.Vector3(0.95, 2.15, DZ + 2.05), new THREE.Vector3(1.66, 2.12, mz + 0.14));
+    makeMonitorUnit(-1.66, 3.06, mz + 0.18,  0.24, 0.07, monScreens[3].tex, 'shakti', '04 · SHAKTI Wearable', new THREE.Vector3(-0.95, 3.05, DZ + 2.1), new THREE.Vector3(-1.66, 3.06, mz + 0.18));
+    makeMonitorUnit(0,     3.06, mz + 0.04,  0,    0.07, monScreens[4].tex, 'soon1', '05 · Upcoming R&D', new THREE.Vector3(0, 3.05, DZ + 2.1), new THREE.Vector3(0, 3.06, mz + 0.04));
+    makeMonitorUnit(1.66,  3.06, mz + 0.18, -0.24, 0.07, monScreens[5].tex, 'soon2', '06 · Upcoming R&D', new THREE.Vector3(0.95, 3.05, DZ + 2.1), new THREE.Vector3(1.66, 3.06, mz + 0.18));
 
     // Heavy Hydraulic Dual-Pole VESA Monitor Rig
     [-0.9, 0.9].forEach(px => {
@@ -1944,7 +2207,12 @@
         });
       });
     }
-    if (t - window._lastMonT > 0.065) { window._lastMonT = t; drawLiveMonitor(t, window._wledAccent); }
+    if (t - window._lastMonT > 0.032) {
+      window._lastMonT = t;
+      window._monCycle = ((window._monCycle || 0) + 1) % 6;
+      drawMonitorScreen(window._monCycle, t, window._wledAccent);
+      drawMonitorScreen((window._monCycle + 3) % 6, t, window._wledAccent);
+    }
       if (!enteredRoom) {
         const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.32 : -0.23);
         doorPivot.rotation.y += (doorTargetRot - doorPivot.rotation.y) * 0.08;
