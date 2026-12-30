@@ -936,6 +936,7 @@
           }
         });
         parent.add(root);
+        if (opts.onLoad) opts.onLoad(root);
       });
     }
     registerInteractive(doorPivot, 'enterDoor', 'Open Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
@@ -1495,7 +1496,16 @@
     const droneBody = new THREE.Group();
     droneBody.position.set(6.95, 1.56, 0.1); droneBody.rotation.y = -Math.PI / 2; droneBody.rotation.z = 0.14;
     const droneRotors = [];
-    loadGLB('./models/aeropath.glb', droneBody, aeroGroup, { scale: 1.0 });
+    loadGLB('./models/aeropath.glb', droneBody, aeroGroup, {
+      scale: 1.0,
+      onLoad: (root) => {
+        root.traverse((c) => {
+          if (c.isMesh && (c.name.startsWith('PropBlade') || c.name.startsWith('RearProp'))) {
+            droneRotors.push(c);
+          }
+        });
+      }
+    });
     aeroGroup.add(droneBody); scene.add(aeroGroup);
     makePlaque('02 · AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.91, 3.45, 0.1);
     registerInteractive(aeroGroup, 'aeropath', 'AEROPATH VTOL', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.95, 1.55, 0.1));
@@ -1821,7 +1831,7 @@
         raycaster.setFromCamera(pointer, camera);
         const ch = raycaster.intersectObjects(interactables, true);
         const ck = (ch.length > 0 && ch[0].object && ch[0].object.userData && ch[0].object.userData.interactiveRoot) ? ch[0].object.userData.interactiveRoot.userData.key : hoveredKey;
-        if (ck) focusAndOpen(ck);
+        if (ck && !(enteredRoom && ck === 'enterDoor')) focusAndOpen(ck);
       }
     });
 
@@ -1855,7 +1865,7 @@
       const hits = raycaster.intersectObjects(interactables, true);
       if (hits.length > 0) {
         const root = hits[0].object && hits[0].object.userData ? hits[0].object.userData.interactiveRoot : null;
-      if (root) {
+      if (root && !(enteredRoom && root.userData && root.userData.key === 'enterDoor')) {
         hoveredKey = root.userData.key;
         tooltipText.textContent = root.userData.label;
         tooltip.classList.add('visible');
