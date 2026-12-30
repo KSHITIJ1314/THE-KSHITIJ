@@ -283,8 +283,8 @@
     #lb p { color: #fff; margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: .82rem; text-align: center; }
     #lb button { position: fixed; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 50%; color: #fff; width: 42px; height: 42px; cursor: pointer; font-size: 1.3rem; }
     #lb .x { top: 18px; right: 18px; } #lb .pv { left: 18px; top: 50%; transform: translateY(-50%); } #lb .nx { right: 18px; top: 50%; transform: translateY(-50%); }
-    body:not(.entered) nav, body:not(.entered) #reset-btn, body:not(.entered) #studio-badge { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
-    body.entered nav, body.entered #reset-btn, body.entered #studio-badge { opacity: 1; transition: opacity .6s ease; }
+    body:not(.entered) nav, body:not(.entered) #reset-btn { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+    body.entered nav, body.entered #reset-btn { opacity: 1; transition: opacity .6s ease; }
     body.entered #entry-hint { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
     #entry-hint { transition: opacity .4s ease, transform .4s ease; }
     .glass-panel { background: rgba(8, 12, 22, 0.78) !important; backdrop-filter: blur(20px) saturate(1.4) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important; }
@@ -312,7 +312,7 @@
     <span id="tooltip-text" class="font-mono-tech text-xs font-semibold tracking-wide text-white whitespace-nowrap">About Me</span>
   </div>
 
-  <div id="studio-badge" class="fixed top-4 left-4 z-30 glass-panel rounded-full px-3.5 py-1.5 flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span><span class="font-mono-tech text-[11px] tracking-widest text-slate-200 uppercase">Kshitij Studio</span><span class="h-3 w-px bg-white/15"></span><div id="wled-swatches" class="flex items-center gap-1.5" title="Live WLED Studio Lighting"><button class="w-3 h-3 rounded-full ring-1 ring-white/40 transition-transform hover:scale-125" style="background:#22d3ee" data-wled="#22d3ee" aria-label="Cyan WLED"></button><button class="w-3 h-3 rounded-full ring-1 ring-white/25 transition-transform hover:scale-125" style="background:#f59e0b" data-wled="#f59e0b" aria-label="Amber WLED"></button><button class="w-3 h-3 rounded-full ring-1 ring-white/25 transition-transform hover:scale-125" style="background:#34d399" data-wled="#34d399" aria-label="Emerald WLED"></button><button class="w-3 h-3 rounded-full ring-1 ring-white/25 transition-transform hover:scale-125" style="background:#f43f5e" data-wled="#f43f5e" aria-label="Rose WLED"></button><button class="w-3 h-3 rounded-full ring-1 ring-white/25 transition-transform hover:scale-125" style="background:#a855f7" data-wled="#a855f7" aria-label="Violet WLED"></button></div></div>
+  
 
   <!-- TOP-RIGHT HUD: Live WLED Switcher & Reset View -->
   <div class="fixed top-4 right-4 sm:top-5 sm:right-6 z-20 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
@@ -2192,21 +2192,7 @@
         }
       }
 
-      if (typeof window._wledAccent === 'undefined') {
-      window._wledAccent = '#22d3ee';
-      document.querySelectorAll('#wled-swatches button').forEach((btn) => {
-        btn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          const hex = btn.dataset.wled || '#22d3ee';
-          window._wledAccent = hex;
-          matWledEmissive.color.set(hex);
-          matWledEmissive.emissive.set(hex);
-          if (typeof wledPointLeft !== 'undefined') wledPointLeft.color.set(hex);
-          if (typeof wledPointRight !== 'undefined') wledPointRight.color.set(hex);
-          document.querySelectorAll('#wled-swatches button').forEach((b) => { b.style.outline = b === btn ? '2px solid #fff' : 'none'; b.style.outlineOffset = '2px'; });
-        });
-      });
-    }
+      if (typeof window._wledAccent === 'undefined') { window._wledAccent = '#22d3ee'; }
     if (t - window._lastMonT > 0.032) {
       window._lastMonT = t;
       window._monCycle = ((window._monCycle || 0) + 1) % 6;
