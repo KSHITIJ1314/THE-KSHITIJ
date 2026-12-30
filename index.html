@@ -914,33 +914,12 @@
     const bwPanel = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.82), new THREE.MeshStandardMaterial({ map: crispTex(bwC), emissiveMap: crispTex(bwC), emissive: 0xffffff, emissiveIntensity: 0.68, roughness: 0.3 }));
     bwPanel.position.set(0, 4.55, -6.45); scene.add(bwPanel);
 
-    // Dual Studio Monitor Speakers (Sculpted Concave Kevlar Woofer, Waveguide Tweeter & Bass Port)
+    // Dual Studio Monitor Speakers (Blender GLB)
     [-2.72, 2.72].forEach((sx) => {
       const spk = new THREE.Group();
-      spk.position.set(sx, 1.92, DZ - 0.58);
+      spk.position.set(sx, 1.54, DZ - 0.58);
       spk.rotation.y = sx < 0 ? 0.22 : -0.22;
-      const cab = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.66, 0.42, 4, 0.03), matChairBlack);
-      cab.castShadow = true;
-      const baffle = new THREE.Mesh(new RoundedBoxGeometry(0.38, 0.6, 0.02, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.65 }));
-      baffle.position.set(0, 0, 0.205);
-      // Concave Lathe Woofer Cone + Rubber Surround + Dust Cap
-      const wPts = [new THREE.Vector2(0.035, 0), new THREE.Vector2(0.115, 0.035), new THREE.Vector2(0.135, 0.035), new THREE.Vector2(0.142, 0.015)];
-      const woofer = new THREE.Mesh(new THREE.LatheGeometry(wPts, 32), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.42, metalness: 0.35, side: THREE.DoubleSide }));
-      woofer.rotation.x = Math.PI / 2; woofer.position.set(0, -0.07, 0.19);
-      const surround = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.014, 12, 32), matChairBlack);
-      surround.position.set(0, -0.07, 0.22);
-      const dustCap = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 12), matChairBlack);
-      dustCap.scale.set(1, 1, 0.5); dustCap.position.set(0, -0.07, 0.195);
-      // Waveguide Horn + Silk-Dome Tweeter + Bass Reflex Port
-      const waveguide = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.014, 12, 24), matMetal);
-      waveguide.position.set(0, 0.16, 0.215);
-      const tweeter = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 12), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.25, metalness: 0.6 }));
-      tweeter.scale.set(1, 1, 0.5); tweeter.position.set(0, 0.16, 0.21);
-      const bassPort = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.035, 0.04, 1, 0.008), new THREE.MeshStandardMaterial({ color: 0x05070b, roughness: 0.9 }));
-      bassPort.position.set(0, -0.24, 0.205);
-      const isoPad = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.055, 0.44, 2, 0.015), matMetal);
-      isoPad.position.set(0, -0.36, 0);
-      spk.add(cab, baffle, woofer, surround, dustCap, waveguide, tweeter, bassPort, isoPad);
+      loadGLB('./models/speaker.glb', spk, null, { scale: 1.0 });
       deskGroup.add(spk);
     });
 
@@ -1136,9 +1115,11 @@
 
     const chairVisual = new THREE.Group();
     chairGroup.add(chairVisual);
-    loadGLB('./models/chair.glb', chairVisual, chairGroup, { scale: 1.35, ry: 0 });
+    loadGLB('./models/chair.glb', chairVisual, chairGroup, { scale: 1.08, ry: 0 });
 
-    const character = new THREE.Group(); chairGroup.add(character);
+    const character = new THREE.Group();
+    character.position.set(0, 0.06, 0.06);
+    chairGroup.add(character);
     const matSkin = new THREE.MeshStandardMaterial({ color: 0xd9a07b, roughness: 0.58 });
     const matHoodie = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78 });
     const matJeans = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
@@ -1158,11 +1139,11 @@
       const sole = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.035, 0.33, 2, 0.01), matChairBlack); sole.position.set(lx, 0.15, 0.56);
       character.add(thigh, calf, shoe, sole);
     });
-    const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.46, 6, 12), matHoodie);
-    leftArm.position.set(-0.37, 1.24, 0.1); leftArm.rotation.set(0.95, 0, 0.15); character.add(leftArm);
-    const armRPivot = new THREE.Group(); armRPivot.position.set(0.35, 1.48, -0.02);
-    const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.46, 6, 12), matHoodie);
-    rightArm.position.set(0.02, -0.22, 0.12); rightArm.rotation.set(0.95, 0, -0.12);
+    const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.44, 6, 12), matHoodie);
+    leftArm.position.set(-0.31, 1.24, 0.12); leftArm.rotation.set(0.95, 0, 0.08); character.add(leftArm);
+    const armRPivot = new THREE.Group(); armRPivot.position.set(0.31, 1.48, 0.0);
+    const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.44, 6, 12), matHoodie);
+    rightArm.position.set(0.0, -0.22, 0.12); rightArm.rotation.set(0.95, 0, -0.06);
     armRPivot.add(rightArm); character.add(armRPivot);
     const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.14, 16), matSkin);
     neck.position.set(0, 1.63, -0.02); character.add(neck);
@@ -1206,16 +1187,7 @@
        ========================================================================= */
     function buildTrophy(x, y, z, scale = 1) {
       const tg = new THREE.Group();
-      const baseMat = new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.16, metalness: 0.5 });
-      const goldHi = new THREE.MeshStandardMaterial({ color: 0xfcd34d, emissive: 0x78350f, emissiveIntensity: 0.12, roughness: 0.14, metalness: 0.96, side: THREE.DoubleSide });
-      const baseBot = new THREE.Mesh(new RoundedBoxGeometry(0.56, 0.1, 0.56, 4, 0.025), baseMat);
-      baseBot.position.set(0, 0.05, 0); baseBot.castShadow = true;
-      const baseTop = new THREE.Mesh(new RoundedBoxGeometry(0.45, 0.12, 0.45, 4, 0.025), baseMat);
-      baseTop.position.set(0, 0.16, 0); baseTop.castShadow = true;
-      const baseRim = new THREE.Mesh(new RoundedBoxGeometry(0.47, 0.026, 0.47, 2, 0.008), goldHi);
-      baseRim.position.set(0, 0.108, 0);
-
-      // Engraved "KSHITIJ" Golden Nameplate on Bottom Front Plinth
+      loadGLB('./models/trophy.glb', tg, null, { scale: 1.45 });
       const npC = document.createElement('canvas'); npC.width = 512; npC.height = 128;
       const npx = npC.getContext('2d');
       const grad = npx.createLinearGradient(0, 0, 512, 128);
@@ -1224,38 +1196,9 @@
       npx.strokeStyle = '#78350f'; npx.lineWidth = 8; npx.strokeRect(8, 8, 496, 112);
       npx.fillStyle = '#1c1917'; npx.font = 'bold 72px "JetBrains Mono", monospace'; npx.textAlign = 'center';
       npx.fillText('KSHITIJ', 256, 88);
-      const npTex = crispTex(npC);
-      const plate = new THREE.Mesh(new RoundedBoxGeometry(0.36, 0.088, 0.024, 2, 0.006), goldHi);
-      plate.position.set(0, 0.16, 0.228);
-      const plateFace = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.078), new THREE.MeshStandardMaterial({ map: npTex, roughness: 0.22, metalness: 0.55 }));
-      plateFace.position.set(0, 0.16, 0.242);
-
-      // Detailed Fluted Champion Chalice Cup + Stem Collar + Lip Molding + Crown Lid
-      const cupPts = [
-        new THREE.Vector2(0, 0), new THREE.Vector2(0.18, 0), new THREE.Vector2(0.16, 0.03),
-        new THREE.Vector2(0.065, 0.085), new THREE.Vector2(0.042, 0.16), new THREE.Vector2(0.085, 0.21),
-        new THREE.Vector2(0.048, 0.27), new THREE.Vector2(0.12, 0.34), new THREE.Vector2(0.25, 0.5),
-        new THREE.Vector2(0.27, 0.66), new THREE.Vector2(0.235, 0.66), new THREE.Vector2(0.2, 0.45),
-        new THREE.Vector2(0.07, 0.36), new THREE.Vector2(0, 0.35)
-      ];
-      const cup = new THREE.Mesh(new THREE.LatheGeometry(cupPts, 48), goldHi);
-      cup.position.set(0, 0.22, 0); cup.castShadow = true;
-      const lipRing = new THREE.Mesh(new THREE.TorusGeometry(0.255, 0.02, 14, 40), goldHi);
-      lipRing.rotation.x = Math.PI / 2; lipRing.position.set(0, 0.88, 0);
-      const midBand = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.014, 10, 36), goldHi);
-      midBand.rotation.x = Math.PI / 2; midBand.position.set(0, 0.64, 0);
-      const knopRing = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.018, 12, 28), goldHi);
-      knopRing.rotation.x = Math.PI / 2; knopRing.position.set(0, 0.43, 0);
-      // Continuous Dual Scrollwork Handles Joined Flush to Both Rim & Lower Stem
-      [-1, 1].forEach((side) => {
-        const hCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(side * 0.22, 0.82, 0), new THREE.Vector3(side * 0.36, 0.78, 0),
-          new THREE.Vector3(side * 0.37, 0.6, 0), new THREE.Vector3(side * 0.25, 0.48, 0),
-          new THREE.Vector3(side * 0.09, 0.46, 0)
-        ]);
-        tg.add(new THREE.Mesh(new THREE.TubeGeometry(hCurve, 28, 0.02, 12, false), goldHi));
-      });
-      tg.add(baseBot, baseTop, baseRim, plate, plateFace, cup, lipRing, midBand, knopRing);
+      const plateFace = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.072), new THREE.MeshStandardMaterial({ map: crispTex(npC), roughness: 0.22, metalness: 0.55 }));
+      plateFace.position.set(0, 0.07, 0.252);
+      tg.add(plateFace);
       tg.scale.setScalar(scale);
       tg.position.set(x, y, z);
       return tg;
@@ -1531,41 +1474,7 @@
 
     const manzilChairGroup = new THREE.Group();
     manzilChairGroup.position.set(6.8, 0.14, -2.4); manzilChairGroup.rotation.y = -Math.PI / 2 + 0.25;
-    const wcSeat = new THREE.Mesh(new RoundedBoxGeometry(0.84, 0.14, 0.78, 4, 0.04), matChairBlack); wcSeat.position.y = 0.68; wcSeat.castShadow = true;
-    const wcBack = new THREE.Mesh(new RoundedBoxGeometry(0.8, 0.92, 0.12, 4, 0.04), matChairBlack); wcBack.position.set(0, 1.18, -0.34); wcBack.rotation.x = -0.1;
-    const wcHeadrest = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.2, 0.1, 3, 0.03), matMetal); wcHeadrest.position.set(0, 1.72, -0.39);
-    const wcBattery = new THREE.Mesh(new RoundedBoxGeometry(0.54, 0.24, 0.42, 3, 0.025), new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.35, metalness: 0.4 }));
-    wcBattery.position.set(0, 0.45, -0.05);
-    const wcJoyArm = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.05, 0.62, 2, 0.015), matMetal); wcJoyArm.position.set(0.46, 0.94, 0.02);
-    const wcLeftArm = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.05, 0.62, 2, 0.015), matMetal); wcLeftArm.position.set(-0.46, 0.94, 0.02);
-    const wcFootrest = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.04, 0.32, 2, 0.01), matMetal); wcFootrest.position.set(0, 0.24, 0.44);
-    const wcLidarPuck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 20), matChairBlack); wcLidarPuck.position.set(0, 0.28, 0.52);
-    const wcLidarRing = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, 0.016, 20), matWledEmissive); wcLidarRing.position.set(0, 0.28, 0.52);
-    const wcJoyStick = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.022, 0.12, 12), matWledEmissive); wcJoyStick.position.set(0.46, 1.02, 0.26);
-    const wcJoyKnob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), matChairBlack); wcJoyKnob.position.set(0.46, 1.09, 0.26);
-    manzilChairGroup.add(wcSeat, wcBack, wcHeadrest, wcBattery, wcJoyArm, wcLeftArm, wcFootrest, wcLidarPuck, wcLidarRing, wcJoyStick, wcJoyKnob);
-    [-0.3, 0.3].forEach((hx) => {
-      const pushHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.26, 12), matMetal);
-      pushHandle.rotation.x = Math.PI / 2; pushHandle.position.set(hx, 1.56, -0.5);
-      manzilChairGroup.add(pushHandle);
-    });
-    [-0.48, 0.48].forEach(wx => {
-      const tire = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.052, 16, 40), matChairBlack); tire.rotation.y = Math.PI / 2; tire.position.set(wx, 0.42, -0.14);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.022, 10, 28), matWledEmissive); rim.rotation.y = Math.PI / 2; rim.position.set(wx, 0.42, -0.14);
-      const hubMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 20), matMetal); hubMotor.rotation.z = Math.PI / 2; hubMotor.position.set(wx, 0.42, -0.14);
-      for (let sp = 0; sp < 6; sp++) {
-        const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.56, 8), matMetal);
-        spoke.rotation.x = (sp / 6) * Math.PI; spoke.position.set(wx, 0.42, -0.14);
-        manzilChairGroup.add(spoke);
-      }
-      const frameTube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(wx * 0.85, 0.42, -0.14), new THREE.Vector3(wx * 0.72, 0.6, -0.12), new THREE.Vector3(wx * 0.65, 0.24, 0.36)]), 16, 0.022, 10, false), matMetal);
-      manzilChairGroup.add(tire, rim, hubMotor, frameTube);
-    });
-    [-0.3, 0.3].forEach(fx => {
-      const fWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 20), matChairBlack); fWheel.rotation.z = Math.PI / 2; fWheel.position.set(fx, 0.13, 0.38);
-      const fFork = new THREE.Mesh(new RoundedBoxGeometry(0.09, 0.16, 0.05, 2, 0.01), matMetal); fFork.position.set(fx, 0.18, 0.38);
-      manzilChairGroup.add(fWheel, fFork);
-    });
+    loadGLB('./models/manzil.glb', manzilChairGroup, manzilBay, { scale: 1.0 });
     manzilBay.add(manzilChairGroup);
     scene.add(manzilBay);
     makePlaque('01 // MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.91, 3.45, -2.4);
@@ -1607,12 +1516,9 @@
     sPed.position.set(6.95, 0.475, 4.8); shaktiBay.add(sPed);
     const sRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.95 }));
     sRim.position.set(6.95, 0.93, 4.8); shaktiBay.add(sRim);
-    const watchStand = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.19, 0.26, 24), matMetal);
-    watchStand.position.set(6.95, 1.08, 4.72);
-    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.055, 12, 32), matChairBlack);
-    strap.position.set(6.95, 1.32, 4.72); strap.rotation.y = Math.PI / 2;
-    const wCase = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.27, 0.23, 3, 0.03), matMetal);
-    wCase.position.set(6.73, 1.32, 4.72);
+    const shaktiModelGroup = new THREE.Group();
+    loadGLB('./models/shakti.glb', shaktiModelGroup, shaktiBay, { scale: 1.0, x: 6.95, y: 0.95, z: 4.8 });
+    shaktiBay.add(shaktiModelGroup);
     const sosC = document.createElement('canvas'); sosC.width = 256; sosC.height = 320;
     const sctx = sosC.getContext('2d');
     sctx.fillStyle = '#090d16'; sctx.fillRect(0, 0, 256, 320);
@@ -1622,13 +1528,9 @@
     sctx.moveTo(32, 224); sctx.lineTo(84, 224); sctx.lineTo(104, 192); sctx.lineTo(124, 248); sctx.lineTo(146, 206); sctx.lineTo(168, 224); sctx.lineTo(224, 224); sctx.stroke();
     sctx.fillStyle = '#f8fafc'; sctx.font = '24px "JetBrains Mono", monospace'; sctx.fillText('GPS + GSM', 128, 282);
     const sosFace = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.22), new THREE.MeshStandardMaterial({ map: crispTex(sosC), emissiveMap: crispTex(sosC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
-    sosFace.rotation.y = -Math.PI / 2; sosFace.position.set(6.655, 1.32, 4.72);
-    const sosBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 16), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 1.5 }));
-    sosBtn.rotation.x = Math.PI / 2; sosBtn.position.set(6.73, 1.32, 4.84);
-    const fobBody = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.06, 0.2, 3, 0.02), matMetal);
-    fobBody.position.set(6.78, 0.98, 5.14);
-    const fobLed = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 16), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 1.6 }));
-    fobLed.position.set(6.78, 1.01, 5.14);
+    sosFace.rotation.y = -Math.PI / 2; sosFace.position.set(6.648, 1.32, 4.72);
+    const sosBtn = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), matMetal); sosBtn.visible = false;
+    const fobBody = sosBtn, fobLed = sosBtn;
     shaktiBay.add(watchStand, strap, wCase, sosFace, sosBtn, fobBody, fobLed);
     scene.add(shaktiBay);
     makePlaque('04 // SHAKTI SOS', 'WEARABLE SAFETY RIG', 'GPS + GSM + HR TRIGGER', 'IRJET OCT 2024', '#f43f5e', 8.91, 3.45, 4.8);
@@ -1638,19 +1540,9 @@
        9. TEMPERED-GLASS PC TOWER + 70-KEY KEYBOARD + AVIATOR CABLE + MOUSE + MUG
        ========================================================================= */
     const pcGroup = new THREE.Group();
-    const kbBody = new THREE.Mesh(new RoundedBoxGeometry(1.28, 0.06, 0.46, 3, 0.02), matMetal);
-    kbBody.position.set(-0.2, 1.57, DZ + 0.56); kbBody.castShadow = true; pcGroup.add(kbBody);
-    const kbPlate = new THREE.Mesh(new RoundedBoxGeometry(1.18, 0.02, 0.36, 2, 0.01), matWledEmissive);
-    kbPlate.position.set(-0.2, 1.605, DZ + 0.56); pcGroup.add(kbPlate);
-    const keyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42 });
-    for (let r = 0; r < 5; r++) {
-      for (let c = 0; c < 14; c++) {
-        const cap = new THREE.Mesh(new RoundedBoxGeometry(0.064, 0.026, 0.058, 2, 0.008), (r === 0 && c === 0) ? matWledEmissive : keyMat);
-        cap.position.set(-0.74 + c * 0.082, 1.622, DZ + 0.41 + r * 0.072); pcGroup.add(cap);
-      }
-    }
-    const kbVolKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.03, 0.032, 18), matMetal);
-    kbVolKnob.position.set(0.39, 1.625, DZ + 0.39); pcGroup.add(kbVolKnob);
+    const kbGroup = new THREE.Group();
+    loadGLB('./models/keyboard.glb', kbGroup, pcGroup, { scale: 1.0, x: -0.2, y: 1.54, z: DZ + 0.56 });
+    pcGroup.add(kbGroup);
     // Coiled Aviator Cable + Metallic GX16 Connector
     const cablePts = [];
     for (let i = 0; i <= 48; i++) {
@@ -1661,44 +1553,23 @@
     pcGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cablePts), 64, 0.011, 8, false), matWledEmissive));
     const gx16 = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.09, 14), matMetal);
     gx16.rotation.z = Math.PI / 2; gx16.position.set(0.2, 1.565, DZ + 0.16); pcGroup.add(gx16);
-    // Padded Keyboard Wrist Rest
-    const wristRest = new THREE.Mesh(new RoundedBoxGeometry(1.28, 0.045, 0.18, 3, 0.018), matChairBlack);
-    wristRest.position.set(-0.2, 1.565, DZ + 0.90); pcGroup.add(wristRest);
 
     // Logitech Superstrike X3 White Wireless Gaming Mouse (Blender GLB)
     const mouseGroup = new THREE.Group();
-    mouseGroup.position.set(0.76, 1.56, DZ + 0.56);
-    loadGLB('./models/mouse.glb', mouseGroup, pcGroup, { scale: 1.35, ry: Math.PI });
+    mouseGroup.position.set(0.76, 1.55, DZ + 0.56);
+    loadGLB('./models/mouse.glb', mouseGroup, pcGroup, { scale: 1.45, ry: Math.PI });
     pcGroup.add(mouseGroup);
 
-    // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Machined Feet, Top I/O, Triple-Fan GPU, LCD AIO & Right-Side Portrait)
+    // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Blender GLB + Tempered Glass + Full-Cabinet Right-Side Portrait)
     const PX = 3.55, PZ = DZ - 0.08;
-    // 4 Machined Aluminum Case Feet lifting chassis off desk
-    [[-0.3, -0.58], [0.3, -0.58], [-0.3, 0.58], [0.3, 0.58]].forEach(([fx, fz]) => {
-      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.05, 18), matMetal);
-      foot.position.set(PX + fx, 1.565, PZ + fz); pcGroup.add(foot);
-    });
-    const pcBottom = new THREE.Mesh(new RoundedBoxGeometry(0.8, 0.05, 1.48, 2, 0.015), matChairBlack); pcBottom.position.set(PX, 1.61, PZ);
-    const pcTop = new THREE.Mesh(new RoundedBoxGeometry(0.8, 0.05, 1.48, 2, 0.015), matChairBlack); pcTop.position.set(PX, 3.12, PZ);
-    const pcBack = new THREE.Mesh(new RoundedBoxGeometry(0.8, 1.54, 0.05, 2, 0.01), matChairBlack); pcBack.position.set(PX, 2.36, PZ - 0.715);
-    const pcRight = new THREE.Mesh(new RoundedBoxGeometry(0.04, 1.54, 1.46, 2, 0.01), matChairBlack); pcRight.position.set(PX + 0.38, 2.36, PZ);
-    const pcPillarFL = new THREE.Mesh(new RoundedBoxGeometry(0.036, 1.54, 0.036, 1, 0.008), matMetal); pcPillarFL.position.set(PX - 0.38, 2.36, PZ + 0.72);
-    const pcPillarFR = new THREE.Mesh(new RoundedBoxGeometry(0.036, 1.54, 0.036, 1, 0.008), matMetal); pcPillarFR.position.set(PX + 0.38, 2.36, PZ + 0.72);
-    const pcTopGrille = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.02, 1.18, 2, 0.008), matMetal); pcTopGrille.position.set(PX - 0.02, 3.15, PZ - 0.08);
-    // Top I/O Panel (Power Button + USB-C + USB-A)
-    const pwrBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.015, 16), matWledEmissive); pwrBtn.position.set(PX - 0.24, 3.15, PZ + 0.62);
-    const usbC = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.012, 0.018, 1, 0.003), matMetal); usbC.position.set(PX - 0.14, 3.15, PZ + 0.62);
-    const psuShroud = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.26, 1.4, 2, 0.015), matMetal); psuShroud.position.set(PX - 0.02, 1.75, PZ);
-    const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.44), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.15 }));
+    const pcChassisGroup = new THREE.Group();
+    loadGLB('./models/pc_cabinet.glb', pcChassisGroup, pcGroup, { scale: 1.0, x: PX, y: 1.54, z: PZ });
+    pcGroup.add(pcChassisGroup);
+    const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.44), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.18, roughness: 0.05, metalness: 0.15 }));
     glassSide.rotation.y = -Math.PI / 2; glassSide.position.set(PX - 0.4, 2.36, PZ);
-    const glassFront = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 1.44), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.15 }));
+    const glassFront = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 1.44), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.18, roughness: 0.05, metalness: 0.15 }));
     glassFront.position.set(PX, 2.36, PZ + 0.74);
-    pcGroup.add(pcBottom, pcTop, pcBack, pcRight, pcPillarFL, pcPillarFR, pcTopGrille, pwrBtn, usbC, psuShroud, glassSide, glassFront);
-    // 4 Knurled Glass Thumbscrews on Left Glass Panel
-    [[-0.63, -0.64], [0.63, -0.64], [-0.63, 0.64], [0.63, 0.64]].forEach(([ty, tz]) => {
-      const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.024, 12), matMetal);
-      screw.rotation.z = Math.PI / 2; screw.position.set(PX - 0.41, 2.36 + ty, PZ + tz); pcGroup.add(screw);
-    });
+    pcGroup.add(glassSide, glassFront);
     // Right-Side Panel (+X): Full-Cabinet Framed Portrait Photo of Kshitij
     const pcPhotoFrame = new THREE.Mesh(new RoundedBoxGeometry(0.028, 1.44, 1.36, 2, 0.015), matMetal);
     pcPhotoFrame.position.set(PX + 0.405, 2.36, PZ);
@@ -1709,75 +1580,14 @@
     const pcPhotoTrim = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.025, 1.36, 1, 0.005), matWledEmissive);
     pcPhotoTrim.position.set(PX + 0.41, 1.625, PZ);
     pcGroup.add(pcPhotoFrame, pcPhotoPlane, pcPhotoTrim);
-    // Rear Exhaust Fan, I/O Shield & PCIe Brackets
-    const rearFanFrame = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.24, 0.04, 2, 0.008), matChairBlack);
-    rearFanFrame.position.set(PX - 0.04, 2.74, PZ - 0.72); pcGroup.add(rearFanFrame);
-    const rearFanHub = new THREE.Group(); rearFanHub.position.set(PX - 0.04, 2.74, PZ - 0.72);
-    for (let b = 0; b < 5; b++) {
-      const blade = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.022, 0.01, 1, 0.003), matMetal);
-      blade.rotation.z = (b / 5) * Math.PI; rearFanHub.add(blade);
-    }
-    pcGroup.add(rearFanHub);
-    for (let s = 0; s < 4; s++) {
-      const pcie = new THREE.Mesh(new RoundedBoxGeometry(0.26, 0.022, 0.02, 1, 0.004), matMetal);
-      pcie.position.set(PX + 0.02, 2.02 + s * 0.055, PZ - 0.742); pcGroup.add(pcie);
-    }
-    // Motherboard, VRM Heatsinks, M.2 Armor & Braided 24-Pin Cable with Combs
-    const mobo = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.04, 0.92), new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.55 }));
-    mobo.position.set(PX + 0.22, 2.44, PZ - 0.08);
-    const vrmTop = new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.11, 0.36, 2, 0.01), matMetal); vrmTop.position.set(PX + 0.18, 2.86, PZ - 0.14);
-    const vrmLeft = new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.38, 0.12, 2, 0.01), matMetal); vrmLeft.position.set(PX + 0.18, 2.6, PZ - 0.42);
-    const m2Armor = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.08, 0.32, 1, 0.006), matMetal); m2Armor.position.set(PX + 0.19, 2.34, PZ - 0.14);
-    const atx24 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX + 0.18, 2.52, PZ + 0.36), new THREE.Vector3(PX + 0.26, 2.42, PZ + 0.48), new THREE.Vector3(PX + 0.26, 1.9, PZ + 0.44)]), 14, 0.024, 8, false), matChairBlack);
-    // Triple-Fan RTX-Style GPU (Backplate + 3 Axial Fans + Glowing Side Bar + 12VHPWR Cable)
-    const gpuBody = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.13, 0.88, 2, 0.015), matChairBlack); gpuBody.position.set(PX - 0.03, 2.18, PZ + 0.02);
-    const gpuBackplate = new THREE.Mesh(new RoundedBoxGeometry(0.345, 0.018, 0.88, 1, 0.005), matMetal); gpuBackplate.position.set(PX - 0.03, 2.25, PZ + 0.02);
-    const gpuBar = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.032, 0.72), matWledEmissive); gpuBar.position.set(PX - 0.202, 2.19, PZ + 0.02);
-    [-0.26, 0, 0.26].forEach((gz) => {
-      const gFan = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.015, 18), matMetal);
-      gFan.position.set(PX - 0.03, 2.11, PZ + 0.02 + gz); pcGroup.add(gFan);
-    });
-    const gpuCable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX - 0.1, 2.18, PZ + 0.24), new THREE.Vector3(PX - 0.16, 2.02, PZ + 0.32), new THREE.Vector3(PX - 0.08, 1.88, PZ + 0.28)]), 14, 0.016, 8, false), matChairBlack);
-    // LCD AIO CPU Cooler + 360mm Top Radiator + 3 Top Fans + Braided Hoses
     const aioC = document.createElement('canvas'); aioC.width = 128; aioC.height = 128;
     const aioCtx = aioC.getContext('2d'); aioCtx.fillStyle = '#05080f'; aioCtx.fillRect(0, 0, 128, 128);
     aioCtx.strokeStyle = '#38bdf8'; aioCtx.lineWidth = 8; aioCtx.beginPath(); aioCtx.arc(64, 64, 54, 0, Math.PI * 2); aioCtx.stroke();
     aioCtx.fillStyle = '#ffffff'; aioCtx.font = 'bold 38px "JetBrains Mono", monospace'; aioCtx.textAlign = 'center'; aioCtx.fillText('42°C', 64, 76);
-    const aioBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.075, 24), matMetal);
-    aioBlock.rotation.z = Math.PI / 2; aioBlock.position.set(PX + 0.15, 2.56, PZ - 0.08);
-    const aioScreen = new THREE.Mesh(new THREE.CircleGeometry(0.078, 24), new THREE.MeshStandardMaterial({ map: crispTex(aioC), emissiveMap: crispTex(aioC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
-    aioScreen.rotation.y = -Math.PI / 2; aioScreen.position.set(PX + 0.11, 2.56, PZ - 0.08);
-    const topRad = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.065, 1.08, 2, 0.01), matChairBlack); topRad.position.set(PX + 0.02, 3.06, PZ - 0.08);
-    [-0.34, 0, 0.34].forEach((tz) => {
-      const tFan = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.04, 0.28, 1, 0.006), matMetal);
-      tFan.position.set(PX + 0.02, 3.01, PZ - 0.08 + tz); pcGroup.add(tFan);
-    });
-    const aioHose1 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX + 0.12, 2.6, PZ - 0.06), new THREE.Vector3(PX + 0.02, 2.88, PZ + 0.14), new THREE.Vector3(PX + 0.06, 3.02, PZ + 0.32)]), 16, 0.018, 8, false), matChairBlack);
-    const aioHose2 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX + 0.12, 2.52, PZ - 0.06), new THREE.Vector3(PX - 0.01, 2.82, PZ + 0.2), new THREE.Vector3(PX + 0.06, 3.02, PZ + 0.4)]), 16, 0.018, 8, false), matChairBlack);
-    pcGroup.add(mobo, vrmTop, vrmLeft, m2Armor, atx24, gpuBody, gpuBackplate, gpuBar, gpuCable, aioBlock, aioScreen, topRad, aioHose1, aioHose2);
-    for (let r = 0; r < 4; r++) {
-      const ramBody = new THREE.Mesh(new RoundedBoxGeometry(0.055, 0.24, 0.022, 1, 0.003), matMetal);
-      ramBody.position.set(PX + 0.15, 2.56, PZ + 0.16 + r * 0.048);
-      const ramTop = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.24, 0.018), matWledEmissive);
-      ramTop.position.set(PX + 0.12, 2.56, PZ + 0.16 + r * 0.048); pcGroup.add(ramBody, ramTop);
-    }
+    const aioScreen = new THREE.Mesh(new THREE.CircleGeometry(0.072, 24), new THREE.MeshStandardMaterial({ map: crispTex(aioC), emissiveMap: crispTex(aioC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
+    aioScreen.rotation.y = -Math.PI / 2; aioScreen.position.set(PX + 0.095, 2.56, PZ - 0.08);
+    pcGroup.add(aioScreen);
     const pcFans = [];
-    [2.02, 2.38, 2.74].forEach((y) => {
-      const fanFrame = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.28, 0.05, 2, 0.01), matChairBlack);
-      fanFrame.position.set(PX + 0.14, y, PZ + 0.56); pcGroup.add(fanFrame);
-      const fanRing = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.008, 8, 24), matWledEmissive);
-      fanRing.position.set(PX + 0.14, y, PZ + 0.585); pcGroup.add(fanRing);
-      const fanHub = new THREE.Group();
-      fanHub.position.set(PX + 0.14, y, PZ + 0.565);
-      for (let b = 0; b < 5; b++) {
-        const blade = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.026, 0.01, 1, 0.004), matMetal);
-        blade.rotation.z = (b / 5) * Math.PI;
-        fanHub.add(blade);
-      }
-      pcGroup.add(fanHub); pcFans.push(fanHub);
-    });
-    const pcAccentStrip = new THREE.Mesh(new RoundedBoxGeometry(0.016, 1.44, 0.016, 1, 0.004), matWledEmissive);
-    pcAccentStrip.position.set(PX - 0.37, 2.36, PZ + 0.72); pcGroup.add(pcAccentStrip);
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
     underLedBar.position.set(0, 1.35, DZ + 1.12); deskGroup.add(underLedBar);
     scene.add(pcGroup);
