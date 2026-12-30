@@ -216,13 +216,14 @@
     .rich-dossier .panel[hidden], .rich-dossier .grp[hidden] { display: none; }
     .rich-dossier .papers figure, .rich-dossier .papers a.pp { margin: 0 0 10px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); display: block; }
     .rich-dossier .papers img { width: 100%; height: auto; padding: 0; display: block; }
-    .rich-dossier .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin: 12px 0; }
-    .rich-dossier .gal figure { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.35); transition: border-color .2s, transform .2s; }
-    .rich-dossier .gal figure:hover { border-color: rgba(34,211,238,.55); transform: translateY(-2px); }
-    .rich-dossier .gal img { width: 100%; height: 115px; object-fit: cover; transition: transform .3s ease; }
-    .rich-dossier .gal figure:hover img { transform: scale(1.04); }
-    .rich-dossier .gal.cert img { height: 145px; object-fit: contain; background: #06080d; padding: 4px; }
-    .rich-dossier .gal figcaption { padding: 6px 8px; font-size: .68rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace; }
+    .rich-dossier .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+    @media (max-width: 640px) { .rich-dossier .gal { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+    .rich-dossier .gal figure { margin: 0; background: transparent; border: none; transition: transform .25s ease; }
+    .rich-dossier .gal figure:hover { transform: translateY(-3px); }
+    .rich-dossier .gal img { width: 100%; height: 155px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); display: block; transition: border-color .2s; }
+    .rich-dossier .gal figure:hover img { border-color: rgba(34,211,238,.6); }
+    .rich-dossier .gal.cert img { height: 175px; object-fit: contain; background: #0c1220; padding: 6px; border: 1px solid rgba(255,255,255,.16); }
+    .rich-dossier .gal figcaption { padding: 7px 2px 0; font-size: .74rem; line-height: 1.4; color: #94a3b8; font-family: 'JetBrains Mono', monospace; }
     .rich-dossier .diag { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px; margin: 14px 0; }
     .rich-dossier .diag svg { width: 100%; height: auto; }
     .rich-dossier .story { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
@@ -489,25 +490,25 @@
         <div class="papers">
           <div>
             <figure><a href="images/full/irjet-manzil.jpg" data-cap="IRJET Certificate: &quot;Manzil&quot; The Smart Wheelchair (Dec 2022)"><img src="images/thumb/irjet-manzil.jpg" alt="IRJET certificate: Manzil The Smart Wheelchair" loading="lazy"></a></figure>
-            <h4>01 // "Manzil" The Smart Wheelchair</h4>
+            <h4>"Manzil" The Smart Wheelchair</h4>
             <p>Vol. 9, Issue 12, Dec 2022</p>
-            <p><a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read the paper</a> · <a href="https://issuu.com/irjet/docs/irjet-v9i12218" target="_blank" rel="noopener">Issuu</a></p>
+            <p><a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read the paper</a></p>
           </div>
           <div>
             <figure><a href="images/full/irjet-aeropath.jpg" data-cap="IRJET Certificate: AEROPATH (Nov 2024)"><img src="images/thumb/irjet-aeropath.jpg" alt="IRJET certificate: AEROPATH" loading="lazy"></a></figure>
-            <h4>02 // AEROPATH</h4>
+            <h4>AEROPATH</h4>
             <p>Vol. 11, Issue 11, Nov 2024</p>
             <p><a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">Read the paper</a></p>
           </div>
           <div>
             <figure><a href="images/full/irjet-neurocomm.jpg" data-cap="IRJET Certificate: NeuroComm (Vol. 13, Issue 12, Dec 2026)"><img src="images/thumb/irjet-neurocomm.jpg" alt="IRJET certificate: NeuroComm" loading="lazy"></a></figure>
-            <h4>03 // NeuroComm BCI System</h4>
+            <h4>NeuroComm BCI System</h4>
             <p>Vol. 13, Issue 12, Dec 2026 · Kshitij Kumar Singh &amp; Syed Rayaan Alam</p>
             <p><a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">Read the paper</a> · <a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">PDF (6 pages)</a></p>
           </div>
           <div>
             <a class="pp" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="First page of the SHAKTI research paper" loading="lazy"></a>
-            <h4>04 // SHAKTI — Women Safety Device</h4>
+            <h4>SHAKTI — Women Safety Device</h4>
             <p>Vol. 11, Issue 10, Oct 2024 · Vedansh Pandey, Navya Mishra &amp; Shreyansh Gupta</p>
             <p><a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read the paper</a></p>
           </div>
