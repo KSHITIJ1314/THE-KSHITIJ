@@ -1718,11 +1718,29 @@
     const wristRest = new THREE.Mesh(new RoundedBoxGeometry(1.28, 0.045, 0.18, 3, 0.018), matChairBlack);
     wristRest.position.set(-0.2, 1.565, DZ + 0.90); pcGroup.add(wristRest);
 
-    const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 16), matChairBlack);
-    mouse.scale.set(0.85, 0.45, 1.35); mouse.position.set(0.76, 1.57, DZ + 0.56);
-    const mouseStrip = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.008, 8, 24), matWledEmissive);
-    mouseStrip.rotation.x = Math.PI / 2; mouseStrip.scale.set(0.8, 1.3, 1); mouseStrip.position.set(0.76, 1.56, DZ + 0.56);
-    pcGroup.add(mouse, mouseStrip);
+    // Logitech Superstrike X3 White Wireless Gaming Mouse (Sculpted Pearl Shell, Scroll Wheel, Side Buttons & PTFE Skates)
+    const mouseGroup = new THREE.Group();
+    mouseGroup.position.set(0.76, 1.56, DZ + 0.56);
+    const whiteShellMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.24, metalness: 0.05 });
+    const skateMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.15 });
+    const mouseBody = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 18), whiteShellMat);
+    mouseBody.scale.set(0.78, 0.44, 1.32); mouseBody.position.set(0, 0.025, 0.01); mouseBody.castShadow = true;
+    const mouseFrontL = new THREE.Mesh(new RoundedBoxGeometry(0.068, 0.024, 0.12, 3, 0.01), whiteShellMat);
+    mouseFrontL.position.set(-0.036, 0.036, -0.065); mouseFrontL.rotation.x = 0.16;
+    const mouseFrontR = new THREE.Mesh(new RoundedBoxGeometry(0.068, 0.024, 0.12, 3, 0.01), whiteShellMat);
+    mouseFrontR.position.set(0.036, 0.036, -0.065); mouseFrontR.rotation.x = 0.16;
+    const mouseWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.016, 18), matChairBlack);
+    mouseWheel.rotation.z = Math.PI / 2; mouseWheel.position.set(0, 0.044, -0.068);
+    [-0.045, -0.005].forEach((sz) => {
+      const sideBtn = new THREE.Mesh(new RoundedBoxGeometry(0.012, 0.014, 0.032, 1, 0.004), matChairBlack);
+      sideBtn.position.set(-0.078, 0.032, sz); mouseGroup.add(sideBtn);
+    });
+    const dpiDot = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.005, 10), matWledEmissive);
+    dpiDot.position.set(0, 0.056, -0.02);
+    const skate = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.008, 0.24, 2, 0.004), skateMat);
+    skate.position.set(0, 0.004, 0);
+    mouseGroup.add(mouseBody, mouseFrontL, mouseFrontR, mouseWheel, dpiDot, skate);
+    pcGroup.add(mouseGroup);
 
     // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Machined Feet, Top I/O, Triple-Fan GPU, LCD AIO & Right-Side Portrait)
     const PX = 3.55, PZ = DZ - 0.08;
@@ -1762,23 +1780,36 @@
     const pcPhotoTrim = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.025, 1.36, 1, 0.005), matWledEmissive);
     pcPhotoTrim.position.set(PX + 0.41, 1.625, PZ);
     pcGroup.add(pcPhotoFrame, pcPhotoPlane, pcPhotoTrim);
-    // Rear Exhaust & PCIe Brackets
+    // Rear Exhaust Fan, I/O Shield & PCIe Brackets
+    const rearFanFrame = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.24, 0.04, 2, 0.008), matChairBlack);
+    rearFanFrame.position.set(PX - 0.04, 2.74, PZ - 0.72); pcGroup.add(rearFanFrame);
+    const rearFanHub = new THREE.Group(); rearFanHub.position.set(PX - 0.04, 2.74, PZ - 0.72);
+    for (let b = 0; b < 5; b++) {
+      const blade = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.022, 0.01, 1, 0.003), matMetal);
+      blade.rotation.z = (b / 5) * Math.PI; rearFanHub.add(blade);
+    }
+    pcGroup.add(rearFanHub);
     for (let s = 0; s < 4; s++) {
       const pcie = new THREE.Mesh(new RoundedBoxGeometry(0.26, 0.022, 0.02, 1, 0.004), matMetal);
       pcie.position.set(PX + 0.02, 2.02 + s * 0.055, PZ - 0.742); pcGroup.add(pcie);
     }
-    // Motherboard, VRM Heatsinks, M.2 Armor & Braided 24-Pin Cable
+    // Motherboard, VRM Heatsinks, M.2 Armor & Braided 24-Pin Cable with Combs
     const mobo = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.04, 0.92), new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.55 }));
     mobo.position.set(PX + 0.22, 2.44, PZ - 0.08);
     const vrmTop = new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.11, 0.36, 2, 0.01), matMetal); vrmTop.position.set(PX + 0.18, 2.86, PZ - 0.14);
     const vrmLeft = new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.38, 0.12, 2, 0.01), matMetal); vrmLeft.position.set(PX + 0.18, 2.6, PZ - 0.42);
     const m2Armor = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.08, 0.32, 1, 0.006), matMetal); m2Armor.position.set(PX + 0.19, 2.34, PZ - 0.14);
     const atx24 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX + 0.18, 2.52, PZ + 0.36), new THREE.Vector3(PX + 0.26, 2.42, PZ + 0.48), new THREE.Vector3(PX + 0.26, 1.9, PZ + 0.44)]), 14, 0.024, 8, false), matChairBlack);
-    // Triple-Fan RTX-Style GPU + Glowing Side Bar + 12VHPWR Cable
-    const gpuBody = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.13, 0.84, 2, 0.015), matMetal); gpuBody.position.set(PX - 0.03, 2.18, PZ + 0.02);
-    const gpuBar = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.035, 0.72), matWledEmissive); gpuBar.position.set(PX - 0.192, 2.19, PZ + 0.02);
+    // Triple-Fan RTX-Style GPU (Backplate + 3 Axial Fans + Glowing Side Bar + 12VHPWR Cable)
+    const gpuBody = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.13, 0.88, 2, 0.015), matChairBlack); gpuBody.position.set(PX - 0.03, 2.18, PZ + 0.02);
+    const gpuBackplate = new THREE.Mesh(new RoundedBoxGeometry(0.345, 0.018, 0.88, 1, 0.005), matMetal); gpuBackplate.position.set(PX - 0.03, 2.25, PZ + 0.02);
+    const gpuBar = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.032, 0.72), matWledEmissive); gpuBar.position.set(PX - 0.202, 2.19, PZ + 0.02);
+    [-0.26, 0, 0.26].forEach((gz) => {
+      const gFan = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.015, 18), matMetal);
+      gFan.position.set(PX - 0.03, 2.11, PZ + 0.02 + gz); pcGroup.add(gFan);
+    });
     const gpuCable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX - 0.1, 2.18, PZ + 0.24), new THREE.Vector3(PX - 0.16, 2.02, PZ + 0.32), new THREE.Vector3(PX - 0.08, 1.88, PZ + 0.28)]), 14, 0.016, 8, false), matChairBlack);
-    // LCD AIO CPU Cooler + 360mm Top Radiator + Braided Hoses
+    // LCD AIO CPU Cooler + 360mm Top Radiator + 3 Top Fans + Braided Hoses
     const aioC = document.createElement('canvas'); aioC.width = 128; aioC.height = 128;
     const aioCtx = aioC.getContext('2d'); aioCtx.fillStyle = '#05080f'; aioCtx.fillRect(0, 0, 128, 128);
     aioCtx.strokeStyle = '#38bdf8'; aioCtx.lineWidth = 8; aioCtx.beginPath(); aioCtx.arc(64, 64, 54, 0, Math.PI * 2); aioCtx.stroke();
@@ -1787,13 +1818,19 @@
     aioBlock.rotation.z = Math.PI / 2; aioBlock.position.set(PX + 0.15, 2.56, PZ - 0.08);
     const aioScreen = new THREE.Mesh(new THREE.CircleGeometry(0.078, 24), new THREE.MeshStandardMaterial({ map: crispTex(aioC), emissiveMap: crispTex(aioC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
     aioScreen.rotation.y = -Math.PI / 2; aioScreen.position.set(PX + 0.11, 2.56, PZ - 0.08);
-    const topRad = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.07, 1.05, 2, 0.01), matChairBlack); topRad.position.set(PX + 0.02, 3.05, PZ - 0.08);
+    const topRad = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.065, 1.08, 2, 0.01), matChairBlack); topRad.position.set(PX + 0.02, 3.06, PZ - 0.08);
+    [-0.34, 0, 0.34].forEach((tz) => {
+      const tFan = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.04, 0.28, 1, 0.006), matMetal);
+      tFan.position.set(PX + 0.02, 3.01, PZ - 0.08 + tz); pcGroup.add(tFan);
+    });
     const aioHose1 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX + 0.12, 2.6, PZ - 0.06), new THREE.Vector3(PX + 0.02, 2.88, PZ + 0.14), new THREE.Vector3(PX + 0.06, 3.02, PZ + 0.32)]), 16, 0.018, 8, false), matChairBlack);
     const aioHose2 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(PX + 0.12, 2.52, PZ - 0.06), new THREE.Vector3(PX - 0.01, 2.82, PZ + 0.2), new THREE.Vector3(PX + 0.06, 3.02, PZ + 0.4)]), 16, 0.018, 8, false), matChairBlack);
-    pcGroup.add(mobo, vrmTop, vrmLeft, m2Armor, atx24, gpuBody, gpuBar, gpuCable, aioBlock, aioScreen, topRad, aioHose1, aioHose2);
+    pcGroup.add(mobo, vrmTop, vrmLeft, m2Armor, atx24, gpuBody, gpuBackplate, gpuBar, gpuCable, aioBlock, aioScreen, topRad, aioHose1, aioHose2);
     for (let r = 0; r < 4; r++) {
-      const ram = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.24, 0.022), matWledEmissive);
-      ram.position.set(PX + 0.15, 2.56, PZ + 0.16 + r * 0.048); pcGroup.add(ram);
+      const ramBody = new THREE.Mesh(new RoundedBoxGeometry(0.055, 0.24, 0.022, 1, 0.003), matMetal);
+      ramBody.position.set(PX + 0.15, 2.56, PZ + 0.16 + r * 0.048);
+      const ramTop = new THREE.Mesh(new BoxGeometry(0.015, 0.24, 0.018), matWledEmissive);
+      ramTop.position.set(PX + 0.12, 2.56, PZ + 0.16 + r * 0.048); pcGroup.add(ramBody, ramTop);
     }
     const pcFans = [];
     [2.02, 2.38, 2.74].forEach((y) => {
@@ -2083,11 +2120,13 @@
         raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(interactables, true);
       if (hits.length > 0) {
-        const root = hits[0].object.userData.interactiveRoot;
+        const root = hits[0].object && hits[0].object.userData ? hits[0].object.userData.interactiveRoot : null;
+      if (root) {
         hoveredKey = root.userData.key;
         tooltipText.textContent = root.userData.label;
         tooltip.classList.add('visible');
         container.classList.add('pointer');
+      } else { hoveredKey = null; tooltip.classList.remove('visible'); container.classList.remove('pointer'); }
       } else {
         hoveredKey = null;
         tooltip.classList.remove('visible');
