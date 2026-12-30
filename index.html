@@ -867,7 +867,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=5238c06', (gltf) => {
+      gltfLoader.load(url + '?v=46e2be6', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -1204,8 +1204,8 @@
       npx.strokeStyle = '#78350f'; npx.lineWidth = 8; npx.strokeRect(8, 8, 496, 112);
       npx.fillStyle = '#1c1917'; npx.font = 'bold 72px "JetBrains Mono", monospace'; npx.textAlign = 'center';
       npx.fillText('KSHITIJ', 256, 88);
-      const plateFace = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.060), new THREE.MeshStandardMaterial({ map: crispTex(npC), roughness: 0.22, metalness: 0.55 }));
-      plateFace.position.set(0, 0.128, 0.278);
+      const plateFace = new THREE.Mesh(new THREE.PlaneGeometry(0.20, 0.056), new THREE.MeshStandardMaterial({ map: crispTex(npC), roughness: 0.22, metalness: 0.55 }));
+      plateFace.position.set(0, 0.128, 0.279);
       tg.add(plateFace);
       tg.scale.setScalar(scale);
       tg.position.set(x, y, z);
