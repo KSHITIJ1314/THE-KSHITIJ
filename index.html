@@ -881,14 +881,26 @@
     const bbRight = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 16), trimMat); bbRight.position.set(8.96, 0.09, 1.5);
     scene.add(bbBack, bbFront, bbLeft, bbRight);
 
-    // Ceiling Recessed Linear Fixtures (Turned OFF — pure Neon & System Light mode)
-    [-2.5, 2.5].forEach((cz) => {
+    // 1 Upper White Ceiling Linear Fixture ON (z = -2.5), rear fixture OFF (z = +2.5)
+    [-2.5, 2.5].forEach((cz, ci) => {
       const cHousing = new THREE.Mesh(new RoundedBoxGeometry(6.8, 0.08, 0.42, 2, 0.015), trimMat);
       cHousing.position.set(0, 8.46, cz);
-      const cDiffuser = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.28), new THREE.MeshStandardMaterial({ color: 0x0b111c, roughness: 0.3, metalness: 0.4 }));
+      const diffMat = ci === 0
+        ? new THREE.MeshBasicMaterial({ color: 0xf1f5f9 })
+        : new THREE.MeshStandardMaterial({ color: 0x0b111c, roughness: 0.3, metalness: 0.4 });
+      const cDiffuser = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.28), diffMat);
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
+    const upperWhiteLight = new THREE.SpotLight(0xf8fafc, 36, 18, 0.68, 0.85, 1.4);
+    upperWhiteLight.position.set(0, 8.2, -2.5);
+    upperWhiteLight.target.position.set(0, 1.4, -3.2);
+    upperWhiteLight.castShadow = true;
+    upperWhiteLight.shadow.mapSize.set(2048, 2048);
+    upperWhiteLight.shadow.bias = -0.0004;
+    upperWhiteLight.shadow.normalBias = 0.02;
+    upperWhiteLight.shadow.radius = 2.5;
+    scene.add(upperWhiteLight, upperWhiteLight.target);
     // Physical System Area Light from 6-Monitor Array (casts real screen reflections & bounce)
     const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.8, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
