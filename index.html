@@ -941,20 +941,14 @@
     ledStrip.position.set(0, 1.48, DZ - 1.18);
     const ledWallGlow = new THREE.Mesh(new RoundedBoxGeometry(5.2, 0.04, 0.04, 2, 0.01), matWledEmissive);
     ledWallGlow.position.set(0, 1.68, -6.44);
-    const espBox = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.13, 0.28, 3, 0.025), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.5 }));
-    espBox.position.set(-2.72, 1.6, DZ + 0.05); espBox.castShadow = true;
-    const espAnt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 10), matMetal);
-    espAnt.position.set(-2.87, 1.76, DZ - 0.02);
-    const espLed = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.02, 0.08, 2, 0.005), matWledEmissive);
-    espLed.position.set(-2.72, 1.665, DZ + 0.05);
-    wledGroup.add(ledStrip, ledWallGlow, espBox, espAnt, espLed);
+    wledGroup.add(ledStrip, ledWallGlow);
     scene.add(wledGroup);
     registerInteractive(wledGroup, 'wled', 'ESP8266 + WLED Ambience Controller', new THREE.Vector3(-2.6, 2.5, DZ + 2.1), new THREE.Vector3(-2.5, 1.6, DZ - 0.7));
 
     // Desk Flip Calendar (2022–2026 Timeline — 2x Crisp Canvas)
     const calGroup = new THREE.Group();
     const calStand = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.4, 0.24, 3, 0.02), matChairBlack);
-    calStand.position.set(1.38, 1.73, DZ + 0.35); calStand.rotation.y = -0.28; calStand.castShadow = true;
+    calStand.position.set(1.38, 1.73, DZ + 0.68); calStand.rotation.y = -0.28; calStand.castShadow = true;
     const calC = document.createElement('canvas'); calC.width = 1024; calC.height = 768;
     const cctx = calC.getContext('2d');
     cctx.fillStyle = '#070b14'; cctx.fillRect(0, 0, 1024, 768);
@@ -964,18 +958,18 @@
     cctx.fillStyle = '#38bdf8'; cctx.font = 'bold 210px "JetBrains Mono", monospace'; cctx.fillText('2026', 512, 660);
     const calTex = crispTex(calC);
     const calFace = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.34), new THREE.MeshStandardMaterial({ map: calTex, emissiveMap: calTex, emissive: 0xffffff, emissiveIntensity: 0.35, roughness: 0.25 }));
-    calFace.position.set(1.35, 1.74, DZ + 0.475); calFace.rotation.y = -0.28;
+    calFace.position.set(1.35, 1.74, DZ + 0.805); calFace.rotation.y = -0.28;
     calGroup.add(calStand, calFace);
     for (let r = -2; r <= 2; r++) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.008, 8, 16), matMetal);
-      ring.position.set(1.37 + r * 0.095, 1.94, DZ + 0.38 - r * 0.026); ring.rotation.y = -0.28 + Math.PI / 2;
+      ring.position.set(1.37 + r * 0.095, 1.94, DZ + 0.71 - r * 0.026); ring.rotation.y = -0.28 + Math.PI / 2;
       calGroup.add(ring);
     }
     const calClickMarker = makeClickMarker(0.68, 0.37);
-    calClickMarker.position.set(1.38, 2.06, DZ + 0.45);
+    calClickMarker.position.set(1.38, 2.02, DZ + 0.72);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
-    registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.0), new THREE.Vector3(1.38, 1.74, DZ + 0.38));
+    registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.5, 2.35, DZ + 2.3), new THREE.Vector3(1.38, 1.74, DZ + 0.7));
 
     // Machined Holo-Blueprint Project Console on Right Side of Desk -> Jumps to Right-Side 3D Projects Bay!
     const projDockGroup = new THREE.Group();
@@ -1235,7 +1229,7 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.15, 1.53, DZ + 0.52, 0.72);
     const deskClickMarker = makeClickMarker(0.95, 0.52);
-    deskClickMarker.position.set(0, 1.28, 0);
+    deskClickMarker.position.set(0, 1.12, 0);
     deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
@@ -1613,35 +1607,15 @@
     }
     const cableCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.2, 1.57, DZ + 0.32), new THREE.Vector3(-0.2, 1.56, DZ + 0.12), new THREE.Vector3(0.25, 1.56, DZ - 0.18), new THREE.Vector3(0.35, 1.54, DZ - 0.42)]);
     pcGroup.add(new THREE.Mesh(new THREE.TubeGeometry(cableCurve, 24, 0.014, 10, false), matWledEmissive));
-    // Padded Keyboard Wrist Rest & Desktop Audio Interface (DAC)
+    // Padded Keyboard Wrist Rest
     const wristRest = new THREE.Mesh(new RoundedBoxGeometry(1.28, 0.045, 0.18, 3, 0.018), matChairBlack);
     wristRest.position.set(-0.2, 1.565, DZ + 0.90); pcGroup.add(wristRest);
-    const dacBox = new THREE.Mesh(new RoundedBoxGeometry(0.36, 0.09, 0.22, 3, 0.015), matMetal);
-    dacBox.position.set(-1.35, 1.585, DZ + 0.22);
-    const dacKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.03, 18), matWledEmissive);
-    dacKnob.rotation.x = Math.PI / 2; dacKnob.position.set(-1.26, 1.59, DZ + 0.335);
-    deskGroup.add(dacBox, dacKnob);
 
     const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 16), matChairBlack);
     mouse.scale.set(0.85, 0.45, 1.35); mouse.position.set(0.76, 1.57, DZ + 0.56);
     const mouseStrip = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.008, 8, 24), matWledEmissive);
     mouseStrip.rotation.x = Math.PI / 2; mouseStrip.scale.set(0.8, 1.3, 1); mouseStrip.position.set(0.76, 1.56, DZ + 0.56);
     pcGroup.add(mouse, mouseStrip);
-
-    const mugPts = [new THREE.Vector2(0, 0), new THREE.Vector2(0.085, 0), new THREE.Vector2(0.098, 0.21), new THREE.Vector2(0.082, 0.21), new THREE.Vector2(0.075, 0.03)];
-    const mug = new THREE.Mesh(new THREE.LatheGeometry(mugPts, 24), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 }));
-    mug.position.set(1.12, 1.54, DZ + 0.72); mug.castShadow = true; deskGroup.add(mug);
-
-    // Stream Deck 12-Key Tactile Macro Pad (Left of Keyboard)
-    const sdBase = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.055, 0.24, 2, 0.015), matChairBlack);
-    sdBase.position.set(-1.14, 1.565, DZ + 0.56); sdBase.rotation.x = 0.25; pcGroup.add(sdBase);
-    for (let sr = 0; sr < 3; sr++) {
-      for (let sc = 0; sc < 4; sc++) {
-        const skey = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.016, 0.046, 1, 0.004), (sr + sc) % 2 === 0 ? matWledEmissive : matMetal);
-        skey.position.set(-1.23 + sc * 0.06, 1.592 - sr * 0.012, DZ + 0.5 + sr * 0.055);
-        skey.rotation.x = 0.25; pcGroup.add(skey);
-      }
-    }
 
     // Panoramic Dual-Chamber Tempered-Glass PC Rig (Open-Frame Chassis — Visible Internal GPU/AIO/RAM)
     const PX = 3.55, PZ = DZ - 0.08;
@@ -2028,9 +2002,9 @@
       pcFans.forEach((f) => { f.rotation.z += 0.14; });
       droneBody.position.y = 1.56 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
-      deskClickMarker.position.y = 1.28 + Math.sin(t * 3.0) * 0.05;
+      deskClickMarker.position.y = 1.12 + Math.sin(t * 3.0) * 0.04;
       wallClickMarker.position.y = 2.34 + Math.sin(t * 3.0 + 1.0) * 0.05;
-      calClickMarker.position.y = 2.06 + Math.sin(t * 3.0 + 2.0) * 0.03;
+      calClickMarker.position.y = 2.02 + Math.sin(t * 3.0 + 2.0) * 0.03;
       controls.update();
       if (enteredRoom) {
         camera.position.x = THREE.MathUtils.clamp(camera.position.x, -8.2, 8.2);
