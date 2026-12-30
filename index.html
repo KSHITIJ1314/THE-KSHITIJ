@@ -1224,7 +1224,7 @@
       } else if (idx < 14) {
         cy = 4.86; cz = 6.96 - (idx - 7) * 1.82; fw = 1.66; fh = 1.18;
       } else if (idx < 20) {
-        cy = 3.48; cz = 6.35 - (idx - 14) * 1.94; fw = (fname === 'witblox.jpg') ? 1.18 : 1.66; fh = 1.18;
+        cy = 3.48; cz = 6.05 - (idx - 14) * 1.82; fw = 1.66; fh = 1.18;
       } else if (idx < 26) {
         const p = idx - 20;
         cy = 1.62; cz = 7.45 - p * 0.92; fw = 0.74; fh = 1.04;
@@ -1235,8 +1235,15 @@
       const certItem = new THREE.Group();
       const fr = new THREE.Mesh(new RoundedBoxGeometry(0.05, fh + 0.08, fw + 0.08, 2, 0.015), matGold);
       fr.position.set(-8.96, cy, cz);
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), new THREE.MeshBasicMaterial({ color: 0xe6edf5, toneMapped: false }));
-      face.rotation.y = Math.PI / 2; face.position.set(-8.93, cy, cz);
+      if (fname === 'witblox.jpg') {
+        const matBoard = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), new THREE.MeshBasicMaterial({ color: 0x0b101a, toneMapped: false }));
+        matBoard.rotation.y = Math.PI / 2; matBoard.position.set(-8.932, cy, cz);
+        certItem.add(matBoard);
+      }
+      const imgW = (fname === 'witblox.jpg') ? 1.14 : fw;
+      const imgH = (fname === 'witblox.jpg') ? 1.14 : fh;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(imgW, imgH), new THREE.MeshBasicMaterial({ color: 0xe6edf5, toneMapped: false }));
+      face.rotation.y = Math.PI / 2; face.position.set(-8.928, cy, cz);
       const tex = texLoader.load('images/thumb/' + fname);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = MAX_ANISO;
