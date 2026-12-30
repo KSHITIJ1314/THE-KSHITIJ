@@ -583,12 +583,11 @@
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    renderer.shadowMap.autoUpdate = false;
-    renderer.shadowMap.needsUpdate = true;
+    renderer.shadowMap.autoUpdate = true;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 0.92;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -601,13 +600,13 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.22);
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x05080f, 0.28);
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.14);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x05080f, 0.2);
     scene.add(hemiLight);
     scene.add(ambientLight);
     const pmremGen = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGen.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.environmentIntensity = 0.65;
+    scene.environmentIntensity = 0.36;
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
     function crispTex(c) {
       const tex = new THREE.CanvasTexture(c);
@@ -632,7 +631,7 @@
       });
     }
 
-    const keyLight = new THREE.DirectionalLight(0xf8fafc, 1.35);
+    const keyLight = new THREE.DirectionalLight(0xf8fafc, 1.05);
     keyLight.position.set(5, 9, 6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -645,16 +644,16 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.78);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
     rimLight.position.set(-6, 5, -6);
     scene.add(rimLight);
 
     // Dynamic WLED Desk Glow Lights
-    const wledPointLeft = new THREE.PointLight(0x22d3ee, 2.8, 9, 1.8);
+    const wledPointLeft = new THREE.PointLight(0x22d3ee, 1.2, 8, 1.8);
     wledPointLeft.position.set(-2.2, 2.2, -5.1);
     scene.add(wledPointLeft);
 
-    const wledPointRight = new THREE.PointLight(0x22d3ee, 2.8, 9, 1.8);
+    const wledPointRight = new THREE.PointLight(0x22d3ee, 1.2, 8, 1.8);
     wledPointRight.position.set(2.2, 2.2, -5.1);
     scene.add(wledPointRight);
 
@@ -826,7 +825,7 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const studioDown1 = new THREE.PointLight(0xeef4ff, 1.4, 22, 1.4); studioDown1.position.set(0, 7.8, 0.5);
+    const studioDown1 = new THREE.PointLight(0xeef4ff, 0.85, 22, 1.4); studioDown1.position.set(0, 7.8, 0.5);
     scene.add(studioDown1);
 
     /* =========================================================================
@@ -1767,28 +1766,29 @@
     const wristRest = new THREE.Mesh(new RoundedBoxGeometry(1.28, 0.045, 0.18, 3, 0.018), matChairBlack);
     wristRest.position.set(-0.2, 1.565, DZ + 0.90); pcGroup.add(wristRest);
 
-    // Logitech Superstrike X3 White Wireless Gaming Mouse (Sculpted Pearl Shell, Scroll Wheel, Side Buttons & PTFE Skates)
+    // Logitech Superstrike X3 White Wireless Gaming Mouse (Matte Pearl Shell, Visible Scroll Wheel & Split Paddles)
     const mouseGroup = new THREE.Group();
     mouseGroup.position.set(0.76, 1.56, DZ + 0.56);
-    const whiteShellMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.24, metalness: 0.05 });
-    const skateMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.15 });
-    const mouseBody = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 18), whiteShellMat);
-    mouseBody.scale.set(0.78, 0.44, 1.32); mouseBody.position.set(0, 0.025, 0.01); mouseBody.castShadow = true;
-    const mouseFrontL = new THREE.Mesh(new RoundedBoxGeometry(0.068, 0.024, 0.12, 3, 0.01), whiteShellMat);
-    mouseFrontL.position.set(-0.036, 0.036, -0.065); mouseFrontL.rotation.x = 0.16;
-    const mouseFrontR = new THREE.Mesh(new RoundedBoxGeometry(0.068, 0.024, 0.12, 3, 0.01), whiteShellMat);
-    mouseFrontR.position.set(0.036, 0.036, -0.065); mouseFrontR.rotation.x = 0.16;
-    const mouseWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.016, 18), matChairBlack);
-    mouseWheel.rotation.z = Math.PI / 2; mouseWheel.position.set(0, 0.044, -0.068);
-    [-0.045, -0.005].forEach((sz) => {
-      const sideBtn = new THREE.Mesh(new RoundedBoxGeometry(0.012, 0.014, 0.032, 1, 0.004), matChairBlack);
-      sideBtn.position.set(-0.078, 0.032, sz); mouseGroup.add(sideBtn);
+    const whiteShellMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.44, metalness: 0.04 });
+    const mouseBody = new THREE.Mesh(new THREE.SphereGeometry(0.105, 28, 20), whiteShellMat);
+    mouseBody.scale.set(0.76, 0.46, 1.32); mouseBody.position.set(0, 0.028, 0.01); mouseBody.castShadow = true;
+    const mouseFrontL = new THREE.Mesh(new RoundedBoxGeometry(0.062, 0.022, 0.115, 3, 0.008), whiteShellMat);
+    mouseFrontL.position.set(-0.036, 0.048, -0.062); mouseFrontL.rotation.x = 0.16;
+    const mouseFrontR = new THREE.Mesh(new RoundedBoxGeometry(0.062, 0.022, 0.115, 3, 0.008), whiteShellMat);
+    mouseFrontR.position.set(0.036, 0.048, -0.062); mouseFrontR.rotation.x = 0.16;
+    const wheelWell = new THREE.Mesh(new RoundedBoxGeometry(0.022, 0.018, 0.052, 1, 0.004), new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.85 }));
+    wheelWell.position.set(0, 0.056, -0.058);
+    const mouseWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.014, 18), matChairBlack);
+    mouseWheel.rotation.z = Math.PI / 2; mouseWheel.position.set(0, 0.066, -0.058);
+    const paddleSeam = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.008, 0.11), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+    paddleSeam.position.set(0, 0.056, -0.065); paddleSeam.rotation.x = 0.16;
+    [-0.042, -0.002].forEach((sz) => {
+      const sideBtn = new THREE.Mesh(new RoundedBoxGeometry(0.012, 0.015, 0.032, 1, 0.004), matChairBlack);
+      sideBtn.position.set(-0.08, 0.036, sz); mouseGroup.add(sideBtn);
     });
-    const dpiDot = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.005, 10), matWledEmissive);
-    dpiDot.position.set(0, 0.056, -0.02);
-    const skate = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.008, 0.24, 2, 0.004), skateMat);
-    skate.position.set(0, 0.004, 0);
-    mouseGroup.add(mouseBody, mouseFrontL, mouseFrontR, mouseWheel, dpiDot, skate);
+    const dpiDot = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.006, 10), matWledEmissive);
+    dpiDot.position.set(0, 0.072, -0.012);
+    mouseGroup.add(mouseBody, mouseFrontL, mouseFrontR, wheelWell, mouseWheel, paddleSeam, dpiDot);
     pcGroup.add(mouseGroup);
 
     // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Machined Feet, Top I/O, Triple-Fan GPU, LCD AIO & Right-Side Portrait)
