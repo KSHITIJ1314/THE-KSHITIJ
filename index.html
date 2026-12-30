@@ -942,7 +942,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=e305manz', (gltf) => {
+      gltfLoader.load(url + '?v=neuro250', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -1838,7 +1838,7 @@
     const neuroModelGroup = new THREE.Group();
     let neuroHalo = null;
     loadGLB('./models/neurocomm.glb', neuroModelGroup, neuroBay, {
-      scale: 1.0, x: 6.95, y: 0.95, z: 2.5, ry: -Math.PI / 2,
+      scale: 1.55, x: 6.95, y: 0.95, z: 2.5, ry: -Math.PI / 2,
       onLoad: (root) => {
         root.traverse((c) => { if (c.name && c.name.startsWith('NeuralHalo')) neuroHalo = c; });
       }
