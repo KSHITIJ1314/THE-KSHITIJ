@@ -1181,8 +1181,32 @@
       return tg;
     }
 
+    function makeClickMarker(scaleW, scaleH) {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 320;
+      const x = c.getContext('2d');
+      x.clearRect(0, 0, 512, 320);
+      // Dark-glass pill with gold accent
+      x.fillStyle = 'rgba(7, 11, 20, 0.92)';
+      x.beginPath(); x.roundRect(46, 20, 420, 128, 64); x.fill();
+      x.strokeStyle = '#fbbf24'; x.lineWidth = 6; x.stroke();
+      x.fillStyle = '#fcd34d'; x.font = 'bold 54px "JetBrains Mono", monospace';
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('CLICK HERE', 256, 86);
+      // Down arrow below the pill
+      x.strokeStyle = '#fbbf24'; x.fillStyle = '#fbbf24'; x.lineWidth = 10; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.beginPath(); x.moveTo(256, 174); x.lineTo(256, 272); x.stroke();
+      x.beginPath(); x.moveTo(212, 234); x.lineTo(256, 286); x.lineTo(300, 234); x.closePath(); x.fill();
+      const tex = crispTex(c);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+      sp.scale.set(scaleW, scaleH, 1);
+      return sp;
+    }
+
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.15, 1.53, DZ + 0.52, 0.72);
+    const deskClickMarker = makeClickMarker(0.95, 0.6);
+    deskClickMarker.position.set(0, 1.55, 0);
+    deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
 
@@ -1317,7 +1341,9 @@
     });
     const centerTrophy = buildTrophy(-8.52, 0.98, 1.5, 1.32);
     centerTrophy.rotation.y = Math.PI / 2;
-    wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, centerTrophy);
+    const wallClickMarker = makeClickMarker(0.92, 0.58);
+    wallClickMarker.position.set(-8.52, 2.55, 1.5);
+    wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, centerTrophy, wallClickMarker);
     scene.add(wallCenterTrophyGroup);
     registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
 
@@ -1966,6 +1992,8 @@
       pcFans.forEach((f) => { f.rotation.z += 0.14; });
       droneBody.position.y = 1.56 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
       manzilChairGroup.position.y = 0.14 + (hoveredKey === 'monitors' ? Math.sin(t * 3) * 0.03 : 0);
+      deskClickMarker.position.y = 1.55 + Math.sin(t * 3.0) * 0.07;
+      wallClickMarker.position.y = 2.55 + Math.sin(t * 3.0 + 1.0) * 0.06;
       controls.update();
       if (enteredRoom) {
         camera.position.x = THREE.MathUtils.clamp(camera.position.x, -8.2, 8.2);
