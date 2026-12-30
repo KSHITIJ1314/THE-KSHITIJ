@@ -2260,7 +2260,9 @@
       pcFans.forEach((f) => { f.rotation.x += 0.18; });
       if (neuroHalo) neuroHalo.rotation.z += (hoveredKey === 'neurocom' ? 0.06 : 0.015);
       if (holoRing) { holoRing.rotation.z += (hoveredKey === 'projectsJump' ? 0.07 : 0.02); holoRing.position.y = 0.52 + Math.sin(t * 2.5) * 0.008; }
-      droneBody.position.y = 1.56 + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
+      const aeroTargetY = (hoveredKey === 'aeropath' ? 2.55 : 1.56) + Math.sin(t * 2.5) * (hoveredKey === 'aeropath' ? 0.06 : 0.015);
+      droneBody.position.y += (aeroTargetY - droneBody.position.y) * 0.08;
+      droneBody.rotation.x += ((hoveredKey === 'aeropath' ? Math.sin(t * 2.0) * 0.05 : 0) - droneBody.rotation.x) * 0.08;
       {
         const wt = t * (hoveredKey === 'monitors' ? 1.15 : 0.65);
         const rx = 0.56, rz = 0.52;
