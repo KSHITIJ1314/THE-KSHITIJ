@@ -865,6 +865,24 @@
        5. STUDIO BATTLESTATION DESK, 6 MONITORS, VESA RIG & CLEAN BACK WALL
        ========================================================================= */
     const deskGroup = new THREE.Group();
+    const gltfLoader = new GLTFLoader();
+    function loadGLB(url, parent, targetRoot, opts = {}) {
+      gltfLoader.load(url, (gltf) => {
+        const root = gltf.scene;
+        const s = opts.scale !== undefined ? opts.scale : 1;
+        root.scale.setScalar(s);
+        root.position.set(opts.x || 0, opts.y || 0, opts.z || 0);
+        root.rotation.set(opts.rx || 0, opts.ry || 0, opts.rz || 0);
+        root.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            if (targetRoot) child.userData.interactiveRoot = targetRoot;
+          }
+        });
+        parent.add(root);
+      });
+    }
     registerInteractive(doorPivot, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     registerInteractive(enterSign, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
@@ -1093,25 +1111,6 @@
        ========================================================================= */
     const chairGroup = new THREE.Group();
     chairGroup.position.set(-0.15, 0, DZ + 1.65); chairGroup.rotation.y = Math.PI; scene.add(chairGroup);
-
-    const gltfLoader = new GLTFLoader();
-    function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url, (gltf) => {
-        const root = gltf.scene;
-        const s = opts.scale !== undefined ? opts.scale : 1;
-        root.scale.setScalar(s);
-        root.position.set(opts.x || 0, opts.y || 0, opts.z || 0);
-        root.rotation.set(opts.rx || 0, opts.ry || 0, opts.rz || 0);
-        root.traverse((child) => {
-          if (child.isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-            if (targetRoot) child.userData.interactiveRoot = targetRoot;
-          }
-        });
-        parent.add(root);
-      });
-    }
 
     const chairVisual = new THREE.Group();
     chairGroup.add(chairVisual);
