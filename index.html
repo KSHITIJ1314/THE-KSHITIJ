@@ -1310,8 +1310,13 @@
       certItem.add(matBoard);
       const boxAr = fw / fh;
       let imgW = fw, imgH = fh;
-      if (ar < boxAr - 0.05) { imgH = fh * 0.94; imgW = imgH * ar; }
-      else if (ar > boxAr + 0.05) { imgW = fw * 0.94; imgH = imgW / ar; }
+      if (idx < 21) {
+        if (ar < 1.15) { imgH = fh; imgW = fh * ar; }
+        else { imgW = fw; imgH = fh; }
+      } else {
+        if (ar < boxAr - 0.05) { imgH = fh * 0.94; imgW = imgH * ar; }
+        else if (ar > boxAr + 0.05) { imgW = fw * 0.94; imgH = imgW / ar; }
+      }
       const face = new THREE.Mesh(new THREE.PlaneGeometry(imgW, imgH), new THREE.MeshBasicMaterial({ color: 0xe6edf5, toneMapped: false }));
       face.rotation.y = Math.PI / 2; face.position.set(-8.928, cy, cz);
       const tex = texLoader.load('images/thumb/' + fname);
