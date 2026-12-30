@@ -936,7 +936,7 @@
     const deskGroup = new THREE.Group();
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=7447spk', (gltf) => {
+      gltfLoader.load(url + '?v=06cf079b', (gltf) => {
         const root = gltf.scene;
         const s = opts.scale !== undefined ? opts.scale : 1;
         root.scale.setScalar(s);
@@ -1109,11 +1109,11 @@
     pdctx.fillStyle = '#ffffff'; pdctx.font = 'bold 116px Inter, sans-serif'; pdctx.fillText('PROTO VAULT', 512, 340);
     pdctx.fillStyle = '#94a3b8'; pdctx.font = 'bold 38px "JetBrains Mono", monospace'; pdctx.fillText('MANZIL · AEROPATH · NEUROCOMM · SHAKTI', 512, 465);
     const pdTex = crispTex(pdC);
-    const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.65 }));
+    const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
     const projClickMarker = makeClickMarker(0.54, 0.28, '#facc15');
-    projClickMarker.position.set(0, 0.76, 0.04);
+    projClickMarker.position.set(0, 0.64, 0.04);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Proto Vault', new THREE.Vector3(-3.8, 3.15, 1.2), new THREE.Vector3(8.8, 2.65, 1.2));
