@@ -598,7 +598,7 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMapping = THREE.AgXToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -635,7 +635,7 @@
 
     // Studio Lighting
     const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.0);
-    const hemiLight = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.58);
+    const hemiLight = new THREE.HemisphereLight(0xf1f5f9, 0x283548, 0.92);
     scene.add(hemiLight);
     scene.add(ambientLight);
     RectAreaLightUniformsLib.init();
@@ -656,7 +656,7 @@
     envFloor.position.set(0, 0.05, 0.5); envFloor.rotation.x = -Math.PI / 2;
     envScene.add(envCeiling, envCeilingRear, envWarm, envCyan, envMon, envFloor);
     scene.environment = pmremGen.fromScene(envScene, 0.03).texture;
-    scene.environmentIntensity = 0.48;
+    scene.environmentIntensity = 0.62;
     const composerTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: THREE.HalfFloatType });
     const composer = new EffectComposer(renderer, composerTarget);
     composer.setPixelRatio(renderer.getPixelRatio());
@@ -724,15 +724,15 @@
     // Procedural PBR Canvas Textures (Sleek Matte Obsidian Architectural Slate)
     const plankC = document.createElement('canvas'); plankC.width = 512; plankC.height = 512;
     const pctx = plankC.getContext('2d');
-    pctx.fillStyle = '#121826'; pctx.fillRect(0, 0, 512, 512);
+    pctx.fillStyle = '#1e293b'; pctx.fillRect(0, 0, 512, 512);
     for (let ty = 0; ty < 512; ty += 128) {
       for (let tx = 0; tx < 512; tx += 128) {
-        const shade = ((tx + ty) / 128) % 2 === 0 ? '#161e2e' : '#101622';
+        const shade = ((tx + ty) / 128) % 2 === 0 ? '#243248' : '#1b2538';
         pctx.fillStyle = shade;
         pctx.fillRect(tx + 2, ty + 2, 124, 124);
       }
     }
-    pctx.fillStyle = 'rgba(4, 7, 14, 0.85)';
+    pctx.fillStyle = 'rgba(8, 12, 22, 0.75)';
     for (let i = 0; i <= 512; i += 128) { pctx.fillRect(0, i, 512, 2); pctx.fillRect(i, 0, 2, 512); }
     const floorTex = new THREE.CanvasTexture(plankC);
     floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(9, 8);
@@ -741,13 +741,13 @@
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.24, metalness: 0.18, clearcoat: 0.65, clearcoatRoughness: 0.18, envMapIntensity: 1.25 })
+      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.26, metalness: 0.16, clearcoat: 0.55, clearcoatRoughness: 0.20, envMapIntensity: 1.15 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
 
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x1b2436, roughness: 0.68, metalness: 0.14 });
-    const trimMat = new THREE.MeshStandardMaterial({ color: 0x263248, roughness: 0.30, metalness: 0.65 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x28354d, roughness: 0.64, metalness: 0.10 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.30, metalness: 0.60 });
 
     // Back Wall (z = -6.5, height 6.9m)
     const backWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 6.9), wallMat);
@@ -906,7 +906,7 @@
     controls.enabled = false;
 
     // Ceiling (y = 6.9, inward-facing FrontSide)
-    const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(18, 16), new THREE.MeshStandardMaterial({ color: 0x161f30, roughness: 0.85 }));
+    const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(18, 16), new THREE.MeshStandardMaterial({ color: 0x232f46, roughness: 0.82 }));
     ceiling.rotation.x = Math.PI / 2; ceiling.position.set(0, 6.9, 1.5); scene.add(ceiling);
 
     // Dual Overhead Studio Linear Fixtures (Front Key z = -2.5, Rear Fill z = +2.5)
@@ -918,10 +918,10 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 6.81, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const ceilingAreaFront = new THREE.RectAreaLight(0xfff6eb, 24.0, 6.4, 0.28);
+    const ceilingAreaFront = new THREE.RectAreaLight(0xfff6eb, 34.0, 6.4, 0.28);
     ceilingAreaFront.position.set(0, 6.78, -2.5);
     aimAreaLight(ceilingAreaFront, 0, 0, -2.5);
-    const ceilingAreaRear = new THREE.RectAreaLight(0xf1f5f9, 18.0, 6.4, 0.28);
+    const ceilingAreaRear = new THREE.RectAreaLight(0xf1f5f9, 26.0, 6.4, 0.28);
     ceilingAreaRear.position.set(0, 6.78, 2.5);
     aimAreaLight(ceilingAreaRear, 0, 0, 2.5);
     const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 0.35, 4.8, 1.9);
@@ -1004,7 +1004,7 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u3', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u4', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
@@ -1015,13 +1015,17 @@
           const n = child.name || '';
           if (child.isSpotLight || child.isPointLight) child.decay = 2.0;
           if (n === 'BL_CeilingSun') {
-            child.intensity = 1.25;
+            child.intensity = 1.85;
             child.castShadow = true;
             child.shadow.mapSize.set(1024, 1024);
             child.shadow.camera.left = -9; child.shadow.camera.right = 9;
             child.shadow.camera.top = 9; child.shadow.camera.bottom = -9;
             child.shadow.camera.near = 0.5; child.shadow.camera.far = 22;
             child.shadow.bias = -0.0004; child.shadow.normalBias = 0.02; child.shadow.radius = 3.5;
+          } else if (n === 'BL_FloorLamp_Light') {
+            child.intensity = 16.0; child.distance = 9.0;
+          } else if (n === 'BL_Workbench_Light') {
+            child.intensity = 14.0; child.distance = 8.5;
           } else if (n.startsWith('BL_WOF_Spot_')) {
             child.intensity = 105; child.distance = 16; child.penumbra = 0.88;
           } else if (n === 'BL_WOF_ShelfLight') {
