@@ -85,8 +85,11 @@
         const lb = document.getElementById('lb');
         if (lb && lb.classList.contains('on')) { lb.classList.remove('on'); return; }
         if (drawer && drawer.classList.contains('open')) closeDrawer();
-      } else if ((e.key === 'Enter' || e.key === ' ') && typeof enteredRoom !== 'undefined' && !enteredRoom && entryPhase === 0) {
-        e.preventDefault(); enterStudio();
+      } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.getElementById('lb')?.classList.contains('on')) {
+        e.preventDefault();
+        if (typeof showLb === 'function' && typeof lbList !== 'undefined' && lbList.length) {
+          showLb((lbIdx + (e.key === 'ArrowRight' ? 1 : -1) + lbList.length) % lbList.length);
+        }
       } else if ((e.key === 'r' || e.key === 'R') && typeof enteredRoom !== 'undefined' && enteredRoom) {
         if (!e.target || (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA')) resetView();
       } else {
@@ -106,6 +109,10 @@
       const move = dir.multiplyScalar(fwd * 0.09).add(right.multiplyScalar(str * 0.09));
       camera.position.add(move);
       controls.target.add(move);
+      camera.position.x = Math.max(-8.2, Math.min(8.2, camera.position.x));
+      camera.position.z = Math.max(-5.8, Math.min(8.8, camera.position.z));
+      controls.target.x = Math.max(-8.8, Math.min(8.8, controls.target.x));
+      controls.target.z = Math.max(-6.4, Math.min(9.2, controls.target.z));
     };
     // Subtle Studio Ambient Dust Motes (Inside + Exterior Entrance)
     const moteCount = 120;
@@ -2491,7 +2498,10 @@
         camera.position.y = THREE.MathUtils.clamp(camera.position.y, 0.55, 7.9);
         camera.position.z = THREE.MathUtils.clamp(camera.position.z, -5.9, 8.8);
       }
-      if (!window._is2DMode) composer.render();
+      if (!window._is2DMode) {
+        if (typeof studioMotes !== "undefined") { studioMotes.rotation.y = t * 0.015; studioMotes.position.y = Math.sin(t * 0.4) * 0.06; }
+        composer.render();
+      }
     }
 
     window.addEventListener('resize', () => {
