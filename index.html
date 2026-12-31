@@ -1102,6 +1102,10 @@
     const deskNeonWallLight = new THREE.RectAreaLight(0x06b6d4, 1.1, 5.2, 0.12);
     deskNeonWallLight.position.set(0, 1.48, -5.92);
     deskNeonWallLight.lookAt(0, 3.6, -6.46);
+    const underDeskNeonLight = new THREE.RectAreaLight(0x06b6d4, 0.65, 6.8, 0.15);
+    underDeskNeonLight.position.set(0, 1.44, DZ - 0.1);
+    underDeskNeonLight.lookAt(0, 0, DZ - 0.1);
+    scene.add(underDeskNeonLight);
     // Physical Gallery Picture Light Bar above KSHITIJ Portrait (source for portraitSpot)
     const picArmL = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.03, 0.34, 1, 0.005), matMetal);
     picArmL.position.set(-0.42, 6.72, -6.32);
@@ -1804,6 +1808,10 @@
     wofShelfTrim.position.set(-8.09, 0.92, 1.5);
     const wofShelfGlow = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.02, 1.7, 1, 0.005), new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 1.3 }));
     wofShelfGlow.position.set(-8.52, 0.855, 1.5);
+    const wofShelfArea = new THREE.RectAreaLight(0xf59e0b, 0.9, 1.6, 0.35);
+    wofShelfArea.position.set(-8.52, 0.83, 1.5);
+    wofShelfArea.lookAt(-8.52, 0, 1.5);
+    scene.add(wofShelfArea);
     [-0.65, 0.65].forEach((bz) => {
       const brk = new THREE.Mesh(new RoundedBoxGeometry(0.55, 0.18, 0.08, 2, 0.015), matMetal);
       brk.position.set(-8.7, 0.78, 1.5 + bz);
@@ -1869,9 +1877,9 @@
       can.position.set(4.8, 8.28, bz); can.rotation.z = -0.32;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.32; lens.position.set(4.84, 8.17, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 220, 18, 0.54, 0.88, 2.0);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 220, 18, 0.66, 0.88, 2.0);
       baySpot.position.set(4.85, 8.15, bz);
-      baySpot.target.position.set(7.0, 1.0, bz);
+      baySpot.target.position.set(7.3, 1.6, bz);
       if (bi === 1) {
         baySpot.castShadow = true;
         baySpot.shadow.mapSize.set(1024, 1024);
