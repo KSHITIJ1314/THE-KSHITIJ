@@ -635,6 +635,23 @@
     controls.minDistance = 2.6;
     controls.maxDistance = 22;
     controls.rotateSpeed = -0.75;
+    (function(){
+      let dragY = false, startY = 0;
+      window.addEventListener('pointerdown', (e) => {
+        if (e.target === renderer.domElement && controls.enabled && (e.button === 0 || e.pointerType === 'touch')) {
+          dragY = true; startY = e.clientY;
+        }
+      }, { capture: true });
+      window.addEventListener('pointermove', (e) => {
+        if (dragY && controls.enabled) {
+          const invY = 2 * startY - e.clientY;
+          try { Object.defineProperty(e, 'clientY', { value: invY, configurable: true }); } catch (_) {}
+        }
+      }, { capture: true });
+      const stopDrag = () => { dragY = false; };
+      window.addEventListener('pointerup', stopDrag, { capture: true });
+      window.addEventListener('pointercancel', stopDrag, { capture: true });
+    })();
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
