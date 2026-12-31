@@ -946,7 +946,7 @@
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=pol250', (gltf) => {
+      gltfLoader.load(url + '?v=manq1', (gltf) => {
         const root = gltf.scene;
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
@@ -1857,16 +1857,16 @@
     makePlaque('02 · AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.91, 3.45, 0.1);
     registerInteractive(aeroGroup, 'aeropath', 'AEROPATH VTOL', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.95, 1.55, 0.1));
 
-    // 3) NEUROCOMM NON-INVASIVE BCI HEADSET (Right Wall Bay, z = +2.5)
+    // 3) NEUROCOMM NON-INVASIVE BCI STANDING MANNEQUIN (Right Wall Bay, z = +2.5, Low Floor Pad)
     const neuroBay = new THREE.Group();
-    const nPed = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.95, 1.5, 3, 0.03), matDarkDesk);
-    nPed.position.set(6.95, 0.475, 2.5); neuroBay.add(nPed);
-    const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.95 }));
-    nRim.position.set(6.95, 0.93, 2.5); neuroBay.add(nRim);
+    const nPed = new THREE.Mesh(new RoundedBoxGeometry(1.6, 0.14, 1.6, 3, 0.03), matDarkDesk);
+    nPed.position.set(6.95, 0.07, 2.5); nPed.receiveShadow = true; neuroBay.add(nPed);
+    const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.64, 0.025, 1.64, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.95 }));
+    nRim.position.set(6.95, 0.025, 2.5); neuroBay.add(nRim);
     const neuroModelGroup = new THREE.Group();
     let neuroHalo = null;
     loadGLB('./models/neurocomm.glb', neuroModelGroup, neuroBay, {
-      scale: 1.55, x: 6.95, y: 0.95, z: 2.5, ry: -Math.PI / 2,
+      scale: 1.0, x: 6.95, y: 0.14, z: 2.5, ry: -Math.PI / 2,
       onLoad: (root) => {
         root.traverse((c) => { if (c.name && c.name.startsWith('NeuralHalo')) neuroHalo = c; });
       }
