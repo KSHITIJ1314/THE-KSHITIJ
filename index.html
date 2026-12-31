@@ -582,8 +582,8 @@
     scene.fog = new THREE.FogExp2('#06080d', 0.042);
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    const DEFAULT_CAM_POS = new THREE.Vector3(2.6, 3.55, 6.2);
-    const DEFAULT_TARGET = new THREE.Vector3(0, 2.05, -3.9);
+    const DEFAULT_CAM_POS = new THREE.Vector3(3.1, 3.30, 5.75);
+    const DEFAULT_TARGET = new THREE.Vector3(0, 2.25, -4.1);
     const ENTRY_CAM_POS = new THREE.Vector3(0, 2.0, 16.6);
     const ENTRY_TARGET = new THREE.Vector3(0, 1.72, 9.4);
     let enteredRoom = false, entryPhase = 0;
@@ -1512,7 +1512,7 @@
        7. GREEN SOUL MONSTER ULTIMATE (T) GAMING CHAIR + ARTICULATED 3D KSHITIJ
        ========================================================================= */
     const chairGroup = new THREE.Group();
-    chairGroup.position.set(-0.15, 0, DZ + 1.65); chairGroup.rotation.y = Math.PI; scene.add(chairGroup);
+    chairGroup.position.set(-0.15, 0, DZ + 1.65); chairGroup.rotation.y = Math.PI - 0.42; scene.add(chairGroup);
 
     const chairVisual = new THREE.Group();
     chairGroup.add(chairVisual);
