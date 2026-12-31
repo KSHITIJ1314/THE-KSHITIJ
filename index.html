@@ -998,7 +998,7 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u8', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u9', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
@@ -2325,7 +2325,7 @@
       nRim.material.emissiveIntensity += ((hoveredKey === 'neurocom' ? 2.1 : 0.95) - nRim.material.emissiveIntensity) * 0.12;
       sRim.material.emissiveIntensity += ((hoveredKey === 'shakti' ? 2.1 : 0.95) - sRim.material.emissiveIntensity) * 0.12;
       if (holoRing) { holoRing.rotation.z += (hoveredKey === 'projectsJump' ? 0.07 : 0.02); holoRing.position.y = 0.52 + Math.sin(t * 2.5) * 0.008; }
-      const aeroTargetY = hoveredKey === 'aeropath' ? (2.55 + Math.sin(t * 2.5) * 0.06) : 1.56;
+      const aeroTargetY = hoveredKey === 'aeropath' ? (2.60 + Math.sin(t * 2.5) * 0.06) : 1.62;
       if (aeroNode) {
         aeroNode.position.y += (aeroTargetY - aeroNode.position.y) * 0.08;
         aeroNode.rotation.x += ((hoveredKey === 'aeropath' ? Math.sin(t * 2.0) * 0.05 : 0) - aeroNode.rotation.x) * 0.08;
