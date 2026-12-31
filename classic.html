@@ -102,7 +102,7 @@ p{margin:0 0 16px}
 #prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--glow),var(--warm))}
 
 /* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;background:
+.hero{min-height:min(88svh,780px);display:flex;align-items:center;padding:96px 0 54px;background:
   radial-gradient(900px 500px at 85% 30%,#1b3a6b66,transparent 70%),var(--night)}
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
 .hero .kick{color:var(--steel);font:500 1rem var(--sans);margin:0 0 18px}
@@ -127,7 +127,7 @@ p{margin:0 0 16px}
 .rec span:first-child{font:500 .82rem var(--sans);color:var(--steel)}
 
 /* chapters */
-.ch{padding:110px 0;position:relative;scroll-margin-top:56px}
+.ch{padding:72px 0;position:relative;scroll-margin-top:56px}
 .ch.light{background:var(--bone);color:#2b3850}
 .ch.light h2,.ch.light h3,.ch.light h4{color:var(--ink)}
 .ch.light a{color:var(--glow-d)}
@@ -144,11 +144,11 @@ p{margin:0 0 16px}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
 .stage img.on{opacity:1}
 .stage .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(transparent,#000c);font-size:.85rem;color:#e7eefb}
-.beats p{font:400 clamp(1.3rem,2.2vw,1.7rem)/1.5 var(--serif);color:#9fb1cf;min-height:46vh;display:flex;align-items:center;margin:0;transition:color .4s}
+.beats p{font:400 clamp(1.3rem,2.2vw,1.7rem)/1.5 var(--serif);color:#9fb1cf;min-height:26vh;padding:12px 0;display:flex;align-items:center;margin:0;transition:color .4s}
 .beats p.on{color:#fff}
 
 /* band of facts */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:56px;border-top:1px solid #ffffff22}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px 24px;margin-top:42px;border-top:1px solid #ffffff22}
 .fact{padding:26px 24px 8px 0}
 .fact b{display:block;font:600 3rem/1 var(--serif);color:#fff}
 .fact span{display:block;margin-top:8px;color:var(--steel);font-size:.95rem;line-height:1.45}
@@ -203,8 +203,8 @@ p{margin:0 0 16px}
 @media(max-width:1080px){.gens{grid-template-columns:1fr}}
 .pp img{width:100%;height:225px;object-fit:cover;object-position:top;border-radius:10px;background:#fff;border:1px solid #d4dbe8}
 /* galleries */
-.gal{display:grid;gap:14px;margin:26px 0;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.gal.cert{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}
+.gal{display:grid;gap:16px;margin:22px 0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.gal.cert{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
 figure{margin:0}
 figure a{display:block;text-decoration:none;color:inherit}
 figure img{width:100%;height:165px;object-fit:cover;border-radius:10px;background:#1c2a4a;transition:transform .25s,filter .25s}
@@ -214,10 +214,11 @@ figcaption{font-size:.82rem;line-height:1.4;color:var(--steel);margin-top:7px}
 .light figcaption{color:#56637d}
 
 /* research */
-.papers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
+.papers{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:34px}
 .papers h3{font-size:1.3rem;margin:12px 0 4px}
+.papers .pp img{height:165px;object-fit:cover;object-position:top}
 
-@media(max-width:1080px){.papers{grid-template-columns:1fr}}
+@media(max-width:760px){.papers{grid-template-columns:1fr}}
 /* awards */
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 4px}
 .grp[hidden]{display:none}
@@ -270,10 +271,10 @@ footer{padding:36px 0;color:var(--steel);font-size:.9rem;border-top:1px solid #f
   .hero-pills{order:6;margin-top:10px}
   .hero .go{order:7;margin-top:14px}
   .hero-stats{order:8;margin-top:16px}
-  .ch{padding:72px 0}
+  .ch{padding:52px 0}
   .story{grid-template-columns:1fr;gap:20px}
   .stage{position:sticky;top:60px;height:34vh;z-index:2}
-  .beats p{min-height:34vh}
+  .beats p{min-height:24vh}
   .cols{grid-template-columns:1fr;gap:10px}
   .gal{grid-template-columns:repeat(2,1fr)}.gal.cert{grid-template-columns:repeat(2,1fr)}
   figure img{height:125px}.cert figure img{height:185px}
@@ -405,7 +406,7 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <header class="bar"><div class="wrap">
 <b>Kshitij Kumar Singh</b>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
-<nav id="mainNav" aria-label="Chapters"><a href="#story">The story</a><a href="#manzil">Manzil</a><a href="#aeropath">AEROPATH</a><a href="#neurocom">NeuroCom</a><a href="#shakti">SHAKTI</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#journey">Journey</a><a href="#gallery">Gallery</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
+<nav id="mainNav" aria-label="Chapters"><a href="#story">The story</a><a href="#manzil">Manzil</a><a href="#aeropath">AEROPATH</a><a href="#neurocom">NeuroComm</a><a href="#shakti">SHAKTI</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#journey">Journey</a><a href="#gallery">Gallery</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
 </div><div id="prog"></div></header>
 
 <main>
@@ -425,10 +426,10 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 </div>
 </div>
 <figure class="pt reveal d2">
-<div class="pt-frame"><div class="pt-glow" aria-hidden="true"></div><img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" title="Kshitij Kumar Singh" fetchpriority="high" decoding="async"><div class="pt-glare" aria-hidden="true"></div><span class="pt-badge top"><i></i>4 PAPERS · ORCID</span><span class="pt-badge"><i></i>MANZIL · IRJET · 3&times; INSPIRE</span></div>
+<div class="pt-frame"><div class="pt-glow" aria-hidden="true"></div><img src="images/full/kshitij-kumar-singh-manzil-innovator.jpg" alt="Kshitij Kumar Singh — Innovator of Manzil Smart Wheelchair" title="Kshitij Kumar Singh" fetchpriority="high" decoding="async"><div class="pt-glare" aria-hidden="true"></div></div>
 <figcaption>Building practical hardware, autonomous systems and assistive technologies</figcaption>
 </figure>
-</div><a class="scroll-cue" href="#story">Scroll to explore <span>&darr;</span></a></div>
+</div></div>
 
 <div class="rec"><div class="wrap"><span>Published, selected or recognised by</span><span>IRJET</span><span>INSPIRE MANAK, Govt. of India</span><span>IRIS National Fair, DST and Broadcom</span><span>IIT Delhi</span><span>IIT BHU</span><span>CBSE</span><span>AFS Intercultural Programs</span></div></div>
 
@@ -688,7 +689,7 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div><figure><a href="images/full/irjet-manzil.jpg" data-cap="IRJET certificate: &quot;Manzil&quot; The Smart Wheelchair (Dec 2022)"><img src="images/thumb/irjet-manzil.jpg" alt="IRJET certificate: &quot;Manzil&quot; The Smart Wheelchair (Dec 2022)" loading="lazy"><figcaption>IRJET certificate: &quot;Manzil&quot; The Smart Wheelchair (Dec 2022)</figcaption></a></figure><h3>"Manzil" The Smart Wheelchair</h3><p>Vol. 9, Issue 12, Dec 2022<br><a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read the paper</a> or <a href="https://issuu.com/irjet/docs/irjet-v9i12218" target="_blank" rel="noopener">view it on Issuu</a></p></div>
 <div><figure><a href="images/full/irjet-aeropath.jpg" data-cap="IRJET certificate: AEROPATH (Nov 2024)"><img src="images/thumb/irjet-aeropath.jpg" alt="IRJET certificate: AEROPATH (Nov 2024)" loading="lazy"><figcaption>IRJET certificate: AEROPATH (Nov 2024)</figcaption></a></figure><h3>AEROPATH</h3><p>Vol. 11, Issue 11, Nov 2024<br><a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">Read the paper</a></p></div>
 <div><figure><a href="images/full/irjet-neurocomm.jpg" data-cap="IRJET certificate: NeuroComm (Vol. 13, Issue 12, Dec 2026)"><img src="images/thumb/irjet-neurocomm.jpg" alt="IRJET certificate: NeuroComm (Vol. 13, Issue 12, Dec 2026)" loading="lazy"><figcaption>IRJET certificate: NeuroComm (Dec 2026)</figcaption></a></figure><h3>NeuroComm: A Non-Invasive Brain-Computer Interface System for Communication and Emotional Expression in Locked-In Syndrome</h3><p>Vol. 13, Issue 12, Dec 2026. Paper by Kshitij Kumar Singh and Syed Rayaan Alam, behind the IRIS Public Choice Project 2024.<br><a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">Read the paper (IRJET)</a> · <a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo (DOI: 10.5281/zenodo.24725673)</a> · <a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">PDF (6 pages)</a></p></div>
-<div><a class="pp" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="First page of the SHAKTI research paper" loading="lazy"></a><h3>SHAKTI-Women Safety Device</h3><p>Vol. 11, Issue 10, Oct 2024. Project paper by Vedansh Pandey, Navya Mishra and Shreyansh Gupta.<br><a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read the paper</a></p></div>
+<div><figure><a class="pp" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="First page of the SHAKTI research paper" loading="lazy"><figcaption>IRJET Paper: SHAKTI — Women Safety Device (Oct 2024)</figcaption></a></figure><h3>SHAKTI — Women Safety Device</h3><p>Vol. 11, Issue 10, Oct 2024. Project paper by Vedansh Pandey, Navya Mishra and Shreyansh Gupta.<br><a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read the paper</a></p></div>
 </div>
 </div>
 </section>
