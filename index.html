@@ -592,7 +592,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.shadowMap.autoUpdate = true;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1050,6 +1050,13 @@
       _studioRoot = root;
       _studioCallbacks.forEach((fn) => fn(root));
       _studioCallbacks.length = 0;
+      // Pre-compile all studio shaders & GPU textures upfront so entering the room has zero stutter
+      try {
+        const hiddenVis = [];
+        root.traverse((o) => { if (o.isMesh && !o.visible) { hiddenVis.push(o); o.visible = true; } });
+        renderer.compile(scene, camera);
+        hiddenVis.forEach((o) => { o.visible = false; });
+      } catch (_) {}
     });
     registerInteractive(doorPivot, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     registerInteractive(enterSign, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
@@ -2368,12 +2375,21 @@
       const ld = document.getElementById('studio-loader');
       const lt = document.getElementById('studio-loader-txt');
       if (ld && lt && typeof THREE !== 'undefined' && THREE.DefaultLoadingManager) {
-        const done = () => { ld.style.opacity = '0'; setTimeout(() => { ld.style.display = 'none'; }, 550); };
+        let didPreload = false;
+        const done = () => {
+          if (didPreload) return;
+          didPreload = true;
+          try { renderer.compile(scene, camera); } catch (_) {}
+          const f2d = document.getElementById('classic-2d-frame');
+          if (f2d && !f2d.getAttribute('src')) f2d.setAttribute('src', './classic.html');
+          ld.style.opacity = '0';
+          setTimeout(() => { ld.style.display = 'none'; }, 450);
+        };
         THREE.DefaultLoadingManager.onProgress = (_u, loaded, total) => {
-          if (total > 0) lt.textContent = 'Loading Studio 3D · ' + Math.round((loaded / total) * 100) + '%';
+          if (total > 0) lt.textContent = 'Preloading Studio · ' + Math.round((loaded / total) * 100) + '%';
         };
         THREE.DefaultLoadingManager.onLoad = done;
-        setTimeout(done, 1800);
+        setTimeout(done, 4500);
       }
     })();
     if (sfxBtn) {
