@@ -122,9 +122,16 @@ p{margin:0 0 16px}
 @keyframes rv{to{opacity:1;transform:none}}
 
 /* recognised strip */
-.rec{border-block:1px solid #ffffff18;background:var(--night2)}
-.rec .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;padding-top:16px;padding-bottom:16px;color:#b8c6dd;font:500 .95rem var(--serif)}
-.rec span:first-child{font:500 .82rem var(--sans);color:var(--steel)}
+.rec{border-block:1px solid #ffffff16;background:linear-gradient(180deg,#0b0d12,#0e1118);padding:26px 0}
+.rec-kicker{display:flex;align-items:center;gap:14px;justify-content:center;font:600 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8b95a7;margin-bottom:16px}
+.rec-kicker::before,.rec-kicker::after{content:"";height:1px;flex:1;max-width:140px;background:linear-gradient(90deg,transparent,#ffffff24,transparent)}
+.rec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rec-item{display:flex;flex-direction:column;justify-content:center;padding:12px 15px;border-radius:12px;background:linear-gradient(145deg,#ffffff0a,#ffffff03);border:1px solid #ffffff16;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.rec-item:hover{transform:translateY(-2px);border-color:#ffffff38;background:linear-gradient(145deg,#ffffff12,#ffffff06)}
+.rec-item strong{font:600 .98rem/1.25 var(--serif);color:#eef2fa;letter-spacing:.01em}
+.rec-item span{font:500 .74rem/1.35 var(--sans);color:#8b95a7;margin-top:3px}
+@media(max-width:900px){.rec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rec-grid{gap:8px}.rec-item{padding:10px 12px}.rec-item strong{font-size:.9rem}}
 
 /* chapters */
 .ch{padding:72px 0;position:relative;scroll-margin-top:56px}
@@ -373,8 +380,6 @@ a{color:#dfe6f5}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr);gap:12px 10px}.scroll-cue{display:none}}
 /* global redesign polish: glass cards, framed galleries, timeline cards, contact & footer */
-.rec .wrap{align-items:center}
-.rec .wrap span:not(:first-child){padding:4px 12px;border-radius:999px;background:#ffffff08;border:1px solid #ffffff18;font-size:.86rem;color:#dce4f3}
 .ch.mid{border-block:1px solid #ffffff12}
 .panel,.gens article,.press article,details,.diag{background:linear-gradient(145deg,#ffffff0c,#ffffff04)!important;backdrop-filter:blur(8px);border-color:#ffffff1c!important;box-shadow:0 12px 32px #0006}
 .papers>div{background:linear-gradient(145deg,#ffffff0c,#ffffff04);border:1px solid #ffffff1c;border-radius:16px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 12px 32px #0006;transition:transform .22s ease-out,border-color .25s,box-shadow .25s}
@@ -431,7 +436,19 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 </figure>
 </div></div>
 
-<div class="rec"><div class="wrap"><span>Published, selected or recognised by</span><span>IRJET</span><span>INSPIRE MANAK, Govt. of India</span><span>IRIS National Fair, DST and Broadcom</span><span>IIT Delhi</span><span>IIT BHU</span><span>CBSE</span><span>AFS Intercultural Programs</span></div></div>
+<section class="rec" aria-label="Recognition and publications"><div class="wrap">
+<div class="rec-kicker">Published, selected or recognised by</div>
+<div class="rec-grid">
+<div class="rec-item"><strong>IRJET</strong><span>4 Peer-Reviewed Papers</span></div>
+<div class="rec-item"><strong>INSPIRE MANAK</strong><span>3&times; Govt. of India Awardee</span></div>
+<div class="rec-item"><strong>IRIS National Fair</strong><span>DST &amp; Broadcom · Public Choice</span></div>
+<div class="rec-item"><strong>India &amp; Asia Records</strong><span>IBR &amp; ABR Title Holder</span></div>
+<div class="rec-item"><strong>IIT Delhi</strong><span>Youth Ideathon Top 100</span></div>
+<div class="rec-item"><strong>IIT BHU</strong><span>IIC Regional 2nd Position</span></div>
+<div class="rec-item"><strong>CBSE Nationals</strong><span>Certificate of Merit</span></div>
+<div class="rec-item"><strong>AFS Intercultural</strong><span>Programs &amp; Leadership</span></div>
+</div>
+</div></section>
 
 <!-- CHAPTER 1: story -->
 <section class="ch" id="story">
