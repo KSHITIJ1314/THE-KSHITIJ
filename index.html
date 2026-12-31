@@ -823,9 +823,9 @@
     const enterSign = new THREE.Mesh(new THREE.PlaneGeometry(2.04, 0.4), new THREE.MeshStandardMaterial({ map: entTex, emissiveMap: entTex, emissive: 0xffffff, emissiveIntensity: 0.95 }));
     enterSign.position.set(0, 3.64, 9.575);
     const canopy = new THREE.Mesh(new RoundedBoxGeometry(2.9, 0.10, 0.65, 2, 0.02), trimMat);
-    canopy.position.set(0, 4.08, 9.78);
+    canopy.position.set(0, 4.08, 9.88);
     const canopyLed = new THREE.Mesh(new RoundedBoxGeometry(2.5, 0.018, 0.06, 1, 0.005), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xe0f2fe, emissiveIntensity: 2.2 }));
-    canopyLed.position.set(0, 4.025, 9.86);
+    canopyLed.position.set(0, 4.025, 9.94);
     entryGroup.add(canopy, canopyLed);
 
     // Redesigned Architectural Glass & Anodized Studio Door (Hinged RIGHT, Opening LEFT & INWARDS)
@@ -869,14 +869,10 @@
       doorPivot.add(standoff);
     });
     doorPivot.add(pullBar, pullBarIn);
-    // Interior Door Frame & Exit Plaque on Inside of Front Wall (visible inside room!)
+    // Interior Door Frame, Exit Plaque & Overhead Warm Sconce on Inside of Front Wall
     const intJambL = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.22, 2, 0.02), trimMat); intJambL.position.set(-1.02, 1.62, 9.42);
     const intJambR = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.22, 2, 0.02), trimMat); intJambR.position.set(1.02, 1.62, 9.42);
     const intJambT = new THREE.Mesh(new RoundedBoxGeometry(2.18, 0.14, 0.24, 2, 0.02), trimMat); intJambT.position.set(0, 3.22, 9.42);
-    const intDoorPanel = new THREE.Mesh(new RoundedBoxGeometry(1.9, 3.12, 0.08, 3, 0.02), doorMat);
-    intDoorPanel.position.set(0, 1.56, 9.45); intDoorPanel.visible = false;
-    const intHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.2, 16), steelMat);
-    intHandle.position.set(-0.72, 1.52, 9.36); intHandle.visible = false;
     const exitC = document.createElement('canvas'); exitC.width = 1024; exitC.height = 256;
     const exctx = exitC.getContext('2d');
     drawStudioCard(exctx, 1024, 256, '#f59e0b', true);
@@ -887,7 +883,14 @@
     const exitTex = crispTex(exitC);
     const intSign = new THREE.Mesh(new THREE.PlaneGeometry(2.04, 0.4), new THREE.MeshStandardMaterial({ map: exitTex, emissiveMap: exitTex, emissive: 0xffffff, emissiveIntensity: 0.75 }));
     intSign.rotation.y = Math.PI; intSign.position.set(0, 3.64, 9.41);
-    scene.add(intJambL, intJambR, intJambT, intDoorPanel, intHandle, intSign);
+    const exitSconce = new THREE.Mesh(new RoundedBoxGeometry(2.3, 0.08, 0.18, 2, 0.015), trimMat);
+    exitSconce.position.set(0, 4.02, 9.38);
+    const exitSconceLed = new THREE.Mesh(new RoundedBoxGeometry(2.0, 0.015, 0.04, 1, 0.004), new THREE.MeshStandardMaterial({ color: 0xfff7ed, emissive: 0xfde68a, emissiveIntensity: 1.8 }));
+    exitSconceLed.position.set(0, 3.975, 9.35);
+    const exitSpot = new THREE.SpotLight(0xfff1dc, 28, 12, 0.88, 0.88, 1.25);
+    exitSpot.position.set(0, 4.2, 7.6);
+    exitSpot.target.position.set(0, 1.7, 9.45);
+    scene.add(intJambL, intJambR, intJambT, intSign, exitSconce, exitSconceLed, exitSpot, exitSpot.target);
     const kickPlate = new THREE.Mesh(new RoundedBoxGeometry(1.86, 0.22, 0.105, 2, 0.01), trimMat);
     kickPlate.position.set(-0.95, 0.12, 0); doorPivot.add(kickPlate);
     const doorBrassMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.2, metalness: 0.9 });
@@ -2293,8 +2296,6 @@
             extFloor.visible = false;
             doorSpot.visible = false;
             porchLight.visible = false;
-            intDoorPanel.visible = true;
-            intHandle.visible = true;
             enteredRoom = true;
             entryPhase = 2;
             camGoalPos = DEFAULT_CAM_POS.clone();
@@ -2303,6 +2304,8 @@
             document.body.classList.add('entered');
           }
         }
+      } else {
+        doorPivot.rotation.y += (0 - doorPivot.rotation.y) * 0.08;
       }
       if (hoveredKey === 'aeropath') {
         droneRotors.forEach((r, idx) => { r.rotation.y += 0.65 * (idx % 2 === 0 ? 1 : -1); });
