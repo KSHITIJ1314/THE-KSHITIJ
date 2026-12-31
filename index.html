@@ -659,7 +659,7 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMapping = THREE.AgXToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 0.86;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -715,10 +715,10 @@
     envMon.position.set(0, 2.6, -5.5);
     envScene.add(envCeiling, envCeilingRear, envWarm, envCyan, envMon);
     scene.environment = pmremGen.fromScene(envScene, 0.03).texture;
-    scene.environmentIntensity = 0.48;
+    scene.environmentIntensity = 0.34;
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.45, 0.90);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.10, 0.35, 0.98);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
@@ -967,7 +967,7 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 320, 26, 0.85, 0.72, 2.0);
+    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 165, 26, 0.85, 0.86, 2.0);
     upperWhiteLight.position.set(0, 8.2, -1.8);
     upperWhiteLight.target.position.set(0, 1.2, -2.5);
     upperWhiteLight.castShadow = true;
@@ -975,25 +975,25 @@
     upperWhiteLight.shadow.bias = -0.0003;
     upperWhiteLight.shadow.normalBias = 0.018;
     upperWhiteLight.shadow.radius = 2.8;
-    const ceilingAreaFront = new THREE.RectAreaLight(0xfff8f0, 2.2, 6.5, 0.35);
+    const ceilingAreaFront = new THREE.RectAreaLight(0xfff8f0, 1.1, 6.5, 0.35);
     ceilingAreaFront.position.set(0, 8.38, -2.5);
     ceilingAreaFront.lookAt(0, 0, -2.5);
-    const ceilingAreaRear = new THREE.RectAreaLight(0xe2e8f0, 1.4, 6.5, 0.35);
+    const ceilingAreaRear = new THREE.RectAreaLight(0xe2e8f0, 0.7, 6.5, 0.35);
     ceilingAreaRear.position.set(0, 8.38, 2.5);
     ceilingAreaRear.lookAt(0, 0, 2.5);
-    const deskBounceLight = new THREE.RectAreaLight(0x7dd3fc, 0.75, 3.8, 1.2);
+    const deskBounceLight = new THREE.RectAreaLight(0x22d3ee, 0.35, 3.8, 1.2);
     deskBounceLight.position.set(0, 1.36, -3.45);
     deskBounceLight.lookAt(0, 2.8, -2.0);
-    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 3.6, 4.8, 1.9);
+    const monitorAreaLight = new THREE.RectAreaLight(0x38bdf8, 1.8, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
-    const floorBounceLight = new THREE.RectAreaLight(0x94a3b8, 0.35, 10.0, 8.0);
+    const floorBounceLight = new THREE.RectAreaLight(0x64748b, 0.25, 10.0, 8.0);
     floorBounceLight.position.set(0, 0.08, 0.5);
     floorBounceLight.lookAt(0, 6.0, 0.5);
-    const wofBounceLight = new THREE.RectAreaLight(0xffedd5, 0.65, 7.5, 3.0);
+    const wofBounceLight = new THREE.RectAreaLight(0xffedd5, 0.45, 7.5, 3.0);
     wofBounceLight.position.set(-8.2, 2.6, 1.5);
     wofBounceLight.lookAt(0, 2.6, 1.5);
-    const museumBounceLight = new THREE.RectAreaLight(0xe0f2fe, 0.65, 9.0, 3.0);
+    const museumBounceLight = new THREE.RectAreaLight(0xbae6fd, 0.45, 9.0, 3.0);
     museumBounceLight.position.set(8.2, 2.6, 1.5);
     museumBounceLight.lookAt(0, 2.6, 1.5);
     scene.add(upperWhiteLight, upperWhiteLight.target, ceilingAreaFront, ceilingAreaRear, deskBounceLight, monitorAreaLight, floorBounceLight, wofBounceLight, museumBounceLight);
@@ -1094,12 +1094,12 @@
     [-4.78, 4.78].forEach((cx) => {
       const cove = new THREE.Mesh(new RoundedBoxGeometry(0.03, 6.1, 0.03, 1, 0.008), matWledEmissive);
       cove.position.set(cx, 3.3, -6.46); scene.add(cove);
-      const coveLight = new THREE.RectAreaLight(0x22d3ee, 3.4, 0.16, 6.0);
+      const coveLight = new THREE.RectAreaLight(0x06b6d4, 2.0, 0.16, 6.0);
       coveLight.position.set(cx, 3.3, -6.40);
       coveLight.lookAt(cx * 0.65, 2.8, -2.0);
       scene.add(coveLight);
     });
-    const deskNeonWallLight = new THREE.RectAreaLight(0x22d3ee, 2.6, 7.6, 0.18);
+    const deskNeonWallLight = new THREE.RectAreaLight(0x06b6d4, 1.5, 7.6, 0.18);
     deskNeonWallLight.position.set(0, 1.48, -5.92);
     deskNeonWallLight.lookAt(0, 3.6, -6.46);
     // Physical Gallery Picture Light Bar above KSHITIJ Portrait (source for portraitSpot)
@@ -1150,7 +1150,7 @@
     // Modern Studio Architect Linear Task Lamp (Blender GLB + Focused Warm Downward SpotLight)
     const lampGroup = new THREE.Group();
     loadGLB('./models/lamp.glb', lampGroup, null, { scale: 1.0, x: -3.88, y: 1.54, z: DZ - 0.35, ry: 0.35 });
-    const lampSpot = new THREE.SpotLight(0xffedd5, 28.0, 8.0, 0.72, 0.88, 2.0);
+    const lampSpot = new THREE.SpotLight(0xffedd5, 16.0, 8.0, 0.72, 0.88, 2.0);
     lampSpot.position.set(-3.35, 2.50, DZ - 0.05);
     lampSpot.target.position.set(-3.28, 1.53, DZ + 0.52);
     lampSpot.castShadow = true;
