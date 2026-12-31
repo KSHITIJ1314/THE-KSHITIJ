@@ -338,7 +338,7 @@
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="shakti">SHAKTI</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="calendar">Timeline</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="wallJump">Wall of Fame</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="projectsJump">Proto Vault</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="projectsJump">Tech Museum</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="pc">Connect</button>
     </div>
   </nav>
@@ -1144,8 +1144,8 @@
     const pdC = document.createElement('canvas'); pdC.width = 1024; pdC.height = 640;
     const pdctx = pdC.getContext('2d');
     drawStudioCard(pdctx, 1024, 640, '#38bdf8', true);
-    pdctx.fillStyle = '#38bdf8'; pdctx.font = 'bold 42px "JetBrains Mono", monospace'; pdctx.textAlign = 'center'; pdctx.fillText('HARDWARE & ROBOTICS LAB', 512, 185);
-    pdctx.fillStyle = '#ffffff'; pdctx.font = 'bold 116px Inter, sans-serif'; pdctx.fillText('PROTO VAULT', 512, 340);
+    pdctx.fillStyle = '#38bdf8'; pdctx.font = 'bold 42px "JetBrains Mono", monospace'; pdctx.textAlign = 'center'; pdctx.fillText('PROTOTYPE EXHIBITION', 512, 185);
+    pdctx.fillStyle = '#ffffff'; pdctx.font = 'bold 112px Inter, sans-serif'; pdctx.fillText('TECH MUSEUM', 512, 340);
     pdctx.fillStyle = '#94a3b8'; pdctx.font = 'bold 38px "JetBrains Mono", monospace'; pdctx.fillText('MANZIL · AEROPATH · NEUROCOMM · SHAKTI', 512, 465);
     const pdTex = crispTex(pdC);
     const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
@@ -1155,7 +1155,7 @@
     projClickMarker.position.set(0, 0.62, 0);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
-    registerInteractive(projDockGroup, 'projectsJump', 'Proto Vault', new THREE.Vector3(-3.8, 3.15, 1.2), new THREE.Vector3(8.8, 2.65, 1.2));
+    registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-3.8, 3.15, 1.2), new THREE.Vector3(8.8, 2.65, 1.2));
     scene.add(deskGroup);
 
     /* =========================================================================
@@ -1762,7 +1762,7 @@
     const psctx = pSignC.getContext('2d');
     drawStudioCard(psctx, 1536, 280, '#38bdf8', true);
     psctx.fillStyle = '#f8fafc'; psctx.font = 'bold 108px Inter, sans-serif'; psctx.textAlign = 'center';
-    psctx.fillText('PROTO VAULT', 768, 150);
+    psctx.fillText('TECH MUSEUM', 768, 150);
     psctx.fillStyle = '#38bdf8'; psctx.font = 'bold 34px "JetBrains Mono", monospace';
     psctx.fillText('MANZIL V2  ·  AEROPATH VTOL  ·  NEUROCOMM BCI  ·  SHAKTI SOS', 768, 224);
     const pSignTex = crispTex(pSignC);
