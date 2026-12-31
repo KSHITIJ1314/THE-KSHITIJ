@@ -318,7 +318,8 @@
     body:not(.entered) nav, body:not(.entered) #reset-btn { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
     body.entered nav, body.entered #reset-btn { opacity: 1; transition: opacity .6s ease; }
     body.mode-2d nav, body.mode-2d #reset-btn, body.mode-2d #entry-hint, body.mode-2d #drawer, body.mode-2d #controls-hint { display: none !important; }
-    body.mode-2d #classic-2d-frame { display: block !important; }
+    #classic-2d-frame { opacity: 0; transition: opacity .25s ease; }
+    body.mode-2d #classic-2d-frame { display: block !important; opacity: 1; }
     body.mode-2d #top-right-hud { top: auto !important; bottom: 18px !important; left: 18px !important; right: auto !important; }
     body.drawer-open #top-right-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s ease; }
     #tooltip { position: fixed !important; top: auto !important; bottom: 78px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 35 !important; pointer-events: none !important; }
@@ -2467,7 +2468,7 @@
   </script>
 <iframe id="classic-2d-frame" title="Kshitij Portfolio 2D" class="fixed inset-0 w-full h-full border-0 z-40 hidden bg-[#0f1115]"></iframe>
 <div id="studio-loader" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 glass-panel rounded-full px-4 py-1.5 flex items-center gap-2 pointer-events-none transition-opacity duration-500"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span><span id="studio-loader-txt" class="font-mono-tech text-[11px] tracking-wider text-slate-200 uppercase">Loading Studio 3D…</span></div>
-<div id="controls-hint" class="hidden md:flex fixed top-4 left-4 z-20 glass-panel rounded-full px-3.5 py-1.5 items-center gap-2 pointer-events-auto font-mono-tech text-[10px] tracking-wider text-slate-300 uppercase">Drag to orbit · Scroll to zoom · WASD to move · R to reset</div>
+<div id="controls-hint" class="hidden md:flex fixed top-4 left-4 z-20 glass-panel rounded-full px-3.5 py-1.5 items-center gap-2 pointer-events-auto font-mono-tech text-[10px] tracking-wider text-slate-300 uppercase">Drag to orbit · Scroll to zoom · WASD to move · R reset · M 2D/3D</div>
 <div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next">&#8250;</button></div>
 <div id="entry-hint" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-full px-5 py-2 flex items-center gap-2.5 pointer-events-none"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span class="font-mono-tech text-xs tracking-wider text-slate-200 uppercase">Click the door to enter studio</span></div>
 <script>
@@ -2487,6 +2488,11 @@
   };
   b2.addEventListener("click", (e) => { e.stopPropagation(); window.setPortfolioMode("2d"); });
   b3.addEventListener("click", (e) => { e.stopPropagation(); window.setPortfolioMode("3d"); });
+  window.addEventListener("keydown", (e) => {
+    if ((e.key === "m" || e.key === "M") && (!e.target || (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA"))) {
+      window.setPortfolioMode(window._is2DMode ? "3d" : "2d");
+    }
+  });
   window.setPortfolioMode(qMode === "2d" || qMode === "3d" ? qMode : (isMobile ? "2d" : "3d"));
 })();
 </script>
