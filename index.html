@@ -934,7 +934,7 @@
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=ksh3', (gltf) => {
+      gltfLoader.load(url + '?v=ksh4', (gltf) => {
         const root = gltf.scene;
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
@@ -1483,6 +1483,12 @@
     character.add(headPivot, armRPivot);
     chairGroup.add(character);
     loadGLB('./models/kshitij.glb', character, chairGroup, { scale: 1.0 });
+    const chairHoverBox = new THREE.Mesh(
+      new THREE.BoxGeometry(1.18, 2.22, 1.25),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    chairHoverBox.position.set(0, 1.12, 0.10);
+    chairGroup.add(chairHoverBox);
     registerInteractive(chairGroup, 'chair', 'About Kshitij Kumar Singh', new THREE.Vector3(1.1, 2.55, DZ + 3.8), new THREE.Vector3(-0.15, 1.5, DZ + 1.65));
 
     /* =========================================================================
