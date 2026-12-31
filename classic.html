@@ -237,6 +237,8 @@ figcaption{font-size:.82rem;line-height:1.42;color:#9aa3b2;margin-top:9px;paddin
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 4px}
 .grp{scroll-margin-top:76px}
 .grp[hidden]{display:none}
+.jump-highlight{position:relative;border-radius:10px;background:linear-gradient(90deg,rgba(96,165,250,.22),rgba(96,165,250,.05))!important;box-shadow:inset 3px 0 0 #60a5fa,0 0 24px rgba(96,165,250,.2);animation:jumpGlow 3s ease-out forwards}
+@keyframes jumpGlow{0%,55%{background:linear-gradient(90deg,rgba(96,165,250,.28),rgba(96,165,250,.07));box-shadow:inset 3px 0 0 #60a5fa,0 0 26px rgba(96,165,250,.26)}100%{background:transparent;box-shadow:none}}
 .grp h4{font-size:1.35rem;margin:32px 0 10px}
 .grp ul{padding-left:20px;margin:8px 0 14px}.grp li{margin:6px 0}
 
@@ -436,10 +438,10 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="hero-pills reveal d3" aria-label="Flagship projects"><a href="#manzil">Manzil</a><a href="#aeropath">AEROPATH</a><a href="#neurocom">NeuroComm</a><a href="#shakti">SHAKTI</a></div>
 <div class="go reveal d3"><a class="btn" href="#story">Read the story</a><a class="btn alt" href="#awards">See the awards</a><a class="btn alt" href="#research">Research</a></div>
 <div class="hero-stats reveal d3">
-<a href="#award-inspire" data-award-filter="gov"><b>3</b><span>INSPIRE MANAK</span></a>
-<a href="#research"><b>4</b><span>Research Papers</span></a>
-<a href="#manzil"><b>4</b><span>Flagship Builds</span></a>
-<a href="#neurocom"><b>IRIS '24</b><span>Public Choice</span></a>
+<a href="#award-inspire" data-award-filter="gov" data-highlight="#award-inspire"><b>3</b><span>INSPIRE MANAK</span></a>
+<a href="#research" data-highlight="#research .papers"><b>4</b><span>Research Papers</span></a>
+<a href="#manzil" data-highlight="#manzil h2"><b>4</b><span>Flagship Builds</span></a>
+<a href="#neurocom" data-highlight="#neurocom h2"><b>IRIS '24</b><span>Public Choice</span></a>
 </div>
 </div>
 <figure class="pt reveal d2">
@@ -452,24 +454,24 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="wrap"><div class="rec-head">Published, selected or recognised by</div></div>
 <div class="rec-rail"><div class="rec-track">
 <div class="rec-set">
-<a class="rec-item" href="#research">IRJET <small>4 Papers</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<a class="rec-item" href="#award-inspire" data-award-filter="gov">INSPIRE MANAK <small>Govt. of India</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<a class="rec-item" href="#neurocom">IRIS National Fair <small>DST &amp; Broadcom</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<a class="rec-item" href="#award-national" data-award-filter="gov">India &amp; Asia Records</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<a class="rec-item" href="#award-national" data-award-filter="gov">IIT Delhi</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<a class="rec-item" href="#award-national" data-award-filter="gov">IIT BHU</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<a class="rec-item" href="#award-national" data-award-filter="gov">CBSE Nationals</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<a class="rec-item" href="#award-other" data-award-filter="sch">AFS Intercultural Programs</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#research" data-highlight="#research .papers">IRJET <small>4 Papers</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-inspire" data-award-filter="gov" data-highlight="#award-inspire">INSPIRE MANAK <small>Govt. of India</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#neurocom" data-highlight="#award-iris,#neurocom h2">IRIS National Fair <small>DST &amp; Broadcom</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-ibr" data-award-filter="gov" data-highlight="#award-abr,#award-ibr">India &amp; Asia Records</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-iit-delhi" data-award-filter="gov" data-highlight="#award-iit-delhi">IIT Delhi</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-bhu-iic" data-award-filter="gov" data-highlight="#award-bhu-iic,#award-bhu-3dp">IIT BHU</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-cbse-22" data-award-filter="gov" data-highlight="#award-cbse-22,#award-cbse-ex">CBSE Nationals</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-afs" data-award-filter="gov" data-highlight="#award-afs">AFS Intercultural Programs</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
 </div>
 <div class="rec-set" aria-hidden="true">
-<a class="rec-item" href="#research" tabindex="-1">IRJET <small>4 Papers</small></a><span class="rec-sep">&#9670;</span>
-<a class="rec-item" href="#award-inspire" data-award-filter="gov" tabindex="-1">INSPIRE MANAK <small>Govt. of India</small></a><span class="rec-sep">&#9670;</span>
-<a class="rec-item" href="#neurocom" tabindex="-1">IRIS National Fair <small>DST &amp; Broadcom</small></a><span class="rec-sep">&#9670;</span>
-<a class="rec-item" href="#award-national" data-award-filter="gov" tabindex="-1">India &amp; Asia Records</a><span class="rec-sep">&#9670;</span>
-<a class="rec-item" href="#award-national" data-award-filter="gov" tabindex="-1">IIT Delhi</a><span class="rec-sep">&#9670;</span>
-<a class="rec-item" href="#award-national" data-award-filter="gov" tabindex="-1">IIT BHU</a><span class="rec-sep">&#9670;</span>
-<a class="rec-item" href="#award-national" data-award-filter="gov" tabindex="-1">CBSE Nationals</a><span class="rec-sep">&#9670;</span>
-<a class="rec-item" href="#award-other" data-award-filter="sch" tabindex="-1">AFS Intercultural Programs</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#research" data-highlight="#research .papers" tabindex="-1">IRJET <small>4 Papers</small></a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-inspire" data-award-filter="gov" data-highlight="#award-inspire" tabindex="-1">INSPIRE MANAK <small>Govt. of India</small></a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#neurocom" data-highlight="#award-iris,#neurocom h2" tabindex="-1">IRIS National Fair <small>DST &amp; Broadcom</small></a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-ibr" data-award-filter="gov" data-highlight="#award-abr,#award-ibr" tabindex="-1">India &amp; Asia Records</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-iit-delhi" data-award-filter="gov" data-highlight="#award-iit-delhi" tabindex="-1">IIT Delhi</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-bhu-iic" data-award-filter="gov" data-highlight="#award-bhu-iic,#award-bhu-3dp" tabindex="-1">IIT BHU</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-cbse-22" data-award-filter="gov" data-highlight="#award-cbse-22,#award-cbse-ex" tabindex="-1">CBSE Nationals</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-afs" data-award-filter="gov" data-highlight="#award-afs" tabindex="-1">AFS Intercultural Programs</a><span class="rec-sep">&#9670;</span>
 </div>
 </div></div>
 </section>
@@ -753,17 +755,17 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="grp" id="award-national" data-c="gov">
 <h4>National competitions and innovation programs</h4>
 <ul>
-<li><b>CBSE National Science Exhibition 2022-23:</b> Regional participant at Lucknow Public School (Dec 9 to 10, 2022), then a Certificate of Merit at Lotus Valley International School, Gurugram (Feb 7 to 9, 2023).</li>
-<li><b>AFS Effect+ Program</b> (Jul 3, 2023): Sir Cyril Taylor Young Leader Award Winner for a UN SDG-aligned social impact project idea, presented at TARANA 2023.</li>
+<li id="award-cbse-22"><b>CBSE National Science Exhibition 2022-23:</b> Regional participant at Lucknow Public School (Dec 9 to 10, 2022), then a Certificate of Merit at Lotus Valley International School, Gurugram (Feb 7 to 9, 2023).</li>
+<li id="award-afs"><b>AFS Effect+ Program</b> (Jul 3, 2023): Sir Cyril Taylor Young Leader Award Winner for a UN SDG-aligned social impact project idea, presented at TARANA 2023.</li>
 <li><b>Witblox Young Inventor Competition</b> (Techfest, IIT Bombay): Finalist, with Syed Rayaan Alam.</li>
-<li><b>Youth Ideathon 2023</b> (IIT Delhi, Nov 19, 2023): Top 1000 qualifier and Top 100 selection, Certificate of Excellence.</li>
-<li><b>Asia Book of Records</b> (Confirmed May 2023): <i>"Youngest duo to publish a peer-reviewed research paper on Engineering and Technology"</i> (with Syed Rayaan Alam, for <i>"Manzil" The Smart Wheelchair</i> in IRJET Dec 2022).</li>
-<li><b>India Book of Records</b> (Confirmed Apr 16, 2026): Titled <b>'IBR Achiever'</b> for 8 contest/Youth Ideathon certificates and ₹10,000 DST/INSPIRE award at age 16 years 6 months.</li>
-<li><b>IRIS National Fair 2024</b> (Jan 28 to 30, 2024): Public Choice Project 2024 for NeuroCom, finalist badge, and the Most Public View Award 2024.</li>
-<li><b>IIC Regional Meet</b> (Institution's Innovation Council, BHU Varanasi, Feb 7, 2024): 2nd position in the innovation exhibition stall, and a certificate for special contribution.</li>
-<li><b>CBSE Science Exhibitions:</b> Regional 2023 (Amity International School, Gomti Nagar, Lucknow, culmination ceremony Dec 3, 2023); National 2023-24 (Mayoor School, Noida); Regional 2024 (DPS Gomti Nagar, Lucknow, Nov 13 to 14, 2024).</li>
+<li id="award-iit-delhi"><b>Youth Ideathon 2023</b> (IIT Delhi, Nov 19, 2023): Top 1000 qualifier and Top 100 selection, Certificate of Excellence.</li>
+<li id="award-abr"><b>Asia Book of Records</b> (Confirmed May 2023): <i>"Youngest duo to publish a peer-reviewed research paper on Engineering and Technology"</i> (with Syed Rayaan Alam, for <i>"Manzil" The Smart Wheelchair</i> in IRJET Dec 2022).</li>
+<li id="award-ibr"><b>India Book of Records</b> (Confirmed Apr 16, 2026): Titled <b>'IBR Achiever'</b> for 8 contest/Youth Ideathon certificates and ₹10,000 DST/INSPIRE award at age 16 years 6 months.</li>
+<li id="award-iris"><b>IRIS National Fair 2024</b> (Jan 28 to 30, 2024): Public Choice Project 2024 for NeuroCom, finalist badge, and the Most Public View Award 2024.</li>
+<li id="award-bhu-iic"><b>IIC Regional Meet</b> (Institution's Innovation Council, BHU Varanasi, Feb 7, 2024): 2nd position in the innovation exhibition stall, and a certificate for special contribution.</li>
+<li id="award-cbse-ex"><b>CBSE Science Exhibitions:</b> Regional 2023 (Amity International School, Gomti Nagar, Lucknow, culmination ceremony Dec 3, 2023); National 2023-24 (Mayoor School, Noida); Regional 2024 (DPS Gomti Nagar, Lucknow, Nov 13 to 14, 2024).</li>
 <li><b>Amrita Vishwa Vidyapeetham Sustainable Innovators Season 2</b> (Faridabad campus): participation with AEROPATH.</li>
-<li><b>3DP CoE Hackathon 2024-25</b> (IIT BHU, with TiE Delhi-NCR, Dec 2024): Team Technoware pitched SWASTH (Manzil) and won a prize.</li>
+<li id="award-bhu-3dp"><b>3DP CoE Hackathon 2024-25</b> (IIT BHU, with TiE Delhi-NCR, Dec 2024): Team Technoware pitched SWASTH (Manzil) and won a prize.</li>
 <li><b>Youth Ideathon 2024</b> (with Esri India and SIDBI): Top 500 teams of 6000 schools, team Technoware, project SWASTH (Manzil).</li>
 </ul>
 <div class="gal cert"><figure><a href="images/full/lps.jpg" data-cap="CBSE Regional Science Exhibition 2022-23, Lucknow: Participation"><img src="images/thumb/lps.jpg" alt="CBSE Regional Science Exhibition 2022-23, Lucknow: Participation" loading="lazy"><figcaption>CBSE Regional Science Exhibition 2022-23, Lucknow: Participation</figcaption></a></figure><figure><a href="images/full/cbse-national.jpg" data-cap="CBSE National Science Exhibition 2022-23: Certificate of Merit"><img src="images/thumb/cbse-national.jpg" alt="CBSE National Science Exhibition 2022-23: Certificate of Merit" loading="lazy"><figcaption>CBSE National Science Exhibition 2022-23: Certificate of Merit</figcaption></a></figure><figure><a href="images/full/afs.jpg" data-cap="AFS Sir Cyril Taylor Young Leader Award 2023: Winner"><img src="images/thumb/afs.jpg" alt="AFS Sir Cyril Taylor Young Leader Award 2023: Winner" loading="lazy"><figcaption>AFS Sir Cyril Taylor Young Leader Award 2023: Winner</figcaption></a></figure><figure><a href="images/full/witblox.jpg" data-cap="Witblox Young Inventor Competition finalist, Techfest IIT Bombay"><img src="images/thumb/witblox.jpg" alt="Witblox Young Inventor Competition finalist, Techfest IIT Bombay" loading="lazy"><figcaption>Witblox Young Inventor Competition finalist, Techfest IIT Bombay</figcaption></a></figure><figure><a href="images/full/ideathon23.jpg" data-cap="Youth Ideathon 2023: Top 100, IIT Delhi"><img src="images/thumb/ideathon23.jpg" alt="Youth Ideathon 2023: Top 100, IIT Delhi" loading="lazy"><figcaption>Youth Ideathon 2023: Top 100, IIT Delhi</figcaption></a></figure><figure><a href="images/full/ideathon23-top1000.jpg" data-cap="Youth Ideathon 2023: Top 1000 Qualifier"><img src="images/thumb/ideathon23-top1000.jpg" alt="Youth Ideathon 2023: Top 1000 Qualifier" loading="lazy"><figcaption>Youth Ideathon 2023: Top 1000 Qualifier</figcaption></a></figure><figure><a href="images/full/iris-cert.jpg" data-cap="IRIS National Fair 2024: Public Choice Project"><img src="images/thumb/iris-cert.jpg" alt="IRIS National Fair 2024: Public Choice Project" loading="lazy"><figcaption>IRIS National Fair 2024: Public Choice Project</figcaption></a></figure><figure><a href="images/full/iic.jpg" data-cap="IIC Regional Meet, BHU: 2nd position in the innovation exhibition stall"><img src="images/thumb/iic.jpg" alt="IIC Regional Meet, BHU: 2nd position in the innovation exhibition stall" loading="lazy"><figcaption>IIC Regional Meet, BHU: 2nd position in the innovation exhibition stall</figcaption></a></figure></div>
@@ -984,9 +986,26 @@ fb.forEach(function(b){b.addEventListener('click',function(){
  fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
  gs.forEach(function(g){g.hidden=!(b.dataset.f==='all'||g.dataset.c===b.dataset.f)});
 })});
-$$('[data-award-filter]').forEach(function(a){a.addEventListener('click',function(){
- var btn=$('.flt button[data-f="'+a.dataset.awardFilter+'"]');
- if(btn) btn.click();
+$$('[data-award-filter],[data-highlight]').forEach(function(a){a.addEventListener('click',function(e){
+ if(a.dataset.awardFilter){
+  var btn=$('.flt button[data-f="'+a.dataset.awardFilter+'"]');
+  if(btn) btn.click();
+ }
+ if(a.dataset.highlight){
+  e.preventDefault();
+  $$('.jump-highlight').forEach(function(el){el.classList.remove('jump-highlight')});
+  var targets=[];
+  a.dataset.highlight.split(',').forEach(function(sel){
+   $$(sel.trim()).forEach(function(el){targets.push(el)});
+  });
+  var scrollEl=$(a.getAttribute('href'))||targets[0];
+  if(scrollEl) scrollEl.scrollIntoView({behavior:'smooth',block:'center'});
+  targets.forEach(function(el){
+   void el.offsetWidth;
+   el.classList.add('jump-highlight');
+   setTimeout(function(){el.classList.remove('jump-highlight')},3200);
+  });
+ }
 })});
 
 /* lightbox with next / previous + counter */
