@@ -260,7 +260,7 @@
     body.drawer-open #top-right-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s ease; }
     #tooltip { position: fixed !important; top: auto !important; bottom: 78px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 35 !important; pointer-events: none !important; }
     #mode-toggle button.active { background: rgba(34, 211, 238, 0.2); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
-    body.entered #entry-hint { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
+    body.entered #entry-hint { opacity: 0 !important; pointer-events: none !important; visibility: hidden; transform: translate(-50%, 10px); }
     #entry-hint { transition: opacity .4s ease, transform .4s ease; }
     body:not(.entered) #controls-hint { opacity: 0; pointer-events: none; }
     body.entered #controls-hint { opacity: 0.72; transition: opacity .6s ease .4s; }
@@ -1123,6 +1123,7 @@
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
     const calClickMarker = makeClickMarker(0.18, 0.10, '#facc15');
+    calClickMarker.visible = false;
     calClickMarker.position.set(1.96, 1.72, DZ + 1.06);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
@@ -1154,6 +1155,7 @@
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
     const projClickMarker = makeClickMarker(0.18, 0.10, '#facc15');
+    projClickMarker.visible = false;
     projClickMarker.position.set(-0.34, 0.18, 0.26);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
