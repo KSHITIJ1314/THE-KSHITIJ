@@ -56,7 +56,7 @@
           if (total > 0) lt.textContent = 'Loading Studio 3D · ' + Math.round((loaded / total) * 100) + '%';
         };
         THREE.DefaultLoadingManager.onLoad = done;
-        setTimeout(done, 9000);
+        setTimeout(done, 3500);
       }
     })();
     if (sfxBtn) {
@@ -695,8 +695,8 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.04);
-    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x090e1a, 0.20);
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.03);
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x060a14, 0.12);
     scene.add(hemiLight);
     scene.add(ambientLight);
     RectAreaLightUniformsLib.init();
@@ -715,7 +715,7 @@
     envMon.position.set(0, 2.6, -5.5);
     envScene.add(envCeiling, envCeilingRear, envWarm, envCyan, envMon);
     scene.environment = pmremGen.fromScene(envScene, 0.03).texture;
-    scene.environmentIntensity = 0.82;
+    scene.environmentIntensity = 0.48;
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.45, 0.90);
@@ -967,33 +967,33 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 360, 26, 0.90, 0.92, 2.0);
-    upperWhiteLight.position.set(0, 8.2, -2.5);
-    upperWhiteLight.target.position.set(0, 1.4, -3.0);
+    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 320, 26, 0.85, 0.72, 2.0);
+    upperWhiteLight.position.set(0, 8.2, -1.8);
+    upperWhiteLight.target.position.set(0, 1.2, -2.5);
     upperWhiteLight.castShadow = true;
     upperWhiteLight.shadow.mapSize.set(2048, 2048);
-    upperWhiteLight.shadow.bias = -0.00035;
-    upperWhiteLight.shadow.normalBias = 0.02;
-    upperWhiteLight.shadow.radius = 4.0;
-    const ceilingAreaFront = new THREE.RectAreaLight(0xfff8f0, 14.0, 6.5, 0.35);
+    upperWhiteLight.shadow.bias = -0.0003;
+    upperWhiteLight.shadow.normalBias = 0.018;
+    upperWhiteLight.shadow.radius = 2.8;
+    const ceilingAreaFront = new THREE.RectAreaLight(0xfff8f0, 2.2, 6.5, 0.35);
     ceilingAreaFront.position.set(0, 8.38, -2.5);
     ceilingAreaFront.lookAt(0, 0, -2.5);
-    const ceilingAreaRear = new THREE.RectAreaLight(0xe2e8f0, 10.0, 6.5, 0.35);
+    const ceilingAreaRear = new THREE.RectAreaLight(0xe2e8f0, 1.4, 6.5, 0.35);
     ceilingAreaRear.position.set(0, 8.38, 2.5);
     ceilingAreaRear.lookAt(0, 0, 2.5);
-    const deskBounceLight = new THREE.RectAreaLight(0x7dd3fc, 1.8, 3.8, 1.2);
+    const deskBounceLight = new THREE.RectAreaLight(0x7dd3fc, 0.75, 3.8, 1.2);
     deskBounceLight.position.set(0, 1.36, -3.45);
     deskBounceLight.lookAt(0, 2.8, -2.0);
-    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 5.2, 4.8, 1.9);
+    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 3.6, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
-    const floorBounceLight = new THREE.RectAreaLight(0x94a3b8, 1.35, 10.0, 8.0);
+    const floorBounceLight = new THREE.RectAreaLight(0x94a3b8, 0.35, 10.0, 8.0);
     floorBounceLight.position.set(0, 0.08, 0.5);
     floorBounceLight.lookAt(0, 6.0, 0.5);
-    const wofBounceLight = new THREE.RectAreaLight(0xffedd5, 1.45, 7.5, 3.0);
+    const wofBounceLight = new THREE.RectAreaLight(0xffedd5, 0.65, 7.5, 3.0);
     wofBounceLight.position.set(-8.2, 2.6, 1.5);
     wofBounceLight.lookAt(0, 2.6, 1.5);
-    const museumBounceLight = new THREE.RectAreaLight(0xe0f2fe, 1.45, 9.0, 3.0);
+    const museumBounceLight = new THREE.RectAreaLight(0xe0f2fe, 0.65, 9.0, 3.0);
     museumBounceLight.position.set(8.2, 2.6, 1.5);
     museumBounceLight.lookAt(0, 2.6, 1.5);
     scene.add(upperWhiteLight, upperWhiteLight.target, ceilingAreaFront, ceilingAreaRear, deskBounceLight, monitorAreaLight, floorBounceLight, wofBounceLight, museumBounceLight);
@@ -2439,8 +2439,8 @@
     window.onload = () => animate();
   </script>
 <iframe id="classic-2d-frame" title="Kshitij Portfolio 2D" class="fixed inset-0 w-full h-full border-0 z-40 hidden bg-[#0f1115]"></iframe>
-<div id="studio-loader" class="fixed top-4 left-1/2 -translate-x-1/2 z-40 glass-panel rounded-full px-4 py-1.5 flex items-center gap-2 pointer-events-none transition-opacity duration-500"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span><span id="studio-loader-txt" class="font-mono-tech text-[11px] tracking-wider text-slate-200 uppercase">Loading Studio 3D…</span></div>
-<div id="controls-hint" class="hidden md:flex fixed bottom-4 left-4 z-20 glass-panel rounded-full px-3.5 py-1.5 items-center gap-2 pointer-events-auto font-mono-tech text-[10px] tracking-wider text-slate-300 uppercase">Drag to orbit · Scroll to zoom · WASD to move · R to reset</div>
+<div id="studio-loader" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 glass-panel rounded-full px-4 py-1.5 flex items-center gap-2 pointer-events-none transition-opacity duration-500"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span><span id="studio-loader-txt" class="font-mono-tech text-[11px] tracking-wider text-slate-200 uppercase">Loading Studio 3D…</span></div>
+<div id="controls-hint" class="hidden md:flex fixed top-4 left-4 z-20 glass-panel rounded-full px-3.5 py-1.5 items-center gap-2 pointer-events-auto font-mono-tech text-[10px] tracking-wider text-slate-300 uppercase">Drag to orbit · Scroll to zoom · WASD to move · R to reset</div>
 <div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next">&#8250;</button></div>
 <div id="entry-hint" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-full px-5 py-2 flex items-center gap-2.5 pointer-events-none"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span class="font-mono-tech text-xs tracking-wider text-slate-200 uppercase">Click the door to enter studio</span></div>
 <script>
