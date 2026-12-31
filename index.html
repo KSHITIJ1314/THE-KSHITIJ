@@ -692,25 +692,27 @@
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
 
     // Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.06);
-    const hemiLight = new THREE.HemisphereLight(0xcbd5e1, 0x0b1220, 0.28);
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.04);
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x090e1a, 0.20);
     scene.add(hemiLight);
     scene.add(ambientLight);
     RectAreaLightUniformsLib.init();
     const pmremGen = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
     envScene.background = new THREE.Color(0x04070e);
-    const envCeiling = new THREE.Mesh(new THREE.PlaneGeometry(10, 4), new THREE.MeshBasicMaterial({ color: 0xf8fafc, side: THREE.DoubleSide }));
-    envCeiling.position.set(0, 8.4, -1.5); envCeiling.rotation.x = Math.PI / 2;
-    const envWarm = new THREE.Mesh(new THREE.PlaneGeometry(6, 8), new THREE.MeshBasicMaterial({ color: 0xffe8cc, side: THREE.DoubleSide }));
-    envWarm.position.set(-8, 4.5, 2); envWarm.rotation.y = Math.PI / 2;
-    const envCyan = new THREE.Mesh(new THREE.PlaneGeometry(6, 8), new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
-    envCyan.position.set(8, 4.5, -2); envCyan.rotation.y = -Math.PI / 2;
+    const envCeiling = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.4), new THREE.MeshBasicMaterial({ color: 0xfff8f0, side: THREE.DoubleSide }));
+    envCeiling.position.set(0, 8.4, -2.5); envCeiling.rotation.x = Math.PI / 2;
+    const envCeilingRear = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.4), new THREE.MeshBasicMaterial({ color: 0xe2e8f0, side: THREE.DoubleSide }));
+    envCeilingRear.position.set(0, 8.4, 2.5); envCeilingRear.rotation.x = Math.PI / 2;
+    const envWarm = new THREE.Mesh(new THREE.PlaneGeometry(8, 3.5), new THREE.MeshBasicMaterial({ color: 0xffe8cc, side: THREE.DoubleSide }));
+    envWarm.position.set(-8.5, 4.2, 0.5); envWarm.rotation.y = Math.PI / 2;
+    const envCyan = new THREE.Mesh(new THREE.PlaneGeometry(10, 3.5), new THREE.MeshBasicMaterial({ color: 0xbae6fd, side: THREE.DoubleSide }));
+    envCyan.position.set(8.5, 4.2, 0.5); envCyan.rotation.y = -Math.PI / 2;
     const envMon = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 2.0), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, side: THREE.DoubleSide }));
     envMon.position.set(0, 2.6, -5.5);
-    envScene.add(envCeiling, envWarm, envCyan, envMon);
-    scene.environment = pmremGen.fromScene(envScene, 0.035).texture;
-    scene.environmentIntensity = 0.62;
+    envScene.add(envCeiling, envCeilingRear, envWarm, envCyan, envMon);
+    scene.environment = pmremGen.fromScene(envScene, 0.03).texture;
+    scene.environmentIntensity = 0.82;
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.20, 0.42, 0.91);
@@ -740,7 +742,7 @@
       });
     }
 
-    const keyLight = new THREE.DirectionalLight(0xfff6eb, 0.85);
+    const keyLight = new THREE.DirectionalLight(0xfff6eb, 0.0);
     keyLight.position.set(5, 9, 6);
     keyLight.castShadow = true;
     keyLight.position.set(5.0, 8.2, 4.0);
@@ -753,7 +755,7 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.55);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.0);
     rimLight.position.set(-6, 5, -6);
     scene.add(rimLight);
 
@@ -962,21 +964,27 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 44, 20, 0.82, 0.92, 1.35);
+    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 85, 24, 0.88, 0.92, 2.0);
     upperWhiteLight.position.set(0, 8.2, -2.5);
-    upperWhiteLight.target.position.set(0, 1.4, -3.2);
+    upperWhiteLight.target.position.set(0, 1.4, -3.0);
     upperWhiteLight.castShadow = true;
     upperWhiteLight.shadow.mapSize.set(2048, 2048);
-    upperWhiteLight.shadow.bias = -0.0004;
+    upperWhiteLight.shadow.bias = -0.00035;
     upperWhiteLight.shadow.normalBias = 0.02;
-    upperWhiteLight.shadow.radius = 3.0;
-    const deskFillSpot = new THREE.SpotLight(0xe2e8f0, 18, 18, 0.92, 0.95, 1.35);
-    deskFillSpot.position.set(0, 8.2, 2.5);
-    deskFillSpot.target.position.set(0, 1.6, -3.5);
-    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.2, 4.8, 1.9);
+    upperWhiteLight.shadow.radius = 4.0;
+    const ceilingAreaFront = new THREE.RectAreaLight(0xfff8f0, 6.5, 6.5, 0.35);
+    ceilingAreaFront.position.set(0, 8.38, -2.5);
+    ceilingAreaFront.lookAt(0, 0, -2.5);
+    const ceilingAreaRear = new THREE.RectAreaLight(0xe2e8f0, 4.8, 6.5, 0.35);
+    ceilingAreaRear.position.set(0, 8.38, 2.5);
+    ceilingAreaRear.lookAt(0, 0, 2.5);
+    const deskBounceLight = new THREE.RectAreaLight(0x7dd3fc, 1.35, 3.8, 1.2);
+    deskBounceLight.position.set(0, 1.36, -3.45);
+    deskBounceLight.lookAt(0, 2.8, -2.0);
+    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.6, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
-    scene.add(upperWhiteLight, upperWhiteLight.target, deskFillSpot, deskFillSpot.target, monitorAreaLight);
+    scene.add(upperWhiteLight, upperWhiteLight.target, ceilingAreaFront, ceilingAreaRear, deskBounceLight, monitorAreaLight);
 
     /* =========================================================================
        4. SHARED MATERIALS
