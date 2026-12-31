@@ -750,13 +750,13 @@
     const wallMat = new THREE.MeshStandardMaterial({ color: 0x28354d, roughness: 0.64, metalness: 0.10 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.30, metalness: 0.60 });
 
-    // Back Wall (z = -6.5, height 6.9m)
-    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 6.9), wallMat);
-    backWall.position.set(0, 3.45, -6.5); backWall.receiveShadow = true; scene.add(backWall);
+    // Back Wall (z = -6.5, height 8.5m)
+    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
+    backWall.position.set(0, 4.25, -6.5); backWall.receiveShadow = true; scene.add(backWall);
 
     // Front Wall (z = +9.5, inward-facing FrontSide so camera outside never blocks)
-    const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 6.9), wallMat);
-    frontWall.rotation.y = Math.PI; frontWall.position.set(0, 3.45, 9.5); scene.add(frontWall);
+    const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
+    frontWall.rotation.y = Math.PI; frontWall.position.set(0, 4.25, 9.5); scene.add(frontWall);
 
     // Architectural Entrance Doorway (Recessed Titanium Portal + Vertical Jamb LEDs + Kickplate)
     const entryGroup = new THREE.Group();
@@ -766,9 +766,9 @@
       new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.56, metalness: 0.14 })
     );
     extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 14.5); extFloor.receiveShadow = true;
-    const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 6.9), extWallMat); fWallL.position.set(-5.0, 3.45, 9.51); fWallL.receiveShadow = true;
-    const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 6.9), extWallMat); fWallR.position.set(5.0, 3.45, 9.51); fWallR.receiveShadow = true;
-    const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 3.65), extWallMat); fWallT.position.set(0, 5.075, 9.51); fWallT.receiveShadow = true;
+    const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallL.position.set(-5.0, 4.25, 9.51); fWallL.receiveShadow = true;
+    const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallR.position.set(5.0, 4.25, 9.51); fWallR.receiveShadow = true;
+    const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51); fWallT.receiveShadow = true;
     // Brushed Steel Door Jamb Frame, Architectural Portal Pillars & Vertical Cyan Jamb LEDs
     const jambL = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambL.position.set(-1.02, 1.62, 9.48);
     const jambR = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambR.position.set(1.02, 1.62, 9.48);
@@ -899,24 +899,24 @@
     controls.target.copy(ENTRY_TARGET);
     controls.enabled = false;
 
-    // Ceiling (y = 6.9, inward-facing FrontSide)
+    // Ceiling (y = 8.5, inward-facing FrontSide)
     const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(18, 16), new THREE.MeshStandardMaterial({ color: 0x232f46, roughness: 0.82 }));
-    ceiling.rotation.x = Math.PI / 2; ceiling.position.set(0, 6.9, 1.5); scene.add(ceiling);
+    ceiling.rotation.x = Math.PI / 2; ceiling.position.set(0, 8.5, 1.5); scene.add(ceiling);
 
     // Dual Overhead Studio Linear Fixtures (Front Key z = -2.5, Rear Fill z = +2.5)
     [-2.5, 2.5].forEach((cz, ci) => {
       const cHousing = new THREE.Mesh(new RoundedBoxGeometry(6.8, 0.08, 0.42, 2, 0.015), trimMat);
-      cHousing.position.set(0, 6.86, cz);
+      cHousing.position.set(0, 8.46, cz);
       const diffMat = new THREE.MeshBasicMaterial({ color: ci === 0 ? 0xfff8f0 : 0xf1f5f9 });
       const cDiffuser = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.28), diffMat);
-      cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 6.81, cz);
+      cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
     const ceilingAreaFront = new THREE.RectAreaLight(0xfff6eb, 34.0, 6.4, 0.28);
-    ceilingAreaFront.position.set(0, 6.78, -2.5);
+    ceilingAreaFront.position.set(0, 8.38, -2.5);
     aimAreaLight(ceilingAreaFront, 0, 0, -2.5);
     const ceilingAreaRear = new THREE.RectAreaLight(0xf1f5f9, 26.0, 6.4, 0.28);
-    ceilingAreaRear.position.set(0, 6.78, 2.5);
+    ceilingAreaRear.position.set(0, 8.38, 2.5);
     aimAreaLight(ceilingAreaRear, 0, 0, 2.5);
     const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 0.35, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.20);
@@ -998,7 +998,7 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u5', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u6', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
@@ -1600,27 +1600,27 @@
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
 
     // LEFT WALL (x = -9.0): "WALL OF FAME" (Centered at z = +1.5, zero corner occlusion!)
-    const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 6.9), wallMat);
-    leftWall.rotation.y = Math.PI / 2; leftWall.position.set(-9.0, 3.45, 1.5); leftWall.receiveShadow = true;
+    const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
+    leftWall.rotation.y = Math.PI / 2; leftWall.position.set(-9.0, 4.25, 1.5); leftWall.receiveShadow = true;
     scene.add(leftWall);
 
     const wallOfFameGroup = new THREE.Group();
-    // Architectural Museum Gallery Backing Panel & Top Cornice Track (compact 6.6m ceiling fit)
+    // Architectural Museum Gallery Backing Panel & Top Cornice Track
     const wofBacking = new THREE.Mesh(
-      new RoundedBoxGeometry(0.03, 5.95, 13.9, 2, 0.015),
+      new RoundedBoxGeometry(0.03, 7.25, 13.9, 2, 0.015),
       new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.82, metalness: 0.15 })
     );
-    wofBacking.position.set(-8.98, 3.65, 1.5);
+    wofBacking.position.set(-8.98, 4.3, 1.5);
     const wofCornice = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.1, 13.95, 2, 0.02), trimMat);
-    wofCornice.position.set(-8.9, 6.64, 1.5);
+    wofCornice.position.set(-8.9, 7.95, 1.5);
     const wofTrimTop = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.035, 13.92, 2, 0.01), matGold);
-    wofTrimTop.position.set(-8.95, 6.58, 1.5);
+    wofTrimTop.position.set(-8.95, 7.89, 1.5);
     const wofTrimBot = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.035, 13.92, 2, 0.01), matGold);
     wofTrimBot.position.set(-8.95, 0.69, 1.5);
-    const wofTrimLeft = new THREE.Mesh(new RoundedBoxGeometry(0.06, 5.94, 0.035, 2, 0.01), matGold);
-    wofTrimLeft.position.set(-8.95, 3.65, -5.44);
-    const wofTrimRight = new THREE.Mesh(new RoundedBoxGeometry(0.06, 5.94, 0.035, 2, 0.01), matGold);
-    wofTrimRight.position.set(-8.95, 3.65, 8.44);
+    const wofTrimLeft = new THREE.Mesh(new RoundedBoxGeometry(0.06, 7.24, 0.035, 2, 0.01), matGold);
+    wofTrimLeft.position.set(-8.95, 4.3, -5.44);
+    const wofTrimRight = new THREE.Mesh(new RoundedBoxGeometry(0.06, 7.24, 0.035, 2, 0.01), matGold);
+    wofTrimRight.position.set(-8.95, 4.3, 8.44);
     wallOfFameGroup.add(wofBacking, wofCornice, wofTrimTop, wofTrimBot, wofTrimLeft, wofTrimRight);
 
     const wofC = document.createElement('canvas'); wofC.width = 1536; wofC.height = 280;
@@ -1631,8 +1631,8 @@
     wctx.fillStyle = '#cbd5e1'; wctx.font = 'bold 36px "JetBrains Mono", monospace';
     wctx.fillText('4× IRJET  ·  3× INSPIRE MANAK  ·  INDIA & ASIA BOOK OF RECORDS', 768, 226);
     const wofTex = crispTex(wofC);
-    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 0.72), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
-    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 6.08, 1.5);
+    const wofSign = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.78), new THREE.MeshStandardMaterial({ map: wofTex, emissiveMap: wofTex, emissive: 0xffffff, emissiveIntensity: 0.72 }));
+    wofSign.rotation.y = Math.PI / 2; wofSign.position.set(-8.94, 7.35, 1.5);
     wallOfFameGroup.add(wofSign);
 
     const wallCertData = [
@@ -1682,9 +1682,9 @@
       if (idx < 21) {
         const row = Math.floor(idx / 7);
         const col = idx % 7;
-        cy = 5.05 - row * 1.15;
+        cy = 6.24 - row * 1.38;
         cz = 6.96 - col * 1.82;
-        fw = ar < 1.15 ? 1.04 * ar : 1.54; fh = 1.04;
+        fw = ar < 1.15 ? 1.18 * ar : 1.66; fh = 1.18;
       } else if (idx < 26) {
         const p = idx - 21;
         cy = 1.62; cz = 7.26 - p * 1.04; fw = 0.84; fh = 1.08;
@@ -1723,16 +1723,16 @@
 
     // Museum Gallery Track Rail & 3 Spotlight Cans (lit by Blender BL_WOF_Spot_0..2)
     const wofTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 13.0, 1, 0.01), trimMat);
-    wofTrack.position.set(-6.6, 6.82, 1.5); scene.add(wofTrack);
+    wofTrack.position.set(-6.6, 8.42, 1.5); scene.add(wofTrack);
     [-2.5, 1.5, 5.5].forEach((sz) => {
       const canGroup = new THREE.Group();
-      canGroup.position.set(-6.6, 6.68, sz);
+      canGroup.position.set(-6.6, 8.28, sz);
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
       can.rotation.x = Math.PI / 2;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xfff7ed }));
       lens.position.set(0, 0, 0.112);
       canGroup.add(can, lens);
-      canGroup.lookAt(-8.95, 3.4, sz);
+      canGroup.lookAt(-8.95, 3.9, sz);
       scene.add(canGroup);
     });
 
@@ -1760,8 +1760,8 @@
     // =========================================================================
     // RIGHT WALL (x = +9.0): "PROJECTS & HARDWARE LAB" SHOWCASE BAY
     // =========================================================================
-    const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 6.9), wallMat);
-    rightWall.rotation.y = -Math.PI / 2; rightWall.position.set(9.0, 3.45, 1.5); rightWall.receiveShadow = true;
+    const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
+    rightWall.rotation.y = -Math.PI / 2; rightWall.position.set(9.0, 4.25, 1.5); rightWall.receiveShadow = true;
     scene.add(rightWall);
 
     // Center-Top "TECH MUSEUM" Sign on Right Wall (Modern Dark-Glass)
@@ -1798,7 +1798,7 @@
     // 4 Architectural Display Alcoves + Ceiling-Mounted Track Rail & 4 Spotlight Cans (lit by Blender BL_Tech_Spot_0..3)
     const pedMat = new THREE.MeshStandardMaterial({ color: 0x1c2538, roughness: 0.45, metalness: 0.28 });
     const techTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 9.6, 1, 0.01), trimMat);
-    techTrack.position.set(4.8, 6.82, 1.2); scene.add(techTrack);
+    techTrack.position.set(4.8, 8.42, 1.2); scene.add(techTrack);
     [-2.4, 0.1, 2.5, 4.8].forEach((bz) => {
       const alcove = new THREE.Mesh(
         new RoundedBoxGeometry(0.05, 4.5, 2.34, 2, 0.015),
@@ -1806,7 +1806,7 @@
       );
       alcove.position.set(8.95, 2.35, bz);
       const canGroup = new THREE.Group();
-      canGroup.position.set(4.8, 6.68, bz);
+      canGroup.position.set(4.8, 8.28, bz);
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
       can.rotation.x = Math.PI / 2;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
