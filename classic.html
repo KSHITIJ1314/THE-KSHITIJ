@@ -95,9 +95,9 @@ p{margin:0 0 16px}
 .bar{position:fixed;top:0;left:0;right:0;z-index:40;background:#0a1226cc;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
 .bar .wrap{display:flex;align-items:center;gap:22px;height:56px}
 .bar b{font:600 1.05rem var(--serif);color:#fff;white-space:nowrap}
-.bar nav{margin-left:auto;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+.bar nav{margin-left:auto;display:flex;gap:15px;overflow-x:auto;scrollbar-width:none}
 .bar nav::-webkit-scrollbar{display:none}
-.bar a{color:#b8c6dd;text-decoration:none;font-size:.88rem;font-weight:500;white-space:nowrap}
+.bar a{color:#b8c6dd;text-decoration:none;font-size:.85rem;font-weight:500;white-space:nowrap}
 .bar a:hover,.bar a.on{color:var(--glow)}
 #prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--glow),var(--warm))}
 
@@ -214,7 +214,8 @@ p{margin:0 0 16px}
 /* galleries */
 .gal{display:grid;gap:16px;margin:24px 0 6px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .gal.cert{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
-#neurocom .gal,#shakti .gal{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#neurocom .gal{grid-template-columns:repeat(3,1fr)}
+#shakti .gal{grid-template-columns:repeat(5,1fr)}
 #neurocom .gal figure img{aspect-ratio:3/4;object-position:center 18%}
 #gallery .gal:last-of-type{max-width:680px}
 .gal figure{margin:0;padding:8px 8px 12px;border-radius:14px;background:linear-gradient(145deg,#ffffff0a,#ffffff03);border:1px solid #ffffff16;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
@@ -261,7 +262,7 @@ details p{margin:12px 0 0;color:#c4d0e4}
 .light details{background:#fff;border-color:#d4dbe8}.light details summary{color:var(--ink)}.light details p{color:#3b4a66}
 
 /* contact */
-.ct a.row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid #ffffff2a;text-decoration:none;color:#fff;font:600 clamp(1.4rem,4vw,2.4rem) var(--serif)}
+.ct a.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #ffffff2a;text-decoration:none;color:#fff;font:600 clamp(1.3rem,3.6vw,2.2rem) var(--serif)}
 .ct a.row:first-of-type{border-top:1px solid #ffffff2a}
 .ct a.row span{font:500 .9rem var(--sans);color:var(--steel)}
 .ct a.row:hover{color:var(--glow)}
@@ -292,7 +293,7 @@ footer{padding:36px 0;color:var(--steel);font-size:.9rem;border-top:1px solid #f
   .story{grid-template-columns:1fr;gap:20px}
   .stage{position:sticky;top:60px;height:34vh;z-index:2}
   .beats p{min-height:24vh}
-  .cols{grid-template-columns:1fr;gap:10px}
+  .cols{grid-template-columns:1fr;gap:18px}
   .gal{grid-template-columns:repeat(2,1fr)}.gal.cert{grid-template-columns:repeat(2,1fr)}
   #neurocom .gal,#shakti .gal{grid-template-columns:repeat(2,1fr)}
   #gallery .gal:last-of-type{max-width:none}
