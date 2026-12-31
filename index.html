@@ -334,9 +334,9 @@
     <div class="glass-panel rounded-full p-1.5 flex items-center gap-1 overflow-x-auto no-sb">
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="chair">About</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="monitors">Manzil</button>
+      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="shakti">SHAKTI</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="aeropath">AEROPATH</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="neurocom">NeuroComm</button>
-      <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="shakti">SHAKTI</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="calendar">Timeline</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="wallJump">Wall of Fame</button>
       <button class="quick-pill font-mono-tech text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-full border border-transparent text-slate-200 whitespace-nowrap" data-target="projectsJump">Tech Museum</button>
@@ -418,7 +418,7 @@
         summary: 'Autonomous quad-tilt VTOL fixed-wing drone fusing 2D LiDAR SLAM, optical flow & flight telemetry to deliver blood, organs & emergency kits up to 12× faster through gridlock.',
         highlights: [
           { label: 'FLIGHT PROFILE', text: '88 km/h cruise speed, vertical takeoff/landing on rooftops & active obstacle avoidance.' },
-          { label: 'TEAM & PAPER', text: 'Kshitij Kumar Singh, Pranjal Singh & Yash Kumar — published in IRJET Vol 11 Issue 11 (Nov 2024).' }
+          { label: 'TEAM & PAPER', text: 'Kshitij Kumar Singh, Abhishek & Suchita — published in IRJET Vol 11 Issue 11 (Nov 2024).' }
         ],
         tags: ['Quad-Tilt VTOL', '2D LiDAR', 'Autonomous Nav', 'IRJET Nov 2024'],
         link: { text: 'Read AEROPATH Paper (IRJET)', url: 'https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf' }
@@ -426,10 +426,10 @@
       neurocom: {
         eyebrow: 'MONITOR 03 & RIGHT BAY · BRAIN-COMPUTER INTERFACE',
         title: 'NeuroComm: Non-Invasive BCI',
-        summary: 'Portable 150 Hz hybrid P300 EEG + EMG headset built for Locked-In Syndrome patients — restoring communication and emotional expression with 98.4% intention accuracy.',
+        summary: 'Non-invasive Brain-Computer Interface communication system for Locked-In Syndrome (LIS), pairing ≥250 Hz scalp EEG P300/RSVP decoding and Bayesian EEG–LM fusion with user-confirmed authorship and explicit tone selection.',
         highlights: [
-          { label: 'HYBRID PIPELINE', text: 'Synchronous ERP P300 speller + facial EMG verification over low-latency wireless DSP.' },
-          { label: 'PUBLICATION', text: 'Published in IRJET Volume 13 Issue 12 (Dec 2026, Paper No. 52).' }
+          { label: 'DECODING & SAFEGUARD', text: 'Visual P300 speller (+ RSVP fallback), LDA/EEGNet decoding, and an explicit confirm gate before any speech output.' },
+          { label: 'PUBLICATION & AWARD', text: 'IRIS Public Choice Project 2024 · Published in IRJET Vol. 13 Issue 12 (Dec 2026) & Zenodo.' }
         ],
         tags: ['150 Hz EEG', 'EMG Hybrid', 'P300 Speller', '98.4% Accuracy', 'IRJET Dec 2026'],
         link: { text: 'Read NeuroComm Paper (IRJET)', url: 'https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf' }
@@ -942,7 +942,7 @@
     const deskFillSpot = new THREE.SpotLight(0xe2e8f0, 18, 18, 0.92, 0.95, 1.35);
     deskFillSpot.position.set(0, 8.2, 2.5);
     deskFillSpot.target.position.set(0, 1.6, -3.5);
-    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 3.8, 4.8, 1.9);
+    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.2, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
     scene.add(upperWhiteLight, upperWhiteLight.target, deskFillSpot, deskFillSpot.target, monitorAreaLight);
@@ -1732,7 +1732,7 @@
       can.position.set(-6.6, 8.28, sz); can.rotation.z = 0.48;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xfff7ed }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = 0.48; lens.position.set(-6.56, 8.18, sz);
-      const gSpot = new THREE.SpotLight(0xfff7ed, 28, 13, 0.65, 0.90, 1.35);
+      const gSpot = new THREE.SpotLight(0xfff7ed, 32, 13, 0.65, 0.90, 1.35);
       gSpot.position.set(-6.5, 8.18, sz);
       gSpot.target.position.set(-8.95, 4.2, sz);
       scene.add(can, lens, gSpot, gSpot.target);
