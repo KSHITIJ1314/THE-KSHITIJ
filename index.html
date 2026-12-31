@@ -934,7 +934,7 @@
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=ksh4', (gltf) => {
+      gltfLoader.load(url + '?v=shk2', (gltf) => {
         const root = gltf.scene;
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
@@ -1847,19 +1847,14 @@
     const sRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.95 }));
     sRim.position.set(6.95, 0.93, 4.8); shaktiBay.add(sRim);
     const shaktiModelGroup = new THREE.Group();
-    loadGLB('./models/shakti.glb', shaktiModelGroup, shaktiBay, { scale: 1.0, x: 6.95, y: 0.95, z: 4.8 });
+    loadGLB('./models/shakti.glb', shaktiModelGroup, shaktiBay, { scale: 1.15, x: 6.95, y: 0.95, z: 4.8, ry: -Math.PI / 2 });
     shaktiBay.add(shaktiModelGroup);
-    const sosC = document.createElement('canvas'); sosC.width = 256; sosC.height = 320;
-    const sctx = sosC.getContext('2d');
-    sctx.fillStyle = '#090d16'; sctx.fillRect(0, 0, 256, 320);
-    sctx.strokeStyle = '#f43f5e'; sctx.lineWidth = 10; sctx.strokeRect(12, 12, 232, 296);
-    sctx.fillStyle = '#f43f5e'; sctx.font = 'bold 88px "JetBrains Mono", monospace'; sctx.textAlign = 'center'; sctx.fillText('SOS', 128, 165);
-    sctx.strokeStyle = '#34d399'; sctx.lineWidth = 5; sctx.beginPath();
-    sctx.moveTo(32, 224); sctx.lineTo(84, 224); sctx.lineTo(104, 192); sctx.lineTo(124, 248); sctx.lineTo(146, 206); sctx.lineTo(168, 224); sctx.lineTo(224, 224); sctx.stroke();
-    sctx.fillStyle = '#f8fafc'; sctx.font = '24px "JetBrains Mono", monospace'; sctx.fillText('GPS + GSM', 128, 282);
-    const sosFace = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.22), new THREE.MeshStandardMaterial({ map: crispTex(sosC), emissiveMap: crispTex(sosC), emissive: 0xffffff, emissiveIntensity: 0.95 }));
-    sosFace.rotation.y = -Math.PI / 2; sosFace.position.set(6.648, 1.32, 4.72);
-    shaktiBay.add(sosFace);
+    const shaktiHoverBox = new THREE.Mesh(
+      new THREE.BoxGeometry(1.45, 1.55, 1.45),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    shaktiHoverBox.position.set(6.95, 1.35, 4.8);
+    shaktiBay.add(shaktiHoverBox);
     scene.add(shaktiBay);
     makePlaque('04 · SHAKTI SOS', 'WEARABLE SAFETY RIG', 'GPS + GSM + HR TRIGGER', 'IRJET OCT 2024', '#f43f5e', 8.91, 3.45, 4.8);
     registerInteractive(shaktiBay, 'shakti', 'SHAKTI Wearable', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(6.95, 1.45, 4.8));
