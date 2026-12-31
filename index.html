@@ -3,113 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kshitij Kumar Singh — 3D Interactive Engineering Studio</title>
-  <meta name="description" content="Kshitij Kumar Singh — Innovator of the Manzil Smart Wheelchair, 3x INSPIRE MANAK &amp; IRIS National Fair Awardee, 4x IRJET Published Researcher, Hardware &amp; Embedded AI Builder from Varanasi, India." />
-  <meta name="keywords" content="Kshitij Kumar Singh, THE KSHITIJ, Manzil Smart Wheelchair, NeuroComm, AEROPATH, SHAKTI, SWASTH, INSPIRE MANAK, IRIS National Fair, India Book of Records, Asia Book of Records, IRJET, Varanasi, STM32, ESP32-S3" />
-  <meta name="author" content="Kshitij Kumar Singh" />
-  <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="theme-color" content="#06080d" />
-  <link rel="canonical" href="https://kshitij1314.github.io/THE-KSHITIJ/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080d'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3f6fc' font-family='monospace' font-weight='700' font-size='30'%3EK%3C/text%3E%3C/svg%3E" />
-  <meta property="og:type" content="profile" />
-  <meta property="og:site_name" content="THE KSHITIJ" />
-  <meta property="og:url" content="https://kshitij1314.github.io/THE-KSHITIJ/" />
-  <meta property="og:title" content="Kshitij Kumar Singh | Innovator, Manzil Smart Wheelchair" />
-  <meta property="og:description" content="Innovator of Manzil Smart Wheelchair, AEROPATH VTOL, NeuroComm BCI &amp; 4 IRJET Papers." />
-  <meta property="og:image" content="https://kshitij1314.github.io/THE-KSHITIJ/images/full/kshitij-kumar-singh-manzil-innovator.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kshitij Kumar Singh | Innovator, Manzil Smart Wheelchair" />
-  <meta name="twitter:image" content="https://kshitij1314.github.io/THE-KSHITIJ/images/full/kshitij-kumar-singh-manzil-innovator.jpg" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Kshitij Kumar Singh",
-    "alternateName": ["Kshitij Singh", "THE KSHITIJ", "kshitij1314"],
-    "url": "https://kshitij1314.github.io/THE-KSHITIJ/",
-    "image": "https://kshitij1314.github.io/THE-KSHITIJ/images/full/kshitij-kumar-singh-manzil-innovator.jpg",
-    "email": "mailto:kshitijsinghrajputji@gmail.com",
-    "jobTitle": "Innovator, Researcher & Hardware and Embedded Systems Builder",
-    "sameAs": [
-      "https://github.com/KSHITIJ1314",
-      "https://www.linkedin.com/in/kshitij-kumar-singh1314",
-      "https://www.instagram.com/kshitij.1314",
-      "https://orcid.org/0009-0004-0418-1467",
-      "https://x.com/KSHITIJ1314",
-      "https://dev.to/kshitij1314",
-      "https://medium.com/@kshitij1314",
-      "https://issuu.com/kshitijkumarsingh",
-      "https://www.scribd.com/user/653399885/Kshitij-Kumar-Singh",
-      "https://www.youtube.com/@kshitijkumarsingh1314",
-      "https://scholar.google.com/citations?user=XffWCG8AAAAJ",
-      "https://independentresearcher.academia.edu/KshitijKumarSingh"
-    ]
-  }
-
-    const sfxBtn = document.getElementById('sfx-btn');
-    (function(){
-      const ld = document.getElementById('studio-loader');
-      const lt = document.getElementById('studio-loader-txt');
-      if (ld && lt && typeof THREE !== 'undefined' && THREE.DefaultLoadingManager) {
-        const done = () => { ld.style.opacity = '0'; setTimeout(() => { ld.style.display = 'none'; }, 550); };
-        THREE.DefaultLoadingManager.onProgress = (_u, loaded, total) => {
-          if (total > 0) lt.textContent = 'Loading Studio 3D · ' + Math.round((loaded / total) * 100) + '%';
-        };
-        THREE.DefaultLoadingManager.onLoad = done;
-        setTimeout(done, 3500);
-      }
-    })();
-    if (sfxBtn) {
-      sfxBtn.addEventListener('click', () => {
-        sfxOn = !sfxOn;
-        sfxBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
-        sfxBtn.setAttribute('aria-pressed', sfxOn);
-        if (sfxOn) playClick(660);
-      });
-    }
-    const keysDown = new Set();
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        const lb = document.getElementById('lb');
-        if (lb && lb.classList.contains('on')) { lb.classList.remove('on'); return; }
-        if (drawer && drawer.classList.contains('open')) closeDrawer();
-      } else if ((e.key === 'Enter' || e.key === ' ') && typeof enteredRoom !== 'undefined' && !enteredRoom && entryPhase === 0) {
-        e.preventDefault(); enterStudio();
-      } else if ((e.key === 'r' || e.key === 'R') && typeof enteredRoom !== 'undefined' && enteredRoom) {
-        if (!e.target || (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA')) resetView();
-      } else {
-        keysDown.add(e.key.toLowerCase());
-      }
-    });
-    window.addEventListener('keyup', (e) => keysDown.delete(e.key.toLowerCase()));
-    window._wasdTick = function() {
-      if (!enteredRoom || !controls.enabled || window._is2DMode) return;
-      const fwd = (keysDown.has('w') || keysDown.has('arrowup') ? 1 : 0) - (keysDown.has('s') || keysDown.has('arrowdown') ? 1 : 0);
-      const str = (keysDown.has('d') || keysDown.has('arrowright') ? 1 : 0) - (keysDown.has('a') || keysDown.has('arrowleft') ? 1 : 0);
-      if (!fwd && !str) return;
-      camGoalPos = null; camGoalTarget = null;
-      const dir = new THREE.Vector3();
-      camera.getWorldDirection(dir); dir.y = 0; dir.normalize();
-      const right = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize();
-      const move = dir.multiplyScalar(fwd * 0.09).add(right.multiplyScalar(str * 0.09));
-      camera.position.add(move);
-      controls.target.add(move);
-    };
-    // Subtle Studio Ambient Dust Motes (Inside + Exterior Entrance)
-    const moteCount = 120;
-    const motePos = new Float32Array(moteCount * 3);
-    for (let i = 0; i < moteCount; i++) {
-      motePos[i * 3] = (Math.random() - 0.5) * 14;
-      motePos[i * 3 + 1] = 0.8 + Math.random() * 5.8;
-      motePos[i * 3 + 2] = i < 90 ? (-5.5 + Math.random() * 12) : (10.2 + Math.random() * 5.5);
-    }
-    const moteGeo = new THREE.BufferGeometry();
-    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-    const moteMat = new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.032, transparent: true, opacity: 0.32, depthWrite: false });
-    const studioMotes = new THREE.Points(moteGeo, moteMat);
-    scene.add(studioMotes);
-
-  </script>
+  <title>KSHITIJ // 3D Interactive Desk Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -340,6 +234,70 @@
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
       }
     }
+
+    const sfxBtn = document.getElementById('sfx-btn');
+    (function(){
+      const ld = document.getElementById('studio-loader');
+      const lt = document.getElementById('studio-loader-txt');
+      if (ld && lt && typeof THREE !== 'undefined' && THREE.DefaultLoadingManager) {
+        const done = () => { ld.style.opacity = '0'; setTimeout(() => { ld.style.display = 'none'; }, 550); };
+        THREE.DefaultLoadingManager.onProgress = (_u, loaded, total) => {
+          if (total > 0) lt.textContent = 'Loading Studio 3D · ' + Math.round((loaded / total) * 100) + '%';
+        };
+        THREE.DefaultLoadingManager.onLoad = done;
+        setTimeout(done, 3500);
+      }
+    })();
+    if (sfxBtn) {
+      sfxBtn.addEventListener('click', () => {
+        sfxOn = !sfxOn;
+        sfxBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
+        sfxBtn.setAttribute('aria-pressed', sfxOn);
+        if (sfxOn) playClick(660);
+      });
+    }
+    const keysDown = new Set();
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('lb');
+        if (lb && lb.classList.contains('on')) { lb.classList.remove('on'); return; }
+        if (drawer && drawer.classList.contains('open')) closeDrawer();
+      } else if ((e.key === 'Enter' || e.key === ' ') && typeof enteredRoom !== 'undefined' && !enteredRoom && entryPhase === 0) {
+        e.preventDefault(); enterStudio();
+      } else if ((e.key === 'r' || e.key === 'R') && typeof enteredRoom !== 'undefined' && enteredRoom) {
+        if (!e.target || (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA')) resetView();
+      } else {
+        keysDown.add(e.key.toLowerCase());
+      }
+    });
+    window.addEventListener('keyup', (e) => keysDown.delete(e.key.toLowerCase()));
+    window._wasdTick = function() {
+      if (!enteredRoom || !controls.enabled || window._is2DMode) return;
+      const fwd = (keysDown.has('w') || keysDown.has('arrowup') ? 1 : 0) - (keysDown.has('s') || keysDown.has('arrowdown') ? 1 : 0);
+      const str = (keysDown.has('d') || keysDown.has('arrowright') ? 1 : 0) - (keysDown.has('a') || keysDown.has('arrowleft') ? 1 : 0);
+      if (!fwd && !str) return;
+      camGoalPos = null; camGoalTarget = null;
+      const dir = new THREE.Vector3();
+      camera.getWorldDirection(dir); dir.y = 0; dir.normalize();
+      const right = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize();
+      const move = dir.multiplyScalar(fwd * 0.09).add(right.multiplyScalar(str * 0.09));
+      camera.position.add(move);
+      controls.target.add(move);
+    };
+    // Subtle Studio Ambient Dust Motes (Inside + Exterior Entrance)
+    const moteCount = 120;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      motePos[i * 3] = (Math.random() - 0.5) * 14;
+      motePos[i * 3 + 1] = 0.8 + Math.random() * 5.8;
+      motePos[i * 3 + 2] = i < 90 ? (-5.5 + Math.random() * 12) : (10.2 + Math.random() * 5.5);
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+    const moteMat = new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.032, transparent: true, opacity: 0.32, depthWrite: false });
+    const studioMotes = new THREE.Points(moteGeo, moteMat);
+    scene.add(studioMotes);
+
   </script>
 </head>
 <body>
@@ -1085,6 +1043,7 @@
     }
     registerInteractive(doorPivot, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     registerInteractive(enterSign, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
+    registerInteractive(intSign, 'exitDoor', 'Exit Studio', ENTRY_CAM_POS, ENTRY_TARGET);
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
 
     // Load Full Blender Architectural Studio Room (Coffered Ceiling, Corner Pilasters, Walnut Acoustic Slats, Diffusers & Motorized Desk)
@@ -2138,6 +2097,22 @@
       playClick(640);
     }
 
+    function exitStudio() {
+      if (!enteredRoom) return;
+      closeDrawer();
+      setActiveNav('');
+      enteredRoom = false;
+      entryPhase = 0;
+      extFloor.visible = true;
+      doorSpot.visible = true;
+      porchLight.visible = true;
+      controls.enabled = false;
+      document.body.classList.remove('entered');
+      camGoalPos = ENTRY_CAM_POS.clone();
+      camGoalTarget = ENTRY_TARGET.clone();
+      playClick(460);
+    }
+
     function setActiveNav(key) {
       const norm = key === 'wallOfFame' ? 'wallJump' : key;
       document.querySelectorAll('.quick-pill').forEach((b) => {
@@ -2150,6 +2125,7 @@
     function focusAndOpen(key) {
       setActiveNav(key);
       if (key === 'enterDoor') { enterStudio(); return; }
+      if (key === 'exitDoor') { exitStudio(); return; }
       if (key.startsWith('cert_')) {
         const idx = parseInt(key.slice(5), 10) || 0;
         if (typeof wallCertData !== 'undefined') {
@@ -2280,7 +2256,7 @@
         raycaster.setFromCamera(pointer, camera);
         const ch = raycaster.intersectObjects(interactables, true);
         const ck = (ch.length > 0 && ch[0].object && ch[0].object.userData && ch[0].object.userData.interactiveRoot) ? ch[0].object.userData.interactiveRoot.userData.key : hoveredKey;
-        if (ck && !(enteredRoom && ck === 'enterDoor')) focusAndOpen(ck);
+        if (ck && !((enteredRoom && ck === 'enterDoor') || (!enteredRoom && ck === 'exitDoor'))) focusAndOpen(ck);
       }
     });
 
@@ -2314,7 +2290,7 @@
       const hits = raycaster.intersectObjects(interactables, true);
       if (hits.length > 0) {
         const root = hits[0].object && hits[0].object.userData ? hits[0].object.userData.interactiveRoot : null;
-      if (root && !(enteredRoom && root.userData && root.userData.key === 'enterDoor')) {
+      if (root && !((enteredRoom && root.userData && root.userData.key === 'enterDoor') || (!enteredRoom && root.userData && root.userData.key === 'exitDoor'))) {
         hoveredKey = root.userData.key;
         tooltipText.textContent = root.userData.label + (root.userData.key === 'enterDoor' ? '' : '  ·  Click to inspect');
         tooltip.classList.add('visible');
