@@ -739,14 +739,14 @@
       if (srgb) t.colorSpace = THREE.SRGBColorSpace;
       return t;
     };
-    const floorTex = loadRepTex('./textures/slate_diff.jpg', 7, 6, true);
-    const floorNor = loadRepTex('./textures/slate_nor.jpg', 7, 6, false);
-    const floorArm = loadRepTex('./textures/slate_arm.jpg', 7, 6, false);
+    const floorTex = loadRepTex('./textures/wood_diff.jpg', 7, 6, true);
+    const floorNor = loadRepTex('./textures/wood_nor.jpg', 7, 6, false);
+    const floorArm = loadRepTex('./textures/wood_arm.jpg', 7, 6, false);
     const wallNor = loadRepTex('./textures/fabric_nor.jpg', 8, 4, false);
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshPhysicalMaterial({ color: 0x64748b, map: floorTex, normalMap: floorNor, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: floorArm, aoMap: floorArm, roughness: 0.72, metalness: 0.10, clearcoat: 0.18, clearcoatRoughness: 0.42, envMapIntensity: 0.90 })
+      new THREE.MeshPhysicalMaterial({ color: 0x3b4454, map: floorTex, normalMap: floorNor, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: floorArm, aoMap: floorArm, roughness: 0.58, metalness: 0.08, clearcoat: 0.22, clearcoatRoughness: 0.36, envMapIntensity: 0.95 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
@@ -767,7 +767,7 @@
     const extWallMat = new THREE.MeshStandardMaterial({ color: 0x253047, roughness: 0.68, metalness: 0.14 });
     const extFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 10),
-      new THREE.MeshStandardMaterial({ color: 0x64748b, map: floorTex, normalMap: floorNor, normalScale: new THREE.Vector2(0.5, 0.5), roughnessMap: floorArm, roughness: 0.78, metalness: 0.10 })
+      new THREE.MeshStandardMaterial({ color: 0x475569, map: floorTex, normalMap: floorNor, normalScale: new THREE.Vector2(0.5, 0.5), roughnessMap: floorArm, roughness: 0.68, metalness: 0.08 })
     );
     extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 14.5); extFloor.receiveShadow = true;
     const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallL.position.set(-5.0, 4.25, 9.51); fWallL.receiveShadow = true;
@@ -1002,7 +1002,7 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u13', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u14', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
