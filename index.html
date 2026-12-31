@@ -742,7 +742,7 @@
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.26, metalness: 0.16, clearcoat: 0.55, clearcoatRoughness: 0.20, envMapIntensity: 1.15 })
+      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.34, metalness: 0.14, clearcoat: 0.28, clearcoatRoughness: 0.38, envMapIntensity: 0.95 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
@@ -998,7 +998,7 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u9', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u10', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
@@ -1017,9 +1017,9 @@
             child.shadow.camera.near = 0.5; child.shadow.camera.far = 22;
             child.shadow.bias = -0.0004; child.shadow.normalBias = 0.02; child.shadow.radius = 3.5;
           } else if (n === 'BL_FloorLamp_Light') {
-            child.intensity = 20.0; child.distance = 9.0;
+            child.intensity = 6.5; child.distance = 6.0;
           } else if (n === 'BL_Workbench_Light') {
-            child.intensity = 18.0; child.distance = 8.5;
+            child.intensity = 14.0; child.distance = 8.5;
           } else if (n.startsWith('BL_WOF_Spot_')) {
             child.intensity = 145; child.distance = 16; child.penumbra = 0.88;
           } else if (n === 'BL_WOF_ShelfLight') {
