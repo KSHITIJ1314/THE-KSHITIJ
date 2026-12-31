@@ -715,7 +715,9 @@
     envCyan.position.set(8.5, 4.2, 0.5); envCyan.rotation.y = -Math.PI / 2;
     const envMon = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 2.0), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, side: THREE.DoubleSide }));
     envMon.position.set(0, 2.6, -5.5);
-    envScene.add(envCeiling, envCeilingRear, envWarm, envCyan, envMon);
+    const envFloor = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), new THREE.MeshBasicMaterial({ color: 0x161e2e, side: THREE.DoubleSide }));
+    envFloor.position.set(0, 0.05, 0.5); envFloor.rotation.x = -Math.PI / 2;
+    envScene.add(envCeiling, envCeilingRear, envWarm, envCyan, envMon, envFloor);
     scene.environment = pmremGen.fromScene(envScene, 0.03).texture;
     scene.environmentIntensity = 0.38;
     const composer = new EffectComposer(renderer);
@@ -958,7 +960,10 @@
     canopyDownSpot.shadow.mapSize.set(1024, 1024);
     canopyDownSpot.shadow.bias = -0.0004;
     canopyDownSpot.shadow.normalBias = 0.015;
-    entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, porchLight, canopyDownSpot, canopyDownSpot.target);
+    const porchFloorBounce = new THREE.RectAreaLight(0x94a3b8, 0.55, 3.0, 2.0);
+    porchFloorBounce.position.set(0, 0.02, 10.5);
+    aimAreaLight(porchFloorBounce, 0, 3.0, 9.5);
+    entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, porchLight, canopyDownSpot, canopyDownSpot.target, porchFloorBounce);
     scene.add(entryGroup);
     camera.position.copy(ENTRY_CAM_POS);
     controls.target.copy(ENTRY_TARGET);
@@ -977,13 +982,13 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const ceilingAreaFront = new THREE.RectAreaLight(0xfff6eb, 18.0, 6.4, 0.28);
+    const ceilingAreaFront = new THREE.RectAreaLight(0xfff6eb, 22.0, 6.4, 0.28);
     ceilingAreaFront.position.set(0, 8.38, -2.5);
     aimAreaLight(ceilingAreaFront, 0, 0, -2.5);
-    const ceilingAreaRear = new THREE.RectAreaLight(0xf1f5f9, 14.0, 6.4, 0.28);
+    const ceilingAreaRear = new THREE.RectAreaLight(0xf1f5f9, 16.0, 6.4, 0.28);
     ceilingAreaRear.position.set(0, 8.38, 2.5);
     aimAreaLight(ceilingAreaRear, 0, 0, 2.5);
-    const ceilingShadowDir = new THREE.DirectionalLight(0xfff8f0, 0.95);
+    const ceilingShadowDir = new THREE.DirectionalLight(0xfff8f0, 0.65);
     ceilingShadowDir.position.set(0, 8.20, -2.5);
     ceilingShadowDir.target.position.set(0, 0, -1.5);
     ceilingShadowDir.castShadow = true;
@@ -1000,7 +1005,17 @@
     const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 0.35, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.20);
     aimAreaLight(monitorAreaLight, 0, 1.75, -2.5);
-    scene.add(ceilingAreaFront, ceilingAreaRear, ceilingShadowDir, ceilingShadowDir.target, monitorAreaLight);
+    // Physical 2nd-Bounce Radiosity (Slate Floor -> Undersides, Warm Gallery Wall -> Room, Museum Wall -> Room)
+    const floorBounce = new THREE.RectAreaLight(0x475569, 0.35, 12.0, 10.0);
+    floorBounce.position.set(0, 0.02, 0.5);
+    aimAreaLight(floorBounce, 0, 8.0, 0.5);
+    const wofWallBounce = new THREE.RectAreaLight(0xffedd5, 0.45, 9.0, 4.0);
+    wofWallBounce.position.set(-8.92, 3.2, 1.5);
+    aimAreaLight(wofWallBounce, 0, 3.2, 1.5);
+    const museumWallBounce = new THREE.RectAreaLight(0xdbeafe, 0.40, 9.0, 4.0);
+    museumWallBounce.position.set(8.92, 3.2, 1.2);
+    aimAreaLight(museumWallBounce, 0, 3.2, 1.2);
+    scene.add(ceilingAreaFront, ceilingAreaRear, ceilingShadowDir, ceilingShadowDir.target, monitorAreaLight, floorBounce, wofWallBounce, museumWallBounce);
 
     /* =========================================================================
        4. SHARED MATERIALS
@@ -2159,6 +2174,7 @@
       extFloor.visible = true;
       porchLight.visible = true;
       canopyDownSpot.visible = true;
+      porchFloorBounce.visible = true;
       controls.enabled = false;
       document.body.classList.remove('entered');
       camGoalPos = ENTRY_CAM_POS.clone();
@@ -2407,6 +2423,7 @@
             extFloor.visible = false;
             porchLight.visible = false;
             canopyDownSpot.visible = false;
+            porchFloorBounce.visible = false;
             enteredRoom = true;
             entryPhase = 2;
             camGoalPos = DEFAULT_CAM_POS.clone();
