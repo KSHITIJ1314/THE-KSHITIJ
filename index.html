@@ -257,7 +257,7 @@
     #classic-2d-frame { opacity: 0; transition: opacity .25s ease; }
     body.mode-2d #classic-2d-frame { display: block !important; opacity: 1; }
     body.mode-2d #top-right-hud { top: auto !important; bottom: 18px !important; right: 18px !important; left: auto !important; }
-    body.drawer-open #top-right-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s ease; }
+    body.drawer-open #top-right-hud, body.drawer-open nav { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s ease; }
     #tooltip { position: fixed !important; top: auto !important; bottom: 78px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 35 !important; pointer-events: none !important; }
     #mode-toggle button.active { background: rgba(34, 211, 238, 0.2); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
     body.entered #entry-hint { opacity: 0 !important; pointer-events: none !important; visibility: hidden; transform: translate(-50%, 10px); }
@@ -599,7 +599,7 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMapping = THREE.AgXToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.18;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -636,7 +636,7 @@
 
     // Studio Lighting
     const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.0);
-    const hemiLight = new THREE.HemisphereLight(0xf1f5f9, 0x283548, 0.92);
+    const hemiLight = new THREE.HemisphereLight(0xf1f5f9, 0x283548, 1.12);
     scene.add(hemiLight);
     scene.add(ambientLight);
     RectAreaLightUniformsLib.init();
@@ -760,7 +760,7 @@
 
     // Architectural Entrance Doorway (Recessed Titanium Portal + Vertical Jamb LEDs + Kickplate)
     const entryGroup = new THREE.Group();
-    const extWallMat = new THREE.MeshStandardMaterial({ color: 0x1b2336, roughness: 0.72, metalness: 0.16 });
+    const extWallMat = new THREE.MeshStandardMaterial({ color: 0x253047, roughness: 0.68, metalness: 0.14 });
     const extFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 10),
       new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.56, metalness: 0.14 })
@@ -890,7 +890,7 @@
     });
 
     // Overhead Porch Canopy Wash (100% uniform linear RectAreaLight directly from 2.5m canopyLed — no round hotspot)
-    const porchLight = new THREE.RectAreaLight(0xfff6eb, 22.0, 2.5, 0.14);
+    const porchLight = new THREE.RectAreaLight(0xfff6eb, 28.0, 2.5, 0.14);
     porchLight.position.set(0, 3.98, 9.94);
     aimAreaLight(porchLight, 0, 1.5, 9.48);
     entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, porchLight);
@@ -912,10 +912,10 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const ceilingAreaFront = new THREE.RectAreaLight(0xfff6eb, 34.0, 6.4, 0.28);
+    const ceilingAreaFront = new THREE.RectAreaLight(0xfff6eb, 44.0, 6.4, 0.28);
     ceilingAreaFront.position.set(0, 8.38, -2.5);
     aimAreaLight(ceilingAreaFront, 0, 0, -2.5);
-    const ceilingAreaRear = new THREE.RectAreaLight(0xf1f5f9, 26.0, 6.4, 0.28);
+    const ceilingAreaRear = new THREE.RectAreaLight(0xf1f5f9, 34.0, 6.4, 0.28);
     ceilingAreaRear.position.set(0, 8.38, 2.5);
     aimAreaLight(ceilingAreaRear, 0, 0, 2.5);
     const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 0.35, 4.8, 1.9);
@@ -998,7 +998,7 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u6', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u7', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
@@ -1009,7 +1009,7 @@
           const n = child.name || '';
           if (child.isSpotLight || child.isPointLight) child.decay = 2.0;
           if (n === 'BL_CeilingSun') {
-            child.intensity = 1.85;
+            child.intensity = 2.45;
             child.castShadow = enteredRoom;
             child.shadow.mapSize.set(1024, 1024);
             child.shadow.camera.left = -9; child.shadow.camera.right = 9;
@@ -1017,15 +1017,15 @@
             child.shadow.camera.near = 0.5; child.shadow.camera.far = 22;
             child.shadow.bias = -0.0004; child.shadow.normalBias = 0.02; child.shadow.radius = 3.5;
           } else if (n === 'BL_FloorLamp_Light') {
-            child.intensity = 16.0; child.distance = 9.0;
+            child.intensity = 20.0; child.distance = 9.0;
           } else if (n === 'BL_Workbench_Light') {
-            child.intensity = 14.0; child.distance = 8.5;
+            child.intensity = 18.0; child.distance = 8.5;
           } else if (n.startsWith('BL_WOF_Spot_')) {
-            child.intensity = 105; child.distance = 16; child.penumbra = 0.88;
+            child.intensity = 145; child.distance = 16; child.penumbra = 0.88;
           } else if (n === 'BL_WOF_ShelfLight') {
-            child.intensity = 3.6; child.distance = 5.0;
+            child.intensity = 4.5; child.distance = 5.0;
           } else if (n.startsWith('BL_Tech_Spot_')) {
-            child.intensity = 185; child.distance = 18; child.penumbra = 0.85;
+            child.intensity = 260; child.distance = 18; child.penumbra = 0.85;
             if (n === 'BL_Tech_Spot_1') {
               child.castShadow = enteredRoom;
               child.shadow.mapSize.set(1024, 1024);
@@ -1594,10 +1594,10 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.28, 1.53, DZ + 0.62, 0.72, 'Node_DeskTrophy');
     const deskClickMarker = makeClickMarker(0.85, 0.46);
-    deskClickMarker.position.set(0, 1.32, 0);
+    deskClickMarker.position.set(0, 1.50, 0);
     deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
-    registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
+    registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(7.5, 4.25, 1.5), new THREE.Vector3(-8.9, 4.25, 1.5));
 
     // LEFT WALL (x = -9.0): "WALL OF FAME" (Centered at z = +1.5, zero corner occlusion!)
     const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 8.5), wallMat);
@@ -1755,7 +1755,7 @@
     wallClickMarker.position.set(-8.52, 2.58, 1.5);
     wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, wofShelfGlow, centerTrophy, wallClickMarker);
     scene.add(wallCenterTrophyGroup);
-    registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
+    registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(7.5, 4.25, 1.5), new THREE.Vector3(-8.9, 4.25, 1.5));
 
     // =========================================================================
     // RIGHT WALL (x = +9.0): "PROJECTS & HARDWARE LAB" SHOWCASE BAY
@@ -2343,7 +2343,7 @@
         manzilNode.position.set(px, 0.14, pz);
         manzilNode.rotation.y = Math.atan2(vx, vz);
       }
-      deskClickMarker.position.y = 1.32 + Math.sin(t * 3.0) * 0.025;
+      deskClickMarker.position.y = 1.50 + Math.sin(t * 3.0) * 0.025;
       wallClickMarker.position.y = 2.62 + Math.sin(t * 3.0 + 1.0) * 0.04;
       calClickMarker.position.y = 1.74 + Math.sin(t * 3.0 + 2.0) * 0.012;
       projClickMarker.position.y = 0.24 + Math.sin(t * 3.0 + 3.0) * 0.012;
@@ -2490,6 +2490,7 @@
     document.body.classList.toggle("mode-2d", is2d);
     b2.classList.toggle("active", is2d);
     b3.classList.toggle("active", !is2d);
+    if (is2d) { const tt = document.getElementById("tooltip"); if (tt) tt.classList.remove("visible"); }
     if (is2d && !frame.getAttribute("src")) frame.setAttribute("src", "./classic.html");
   };
   b2.addEventListener("click", (e) => { e.stopPropagation(); window.setPortfolioMode("2d"); });
