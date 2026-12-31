@@ -1796,21 +1796,21 @@
       scene.add(m);
     }
 
-    // 4 Architectural Display Alcoves + Ceiling Track Rail & Physical Spotlight Cans for Tech Museum
+    // 4 Architectural Display Alcoves + Ceiling-Mounted Track Rail & 4 Spotlight Cans for Tech Museum
     const techTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 9.6, 1, 0.01), trimMat);
-    techTrack.position.set(6.4, 5.15, 1.2); scene.add(techTrack);
+    techTrack.position.set(6.2, 8.42, 1.2); scene.add(techTrack);
     [-2.4, 0.1, 2.5, 4.8].forEach((bz) => {
       const alcove = new THREE.Mesh(
         new RoundedBoxGeometry(0.05, 4.5, 2.25, 2, 0.015),
         new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
       );
       alcove.position.set(8.95, 2.35, bz);
-      const can = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 0.20, 16), matChairBlack);
-      can.position.set(6.4, 5.02, bz); can.rotation.z = -0.22;
-      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.072, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
-      lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.22; lens.position.set(6.42, 4.92, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 26, 8.5, 0.54, 0.88, 1.35);
-      baySpot.position.set(6.42, 4.90, bz);
+      const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
+      can.position.set(6.2, 8.28, bz); can.rotation.z = -0.14;
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
+      lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.14; lens.position.set(6.215, 8.17, bz);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 38, 13, 0.44, 0.88, 1.35);
+      baySpot.position.set(6.22, 8.15, bz);
       baySpot.target.position.set(6.95, 1.1, bz);
       scene.add(alcove, can, lens, baySpot, baySpot.target);
     });
