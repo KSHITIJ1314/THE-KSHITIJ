@@ -824,9 +824,9 @@
       new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.56, metalness: 0.14 })
     );
     extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 14.5); extFloor.receiveShadow = true;
-    const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallL.position.set(-5.0, 4.25, 9.51);
-    const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallR.position.set(5.0, 4.25, 9.51);
-    const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51);
+    const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallL.position.set(-5.0, 4.25, 9.51); fWallL.receiveShadow = true;
+    const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallR.position.set(5.0, 4.25, 9.51); fWallR.receiveShadow = true;
+    const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51); fWallT.receiveShadow = true;
     // Brushed Steel Door Jamb Frame, Architectural Portal Pillars & Vertical Cyan Jamb LEDs
     const jambL = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambL.position.set(-1.02, 1.62, 9.48);
     const jambR = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambR.position.set(1.02, 1.62, 9.48);
@@ -881,9 +881,9 @@
     const doorGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.12, transmission: 0.0, transparent: true, opacity: 0.42, clearcoat: 1.0, clearcoatRoughness: 0.08 });
     // Solid right acoustic panel + perimeter stiles & rails around left glass vision slot
     const doorRightPanel = new THREE.Mesh(new RoundedBoxGeometry(1.08, 3.12, 0.095, 3, 0.02), doorMat);
-    doorRightPanel.position.set(-0.54, 1.56, 0); doorRightPanel.castShadow = true;
+    doorRightPanel.position.set(-0.54, 1.56, 0); doorRightPanel.castShadow = true; doorRightPanel.receiveShadow = true;
     const doorLeftStile = new THREE.Mesh(new RoundedBoxGeometry(0.24, 3.12, 0.095, 3, 0.02), doorMat);
-    doorLeftStile.position.set(-1.78, 1.56, 0); doorLeftStile.castShadow = true;
+    doorLeftStile.position.set(-1.78, 1.56, 0); doorLeftStile.castShadow = true; doorLeftStile.receiveShadow = true;
     const doorTopRail = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.30, 0.095, 2, 0.015), doorMat);
     doorTopRail.position.set(-1.37, 2.97, 0);
     const doorBotRail = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.34, 0.095, 2, 0.015), doorMat);
@@ -954,6 +954,10 @@
     const canopyDownSpot = new THREE.SpotLight(0xfff6eb, 38, 12, 0.95, 0.90, 2.0);
     canopyDownSpot.position.set(0, 3.98, 9.94);
     canopyDownSpot.target.position.set(0, 1.5, 9.48);
+    canopyDownSpot.castShadow = true;
+    canopyDownSpot.shadow.mapSize.set(1024, 1024);
+    canopyDownSpot.shadow.bias = -0.0004;
+    canopyDownSpot.shadow.normalBias = 0.015;
     entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, porchLight, canopyDownSpot, canopyDownSpot.target);
     scene.add(entryGroup);
     camera.position.copy(ENTRY_CAM_POS);
