@@ -6,7 +6,6 @@
 <title>Kshitij Kumar Singh | Innovator, Manzil Smart Wheelchair</title>
 <meta name="description" content="Kshitij Kumar Singh, innovator of the Manzil smart wheelchair. The story, projects, IRJET research, press coverage and awards.">
 <meta name="theme-color" content="#08090c">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%23f8fafc'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://kshitij1314.github.io/THE-KSHITIJ/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308090c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23d6deef' stroke-opacity='.35' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-weight='700' font-size='34'%3EK%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -108,9 +107,9 @@ p{margin:0 0 16px}
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
 .hero .kick{color:var(--steel);font:500 1rem var(--sans);margin:0 0 18px}
 .hero h1{font-size:clamp(3rem,8.4vw,6.6rem);font-weight:700;letter-spacing:-.03em}
-.hero .q{font:italic 400 clamp(1.25rem,2.4vw,1.75rem)/1.4 var(--serif);color:#c9d6ea;margin:18px 0 0;max-width:30em}
-.hero .role{margin:16px 0 0;color:var(--steel);font-weight:500}
-.hero .go{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .q{font:italic 400 clamp(1.25rem,2.4vw,1.75rem)/1.4 var(--serif);color:#c9d6ea;margin:26px 0 0;max-width:30em}
+.hero .role{margin:22px 0 0;color:var(--steel);font-weight:500}
+.hero .go{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--glow);color:var(--night);font-weight:700;text-decoration:none;font-size:.95rem}
 .btn:hover{background:#fff}
 .btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff66}
@@ -118,8 +117,8 @@ p{margin:0 0 16px}
 .pt{position:relative;max-width:400px;justify-self:end}
 .pt img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center 20%;border-radius:18px;box-shadow:0 30px 70px #000a}
 .pt figcaption{margin-top:20px;color:var(--steel);font-size:.9rem;text-align:center}
-.reveal{opacity:0;transform:translateY(14px);animation:rv .45s .05s forwards}
-.reveal.d2{animation-delay:.15s}.reveal.d3{animation-delay:.25s}
+.reveal{opacity:0;transform:translateY(18px);animation:rv .9s .15s forwards}
+.reveal.d2{animation-delay:.45s}.reveal.d3{animation-delay:.75s}
 @keyframes rv{to{opacity:1;transform:none}}
 
 /* recognised strip */
@@ -1007,15 +1006,10 @@ $$('.tabs').forEach(function(tl){
 
 /* awards filter */
 var fb=$$('.flt button'),gs=$$('.grp');
-fb.forEach(function(b){
- var cnt=0;
- gs.forEach(function(g){if(b.dataset.f==='all'||g.dataset.c===b.dataset.f)cnt+=$$('figure',g).length});
- if(cnt>0)b.textContent=b.textContent+' ('+cnt+')';
- b.addEventListener('click',function(){
-  fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-  gs.forEach(function(g){g.hidden=!(b.dataset.f==='all'||g.dataset.c===b.dataset.f)});
- });
-});
+fb.forEach(function(b){b.addEventListener('click',function(){
+ fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ gs.forEach(function(g){g.hidden=!(b.dataset.f==='all'||g.dataset.c===b.dataset.f)});
+})});
 $$('[data-award-filter],[data-highlight]').forEach(function(a){a.addEventListener('click',function(e){
  if(a.dataset.awardFilter){
   var btn=$('.flt button[data-f="'+a.dataset.awardFilter+'"]');
