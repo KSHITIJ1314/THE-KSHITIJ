@@ -889,18 +889,11 @@
       hinge.position.set(-0.02, hy, 0.05); doorPivot.add(hinge);
     });
 
-    // Overhead Porch Canopy Wash (directly from canopyLed onto door, slats, fascia & threshold)
-    const porchLight = new THREE.RectAreaLight(0xfff6eb, 8.0, 2.4, 0.16);
-    porchLight.position.set(0, 4.00, 9.94);
-    aimAreaLight(porchLight, 0, 1.5, 9.50);
-    const canopyDownSpot = new THREE.SpotLight(0xfff6eb, 38, 12, 0.95, 0.90, 2.0);
-    canopyDownSpot.position.set(0, 3.88, 10.12);
-    canopyDownSpot.target.position.set(0, 1.5, 9.48);
-    canopyDownSpot.castShadow = true;
-    canopyDownSpot.shadow.mapSize.set(1024, 1024);
-    canopyDownSpot.shadow.bias = -0.0004;
-    canopyDownSpot.shadow.normalBias = 0.015;
-    entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, porchLight, canopyDownSpot, canopyDownSpot.target);
+    // Overhead Porch Canopy Wash (100% uniform linear RectAreaLight directly from 2.5m canopyLed — no round hotspot)
+    const porchLight = new THREE.RectAreaLight(0xfff6eb, 22.0, 2.5, 0.14);
+    porchLight.position.set(0, 3.98, 9.94);
+    aimAreaLight(porchLight, 0, 1.5, 9.48);
+    entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, porchLight);
     scene.add(entryGroup);
     camera.position.copy(ENTRY_CAM_POS);
     controls.target.copy(ENTRY_TARGET);
@@ -1005,7 +998,7 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u4', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u5', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
@@ -1038,8 +1031,6 @@
               child.shadow.mapSize.set(1024, 1024);
               child.shadow.bias = -0.0003; child.shadow.normalBias = 0.02; child.shadow.radius = 3.5;
             }
-          } else if (n === 'BL_Lamp_Spot') {
-            child.intensity = 10.0; child.distance = 6.0; child.penumbra = 0.90;
           } else if (n === 'BL_PC_InteriorLight') {
             child.intensity = 1.1; child.distance = 2.4;
           } else if (n === 'BL_WLED_Left' || n === 'BL_WLED_Right') {
@@ -1115,7 +1106,11 @@
 
     // Modern Studio Architect Linear Task Lamp (from unified studio_complete.glb; lit by Blender BL_Lamp_Spot)
     bindStudioNode('Node_Lamp', null);
-    // Studio Desk (lamp light comes from Blender BL_Lamp_Spot inside studio_complete.glb)
+    // Studio Desk (linear lamp light from 0.52m lamp.glb LightDiffuser)
+    const lampAreaLight = new THREE.RectAreaLight(0xffedd5, 16.0, 0.52, 0.06);
+    lampAreaLight.position.set(-3.28, 2.60, DZ - 0.20);
+    aimAreaLight(lampAreaLight, -3.28, 1.54, DZ + 0.35);
+    deskGroup.add(lampAreaLight);
 
     // WLED Strip + Back-Wall Cove + ESP8266 Controller
     const wledGroup = new THREE.Group();
@@ -2049,8 +2044,6 @@
       entryPhase = 0;
       extFloor.visible = true;
       porchLight.visible = true;
-      canopyDownSpot.visible = true;
-      canopyDownSpot.castShadow = true;
       if (_studioRoot) {
         const sSun = _studioRoot.getObjectByName('BL_CeilingSun');
         const sTech = _studioRoot.getObjectByName('BL_Tech_Spot_1');
@@ -2304,8 +2297,6 @@
           if (camera.position.z < 9.1) {
             extFloor.visible = false;
             porchLight.visible = false;
-            canopyDownSpot.visible = false;
-            canopyDownSpot.castShadow = false;
             enteredRoom = true;
             if (_studioRoot) {
               const sSun = _studioRoot.getObjectByName('BL_CeilingSun');
