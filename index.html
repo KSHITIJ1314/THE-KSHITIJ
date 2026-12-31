@@ -352,6 +352,7 @@
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
     import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -979,20 +980,21 @@
     matDarkDesk.roughness = 0.22;
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
-    function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=shk5', (gltf) => {
-        const root = gltf.scene;
-        let resolvedRoot = targetRoot;
-        if (!resolvedRoot) {
-          let p = parent;
-          while (p && !resolvedRoot) {
-            if (p.userData && p.userData.interactiveRoot) resolvedRoot = p.userData.interactiveRoot;
-            else if (p.userData && p.userData.key) resolvedRoot = p;
-            p = p.parent;
-          }
-        }
-        if (resolvedRoot) {
-          const box = new THREE.Box3().setFromObject(root);
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/');
+    gltfLoader.setDRACOLoader(dracoLoader);
+
+    const _studioCallbacks = [];
+    let _studioRoot = null;
+    function bindStudioNode(nodeName, targetRoot, onReady) {
+      const apply = (root) => {
+        const node = root.getObjectByName(nodeName);
+        if (!node) return;
+        if (targetRoot) {
+          node.updateWorldMatrix(true, true);
+          const invMat = new THREE.Matrix4().copy(node.matrixWorld).invert();
+          const box = new THREE.Box3().setFromObject(node);
+          box.applyMatrix4(invMat);
           const sz = new THREE.Vector3(), ctr = new THREE.Vector3();
           box.getSize(sz); box.getCenter(ctr);
           const proxy = new THREE.Mesh(
@@ -1000,39 +1002,35 @@
             new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
           );
           proxy.position.copy(ctr);
-          proxy.userData.interactiveRoot = resolvedRoot;
-          root.traverse((child) => {
-            if (child.isMesh) {
-              child.castShadow = true;
-              child.receiveShadow = true;
-              child.raycast = () => {};
-            }
+          proxy.userData.interactiveRoot = targetRoot;
+          node.traverse((child) => {
+            if (child.isMesh) child.raycast = () => {};
           });
-          root.add(proxy);
-        } else {
-          root.traverse((child) => {
-            if (child.isMesh) {
-              child.castShadow = true;
-              child.receiveShadow = true;
-            }
-          });
+          node.add(proxy);
         }
-        const s = opts.scale !== undefined ? opts.scale : 1;
-        root.scale.setScalar(s);
-        root.position.set(opts.x || 0, opts.y || 0, opts.z || 0);
-        root.rotation.set(opts.rx || 0, opts.ry || 0, opts.rz || 0);
-        parent.add(root);
-        renderer.shadowMap.needsUpdate = true;
-        if (opts.onLoad) opts.onLoad(root);
-      });
+        if (onReady) onReady(node);
+      };
+      if (_studioRoot) apply(_studioRoot);
+      else _studioCallbacks.push(apply);
     }
+
+    gltfLoader.load('./models/studio_complete.glb?v=u1', (gltf) => {
+      const root = gltf.scene;
+      root.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+        }
+      });
+      scene.add(root);
+      _studioRoot = root;
+      _studioCallbacks.forEach((fn) => fn(root));
+      _studioCallbacks.length = 0;
+    });
     registerInteractive(doorPivot, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     registerInteractive(enterSign, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     registerInteractive(intSign, 'exitDoor', 'Exit Studio', ENTRY_CAM_POS, ENTRY_TARGET);
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
-
-    // Load Full Blender Architectural Studio Room (Coffered Ceiling, Corner Pilasters, Walnut Acoustic Slats, Diffusers & Motorized Desk)
-    loadGLB('./models/studio_room.glb', scene, null, { scale: 1.0 });
 
     // Vertical Neon Coves Flanking Acoustic Walnut Slats (z = -6.5; lit by wledPointLeft/Right)
     [-4.78, 4.78].forEach((cx) => {
@@ -1078,22 +1076,16 @@
     scene.add(wallPortraitGroup);
     registerInteractive(wallPortraitGroup, 'chair', 'About Kshitij Kumar Singh', new THREE.Vector3(0, 4.9, -1.6), new THREE.Vector3(0, 4.95, -6.4));
 
-    // Dual Studio Monitor Speakers (Blender GLB)
-    [-2.72, 2.72].forEach((sx) => {
-      const spk = new THREE.Group();
-      spk.position.set(sx, 1.54, DZ - 0.58);
-      spk.rotation.y = sx < 0 ? 0.22 : -0.22;
-      loadGLB('./models/speaker.glb', spk, null, { scale: 1.0 });
-      deskGroup.add(spk);
-    });
+    // Dual Studio Monitor Speakers (from unified studio_complete.glb)
+    bindStudioNode('Node_Speaker_L', null);
+    bindStudioNode('Node_Speaker_R', null);
 
-    // Modern Studio Architect Linear Task Lamp (Blender GLB + Focused Warm Downward SpotLight aligned to LightDiffuser)
-    const lampGroup = new THREE.Group();
-    loadGLB('./models/lamp.glb', lampGroup, null, { scale: 1.0, x: -3.88, y: 1.54, z: DZ - 0.35, ry: 0.35 });
+    // Modern Studio Architect Linear Task Lamp (from unified studio_complete.glb + Focused Warm Downward SpotLight)
+    bindStudioNode('Node_Lamp', null);
     const lampSpot = new THREE.SpotLight(0xffedd5, 10.0, 6.0, 0.72, 0.90, 2.0);
     lampSpot.position.set(-3.28, 2.60, DZ - 0.20);
     lampSpot.target.position.set(-3.28, 1.54, DZ + 0.35);
-    deskGroup.add(lampGroup, lampSpot, lampSpot.target);
+    deskGroup.add(lampSpot, lampSpot.target);
 
     // WLED Strip + Back-Wall Cove + ESP8266 Controller
     const wledGroup = new THREE.Group();
@@ -1105,11 +1097,11 @@
     scene.add(wledGroup);
     registerInteractive(wledGroup, 'wled', 'ESP8266 + WLED Ambience Controller', new THREE.Vector3(-2.6, 2.5, DZ + 2.1), new THREE.Vector3(-2.5, 1.6, DZ - 0.7));
 
-    // Modern A-Frame Spiral Flip Desk Calendar (Blender GLB + 2x Crisp Face)
+    // Modern A-Frame Spiral Flip Desk Calendar (from unified studio_complete.glb + 2x Crisp Face)
     const calGroup = new THREE.Group();
     const calStandGroup = new THREE.Group();
     calStandGroup.position.set(1.62, 1.535, DZ + 0.86); calStandGroup.rotation.y = -0.32;
-    loadGLB('./models/calendar.glb', calStandGroup, calGroup, { scale: 1.0 });
+    bindStudioNode('Node_Calendar', calGroup);
     const calC = document.createElement('canvas'); calC.width = 1024; calC.height = 768;
     const cctx = calC.getContext('2d');
     drawStudioCard(cctx, 1024, 768, '#22d3ee', true);
@@ -1133,11 +1125,8 @@
     projDockGroup.rotation.y = 0.28;
     projDockGroup.scale.setScalar(0.88);
     let holoRing = null;
-    loadGLB('./models/proto_dock.glb', projDockGroup, projDockGroup, {
-      scale: 1.0,
-      onLoad: (root) => {
-        root.traverse((c) => { if (c.name === 'HoloRing') holoRing = c; });
-      }
+    bindStudioNode('Node_ProtoDock', projDockGroup, (root) => {
+      root.traverse((c) => { if (c.name === 'HoloRing') holoRing = c; });
     });
     const dockScreenGroup = new THREE.Group();
     dockScreenGroup.position.set(0, 0.305, 0.01);
@@ -1481,9 +1470,10 @@
     for (let mi = 0; mi < 6; mi++) drawMonitorScreen(mi, 0, '#22d3ee');
 
     const screenMats = [];
+    let _monIdx = 0;
     function makeMonitorUnit(x, y, z, rotY, rotX, tex, key, label, focusPos, focusTarget) {
       const g = new THREE.Group();
-      loadGLB('./models/monitor.glb', g, g, { scale: 1.0 });
+      bindStudioNode('Node_Monitor_' + (_monIdx++), g);
       const mat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.88, roughness: 0.16, metalness: 0.08 });
       const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.47, 0.80), mat); scr.position.set(0, 0.015, 0.008);
       g.add(scr); g.position.set(x, y, z); g.rotation.set(rotX, rotY, 0);
@@ -1512,18 +1502,11 @@
        7. GREEN SOUL MONSTER ULTIMATE (T) GAMING CHAIR + ARTICULATED 3D KSHITIJ
        ========================================================================= */
     const chairGroup = new THREE.Group();
+    const headPivot = new THREE.Group(), armRPivot = new THREE.Group();
     chairGroup.position.set(-0.15, 0, DZ + 1.65); chairGroup.rotation.y = Math.PI - 0.42; scene.add(chairGroup);
 
-    const chairVisual = new THREE.Group();
-    chairGroup.add(chairVisual);
-    loadGLB('./models/chair.glb', chairVisual, chairGroup, { scale: 1.08, ry: 0 });
-
-    const character = new THREE.Group();
-    const headPivot = new THREE.Group();
-    const armRPivot = new THREE.Group();
-    character.add(headPivot, armRPivot);
-    chairGroup.add(character);
-    loadGLB('./models/kshitij.glb', character, chairGroup, { scale: 1.0 });
+    bindStudioNode('Node_Chair', chairGroup);
+    bindStudioNode('Node_Kshitij', chairGroup);
     const chairHoverBox = new THREE.Mesh(
       new THREE.BoxGeometry(1.18, 2.22, 1.25),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
@@ -1535,9 +1518,9 @@
     /* =========================================================================
        8. DESK TROPHY -> LEFT WALL OF FAME & RIGHT-SIDE 3D PROJECTS BAY
        ========================================================================= */
-    function buildTrophy(x, y, z, scale = 1) {
+    function buildTrophy(x, y, z, scale = 1, nodeName = null) {
       const tg = new THREE.Group();
-      loadGLB('./models/trophy.glb', tg, null, { scale: 1.45 });
+      if (nodeName) bindStudioNode(nodeName, tg);
       const npC = document.createElement('canvas'); npC.width = 512; npC.height = 128;
       const npx = npC.getContext('2d');
       const grad = npx.createLinearGradient(0, 0, 512, 128);
@@ -1583,7 +1566,7 @@
     }
 
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
-    const deskTrophy = buildTrophy(-3.28, 1.53, DZ + 0.62, 0.72);
+    const deskTrophy = buildTrophy(-3.28, 1.53, DZ + 0.62, 0.72, 'Node_DeskTrophy');
     const deskClickMarker = makeClickMarker(0.85, 0.46);
     deskClickMarker.position.set(0, 1.32, 0);
     deskTrophy.add(deskClickMarker);
@@ -1749,7 +1732,7 @@
       brk.position.set(-8.7, 0.78, 1.5 + bz);
       wallCenterTrophyGroup.add(brk);
     });
-    const centerTrophy = buildTrophy(-8.52, 0.98, 1.5, 1.32);
+    const centerTrophy = buildTrophy(-8.52, 0.98, 1.5, 1.32, 'Node_CenterTrophy');
     centerTrophy.rotation.y = Math.PI / 2;
     const wallClickMarker = makeClickMarker(0.92, 0.5);
     wallClickMarker.position.set(-8.52, 2.58, 1.5);
@@ -1833,16 +1816,12 @@
     const mRim = new THREE.Mesh(new RoundedBoxGeometry(2.69, 0.025, 2.59, 2, 0.01), matWledEmissive);
     mRim.position.set(6.75, 0.025, -2.4); manzilBay.add(mRim);
 
-    const manzilChairGroup = new THREE.Group();
-    manzilChairGroup.position.set(6.75, 0.14, -2.4);
+    let manzilNode = null;
     const manzilWheels = [];
-    loadGLB('./models/manzil.glb', manzilChairGroup, manzilBay, {
-      scale: 0.92,
-      onLoad: (root) => {
-        root.traverse((c) => { if (c.name && c.name.startsWith('WheelGroup_')) manzilWheels.push(c); });
-      }
+    bindStudioNode('Node_Manzil', manzilBay, (root) => {
+      manzilNode = root;
+      root.traverse((c) => { if (c.name && c.name.startsWith('WheelGroup_')) manzilWheels.push(c); });
     });
-    manzilBay.add(manzilChairGroup);
     const manzilHoverBox = new THREE.Mesh(
       new THREE.BoxGeometry(2.65, 1.85, 2.55),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
@@ -1862,16 +1841,13 @@
     const droneStand = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.055, 0.55, 20), matMetal);
     droneStand.position.set(6.95, 1.22, 0.1); aeroGroup.add(droneStand);
 
-    const droneBody = new THREE.Group();
-    droneBody.position.set(6.95, 1.56, 0.1); droneBody.rotation.y = -Math.PI / 2; droneBody.rotation.z = 0.14;
+    let aeroNode = null;
     const droneRotors = [];
-    loadGLB('./models/aeropath.glb', droneBody, aeroGroup, {
-      scale: 1.0,
-      onLoad: (root) => {
-        root.traverse((c) => {
-          if (c.name && c.name.startsWith('Rotor_')) droneRotors.push(c);
-        });
-      }
+    bindStudioNode('Node_Aeropath', aeroGroup, (root) => {
+      aeroNode = root;
+      root.traverse((c) => {
+        if (c.name && c.name.startsWith('Rotor_')) droneRotors.push(c);
+      });
     });
     const aeroHoverBox = new THREE.Mesh(
       new THREE.BoxGeometry(1.9, 2.1, 1.9),
@@ -1879,7 +1855,7 @@
     );
     aeroHoverBox.position.set(6.95, 1.95, 0.1);
     aeroGroup.add(aeroHoverBox);
-    aeroGroup.add(droneBody); scene.add(aeroGroup);
+    scene.add(aeroGroup);
     makePlaque('02 · AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.91, 3.45, 0.1);
     registerInteractive(aeroGroup, 'aeropath', 'AEROPATH VTOL', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.95, 1.55, 0.1));
 
@@ -1889,15 +1865,10 @@
     nPed.position.set(6.95, 0.07, 2.5); nPed.receiveShadow = true; neuroBay.add(nPed);
     const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.64, 0.025, 1.64, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.95 }));
     nRim.position.set(6.95, 0.025, 2.5); neuroBay.add(nRim);
-    const neuroModelGroup = new THREE.Group();
     let neuroHalo = null;
-    loadGLB('./models/neurocomm.glb', neuroModelGroup, neuroBay, {
-      scale: 1.1, x: 6.95, y: 0.14, z: 2.5, ry: -Math.PI / 2,
-      onLoad: (root) => {
-        root.traverse((c) => { if (c.name && c.name.startsWith('NeuralHalo')) neuroHalo = c; });
-      }
+    bindStudioNode('Node_Neurocomm', neuroBay, (root) => {
+      root.traverse((c) => { if (c.name && c.name.startsWith('NeuralHalo')) neuroHalo = c; });
     });
-    neuroBay.add(neuroModelGroup);
     scene.add(neuroBay);
     makePlaque('03 · NEUROCOMM BCI', '250+ HZ SCALP EEG P300', 'NON-INVASIVE BCI + RSVP', 'IRIS PUBLIC CHOICE · IRJET', '#34d399', 8.91, 3.45, 2.5);
     registerInteractive(neuroBay, 'neurocom', 'NeuroComm BCI', new THREE.Vector3(3.4, 2.1, 2.5), new THREE.Vector3(6.95, 1.45, 2.5));
@@ -1908,9 +1879,7 @@
     sPed.position.set(6.95, 0.475, 4.8); shaktiBay.add(sPed);
     const sRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.95 }));
     sRim.position.set(6.95, 0.93, 4.8); shaktiBay.add(sRim);
-    const shaktiModelGroup = new THREE.Group();
-    loadGLB('./models/shakti.glb', shaktiModelGroup, shaktiBay, { scale: 1.15, x: 6.95, y: 0.95, z: 4.8, ry: -Math.PI / 2 });
-    shaktiBay.add(shaktiModelGroup);
+    bindStudioNode('Node_Shakti', shaktiBay);
     const shaktiHoverBox = new THREE.Mesh(
       new THREE.BoxGeometry(1.45, 1.55, 1.45),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
@@ -1926,7 +1895,7 @@
        ========================================================================= */
     const pcGroup = new THREE.Group();
     const kbGroup = new THREE.Group();
-    loadGLB('./models/keyboard.glb', kbGroup, pcGroup, { scale: 1.0, x: -0.2, y: 1.54, z: DZ + 0.56 });
+    bindStudioNode('Node_Keyboard', pcGroup);
     const kbGlow = new THREE.Mesh(new RoundedBoxGeometry(0.82, 0.012, 0.28, 2, 0.005), matWledEmissive);
     kbGlow.position.set(-0.2, 1.545, DZ + 0.56);
     kbGroup.add(kbGlow);
@@ -1944,21 +1913,15 @@
 
     // Logitech Superstrike X3 White Wireless Gaming Mouse (Blender GLB)
     const mouseGroup = new THREE.Group();
-    mouseGroup.position.set(0.76, 1.55, DZ + 0.56);
-    loadGLB('./models/mouse.glb', mouseGroup, pcGroup, { scale: 1.45, ry: Math.PI });
+    bindStudioNode('Node_Mouse', pcGroup);
     pcGroup.add(mouseGroup);
 
     // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Blender GLB + Tempered Glass + Full-Cabinet Right-Side Portrait)
     const PX = 3.55, PZ = DZ - 0.08;
-    const pcChassisGroup = new THREE.Group();
     const pcFans = [];
-    loadGLB('./models/pc_cabinet.glb', pcChassisGroup, pcGroup, {
-      scale: 1.0, x: PX, y: 1.54, z: PZ,
-      onLoad: (root) => {
-        root.traverse((c) => { if (c.name && c.name.startsWith('FanRotor_')) pcFans.push(c); });
-      }
+    bindStudioNode('Node_PCCabinet', pcGroup, (root) => {
+      root.traverse((c) => { if (c.name && c.name.startsWith('FanRotor_')) pcFans.push(c); });
     });
-    pcGroup.add(pcChassisGroup);
     const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.46), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.24, roughness: 0.05, metalness: 0.25 }));
     glassSide.rotation.y = -Math.PI / 2; glassSide.position.set(PX - 0.37, 2.38, PZ);
     pcGroup.add(glassSide);
@@ -2355,20 +2318,22 @@
       sRim.material.emissiveIntensity += ((hoveredKey === 'shakti' ? 2.1 : 0.95) - sRim.material.emissiveIntensity) * 0.12;
       if (holoRing) { holoRing.rotation.z += (hoveredKey === 'projectsJump' ? 0.07 : 0.02); holoRing.position.y = 0.52 + Math.sin(t * 2.5) * 0.008; }
       const aeroTargetY = hoveredKey === 'aeropath' ? (2.55 + Math.sin(t * 2.5) * 0.06) : 1.56;
-      droneBody.position.y += (aeroTargetY - droneBody.position.y) * 0.08;
-      droneBody.rotation.x += ((hoveredKey === 'aeropath' ? Math.sin(t * 2.0) * 0.05 : 0) - droneBody.rotation.x) * 0.08;
+      if (aeroNode) {
+        aeroNode.position.y += (aeroTargetY - aeroNode.position.y) * 0.08;
+        aeroNode.rotation.x += ((hoveredKey === 'aeropath' ? Math.sin(t * 2.0) * 0.05 : 0) - aeroNode.rotation.x) * 0.08;
+      }
       if (typeof window._wcPhase === 'undefined') window._wcPhase = 0;
       if (hoveredKey === 'monitors') {
         window._wcPhase += 0.02;
         manzilWheels.forEach((w) => { w.rotation.x += 0.095; });
       }
-      {
+      if (manzilNode) {
         const wt = window._wcPhase;
         const rx = 0.56, rz = 0.52;
         const px = 6.75 + Math.cos(wt) * rx, pz = -2.4 + Math.sin(wt) * rz;
         const vx = -Math.sin(wt) * rx, vz = Math.cos(wt) * rz;
-        manzilChairGroup.position.set(px, 0.14, pz);
-        manzilChairGroup.rotation.y = Math.atan2(vx, vz);
+        manzilNode.position.set(px, 0.14, pz);
+        manzilNode.rotation.y = Math.atan2(vx, vz);
       }
       deskClickMarker.position.y = 1.32 + Math.sin(t * 3.0) * 0.025;
       wallClickMarker.position.y = 2.62 + Math.sin(t * 3.0 + 1.0) * 0.04;
