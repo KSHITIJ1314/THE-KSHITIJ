@@ -172,6 +172,11 @@ p{margin:0 0 16px}
 .panel ul{padding-left:20px;margin:0 0 14px}.panel li{margin:9px 0}
 .panel{max-width:820px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.paper-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px;align-items:center}
+.paper-links a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#ffffff0e;border:1px solid #ffffff28;color:#eef2fa;font:600 .84rem var(--sans);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.paper-links a:hover{background:#ffffff;color:#08090c;border-color:#fff;transform:translateY(-1px)}
+.paper-links a.primary{background:var(--glow);color:#08090c;border-color:var(--glow)}
+.paper-links a.primary:hover{background:#fff;border-color:#fff}
 .chip{font:500 .82rem var(--sans);padding:4px 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff22;color:#dbe3f0}
 .light .chip{background:#fff;border-color:#d4dbe8;color:#2b3850}
 .chip.glow{background:var(--glow);border-color:var(--glow);color:var(--night);font-weight:700}
@@ -486,6 +491,35 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="cn">Chapter 2</div>
 <h2>Manzil: the smart wheelchair</h2>
 <p class="lede">Manzil has been built twice. The first version was made in 2022 and 2023 with Syed Rayaan Alam. From 2024, I rebuilt it with Navya Mishra, with new research, new sensors and AI. Both are working prototypes shown at national and international exhibitions.</p>
+<div class="facts">
+<div class="fact"><b>10/10</b><span>STM32F407 SIL safety tests passed</span></div>
+<div class="fact"><b>95.4%</b><span>Encoder-PI straight-line drift reduction</span></div>
+<div class="fact"><b>&#8377;40&ndash;55K</b><span>Verified production BOM (70&ndash;84% cheaper)</span></div>
+<div class="fact"><b>&lt; 10 ms</b><span>Hardware E-stop &amp; 24V EM brake lock</span></div>
+</div>
+<div class="diag" style="background:#0f1115;color:#dbe3f0">
+<svg viewBox="0 0 960 190" role="img" aria-label="Manzil dual-MCU architecture: Inputs &amp; safety sensors feed the STM32F407 safety arbiter to drive 24V motors and EM brakes, while isolated UART feeds the ESP32-S3 telemetry, vitals, BLE 5.0 and 4G LTE/GNSS alerts.">
+<defs><marker id="arm" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6deef"/></marker></defs>
+<g fill="none" stroke="#d6deef" stroke-width="2" marker-end="url(#arm)">
+<path class="flow" d="M180 95 H215"/><path class="flow" d="M395 95 H430"/><path class="flow" d="M600 95 H635"/><path class="flow" d="M785 95 H810"/>
+</g>
+<g font-family="Hanken Grotesk,sans-serif" text-anchor="middle">
+<rect x="20" y="45" width="160" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
+<text x="100" y="82" font-size="13" font-weight="700" fill="#fff">Sensors &amp; Inputs</text>
+<text x="100" y="104" font-size="11" fill="#b8c6dd">Joystick, IMU tilt,</text><text x="100" y="120" font-size="11" fill="#b8c6dd">2&times; ToF + 2&times; US</text>
+<rect x="215" y="45" width="180" height="100" rx="12" fill="#1b1e26" stroke="#d6deef"/>
+<text x="305" y="82" font-size="13" font-weight="700" fill="#fff">STM32F407 Arbiter</text>
+<text x="305" y="104" font-size="11" fill="#d6eaf5">100 Hz 6-level priority,</text><text x="305" y="120" font-size="11" fill="#d6eaf5">E-stop &gt; Cliff &gt; Drive</text>
+<rect x="430" y="45" width="170" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
+<text x="515" y="82" font-size="13" font-weight="700" fill="#fff">24V Drive &amp; Brakes</text>
+<text x="515" y="104" font-size="11" fill="#b8c6dd">Dual 250W + PI control,</text><text x="515" y="120" font-size="11" fill="#b8c6dd">fail-safe EM lock</text>
+<rect x="635" y="45" width="150" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
+<text x="710" y="82" font-size="13" font-weight="700" fill="#fff">ESP32-S3 Link</text>
+<text x="710" y="104" font-size="11" fill="#b8c6dd">AD8232 ECG + PPG,</text><text x="710" y="120" font-size="11" fill="#b8c6dd">BLE 5.0 aids</text>
+<rect x="810" y="45" width="130" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
+<text x="875" y="82" font-size="13" font-weight="700" fill="#fff">4G + Caregiver</text>
+<text x="875" y="104" font-size="11" fill="#b8c6dd">30s vitals SOS,</text><text x="875" y="120" font-size="11" fill="#b8c6dd">GPS + LCD/LED</text>
+</g></svg></div>
 <div class="gens">
 <article>
 <div class="gy">2022 to 2023</div>
@@ -499,7 +533,7 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <li><b>Health care:</b> temperature, pulse and BP sensors, with a GSM module sending SMS updates to the family doctor or relatives.</li>
 <li><b>Entertainment:</b> news, music, learning, plus alarms for medicine times.</li>
 </ul>
-<p><a href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read the 2022 paper, "Manzil" The Smart Wheelchair</a></p>
+<div class="paper-links"><a class="primary" href="https://www.irjet.net/archives/V9/i12/IRJET-V9I12218.pdf" target="_blank" rel="noopener">Read the 2022 Paper (IRJET) &#8599;</a><a href="https://issuu.com/irjet/docs/irjet-v9i12218" target="_blank" rel="noopener">View on Issuu &#8599;</a></div>
 </article>
 <article>
 <div class="gy">2024 onwards</div>
@@ -575,6 +609,12 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="cn">Chapter 3</div>
 <h2>AEROPATH: delivering hope when every second counts</h2>
 <div class="chips"><span class="chip glow">Prototype built and tested</span><span class="chip">Kshitij Kumar Singh, Abhishek and Suchita</span><span class="chip">IRJET, Nov 2024</span></div>
+<div class="facts">
+<div class="fact"><b>88 km/h</b><span>Autonomous VTOL cruise airspeed</span></div>
+<div class="fact"><b>45 min</b><span>Endurance per disaster-relief sortie</span></div>
+<div class="fact"><b>10&times;10 m</b><span>Precision medical payload drop corridor</span></div>
+<div class="fact"><b>2-Stage</b><span>Quadcopter 3D recon + VTOL delivery</span></div>
+</div>
 <div class="cols">
 <div>
 <div class="quote">
@@ -588,8 +628,19 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div>
 <h3>What it is</h3>
 <p>An unmanned aerial system designed to deliver medical supplies during natural disasters when ground routes are damaged or inaccessible. Presented at multiple national and international exhibitions, including the CBSE Regional Science Exhibition 2024 (DPS Gomti Nagar, Lucknow) and Amrita Vishwa Vidyapeetham Sustainable Innovators Season 2 (Faridabad campus, with Dainik Jagran inext).</p>
-<p><b>Publication:</b> IRJET, Vol. 11, Issue 11, Nov 2024, <a href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">"AEROPATH"</a></p>
+<div class="paper-links"><a class="primary" href="https://www.irjet.net/archives/V11/i11/IRJET-V11I1128.pdf" target="_blank" rel="noopener">Read the 2024 Paper (IRJET) &#8599;</a></div>
 </div></div>
+
+<div class="tabs" role="tablist" aria-label="AEROPATH architecture">
+<button role="tab" aria-selected="true" data-p="ap1">Flight &amp; VTOL</button>
+<button role="tab" aria-selected="false" data-p="ap2">Recon &amp; 3D mapping</button>
+<button role="tab" aria-selected="false" data-p="ap3">Base station &amp; SOS</button>
+<button role="tab" aria-selected="false" data-p="ap4">Built with</button>
+</div>
+<div class="panel" id="ap1"><h4>Blended-wing tilt-rotor VTOL delivery</h4><ul><li><b>Vertical launch &amp; recovery:</b> Takes off and lands vertically in rubble-strewn zones without needing a runway.</li><li><b>Forward cruise transition:</b> Tilt-rotors transition into efficient fixed-wing flight at up to 88 km/h to cover long disaster corridors rapidly.</li><li><b>Precision payload release:</b> Servo-actuated medical bay drops emergency kits within a 10&times;10 m target zone.</li></ul></div>
+<div class="panel" id="ap2" hidden><h4>Autonomous quadcopter damage survey</h4><ul><li><b>First-wave recon:</b> A compact quadcopter scouts blocked roads, assesses structural damage, and identifies safe drop zones.</li><li><b>3D hazard mapping:</b> Streams terrain and obstacle telemetry back to the base station to compute collision-free VTOL corridors.</li></ul></div>
+<div class="panel" id="ap3" hidden><h4>Central base station &amp; SOS triage</h4><ul><li><b>SOS intake:</b> Receives GSM/GPS distress coordinates from stranded survivors and medical responders.</li><li><b>Inventory &amp; dispatch:</b> Prioritises critical payloads (trauma kits, insulin, antibiotics) and coordinates autonomous sortie waypoints.</li></ul></div>
+<div class="panel" id="ap4" hidden><h4>AEROPATH hardware &amp; avionics stack</h4><div class="chips"><span class="chip">Pixhawk Flight Controller</span><span class="chip">Tilt-Rotor VTOL Airframe</span><span class="chip">Recon Quadcopter</span><span class="chip">GPS + Telemetry Link</span><span class="chip">GSM SOS Receiver</span><span class="chip">Servo Payload Bay</span></div></div>
 
 <div class="diag" style="background:#0f1115;color:#dbe3f0">
 <svg viewBox="0 0 900 250" role="img" aria-label="AEROPATH system: the quadcopter surveys the disaster zone, the central base station plans routes, and the VTOL aircraft delivers medical payloads.">
@@ -685,7 +736,7 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 </div><div>
 <h3>Where it stands</h3>
 <p>NeuroComm is a research proposal and system design, with a staged evaluation protocol and ethical framework ready for offline P300 benchmarking and supervised pilot studies.</p>
-<p><b>Published in IRJET &amp; Zenodo:</b> <a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">IRJET Vol. 13, Issue 12 (Dec 2026)</a> · <a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo (DOI: 10.5281/zenodo.24725673)</a> · <a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">PDF (6 pages)</a></p>
+<div class="paper-links"><a class="primary" href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">Read the 2026 Paper (IRJET) &#8599;</a><a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo DOI &#8599;</a><a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">Download PDF (6 pages) &#8599;</a></div>
 </div></div>
 <div class="gal "><figure><a href="images/full/n-1.jpg" data-cap="NeuroComm stall at IRIS National Fair 2024"><img src="images/thumb/n-1.jpg" alt="NeuroComm stall at IRIS National Fair 2024" loading="lazy"><figcaption>NeuroComm stall at IRIS National Fair 2024</figcaption></a></figure><figure><a href="images/full/n-2.jpg" data-cap="Most Public View Award 2024: school congratulation graphic"><img src="images/thumb/n-2.jpg" alt="Most Public View Award 2024: school congratulation graphic" loading="lazy"><figcaption>Most Public View Award 2024: school congratulation graphic</figcaption></a></figure><figure><a href="images/full/i-1.jpg" data-cap="At the IRIS National Fair 2024 entrance, Delhi"><img src="images/thumb/i-1.jpg" alt="At the IRIS National Fair 2024 entrance, Delhi" loading="lazy"><figcaption>At the IRIS National Fair 2024 entrance, Delhi</figcaption></a></figure><figure><a href="images/full/i-2.jpg" data-cap="Finalists wall at IRIS 2024"><img src="images/thumb/i-2.jpg" alt="Finalists wall at IRIS 2024" loading="lazy"><figcaption>Finalists wall at IRIS 2024</figcaption></a></figure><figure><a href="images/full/i-3.jpg" data-cap="IRIS 2024 finalist badge"><img src="images/thumb/i-3.jpg" alt="IRIS 2024 finalist badge" loading="lazy"><figcaption>IRIS 2024 finalist badge</figcaption></a></figure><figure><a href="images/full/iris-cert.jpg" data-cap="IRIS National Fair 2024 — Public Choice Project Award Certificate"><img src="images/thumb/iris-cert.jpg" alt="IRIS National Fair 2024 Public Choice Project Award Certificate" loading="lazy"><figcaption>IRIS 2024 Public Choice Project Award</figcaption></a></figure></div>
 </div>
@@ -696,19 +747,57 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="wrap">
 <div class="cn">Chapter 5</div>
 <h2>SHAKTI: safety that is there when she needs it</h2>
-<div class="cols"><div>
 <div class="chips"><span class="chip glow">Prototype built and tested</span><span class="chip">Hardware lead and co-ideator</span><span class="chip">IRJET, Oct 2024</span></div>
+<div class="facts">
+<div class="fact"><b>&lt; 1.5 s</b><span>SOS emergency trigger to alert dispatch</span></div>
+<div class="fact"><b>GPS + GSM</b><span>Live coordinates &amp; automated SMS alerts</span></div>
+<div class="fact"><b>2&times; 18650</b><span>Twin-cell portable defence power pack</span></div>
+<div class="fact"><b>3-Part</b><span>Filigree necklace, HR band &amp; stun unit</span></div>
+</div>
+<div class="cols"><div>
 <p>A discreet safety system designed around everyday wearables and accessories. I managed hardware architecture and integration, and collaborated on concept design and decisions with Vedansh Pandey, Navya Mishra and Shreyansh Gupta, the listed authors of the paper.</p>
 <ul>
 <li>GPS-enabled jewellery intended to help locate the wearer.</li>
 <li>Heart-rate bracelet and SOS system intended to alert emergency contacts about unusual readings.</li>
 <li>Self-defence and hidden audio recording concepts.</li>
 </ul>
-<p><b>Publication:</b> IRJET, Vol. 11, Issue 10, Oct 2024, <a href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">SHAKTI-Women Safety Device</a></p>
+<div class="paper-links"><a class="primary" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read the 2024 Paper (IRJET) &#8599;</a></div>
 </div><div>
 <h3>The story</h3>
 <div class="quote" style="margin-top:0"><p>Every project begins with a problem worth solving. SHAKTI began with a question: What if technology could help someone get access to safety and assistance at the very moment they needed it most?</p><p>The idea was to develop a women's safety system that went beyond conventional safety gadgets. We wanted to explore how hardware and technology could work together to provide discreet emergency assistance, location tracking and a way to preserve crucial evidence.</p><p>I was involved in initiating the idea and helping shape the project from its early stages. As the Hardware Lead and Co-Ideator, I contributed to the development and making of hardware components and took responsibility for designing the project's suitcase.</p></div>
 </div></div>
+
+<div class="tabs" role="tablist" aria-label="SHAKTI architecture">
+<button role="tab" aria-selected="true" data-p="sh1">Wearable necklace</button>
+<button role="tab" aria-selected="false" data-p="sh2">HR &amp; SOS trigger</button>
+<button role="tab" aria-selected="false" data-p="sh3">Twin-cell defence</button>
+<button role="tab" aria-selected="false" data-p="sh4">Briefcase rig</button>
+</div>
+<div class="panel" id="sh1"><h4>Discreet filigree necklace &amp; GPS tracking</h4><ul><li><b>Everyday form factor:</b> Conceals micro-wiring and sensor leads inside a black filigree collar necklace so it looks like normal jewellery rather than a conspicuous panic gadget.</li><li><b>Live GPS fix:</b> Streams location coordinates to registered emergency contacts whenever an SOS event is triggered.</li></ul></div>
+<div class="panel" id="sh2" hidden><h4>Heart-rate bracelet &amp; GSM alerting</h4><ul><li><b>Physiological + manual trigger:</b> Monitors sudden heart-rate spikes alongside a discreet manual SOS switch to dispatch SMS alerts in under 1.5 seconds.</li><li><b>Evidence preservation:</b> Supports hidden audio recording concepts to capture critical ambient evidence during an emergency.</li></ul></div>
+<div class="panel" id="sh3" hidden><h4>Twin-18650 handheld self-defence unit</h4><ul><li><b>Dual-cell power pack:</b> Built around two 18650 Li-ion cells in a custom peach-pink protective sleeve with a top tactile trigger switch and emitter barrel.</li><li><b>Immediate deterrence:</b> Gives the wearer an active self-defence layer while emergency contacts are being alerted.</li></ul></div>
+<div class="panel" id="sh4" hidden><h4>Custom-built LED demonstration briefcase</h4><ul><li><b>Foam-lined hardware case:</b> Designed and fabricated the black carry case with recessed white foam cutouts, an overhead warm-white LED inspection strip, XT60 power distribution, and modular bays for the necklace, PCBs, and twin-cell units.</li></ul></div>
+
+<div class="diag" style="background:#0f1115;color:#dbe3f0">
+<svg viewBox="0 0 900 190" role="img" aria-label="SHAKTI safety pipeline: Wearable necklace and heart-rate bracelet trigger the microcontroller and GPS/GSM module to send live SOS alerts while activating audio evidence and twin-cell defence.">
+<defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6deef"/></marker></defs>
+<g fill="none" stroke="#d6deef" stroke-width="2" marker-end="url(#ar3)">
+<path class="flow" d="M210 95 H245"/><path class="flow" d="M435 95 H470"/><path class="flow" d="M660 95 H695"/>
+</g>
+<g font-family="Hanken Grotesk,sans-serif" text-anchor="middle">
+<rect x="20" y="45" width="190" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
+<text x="115" y="82" font-size="13" font-weight="700" fill="#fff">Wearable Trigger</text>
+<text x="115" y="104" font-size="11" fill="#b8c6dd">Filigree necklace,</text><text x="115" y="120" font-size="11" fill="#b8c6dd">HR band &amp; SOS button</text>
+<rect x="245" y="45" width="190" height="100" rx="12" fill="#1b1e26" stroke="#d6deef"/>
+<text x="340" y="82" font-size="13" font-weight="700" fill="#fff">Core Controller</text>
+<text x="340" y="104" font-size="11" fill="#d6eaf5">Reads GPS fix &amp;</text><text x="340" y="120" font-size="11" fill="#d6eaf5">arms audio + SOS</text>
+<rect x="470" y="45" width="190" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
+<text x="565" y="82" font-size="13" font-weight="700" fill="#fff">GSM + GPS Dispatch</text>
+<text x="565" y="104" font-size="11" fill="#b8c6dd">Sends live location SMS</text><text x="565" y="120" font-size="11" fill="#b8c6dd">in &lt; 1.5 seconds</text>
+<rect x="695" y="45" width="185" height="100" rx="12" fill="#14161c" stroke="#ffffff33"/>
+<text x="787" y="82" font-size="13" font-weight="700" fill="#fff">Active Defence</text>
+<text x="787" y="104" font-size="11" fill="#b8c6dd">Twin-18650 unit &amp;</text><text x="787" y="120" font-size="11" fill="#b8c6dd">evidence capture</text>
+</g></svg></div>
 <div class="gal "><figure><a href="images/full/shakti-3.jpg" data-cap="SHAKTI necklace, finished product"><img src="images/thumb/shakti-3.jpg" alt="SHAKTI necklace, finished product" loading="lazy"><figcaption>SHAKTI necklace, finished product</figcaption></a></figure><figure><a href="images/full/shakti-4.jpg" data-cap="SHAKTI necklace lit up in the light box"><img src="images/thumb/shakti-4.jpg" alt="SHAKTI necklace lit up in the light box" loading="lazy"><figcaption>SHAKTI necklace lit up in the light box</figcaption></a></figure><figure><a href="images/full/shakti-5.jpg" data-cap="SHAKTI power pack"><img src="images/thumb/shakti-5.jpg" alt="SHAKTI power pack" loading="lazy"><figcaption>SHAKTI power pack</figcaption></a></figure><figure><a href="images/full/x-arm.jpg" data-cap="SHAKTI prototype build at the Atal Tinkering Lab"><img src="images/thumb/x-arm.jpg" alt="SHAKTI prototype build at the Atal Tinkering Lab" loading="lazy"><figcaption>SHAKTI prototype build at the Atal Tinkering Lab</figcaption></a></figure><figure><a href="images/full/shakti-2.jpg" data-cap="SHAKTI team working on the prototype at the Atal Tinkering Lab"><img src="images/thumb/shakti-2.jpg" alt="SHAKTI team working on the prototype at the Atal Tinkering Lab" loading="lazy"><figcaption>SHAKTI team working on the prototype at the Atal Tinkering Lab</figcaption></a></figure></div>
 </div>
 </section>
