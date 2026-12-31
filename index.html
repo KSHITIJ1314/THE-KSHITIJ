@@ -656,7 +656,7 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMapping = THREE.AgXToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -715,7 +715,7 @@
     scene.environmentIntensity = 0.82;
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.20, 0.42, 0.91);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.45, 0.90);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
@@ -795,7 +795,7 @@
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.28, metalness: 0.18, clearcoat: 0.38, clearcoatRoughness: 0.24, envMapIntensity: 1.05 })
+      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.20, metalness: 0.22, clearcoat: 0.72, clearcoatRoughness: 0.16, envMapIntensity: 1.25 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
@@ -984,7 +984,16 @@
     const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.6, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
-    scene.add(upperWhiteLight, upperWhiteLight.target, ceilingAreaFront, ceilingAreaRear, deskBounceLight, monitorAreaLight);
+    const floorBounceLight = new THREE.RectAreaLight(0x94a3b8, 0.90, 10.0, 8.0);
+    floorBounceLight.position.set(0, 0.08, 0.5);
+    floorBounceLight.lookAt(0, 6.0, 0.5);
+    const wofBounceLight = new THREE.RectAreaLight(0xffedd5, 1.45, 7.5, 3.0);
+    wofBounceLight.position.set(-8.2, 2.6, 1.5);
+    wofBounceLight.lookAt(0, 2.6, 1.5);
+    const museumBounceLight = new THREE.RectAreaLight(0xe0f2fe, 1.45, 9.0, 3.0);
+    museumBounceLight.position.set(8.2, 2.6, 1.5);
+    museumBounceLight.lookAt(0, 2.6, 1.5);
+    scene.add(upperWhiteLight, upperWhiteLight.target, ceilingAreaFront, ceilingAreaRear, deskBounceLight, monitorAreaLight, floorBounceLight, wofBounceLight, museumBounceLight);
 
     /* =========================================================================
        4. SHARED MATERIALS
@@ -1138,7 +1147,7 @@
     // Modern Studio Architect Linear Task Lamp (Blender GLB + Focused Warm Downward SpotLight)
     const lampGroup = new THREE.Group();
     loadGLB('./models/lamp.glb', lampGroup, null, { scale: 1.0, x: -3.88, y: 1.54, z: DZ - 0.35, ry: 0.35 });
-    const lampSpot = new THREE.SpotLight(0xffedd5, 18.0, 7.5, 0.72, 0.88, 1.6);
+    const lampSpot = new THREE.SpotLight(0xffedd5, 28.0, 8.0, 0.72, 0.88, 2.0);
     lampSpot.position.set(-3.35, 2.50, DZ - 0.05);
     lampSpot.target.position.set(-3.28, 1.53, DZ + 0.52);
     lampSpot.castShadow = true;
@@ -1766,14 +1775,21 @@
     // Museum Gallery Track Rail & 3 Warm Spotlights Illuminating Wall of Fame
     const wofTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 13.0, 1, 0.01), trimMat);
     wofTrack.position.set(-6.6, 8.42, 1.5); scene.add(wofTrack);
-    [-2.5, 1.5, 5.5].forEach((sz) => {
+    [-2.5, 1.5, 5.5].forEach((sz, gi) => {
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
       can.position.set(-6.6, 8.28, sz); can.rotation.z = 0.48;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xfff7ed }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = 0.48; lens.position.set(-6.56, 8.18, sz);
-      const gSpot = new THREE.SpotLight(0xfff7ed, 32, 13, 0.65, 0.90, 1.35);
+      const gSpot = new THREE.SpotLight(0xfff7ed, 56, 15, 0.68, 0.90, 2.0);
       gSpot.position.set(-6.5, 8.18, sz);
       gSpot.target.position.set(-8.95, 4.2, sz);
+      if (gi === 1) {
+        gSpot.castShadow = true;
+        gSpot.shadow.mapSize.set(1024, 1024);
+        gSpot.shadow.bias = -0.0003;
+        gSpot.shadow.normalBias = 0.02;
+        gSpot.shadow.radius = 3.5;
+      }
       scene.add(can, lens, gSpot, gSpot.target);
     });
 
@@ -1850,9 +1866,16 @@
       can.position.set(4.8, 8.28, bz); can.rotation.z = -0.32;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.32; lens.position.set(4.84, 8.17, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 44, 15, 0.48, 0.88, 1.35);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 74, 16, 0.52, 0.88, 2.0);
       baySpot.position.set(4.85, 8.15, bz);
       baySpot.target.position.set(7.0, 1.0, bz);
+      if (bi === 1) {
+        baySpot.castShadow = true;
+        baySpot.shadow.mapSize.set(1024, 1024);
+        baySpot.shadow.bias = -0.0003;
+        baySpot.shadow.normalBias = 0.02;
+        baySpot.shadow.radius = 3.5;
+      }
       scene.add(alcove, can, lens, baySpot, baySpot.target);
     });
 
