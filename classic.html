@@ -151,7 +151,7 @@ p{margin:0 0 16px}
 /* story with sticky photo */
 .story{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;margin-top:36px}
 .stage{position:sticky;top:84px;align-self:start;height:min(64vh,500px);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 70px #0008}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:0;transition:opacity .7s}
 .stage img.on{opacity:1}
 .stage .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(transparent,#000c);font-size:.85rem;color:#e7eefb}
 .beats p{font:400 clamp(1.25rem,2vw,1.6rem)/1.5 var(--serif);color:#9fb1cf;min-height:22vh;padding:10px 0;display:flex;align-items:center;margin:0;transition:color .4s}
@@ -210,22 +210,27 @@ p{margin:0 0 16px}
 .sub{font-size:1.55rem;margin-top:38px}
 .muted{color:var(--steel);font-size:.95rem}
 @media(max-width:1080px){.gens{grid-template-columns:1fr}}
-.pp img{width:100%;height:225px;object-fit:cover;object-position:top;border-radius:10px;background:#fff;border:1px solid #d4dbe8}
+.pp img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:top;border-radius:10px;background:#fff;border:1px solid #d4dbe8}
 /* galleries */
-.gal{display:grid;gap:16px;margin:22px 0 4px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.gal{display:grid;gap:16px;margin:24px 0 6px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .gal.cert{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+#neurocom .gal,#shakti .gal{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#neurocom .gal figure img{aspect-ratio:3/4;object-position:center 18%}
+#gallery .gal:last-of-type{max-width:680px}
+.gal figure{margin:0;padding:8px 8px 12px;border-radius:14px;background:linear-gradient(145deg,#ffffff0a,#ffffff03);border:1px solid #ffffff16;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.gal figure:hover{transform:translateY(-3px);border-color:#ffffff36;box-shadow:0 16px 32px #0008}
 figure{margin:0}
 figure a{display:block;text-decoration:none;color:inherit}
-figure img{width:100%;height:175px;object-fit:cover;border-radius:10px;background:#1c2a4a;transition:transform .25s,filter .25s}
-.cert figure img{height:225px;object-fit:contain;background:#fff;border:1px solid #d4dbe8}
-figure a:hover img{transform:translateY(-4px)}
-figcaption{font-size:.82rem;line-height:1.4;color:var(--steel);margin-top:7px}
-.light figcaption{color:#56637d}
+figure img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:center 22%;border-radius:10px;background:#111722;transition:transform .25s,filter .25s}
+.cert figure img{aspect-ratio:3/4;height:auto;object-fit:contain;padding:8px;background:#fff;border:1px solid #ffffff22}
+figure a:hover img{transform:scale(1.015)}
+figcaption{font-size:.82rem;line-height:1.42;color:#9aa3b2;margin-top:9px;padding-inline:2px}
+.light figcaption{color:#9aa3b2}
 
 /* research */
 .papers{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:26px}
 .papers h3{font-size:1.3rem;margin:12px 0 4px}
-.papers .pp img{height:175px;object-fit:cover;object-position:top}
+.papers .pp img{aspect-ratio:16/10;height:auto;object-fit:cover;object-position:top}
 
 @media(max-width:760px){.papers{grid-template-columns:1fr}}
 /* awards */
@@ -286,7 +291,8 @@ footer{padding:36px 0;color:var(--steel);font-size:.9rem;border-top:1px solid #f
   .beats p{min-height:24vh}
   .cols{grid-template-columns:1fr;gap:10px}
   .gal{grid-template-columns:repeat(2,1fr)}.gal.cert{grid-template-columns:repeat(2,1fr)}
-  figure img{height:125px}.cert figure img{height:185px}
+  #neurocom .gal,#shakti .gal{grid-template-columns:repeat(2,1fr)}
+  #gallery .gal:last-of-type{max-width:none}
   .wrap{padding:0 18px}
   .bar nav{gap:16px}
 }
