@@ -704,11 +704,11 @@
     scene.add(rimLight);
 
     // Dynamic WLED Desk Glow Lights
-    const wledPointLeft = new THREE.PointLight(0x22d3ee, 2.2, 8.5, 2.0);
+    const wledPointLeft = new THREE.PointLight(0x22d3ee, 0.0, 8.5, 2.0);
     wledPointLeft.position.set(-2.2, 2.2, -5.1);
     scene.add(wledPointLeft);
 
-    const wledPointRight = new THREE.PointLight(0x22d3ee, 2.2, 8.5, 2.0);
+    const wledPointRight = new THREE.PointLight(0x22d3ee, 0.0, 8.5, 2.0);
     wledPointRight.position.set(2.2, 2.2, -5.1);
     scene.add(wledPointRight);
 
@@ -922,24 +922,10 @@
     const ceilingAreaRear = new THREE.RectAreaLight(0xf1f5f9, 16.0, 6.4, 0.28);
     ceilingAreaRear.position.set(0, 8.38, 2.5);
     aimAreaLight(ceilingAreaRear, 0, 0, 2.5);
-    const ceilingShadowDir = new THREE.DirectionalLight(0xfff8f0, 0.72);
-    ceilingShadowDir.position.set(0, 8.20, -2.5);
-    ceilingShadowDir.target.position.set(0, 0, -1.5);
-    ceilingShadowDir.castShadow = true;
-    ceilingShadowDir.shadow.mapSize.set(1024, 1024);
-    ceilingShadowDir.shadow.camera.left = -9;
-    ceilingShadowDir.shadow.camera.right = 9;
-    ceilingShadowDir.shadow.camera.top = 9;
-    ceilingShadowDir.shadow.camera.bottom = -9;
-    ceilingShadowDir.shadow.camera.near = 0.5;
-    ceilingShadowDir.shadow.camera.far = 22;
-    ceilingShadowDir.shadow.bias = -0.0004;
-    ceilingShadowDir.shadow.normalBias = 0.02;
-    ceilingShadowDir.shadow.radius = 3.5;
     const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 0.35, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.20);
     aimAreaLight(monitorAreaLight, 0, 1.75, -2.5);
-    scene.add(ceilingAreaFront, ceilingAreaRear, ceilingShadowDir, ceilingShadowDir.target, monitorAreaLight);
+    scene.add(ceilingAreaFront, ceilingAreaRear, monitorAreaLight);
 
     /* =========================================================================
        4. SHARED MATERIALS
@@ -1015,12 +1001,47 @@
       else _studioCallbacks.push(apply);
     }
 
-    gltfLoader.load('./models/studio_complete.glb?v=u1', (gltf) => {
+    const _blenderWledLights = [];
+    gltfLoader.load('./models/studio_complete.glb?v=u2', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
           child.castShadow = true;
           child.receiveShadow = true;
+        }
+        if (child.isLight) {
+          const n = child.name || '';
+          if (child.isSpotLight || child.isPointLight) child.decay = 2.0;
+          if (n === 'BL_CeilingSun') {
+            child.intensity = 0.72;
+            child.castShadow = true;
+            child.shadow.mapSize.set(1024, 1024);
+            child.shadow.camera.left = -9; child.shadow.camera.right = 9;
+            child.shadow.camera.top = 9; child.shadow.camera.bottom = -9;
+            child.shadow.camera.near = 0.5; child.shadow.camera.far = 22;
+            child.shadow.bias = -0.0004; child.shadow.normalBias = 0.02; child.shadow.radius = 3.5;
+          } else if (n.startsWith('BL_WOF_Spot_')) {
+            child.intensity = 115; child.distance = 16; child.penumbra = 0.88;
+          } else if (n === 'BL_WOF_ShelfLight') {
+            child.intensity = 3.6; child.distance = 5.0;
+          } else if (n.startsWith('BL_Tech_Spot_')) {
+            child.intensity = 240; child.distance = 18; child.penumbra = 0.85;
+            if (n === 'BL_Tech_Spot_1') {
+              child.castShadow = true;
+              child.shadow.mapSize.set(1024, 1024);
+              child.shadow.bias = -0.0003; child.shadow.normalBias = 0.02; child.shadow.radius = 3.5;
+            }
+          } else if (n === 'BL_Lamp_Spot') {
+            child.intensity = 10.0; child.distance = 6.0; child.penumbra = 0.90;
+          } else if (n === 'BL_PC_InteriorLight') {
+            child.intensity = 1.1; child.distance = 2.4;
+          } else if (n === 'BL_WLED_Left' || n === 'BL_WLED_Right') {
+            child.intensity = 2.2; child.distance = 8.5;
+            _blenderWledLights.push(child);
+          } else if (n === 'BL_UnderDesk_LED') {
+            child.intensity = 1.4; child.distance = 5.0;
+            _blenderWledLights.push(child);
+          }
         }
       });
       scene.add(root);
@@ -1033,14 +1054,11 @@
     registerInteractive(intSign, 'exitDoor', 'Exit Studio', ENTRY_CAM_POS, ENTRY_TARGET);
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
 
-    // Vertical Neon Coves Flanking Acoustic Walnut Slats (z = -6.5; lit by wledPointLeft/Right)
+    // Vertical Neon Coves Flanking Acoustic Walnut Slats (z = -6.5; lit by Blender BL_WLED_* lights)
     [-4.78, 4.78].forEach((cx) => {
       const cove = new THREE.Mesh(new RoundedBoxGeometry(0.03, 6.1, 0.03, 1, 0.008), matWledEmissive);
       cove.position.set(cx, 3.3, -6.46); scene.add(cove);
     });
-    const underDeskNeonLight = new THREE.PointLight(0x06b6d4, 1.4, 5.0, 2.0);
-    underDeskNeonLight.position.set(0, 1.25, DZ + 0.9);
-    scene.add(underDeskNeonLight);
     // Physical Gallery Picture Light Bar above KSHITIJ Portrait (source for portraitSpot)
     const picArmL = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.03, 0.34, 1, 0.005), matMetal);
     picArmL.position.set(-0.42, 6.72, -6.32);
@@ -1081,12 +1099,9 @@
     bindStudioNode('Node_Speaker_L', null);
     bindStudioNode('Node_Speaker_R', null);
 
-    // Modern Studio Architect Linear Task Lamp (from unified studio_complete.glb + Focused Warm Downward SpotLight)
+    // Modern Studio Architect Linear Task Lamp (from unified studio_complete.glb; lit by Blender BL_Lamp_Spot)
     bindStudioNode('Node_Lamp', null);
-    const lampSpot = new THREE.SpotLight(0xffedd5, 10.0, 6.0, 0.72, 0.90, 2.0);
-    lampSpot.position.set(-3.28, 2.60, DZ - 0.20);
-    lampSpot.target.position.set(-3.28, 1.54, DZ + 0.35);
-    deskGroup.add(lampSpot, lampSpot.target);
+    // Studio Desk (lamp light comes from Blender BL_Lamp_Spot inside studio_complete.glb)
 
     // WLED Strip + Back-Wall Cove + ESP8266 Controller
     const wledGroup = new THREE.Group();
@@ -1697,10 +1712,10 @@
     });
     scene.add(wallOfFameGroup);
 
-    // Museum Gallery Track Rail & 3 Warm Spotlights Illuminating Wall of Fame (cans aimed directly at targets)
+    // Museum Gallery Track Rail & 3 Spotlight Cans (lit by Blender BL_WOF_Spot_0..2)
     const wofTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 13.0, 1, 0.01), trimMat);
     wofTrack.position.set(-6.6, 8.42, 1.5); scene.add(wofTrack);
-    [-2.5, 1.5, 5.5].forEach((sz, gi) => {
+    [-2.5, 1.5, 5.5].forEach((sz) => {
       const canGroup = new THREE.Group();
       canGroup.position.set(-6.6, 8.28, sz);
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
@@ -1709,13 +1724,7 @@
       lens.position.set(0, 0, 0.112);
       canGroup.add(can, lens);
       canGroup.lookAt(-8.95, 3.9, sz);
-      const gSpot = new THREE.SpotLight(0xfff7ed, 115, 16, 0.72, 0.88, 2.0);
-      gSpot.position.set(-6.52, 8.22, sz);
-      gSpot.target.position.set(-8.95, 3.9, sz);
-      if (gi === 1) {
-        gSpot.castShadow = false;
-      }
-      scene.add(canGroup, gSpot, gSpot.target);
+      scene.add(canGroup);
     });
 
     // Single Center Hero Trophy on Left Wall -> Anchored Architectural Display Ledge + Gold Underglow
@@ -1726,9 +1735,6 @@
     wofShelfTrim.position.set(-8.09, 0.92, 1.5);
     const wofShelfGlow = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.02, 1.7, 1, 0.005), new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 1.3 }));
     wofShelfGlow.position.set(-8.52, 0.855, 1.5);
-    const wofShelfArea = new THREE.PointLight(0xfde68a, 3.6, 5.0, 2.0);
-    wofShelfArea.position.set(-7.7, 1.75, 1.5);
-    scene.add(wofShelfArea);
     [-0.65, 0.65].forEach((bz) => {
       const brk = new THREE.Mesh(new RoundedBoxGeometry(0.55, 0.18, 0.08, 2, 0.015), matMetal);
       brk.position.set(-8.7, 0.78, 1.5 + bz);
@@ -1780,11 +1786,11 @@
       scene.add(m);
     }
 
-    // 4 Architectural Display Alcoves + Ceiling-Mounted Track Rail & 4 Spotlight Cans for Tech Museum (cans aimed directly at exhibits)
+    // 4 Architectural Display Alcoves + Ceiling-Mounted Track Rail & 4 Spotlight Cans (lit by Blender BL_Tech_Spot_0..3)
     const pedMat = new THREE.MeshStandardMaterial({ color: 0x182030, roughness: 0.45, metalness: 0.28 });
     const techTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 9.6, 1, 0.01), trimMat);
     techTrack.position.set(4.8, 8.42, 1.2); scene.add(techTrack);
-    [-2.4, 0.1, 2.5, 4.8].forEach((bz, bi) => {
+    [-2.4, 0.1, 2.5, 4.8].forEach((bz) => {
       const alcove = new THREE.Mesh(
         new RoundedBoxGeometry(0.05, 4.5, 2.34, 2, 0.015),
         new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
@@ -1798,17 +1804,7 @@
       lens.position.set(0, 0, 0.112);
       canGroup.add(can, lens);
       canGroup.lookAt(6.95, 1.35, bz);
-      const baySpot = new THREE.SpotLight(0xfffaf2, 240, 18, 0.50, 0.85, 2.0);
-      baySpot.position.set(4.86, 8.20, bz);
-      baySpot.target.position.set(6.95, 1.35, bz);
-      if (bi === 1) {
-        baySpot.castShadow = true;
-        baySpot.shadow.mapSize.set(1024, 1024);
-        baySpot.shadow.bias = -0.0003;
-        baySpot.shadow.normalBias = 0.02;
-        baySpot.shadow.radius = 3.5;
-      }
-      scene.add(alcove, canGroup, baySpot, baySpot.target);
+      scene.add(alcove, canGroup);
     });
 
     // 1) MANZIL V2 SMART WHEELCHAIR (Right Wall Bay, z = -2.4 — Drives Around Podium!)
@@ -1937,9 +1933,6 @@
     const pcPhotoTrim = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.025, 1.40, 1, 0.005), matWledEmissive);
     pcPhotoTrim.position.set(PX + 0.395, 1.65, PZ);
     pcGroup.add(pcPhotoFrame, pcPhotoPlane, pcPhotoTrim);
-    const pcInteriorLight = new THREE.PointLight(0x7dd3fc, 1.1, 2.4, 2.0);
-    pcInteriorLight.position.set(PX + 0.02, 2.35, PZ);
-    pcGroup.add(pcInteriorLight);
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
     underLedBar.position.set(0, 1.35, DZ + 1.12); deskGroup.add(underLedBar);
     scene.add(pcGroup);
@@ -1962,9 +1955,7 @@
       document.documentElement.style.setProperty('--accent-glow', glowRgba);
       matWledEmissive.color.setHex(colorInt);
       matWledEmissive.emissive.setHex(colorInt);
-      wledPointLeft.color.setHex(colorInt);
-      wledPointRight.color.setHex(colorInt);
-      underDeskNeonLight.color.setHex(colorInt);
+      _blenderWledLights.forEach((l) => l.color.setHex(colorInt));
     }
 
     document.querySelectorAll('.wled-dot').forEach((btn) => {
@@ -2216,9 +2207,7 @@
         const c = new THREE.Color().setHSL(hue, 0.9, 0.58);
         matWledEmissive.color.copy(c);
         matWledEmissive.emissive.copy(c);
-        wledPointLeft.color.copy(c);
-        wledPointRight.color.copy(c);
-        underDeskNeonLight.color.copy(c);
+        _blenderWledLights.forEach((l) => l.color.copy(c));
         const hex = `#${c.getHexString()}`;
         document.documentElement.style.setProperty('--accent', hex);
       }
