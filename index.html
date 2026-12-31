@@ -55,22 +55,41 @@
         if (sfxOn) playClick(660);
       });
     }
+    const keysDown = new Set();
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         const lb = document.getElementById('lb');
         if (lb && lb.classList.contains('on')) { lb.classList.remove('on'); return; }
         if (drawer && drawer.classList.contains('open')) closeDrawer();
+      } else if ((e.key === 'Enter' || e.key === ' ') && typeof enteredRoom !== 'undefined' && !enteredRoom && entryPhase === 0) {
+        e.preventDefault(); enterStudio();
       } else if ((e.key === 'r' || e.key === 'R') && typeof enteredRoom !== 'undefined' && enteredRoom) {
         if (!e.target || (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA')) resetView();
+      } else {
+        keysDown.add(e.key.toLowerCase());
       }
     });
-    // Subtle Studio Ambient Dust Motes
-    const moteCount = 90;
+    window.addEventListener('keyup', (e) => keysDown.delete(e.key.toLowerCase()));
+    window._wasdTick = function() {
+      if (!enteredRoom || !controls.enabled || window._is2DMode) return;
+      const fwd = (keysDown.has('w') || keysDown.has('arrowup') ? 1 : 0) - (keysDown.has('s') || keysDown.has('arrowdown') ? 1 : 0);
+      const str = (keysDown.has('d') || keysDown.has('arrowright') ? 1 : 0) - (keysDown.has('a') || keysDown.has('arrowleft') ? 1 : 0);
+      if (!fwd && !str) return;
+      camGoalPos = null; camGoalTarget = null;
+      const dir = new THREE.Vector3();
+      camera.getWorldDirection(dir); dir.y = 0; dir.normalize();
+      const right = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize();
+      const move = dir.multiplyScalar(fwd * 0.09).add(right.multiplyScalar(str * 0.09));
+      camera.position.add(move);
+      controls.target.add(move);
+    };
+    // Subtle Studio Ambient Dust Motes (Inside + Exterior Entrance)
+    const moteCount = 120;
     const motePos = new Float32Array(moteCount * 3);
     for (let i = 0; i < moteCount; i++) {
       motePos[i * 3] = (Math.random() - 0.5) * 14;
       motePos[i * 3 + 1] = 0.8 + Math.random() * 5.8;
-      motePos[i * 3 + 2] = -5.5 + Math.random() * 12;
+      motePos[i * 3 + 2] = i < 90 ? (-5.5 + Math.random() * 12) : (10.2 + Math.random() * 5.5);
     }
     const moteGeo = new THREE.BufferGeometry();
     moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
@@ -1321,7 +1340,7 @@
         x.fillText('QUAD-TILT VTOL  ·  2D LIDAR SLAM  ·  12x FASTER MEDICAL DELIVERY', 56, 528);
       } else if (idx === 2) {
         const col = '#34d399';
-        monFrameBase(x, col, '03 · NEUROCOMM', 'NON-INVASIVE BCI', '98.4% ACC · 150HZ');
+        monFrameBase(x, col, '03 · NEUROCOMM', 'NON-INVASIVE BCI', '>=250 HZ · P300 + RSVP');
         // Left: 4-Channel Live EEG/EMG Oscilloscope
         x.fillStyle = 'rgba(15,23,42,0.78)'; x.fillRect(38, 118, 520, 362);
         x.strokeStyle = col + '44'; x.strokeRect(38, 118, 520, 362);
@@ -1362,7 +1381,7 @@
         x.fillStyle = col; x.font = 'bold 20px "JetBrains Mono", monospace';
         x.fillText('> WATER PLEASE' + (Math.floor(t * 2) % 2 ? '_' : ''), 616, 453);
         x.fillStyle = col; x.font = 'bold 19px "JetBrains Mono", monospace';
-        x.fillText('150 HZ P300 EEG + EMG  ·  LOCKED-IN COMMUNICATION  ·  IRJET DEC 2026', 56, 528);
+        x.fillText('>=250 HZ SCALP EEG  ·  USER-CONFIRMED BCI + TONE  ·  IRJET DEC 2026', 56, 528);
       } else if (idx === 3) {
         const col = '#f43f5e';
         monFrameBase(x, col, '04 · SHAKTI', 'SAFETY WEARABLE', 'ARMED · <1.5S SOS');
@@ -2345,6 +2364,13 @@
       wallClickMarker.position.y = 2.62 + Math.sin(t * 3.0 + 1.0) * 0.04;
       calClickMarker.position.y = 2.04 + Math.sin(t * 3.0 + 2.0) * 0.015;
       projClickMarker.position.y = 0.62 + Math.sin(t * 3.0 + 3.0) * 0.015;
+      const pulseS = 1.0 + Math.sin(t * 4.0) * 0.045;
+      deskClickMarker.scale.setScalar(pulseS);
+      wallClickMarker.scale.setScalar(pulseS);
+      calClickMarker.scale.setScalar(pulseS);
+      projClickMarker.scale.setScalar(pulseS);
+      if (typeof studioMotes !== 'undefined') studioMotes.position.y = Math.sin(t * 0.55) * 0.08;
+      if (typeof window._wasdTick === 'function') window._wasdTick();
       controls.update();
       if (enteredRoom) {
         controls.target.x = THREE.MathUtils.clamp(controls.target.x, -6.2, 6.2);
