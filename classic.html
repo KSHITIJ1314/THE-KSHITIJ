@@ -129,8 +129,8 @@ p{margin:0 0 16px}
 .rec-track{display:flex;align-items:center;width:max-content;gap:22px;animation:rec-scroll 34s linear infinite}
 .rec-rail:hover .rec-track{animation-play-state:paused}
 .rec-set{display:flex;align-items:center;gap:22px;flex-shrink:0}
-.rec-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap;font:500 .98rem var(--serif);color:#dce4f3;letter-spacing:.01em;transition:color .2s}
-.rec-item:hover{color:#fff}
+.rec-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap;font:500 .98rem var(--serif);color:#dce4f3;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:color .2s}
+.rec-item:hover{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff55}
 .rec-item small{font:500 .72rem var(--sans);color:#7e889b;letter-spacing:.03em}
 .rec-sep{color:#60a5fa88;font-size:.58rem;line-height:1;user-select:none}
 @keyframes rec-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -235,6 +235,7 @@ figcaption{font-size:.82rem;line-height:1.42;color:#9aa3b2;margin-top:9px;paddin
 @media(max-width:760px){.papers{grid-template-columns:1fr}}
 /* awards */
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 4px}
+.grp{scroll-margin-top:76px}
 .grp[hidden]{display:none}
 .grp h4{font-size:1.35rem;margin:32px 0 10px}
 .grp ul{padding-left:20px;margin:8px 0 14px}.grp li{margin:6px 0}
@@ -380,16 +381,16 @@ a{color:#dfe6f5}
 .hero-pills a{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:#ffffff0a;border:1px solid #ffffff24;color:#dce4f3;font:600 .8rem var(--sans);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
 .hero-pills a:hover{background:#ffffff1c;border-color:#ffffff55;transform:translateY(-2px);color:#fff}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border-radius:16px;background:linear-gradient(180deg,#ffffff0b,#ffffff04);border:1px solid #ffffff1e;box-shadow:inset 0 1px 0 #ffffff1a,0 16px 36px #0006;backdrop-filter:blur(12px);overflow:hidden}
-.hero-stats div{padding:14px 16px;position:relative;transition:background .2s}
-.hero-stats div:hover{background:#ffffff07}
-.hero-stats div+div::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:1px;background:linear-gradient(180deg,transparent,#ffffff1e,transparent)}
-.hero-stats div b{display:block;font:700 1.38rem/1.15 var(--serif);color:#fff;letter-spacing:-.01em}
-.hero-stats div span{display:block;margin-top:4px;font:500 .73rem/1.3 var(--sans);color:#9aa3b2}
+.hero-stats a{display:block;padding:14px 16px;position:relative;text-decoration:none;color:inherit;cursor:pointer;transition:background .2s}
+.hero-stats a:hover{background:#ffffff0a}
+.hero-stats a+a::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:1px;background:linear-gradient(180deg,transparent,#ffffff1e,transparent)}
+.hero-stats a b{display:block;font:700 1.38rem/1.15 var(--serif);color:#fff;letter-spacing:-.01em}
+.hero-stats a span{display:block;margin-top:4px;font:500 .73rem/1.3 var(--sans);color:#9aa3b2}
 .scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;color:#8b909b;font:500 .78rem var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;opacity:.8;transition:color .2s,opacity .2s}
 .scroll-cue:hover{color:#fff;opacity:1}
 .scroll-cue span{display:inline-block;animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-stats div:nth-child(3)::before{display:none}.hero-stats div:nth-child(n+3){border-top:1px solid #ffffff16}.scroll-cue{display:none}}
+@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-stats a:nth-child(3)::before{display:none}.hero-stats a:nth-child(n+3){border-top:1px solid #ffffff16}.scroll-cue{display:none}}
 /* global redesign polish: glass cards, framed galleries, timeline cards, contact & footer */
 .ch.mid{border-block:1px solid #ffffff12}
 .panel,.gens article,.press article,details,.diag{background:linear-gradient(145deg,#ffffff0c,#ffffff04)!important;backdrop-filter:blur(8px);border-color:#ffffff1c!important;box-shadow:0 12px 32px #0006}
@@ -435,10 +436,10 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="hero-pills reveal d3" aria-label="Flagship projects"><a href="#manzil">Manzil</a><a href="#aeropath">AEROPATH</a><a href="#neurocom">NeuroComm</a><a href="#shakti">SHAKTI</a></div>
 <div class="go reveal d3"><a class="btn" href="#story">Read the story</a><a class="btn alt" href="#awards">See the awards</a><a class="btn alt" href="#research">Research</a></div>
 <div class="hero-stats reveal d3">
-<div><b>3</b><span>INSPIRE MANAK</span></div>
-<div><b>4</b><span>Research Papers</span></div>
-<div><b>4</b><span>Flagship Builds</span></div>
-<div><b>IRIS '24</b><span>Public Choice</span></div>
+<a href="#award-inspire" data-award-filter="gov"><b>3</b><span>INSPIRE MANAK</span></a>
+<a href="#research"><b>4</b><span>Research Papers</span></a>
+<a href="#manzil"><b>4</b><span>Flagship Builds</span></a>
+<a href="#neurocom"><b>IRIS '24</b><span>Public Choice</span></a>
 </div>
 </div>
 <figure class="pt reveal d2">
@@ -451,24 +452,24 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="wrap"><div class="rec-head">Published, selected or recognised by</div></div>
 <div class="rec-rail"><div class="rec-track">
 <div class="rec-set">
-<span class="rec-item">IRJET <small>4 Papers</small></span><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<span class="rec-item">INSPIRE MANAK <small>Govt. of India</small></span><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<span class="rec-item">IRIS National Fair <small>DST &amp; Broadcom</small></span><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<span class="rec-item">India &amp; Asia Records</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<span class="rec-item">IIT Delhi</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<span class="rec-item">IIT BHU</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<span class="rec-item">CBSE Nationals</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
-<span class="rec-item">AFS Intercultural Programs</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#research">IRJET <small>4 Papers</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-inspire" data-award-filter="gov">INSPIRE MANAK <small>Govt. of India</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#neurocom">IRIS National Fair <small>DST &amp; Broadcom</small></a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-national" data-award-filter="gov">India &amp; Asia Records</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-national" data-award-filter="gov">IIT Delhi</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-national" data-award-filter="gov">IIT BHU</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-national" data-award-filter="gov">CBSE Nationals</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<a class="rec-item" href="#award-other" data-award-filter="sch">AFS Intercultural Programs</a><span class="rec-sep" aria-hidden="true">&#9670;</span>
 </div>
 <div class="rec-set" aria-hidden="true">
-<span class="rec-item">IRJET <small>4 Papers</small></span><span class="rec-sep">&#9670;</span>
-<span class="rec-item">INSPIRE MANAK <small>Govt. of India</small></span><span class="rec-sep">&#9670;</span>
-<span class="rec-item">IRIS National Fair <small>DST &amp; Broadcom</small></span><span class="rec-sep">&#9670;</span>
-<span class="rec-item">India &amp; Asia Records</span><span class="rec-sep">&#9670;</span>
-<span class="rec-item">IIT Delhi</span><span class="rec-sep">&#9670;</span>
-<span class="rec-item">IIT BHU</span><span class="rec-sep">&#9670;</span>
-<span class="rec-item">CBSE Nationals</span><span class="rec-sep">&#9670;</span>
-<span class="rec-item">AFS Intercultural Programs</span><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#research" tabindex="-1">IRJET <small>4 Papers</small></a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-inspire" data-award-filter="gov" tabindex="-1">INSPIRE MANAK <small>Govt. of India</small></a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#neurocom" tabindex="-1">IRIS National Fair <small>DST &amp; Broadcom</small></a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-national" data-award-filter="gov" tabindex="-1">India &amp; Asia Records</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-national" data-award-filter="gov" tabindex="-1">IIT Delhi</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-national" data-award-filter="gov" tabindex="-1">IIT BHU</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-national" data-award-filter="gov" tabindex="-1">CBSE Nationals</a><span class="rec-sep">&#9670;</span>
+<a class="rec-item" href="#award-other" data-award-filter="sch" tabindex="-1">AFS Intercultural Programs</a><span class="rec-sep">&#9670;</span>
 </div>
 </div></div>
 </section>
@@ -744,12 +745,12 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="gov" aria-pressed="false">National and innovation programs</button><button type="button" data-f="rob" aria-pressed="false">Robotics</button><button type="button" data-f="sch" aria-pressed="false">School and other honours</button><button type="button" data-f="stage" aria-pressed="false">On stage</button>
 </div>
 
-<div class="grp" data-c="gov">
+<div class="grp" id="award-inspire" data-c="gov">
 <h4>INSPIRE MANAK Awards, Ministry of Science and Technology, Govt. of India</h4>
 <p>Three consecutive years, Rs. 10,000 each: 2023-24 for District Level Exhibition and Project Competitions (DLEPCs), then 2024-25 and 2025-26.</p>
 <div class="gal cert"><figure><a href="images/full/inspire-2023-24.jpg" data-cap="INSPIRE MANAK Award 2023-24"><img src="images/thumb/inspire-2023-24.jpg" alt="INSPIRE MANAK Award 2023-24" loading="lazy"><figcaption>INSPIRE MANAK Award 2023-24</figcaption></a></figure><figure><a href="images/full/inspire-district.jpg" data-cap="District-level exhibition and project competition certificate (Hindi)"><img src="images/thumb/inspire-district.jpg" alt="District-level exhibition and project competition certificate (Hindi)" loading="lazy"><figcaption>District-level exhibition and project competition certificate (Hindi)</figcaption></a></figure><figure><a href="images/full/inspire-2024-25.jpg" data-cap="INSPIRE MANAK Award 2024-25"><img src="images/thumb/inspire-2024-25.jpg" alt="INSPIRE MANAK Award 2024-25" loading="lazy"><figcaption>INSPIRE MANAK Award 2024-25</figcaption></a></figure><figure><a href="images/full/inspire-2025-26.jpg" data-cap="INSPIRE MANAK Award 2025-26"><img src="images/thumb/inspire-2025-26.jpg" alt="INSPIRE MANAK Award 2025-26" loading="lazy"><figcaption>INSPIRE MANAK Award 2025-26</figcaption></a></figure></div>
 </div>
-<div class="grp" data-c="gov">
+<div class="grp" id="award-national" data-c="gov">
 <h4>National competitions and innovation programs</h4>
 <ul>
 <li><b>CBSE National Science Exhibition 2022-23:</b> Regional participant at Lucknow Public School (Dec 9 to 10, 2022), then a Certificate of Merit at Lotus Valley International School, Gurugram (Feb 7 to 9, 2023).</li>
@@ -777,7 +778,7 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="gal cert"><figure><a href="images/full/sunfest.jpg" data-cap="Sunfest 2022: 1st Prize, Robotics Jr."><img src="images/thumb/sunfest.jpg" alt="Sunfest 2022: 1st Prize, Robotics Jr." loading="lazy"><figcaption>Sunfest 2022: 1st Prize, Robotics Jr.</figcaption></a></figure><figure><a href="images/full/tx-combat.jpg" data-cap="TechnoXian 2023: Bots Combat (60 kg)"><img src="images/thumb/tx-combat.jpg" alt="TechnoXian 2023: Bots Combat (60 kg)" loading="lazy"><figcaption>TechnoXian 2023: Bots Combat (60 kg)</figcaption></a></figure><figure><a href="images/full/tx-line.jpg" data-cap="TechnoXian 2023: Fastest Line Follower"><img src="images/thumb/tx-line.jpg" alt="TechnoXian 2023: Fastest Line Follower" loading="lazy"><figcaption>TechnoXian 2023: Fastest Line Follower</figcaption></a></figure><figure><a href="images/full/tx-innov.jpg" data-cap="TechnoXian 2023: Jr. Innovation Contest"><img src="images/thumb/tx-innov.jpg" alt="TechnoXian 2023: Jr. Innovation Contest" loading="lazy"><figcaption>TechnoXian 2023: Jr. Innovation Contest</figcaption></a></figure><figure><a href="images/full/tx-race.jpg" data-cap="TechnoXian 2023: Jr. Robo Race"><img src="images/thumb/tx-race.jpg" alt="TechnoXian 2023: Jr. Robo Race" loading="lazy"><figcaption>TechnoXian 2023: Jr. Robo Race</figcaption></a></figure><figure><a href="images/full/tx-drone.jpg" data-cap="TechnoXian 2023: Drone Competition"><img src="images/thumb/tx-drone.jpg" alt="TechnoXian 2023: Drone Competition" loading="lazy"><figcaption>TechnoXian 2023: Drone Competition</figcaption></a></figure></div>
 <div class="gal "><figure><a href="images/full/e-tx1.jpg" data-cap="TechnoXian World Cup 2023"><img src="images/thumb/e-tx1.jpg" alt="TechnoXian World Cup 2023" loading="lazy"><figcaption>TechnoXian World Cup 2023</figcaption></a></figure><figure><a href="images/full/e-tx2.jpg" data-cap="Drone Challenge arena, TechnoXian"><img src="images/thumb/e-tx2.jpg" alt="Drone Challenge arena, TechnoXian" loading="lazy"><figcaption>Drone Challenge arena, TechnoXian</figcaption></a></figure><figure><a href="images/full/e-tx3.jpg" data-cap="TechnoXian World Cup 2023, Noida"><img src="images/thumb/e-tx3.jpg" alt="TechnoXian World Cup 2023, Noida" loading="lazy"><figcaption>TechnoXian World Cup 2023, Noida</figcaption></a></figure><figure><a href="images/full/e-tx4.jpg" data-cap="Team Sunbeam at TechnoXian"><img src="images/thumb/e-tx4.jpg" alt="Team Sunbeam at TechnoXian" loading="lazy"><figcaption>Team Sunbeam at TechnoXian</figcaption></a></figure><figure><a href="images/full/e-tx5.jpg" data-cap="Robot in the arena"><img src="images/thumb/e-tx5.jpg" alt="Robot in the arena" loading="lazy"><figcaption>Robot in the arena</figcaption></a></figure><figure><a href="images/full/e-tx6.jpg" data-cap="TechnoXian participant badges"><img src="images/thumb/e-tx6.jpg" alt="TechnoXian participant badges" loading="lazy"><figcaption>TechnoXian participant badges</figcaption></a></figure></div>
 </div>
-<div class="grp" data-c="sch">
+<div class="grp" id="award-other" data-c="sch">
 <h4>Academic, school and other honours</h4>
 <ul>
 <li><b>Computer Science Excellence</b> (Class VIII-D, Apr 11, 2022): Certificate of Academics and Citation of Excellence for securing the highest marks in Computer Science.</li>
@@ -982,6 +983,10 @@ var fb=$$('.flt button'),gs=$$('.grp');
 fb.forEach(function(b){b.addEventListener('click',function(){
  fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
  gs.forEach(function(g){g.hidden=!(b.dataset.f==='all'||g.dataset.c===b.dataset.f)});
+})});
+$$('[data-award-filter]').forEach(function(a){a.addEventListener('click',function(){
+ var btn=$('.flt button[data-f="'+a.dataset.awardFilter+'"]');
+ if(btn) btn.click();
 })});
 
 /* lightbox with next / previous + counter */
