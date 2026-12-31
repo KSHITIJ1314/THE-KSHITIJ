@@ -1003,6 +1003,7 @@
           );
           proxy.position.copy(ctr);
           proxy.userData.interactiveRoot = targetRoot;
+          interactables.push(proxy);
           node.traverse((child) => {
             if (child.isMesh) child.raycast = () => {};
           });
