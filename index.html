@@ -68,8 +68,19 @@
         if (sfxOn) playClick(660);
       });
     }
+    const entryHintEl = document.getElementById('entry-hint');
+    if (entryHintEl) {
+      entryHintEl.style.pointerEvents = 'auto';
+      entryHintEl.style.cursor = 'pointer';
+      entryHintEl.addEventListener('click', () => { if (!enteredRoom) enterStudio(); });
+    }
     const keysDown = new Set();
     window.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && !enteredRoom && !window._is2DMode && !/INPUT|TEXTAREA/.test((document.activeElement && document.activeElement.tagName) || '')) {
+        e.preventDefault();
+        enterStudio();
+        return;
+      }
       if (e.key === 'Escape') {
         const lb = document.getElementById('lb');
         if (lb && lb.classList.contains('on')) { lb.classList.remove('on'); return; }
