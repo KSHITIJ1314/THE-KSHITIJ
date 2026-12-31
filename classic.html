@@ -401,8 +401,12 @@ a{color:#dfe6f5}
 figure img{border:1px solid #ffffff1a;transition:transform .25s,box-shadow .25s,border-color .25s}
 figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30px #000a;border-color:#ffffff3d}
 .tl{border-left:2px solid #ffffff24;padding-left:24px}
-.tl li{background:#ffffff07;border:1px solid #ffffff16;border-radius:12px;padding:14px 18px;margin-bottom:16px;backdrop-filter:blur(6px)}
+.tl li{background:#ffffff07;border:1px solid #ffffff16;border-radius:12px;padding:14px 18px;margin-bottom:16px;backdrop-filter:blur(6px);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.tl li:hover{transform:translateX(4px);border-color:#ffffff3a;background:#ffffff0e}
 .tl li:before{left:-31px;top:18px}
+.tl-link{display:block;text-decoration:none;color:inherit;position:relative;padding-right:86px;cursor:pointer}
+.tl-link::after{content:"View photo";position:absolute;right:0;top:2px;font:600 .72rem var(--sans);padding:3px 9px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff22;color:#b8c6dd;transition:background .2s,color .2s,border-color .2s}
+.tl li:hover .tl-link::after{background:#fff;color:#08090c;border-color:#fff}
 .ct a.row{transition:color .2s,padding-left .2s,border-color .2s}
 .ct a.row:hover{padding-left:10px;border-bottom-color:#ffffff55}
 .ct a.row span::after{content:" ↗";opacity:.6}
@@ -805,20 +809,20 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <div class="cn">Chapter 7</div>
 <h2>The journey, 2022 to 2025</h2>
 <ol class="tl">
-<li><span class="y">Jul 2022</span><b>Sunfest 2022</b><span>1st Prize, Robotics Jr.</span></li>
-<li><span class="y">Sep to Nov 2022</span><b>Ardent Reader, Impetus 2022 and Children's Science Congress</b><span>First Position in Model Making, and District Child Scientist for Varanasi.</span></li>
-<li><span class="y">Dec 2022</span><b>Manzil published</b><span>"Manzil" The Smart Wheelchair in IRJET, Vol. 9, Issue 12. Regional CBSE Science Exhibition at Lucknow Public School.</span></li>
-<li><span class="y">Feb 2023</span><b>CBSE National Science Exhibition</b><span>Manzil at Lotus Valley, Gurugram, with a Certificate of Merit.</span></li>
-<li><span class="y">2023</span><b>Witblox finalist</b><span>Young Inventor finalist at Techfest, IIT Bombay, with Syed Rayaan Alam.</span></li>
-<li><span class="y">Jul 2023</span><b>Sir Cyril Taylor Young Leader Award</b><span>Winner, AFS Effect+ Program. Then the TechnoXian World Cup in Noida across five events.</span></li>
-<li><span class="y">Nov 2023</span><b>Youth Ideathon 2023</b><span>Top 100 at IIT Delhi, and the first INSPIRE MANAK award.</span></li>
-<li><span class="y">2024</span><b>Manzil rebuilt with Navya Mishra</b><span>Generation 2 adds LiDAR, AI-assisted monitoring, speaking and hearing aids, and an advanced research paper.</span></li>
-<li><span class="y">Jan 2024</span><b>IRIS National Fair</b><span>Public Choice Project 2024 for NeuroCom, in Delhi.</span></li>
-<li><span class="y">Feb 2024</span><b>IIC Regional Meet at BHU</b><span>2nd position in the innovation exhibition stall.</span></li>
-<li><span class="y">May 2024</span><b>Student Council</b><span>Selected as Vice President under the Technowares portfolio.</span></li>
-<li><span class="y">Oct to Nov 2024</span><b>SHAKTI and AEROPATH published</b><span>Both in IRJET. Shown at Sustainable Innovators Season 2 and the CBSE Regional Science Exhibition at DPS Lucknow.</span></li>
-<li><span class="y">Dec 2024</span><b>3DP CoE Hackathon and Youth Ideathon 2024</b><span>Team Technoware pitched Manzil as SWASTH at IIT BHU and won a prize, and was among the Top 500 teams of 6000 schools.</span></li>
-<li><span class="y">Aug 2025</span><b>Pragyan '25</b><span>National Space Day at BHU, Varanasi. A third consecutive INSPIRE MANAK for 2025-26.</span></li>
+<li><a class="tl-link" href="images/full/sunfest.jpg" data-cap="Jul 2022 · Sunfest 2022: 1st Prize, Robotics Jr."><span class="y">Jul 2022</span><b>Sunfest 2022</b><span>1st Prize, Robotics Jr.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-sep-nov-2022.jpg" data-cap="Sep–Nov 2022 · Ardent Reader, Impetus 2022 (1st Position Model Making) &amp; NCSC District Child Scientist"><span class="y">Sep to Nov 2022</span><b>Ardent Reader, Impetus 2022 and Children's Science Congress</b><span>First Position in Model Making, and District Child Scientist for Varanasi.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-dec-2022.jpg" data-cap="Dec 2022 · Manzil published in IRJET &amp; CBSE Regional Science Exhibition at LPS Lucknow"><span class="y">Dec 2022</span><b>Manzil published</b><span>"Manzil" The Smart Wheelchair in IRJET, Vol. 9, Issue 12. Regional CBSE Science Exhibition at Lucknow Public School.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-feb-2023.jpg" data-cap="Feb 2023 · CBSE National Science Exhibition Certificate of Merit &amp; Felicitation"><span class="y">Feb 2023</span><b>CBSE National Science Exhibition</b><span>Manzil at Lotus Valley, Gurugram, with a Certificate of Merit.</span></a></li>
+<li><a class="tl-link" href="images/full/witblox.jpg" data-cap="2023 · Witblox Young Inventor Finalist, Techfest IIT Bombay"><span class="y">2023</span><b>Witblox finalist</b><span>Young Inventor finalist at Techfest, IIT Bombay, with Syed Rayaan Alam.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-jul-2023.jpg" data-cap="Jul 2023 · AFS Sir Cyril Taylor Young Leader Award (TARANA 2023) &amp; TechnoXian World Cup"><span class="y">Jul 2023</span><b>Sir Cyril Taylor Young Leader Award</b><span>Winner, AFS Effect+ Program. Then the TechnoXian World Cup in Noida across five events.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-nov-2023.jpg" data-cap="Nov 2023 · Youth Ideathon 2023 Top 100 (IIT Delhi) &amp; 1st INSPIRE MANAK Award"><span class="y">Nov 2023</span><b>Youth Ideathon 2023</b><span>Top 100 at IIT Delhi, and the first INSPIRE MANAK award.</span></a></li>
+<li><a class="tl-link" href="images/full/m-gen2-front.jpg" data-cap="2024 · Manzil Generation 2 rebuilt with Navya Mishra (LiDAR + Dual-MCU)"><span class="y">2024</span><b>Manzil rebuilt with Navya Mishra</b><span>Generation 2 adds LiDAR, AI-assisted monitoring, speaking and hearing aids, and an advanced research paper.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-jan-2024.jpg" data-cap="Jan 2024 · IRIS National Fair Public Choice Project 2024 for NeuroComm"><span class="y">Jan 2024</span><b>IRIS National Fair</b><span>Public Choice Project 2024 for NeuroCom, in Delhi.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-feb-2024.jpg" data-cap="Feb 2024 · IIC Regional Meet at BHU (2nd Position Stall)"><span class="y">Feb 2024</span><b>IIC Regional Meet at BHU</b><span>2nd position in the innovation exhibition stall.</span></a></li>
+<li><a class="tl-link" href="images/full/e-council.jpg" data-cap="May 2024 · Student Council Investiture 2024-25 (VP, Technowares)"><span class="y">May 2024</span><b>Student Council</b><span>Selected as Vice President under the Technowares portfolio.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-oct-nov-2024.jpg" data-cap="Oct–Nov 2024 · SHAKTI &amp; AEROPATH IRJET Papers, Sustainable Innovators S2 &amp; CBSE Regional Lucknow"><span class="y">Oct to Nov 2024</span><b>SHAKTI and AEROPATH published</b><span>Both in IRJET. Shown at Sustainable Innovators Season 2 and the CBSE Regional Science Exhibition at DPS Lucknow.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-dec-2024.jpg" data-cap="Dec 2024 · 3DP CoE Hackathon (IIT BHU) &amp; Youth Ideathon 2024 Top 500"><span class="y">Dec 2024</span><b>3DP CoE Hackathon and Youth Ideathon 2024</b><span>Team Technoware pitched Manzil as SWASTH at IIT BHU and won a prize, and was among the Top 500 teams of 6000 schools.</span></a></li>
+<li><a class="tl-link" href="images/full/tl-aug-2025.jpg" data-cap="Aug 2025 · Pragyan '25 (BHU Varanasi) &amp; 3rd Consecutive INSPIRE MANAK Award"><span class="y">Aug 2025</span><b>Pragyan '25</b><span>National Space Day at BHU, Varanasi. A third consecutive INSPIRE MANAK for 2025-26.</span></a></li>
 </ol>
 </div>
 </section>
@@ -1004,8 +1008,8 @@ $$('[data-award-filter],[data-highlight]').forEach(function(a){a.addEventListene
 })});
 
 /* lightbox with next / previous + counter */
-var lb=$('#lb'),li=$('img',lb),lp=$('p',lb),all=$$('figure a'),idx=0;
-function open(i){idx=(i+all.length)%all.length;var a=all[idx];li.src=a.href;li.alt=a.dataset.cap;lp.textContent='['+(idx+1)+' / '+all.length+'] '+a.dataset.cap;lb.classList.add('on')}
+var lb=$('#lb'),li=$('img',lb),lp=$('p',lb),all=$$('figure a, .tl-link'),idx=0;
+function open(i){idx=(i+all.length)%all.length;var a=all[idx],cap=a.dataset.cap||a.textContent;li.src=a.href;li.alt=cap;lp.textContent='['+(idx+1)+' / '+all.length+'] '+cap;lb.classList.add('on')}
 all.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();open(i)})});
 $('.x',lb).addEventListener('click',function(){lb.classList.remove('on')});
 $('.pv',lb).addEventListener('click',function(e){e.stopPropagation();open(idx-1)});
