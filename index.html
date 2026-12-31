@@ -987,7 +987,7 @@
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=shk2', (gltf) => {
+      gltfLoader.load(url + '?v=shk3', (gltf) => {
         const root = gltf.scene;
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
@@ -1908,6 +1908,9 @@
     );
     shaktiHoverBox.position.set(6.95, 1.35, 4.8);
     shaktiBay.add(shaktiHoverBox);
+    const shaktiWarmLight = new THREE.PointLight(0xffe4b5, 2.4, 2.8, 2.0);
+    shaktiWarmLight.position.set(6.85, 1.68, 4.8);
+    shaktiBay.add(shaktiWarmLight);
     scene.add(shaktiBay);
     makePlaque('04 · SHAKTI SOS', 'WEARABLE SAFETY RIG', 'GPS + GSM + HR TRIGGER', 'IRJET OCT 2024', '#f43f5e', 8.91, 3.45, 4.8);
     registerInteractive(shaktiBay, 'shakti', 'SHAKTI Wearable', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(6.95, 1.45, 4.8));
