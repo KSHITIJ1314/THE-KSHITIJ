@@ -929,7 +929,7 @@
     exitSconce.position.set(0, 4.02, 9.38);
     const exitSconceLed = new THREE.Mesh(new RoundedBoxGeometry(2.0, 0.015, 0.04, 1, 0.004), new THREE.MeshStandardMaterial({ color: 0xfff7ed, emissive: 0xfde68a, emissiveIntensity: 1.8 }));
     exitSconceLed.position.set(0, 3.975, 9.35);
-    const exitSpot = new THREE.SpotLight(0xfff1dc, 28, 12, 0.88, 0.88, 1.25);
+    const exitSpot = new THREE.SpotLight(0xfff1dc, 75, 14, 0.88, 0.88, 2.0);
     exitSpot.position.set(0, 4.2, 7.6);
     exitSpot.target.position.set(0, 1.7, 9.45);
     scene.add(intJambL, intJambR, intJambT, intSign, exitSconce, exitSconceLed, exitSpot, exitSpot.target);
@@ -942,10 +942,10 @@
     });
 
     // Studio Light Spilling Out Through Left Opening + Overhead Porch Canopy Wash
-    const doorSpot = new THREE.SpotLight(0x7dd3fc, 85, 22, 0.42, 0.88, 1.4);
+    const doorSpot = new THREE.SpotLight(0x7dd3fc, 280, 24, 0.42, 0.88, 2.0);
     doorSpot.position.set(-0.45, 2.35, 7.8);
     doorSpot.target.position.set(-0.90, 0.0, 14.5);
-    const porchLight = new THREE.SpotLight(0xeef6ff, 42, 20, 0.84, 0.85, 1.15);
+    const porchLight = new THREE.SpotLight(0xeef6ff, 160, 22, 0.84, 0.85, 2.0);
     porchLight.position.set(0, 4.4, 12.6);
     porchLight.target.position.set(0, 1.6, 9.5);
     entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, doorSpot, doorSpot.target, porchLight, porchLight.target);
@@ -967,7 +967,7 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 85, 24, 0.88, 0.92, 2.0);
+    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 360, 26, 0.90, 0.92, 2.0);
     upperWhiteLight.position.set(0, 8.2, -2.5);
     upperWhiteLight.target.position.set(0, 1.4, -3.0);
     upperWhiteLight.castShadow = true;
@@ -975,19 +975,19 @@
     upperWhiteLight.shadow.bias = -0.00035;
     upperWhiteLight.shadow.normalBias = 0.02;
     upperWhiteLight.shadow.radius = 4.0;
-    const ceilingAreaFront = new THREE.RectAreaLight(0xfff8f0, 6.5, 6.5, 0.35);
+    const ceilingAreaFront = new THREE.RectAreaLight(0xfff8f0, 14.0, 6.5, 0.35);
     ceilingAreaFront.position.set(0, 8.38, -2.5);
     ceilingAreaFront.lookAt(0, 0, -2.5);
-    const ceilingAreaRear = new THREE.RectAreaLight(0xe2e8f0, 4.8, 6.5, 0.35);
+    const ceilingAreaRear = new THREE.RectAreaLight(0xe2e8f0, 10.0, 6.5, 0.35);
     ceilingAreaRear.position.set(0, 8.38, 2.5);
     ceilingAreaRear.lookAt(0, 0, 2.5);
-    const deskBounceLight = new THREE.RectAreaLight(0x7dd3fc, 1.35, 3.8, 1.2);
+    const deskBounceLight = new THREE.RectAreaLight(0x7dd3fc, 1.8, 3.8, 1.2);
     deskBounceLight.position.set(0, 1.36, -3.45);
     deskBounceLight.lookAt(0, 2.8, -2.0);
-    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.6, 4.8, 1.9);
+    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 5.2, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
-    const floorBounceLight = new THREE.RectAreaLight(0x94a3b8, 0.90, 10.0, 8.0);
+    const floorBounceLight = new THREE.RectAreaLight(0x94a3b8, 1.35, 10.0, 8.0);
     floorBounceLight.position.set(0, 0.08, 0.5);
     floorBounceLight.lookAt(0, 6.0, 0.5);
     const wofBounceLight = new THREE.RectAreaLight(0xffedd5, 1.45, 7.5, 3.0);
@@ -1783,7 +1783,7 @@
       can.position.set(-6.6, 8.28, sz); can.rotation.z = 0.48;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xfff7ed }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = 0.48; lens.position.set(-6.56, 8.18, sz);
-      const gSpot = new THREE.SpotLight(0xfff7ed, 56, 15, 0.68, 0.90, 2.0);
+      const gSpot = new THREE.SpotLight(0xfff7ed, 180, 16, 0.68, 0.90, 2.0);
       gSpot.position.set(-6.5, 8.18, sz);
       gSpot.target.position.set(-8.95, 4.2, sz);
       if (gi === 1) {
@@ -1869,7 +1869,7 @@
       can.position.set(4.8, 8.28, bz); can.rotation.z = -0.32;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.32; lens.position.set(4.84, 8.17, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 74, 16, 0.52, 0.88, 2.0);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 380, 18, 0.54, 0.88, 2.0);
       baySpot.position.set(4.85, 8.15, bz);
       baySpot.target.position.set(7.0, 1.0, bz);
       if (bi === 1) {
