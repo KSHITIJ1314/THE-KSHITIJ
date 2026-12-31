@@ -592,8 +592,9 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    renderer.shadowMap.autoUpdate = true;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -657,7 +658,7 @@
     envScene.add(envCeiling, envCeilingRear, envWarm, envCyan, envMon, envFloor);
     scene.environment = pmremGen.fromScene(envScene, 0.03).texture;
     scene.environmentIntensity = 0.62;
-    const composerTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: THREE.HalfFloatType });
+    const composerTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 2, type: THREE.HalfFloatType });
     const composer = new EffectComposer(renderer, composerTarget);
     composer.setPixelRatio(renderer.getPixelRatio());
     composer.addPass(new RenderPass(scene, camera));
@@ -1016,7 +1017,7 @@
           if (child.isSpotLight || child.isPointLight) child.decay = 2.0;
           if (n === 'BL_CeilingSun') {
             child.intensity = 1.85;
-            child.castShadow = true;
+            child.castShadow = enteredRoom;
             child.shadow.mapSize.set(1024, 1024);
             child.shadow.camera.left = -9; child.shadow.camera.right = 9;
             child.shadow.camera.top = 9; child.shadow.camera.bottom = -9;
@@ -1033,7 +1034,7 @@
           } else if (n.startsWith('BL_Tech_Spot_')) {
             child.intensity = 185; child.distance = 18; child.penumbra = 0.85;
             if (n === 'BL_Tech_Spot_1') {
-              child.castShadow = true;
+              child.castShadow = enteredRoom;
               child.shadow.mapSize.set(1024, 1024);
               child.shadow.bias = -0.0003; child.shadow.normalBias = 0.02; child.shadow.radius = 3.5;
             }
@@ -2050,6 +2051,12 @@
       porchLight.visible = true;
       canopyDownSpot.visible = true;
       canopyDownSpot.castShadow = true;
+      if (_studioRoot) {
+        const sSun = _studioRoot.getObjectByName('BL_CeilingSun');
+        const sTech = _studioRoot.getObjectByName('BL_Tech_Spot_1');
+        if (sSun) sSun.castShadow = false;
+        if (sTech) sTech.castShadow = false;
+      }
       renderer.shadowMap.needsUpdate = true;
       controls.enabled = false;
       document.body.classList.remove('entered');
@@ -2282,7 +2289,7 @@
       }
 
       if (typeof window._wledAccent === 'undefined') { window._wledAccent = '#22d3ee'; }
-    if (t - window._lastMonT > 0.20 && camera.position.x > -4.8 && camera.position.x < 4.8) {
+    if (t - window._lastMonT > 0.40 && enteredRoom && camera.position.x > -4.8 && camera.position.x < 4.8) {
       window._lastMonT = t;
       window._monCycle = ((window._monCycle || 0) + 1) % 6;
       drawMonitorScreen(window._monCycle, t, window._wledAccent);
@@ -2300,6 +2307,12 @@
             canopyDownSpot.visible = false;
             canopyDownSpot.castShadow = false;
             enteredRoom = true;
+            if (_studioRoot) {
+              const sSun = _studioRoot.getObjectByName('BL_CeilingSun');
+              const sTech = _studioRoot.getObjectByName('BL_Tech_Spot_1');
+              if (sSun) sSun.castShadow = true;
+              if (sTech) sTech.castShadow = true;
+            }
             renderer.shadowMap.needsUpdate = true;
             entryPhase = 2;
             camGoalPos = DEFAULT_CAM_POS.clone();
@@ -2384,8 +2397,10 @@
           if (didPreload) return;
           didPreload = true;
           try { renderer.compile(scene, camera); } catch (_) {}
-          const f2d = document.getElementById('classic-2d-frame');
-          if (f2d && !f2d.getAttribute('src')) f2d.setAttribute('src', './classic.html');
+          setTimeout(() => {
+            const f2d = document.getElementById('classic-2d-frame');
+            if (f2d && !f2d.getAttribute('src')) f2d.setAttribute('src', './classic.html');
+          }, 2500);
           ld.style.opacity = '0';
           setTimeout(() => { ld.style.display = 'none'; }, 450);
         };
