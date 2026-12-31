@@ -1006,10 +1006,15 @@ $$('.tabs').forEach(function(tl){
 
 /* awards filter */
 var fb=$$('.flt button'),gs=$$('.grp');
-fb.forEach(function(b){b.addEventListener('click',function(){
- fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
- gs.forEach(function(g){g.hidden=!(b.dataset.f==='all'||g.dataset.c===b.dataset.f)});
-})});
+fb.forEach(function(b){
+ var cnt=0;
+ gs.forEach(function(g){if(b.dataset.f==='all'||g.dataset.c===b.dataset.f)cnt+=$$('figure',g).length});
+ if(cnt>0)b.textContent=b.textContent+' ('+cnt+')';
+ b.addEventListener('click',function(){
+  fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  gs.forEach(function(g){g.hidden=!(b.dataset.f==='all'||g.dataset.c===b.dataset.f)});
+ });
+});
 $$('[data-award-filter],[data-highlight]').forEach(function(a){a.addEventListener('click',function(e){
  if(a.dataset.awardFilter){
   var btn=$('.flt button[data-f="'+a.dataset.awardFilter+'"]');
