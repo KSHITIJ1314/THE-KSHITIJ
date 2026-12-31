@@ -868,17 +868,6 @@
     const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(18, 16), new THREE.MeshStandardMaterial({ color: 0x080c14, roughness: 0.92 }));
     ceiling.rotation.x = Math.PI / 2; ceiling.position.set(0, 8.5, 1.5); scene.add(ceiling);
 
-    // 4 Corner Architectural Pillars + Floor Baseboards
-    [[-8.85, -6.35], [8.85, -6.35], [-8.85, 9.35], [8.85, 9.35]].forEach(([cx, cz]) => {
-      const col = new THREE.Mesh(new THREE.BoxGeometry(0.36, 8.5, 0.36), trimMat);
-      col.position.set(cx, 4.25, cz); scene.add(col);
-    });
-    const bbBack = new THREE.Mesh(new THREE.BoxGeometry(18, 0.18, 0.08), trimMat); bbBack.position.set(0, 0.09, -6.46);
-    const bbFront = new THREE.Mesh(new THREE.BoxGeometry(18, 0.18, 0.08), trimMat); bbFront.position.set(0, 0.09, 9.46);
-    const bbLeft = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 16), trimMat); bbLeft.position.set(-8.96, 0.09, 1.5);
-    const bbRight = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 16), trimMat); bbRight.position.set(8.96, 0.09, 1.5);
-    scene.add(bbBack, bbFront, bbLeft, bbRight);
-
     // Dual Overhead Studio Linear Fixtures (Front Key z = -2.5, Rear Soft Fill z = +2.5)
     [-2.5, 2.5].forEach((cz, ci) => {
       const cHousing = new THREE.Mesh(new RoundedBoxGeometry(6.8, 0.08, 0.42, 2, 0.015), trimMat);
@@ -993,48 +982,10 @@
     registerInteractive(enterSign, 'enterDoor', 'Open Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
 
-    // Plush Woven Area Rug under Battlestation + Subtle WLED Perimeter Trim
-    const rug = new THREE.Mesh(
-      new RoundedBoxGeometry(10.2, 0.035, 5.8, 3, 0.015),
-      new THREE.MeshStandardMaterial({ color: 0x0d1320, roughness: 0.96 })
-    );
-    rug.position.set(0, 0.018, -3.5); rug.receiveShadow = true; scene.add(rug);
-    const rugTrim = new THREE.Mesh(
-      new RoundedBoxGeometry(10.26, 0.014, 5.86, 2, 0.006),
-      matWledEmissive
-    );
-    rugTrim.position.set(0, 0.008, -3.5); scene.add(rugTrim);
+    // Load Full Blender Architectural Studio Room (Coffered Ceiling, Corner Pilasters, Walnut Acoustic Slats, Diffusers & Motorized Desk)
+    loadGLB('./models/studio_room.glb', scene, null, { scale: 1.0 });
 
-    // Main Carbon-Walnut Beveled Standing Desk (8.4m x 2.4m)
-    const deskTop = new THREE.Mesh(new RoundedBoxGeometry(8.4, 0.16, 2.4, 5, 0.04), matDarkDesk);
-    deskTop.position.set(0, 1.45, DZ); deskTop.castShadow = true; deskTop.receiveShadow = true; deskGroup.add(deskTop);
-    const deskMat = new THREE.Mesh(new RoundedBoxGeometry(3.8, 0.025, 1.18, 3, 0.01), new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.92 }));
-    deskMat.position.set(-0.15, 1.54, DZ + 0.45); deskMat.receiveShadow = true; deskGroup.add(deskMat);
-    const deskMatTrim = new THREE.Mesh(new RoundedBoxGeometry(3.84, 0.012, 1.22, 2, 0.005), matWledEmissive);
-    deskMatTrim.position.set(-0.15, 1.532, DZ + 0.45); deskGroup.add(deskMatTrim);
-
-    // Heavy Dual-Column Motorized Standing Legs + Crossbeam + Cable Tray
-    [-3.6, 3.6].forEach((x) => {
-      const legOuter = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.85, 0.22, 3, 0.03), matMetal);
-      legOuter.position.set(x, 0.45, DZ); legOuter.castShadow = true;
-      const legInner = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.72, 0.16, 3, 0.025), matChairBlack);
-      legInner.position.set(x, 1.05, DZ); legInner.castShadow = true;
-      const foot = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.08, 1.9, 3, 0.03), matMetal);
-      foot.position.set(x, 0.04, DZ); foot.castShadow = true;
-      deskGroup.add(legOuter, legInner, foot);
-    });
-    const underCrossbeam = new THREE.Mesh(new RoundedBoxGeometry(7.0, 0.1, 0.12, 2, 0.02), matMetal);
-    underCrossbeam.position.set(0, 1.28, DZ - 0.35);
-    const cableTray = new THREE.Mesh(new RoundedBoxGeometry(5.2, 0.12, 0.24, 2, 0.02), matChairBlack);
-    cableTray.position.set(0, 1.25, DZ - 0.75);
-    deskGroup.add(underCrossbeam, cableTray);
-
-    // Acoustic Wood-Slat & Framed Kshitij Portrait Above Monitors (z = -6.5)
-    for (let sx = -4.6; sx <= 4.6; sx += 0.28) {
-      if (Math.abs(sx) < 2.6) continue;
-      const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 6.2, 0.06, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x2a1e16, roughness: 0.72 }));
-      slat.position.set(sx, 3.3, -6.46); scene.add(slat);
-    }
+    // Vertical Neon Coves & RectAreaLights Flanking Acoustic Walnut Slats (z = -6.5)
     [-4.78, 4.78].forEach((cx) => {
       const cove = new THREE.Mesh(new RoundedBoxGeometry(0.03, 6.1, 0.03, 1, 0.008), matWledEmissive);
       cove.position.set(cx, 3.3, -6.46); scene.add(cove);
@@ -1753,19 +1704,7 @@
     rightWall.rotation.y = -Math.PI / 2; rightWall.position.set(9.0, 4.25, 1.5); rightWall.receiveShadow = true;
     scene.add(rightWall);
 
-    // Architectural Backing Panel & Top Cornice on Right Wall (matching Left Wall)
-    const bayBacking = new THREE.Mesh(
-      new RoundedBoxGeometry(0.03, 6.2, 10.6, 2, 0.015),
-      new THREE.MeshStandardMaterial({ color: 0x0b101a, roughness: 0.85, metalness: 0.15 })
-    );
-    bayBacking.position.set(8.98, 3.1, 1.2);
-    const bayCornice = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.1, 10.65, 2, 0.02), trimMat);
-    bayCornice.position.set(8.9, 6.22, 1.2);
-    const bayTrimTop = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.035, 10.62, 2, 0.01), matWledEmissive);
-    bayTrimTop.position.set(8.95, 6.16, 1.2);
-    scene.add(bayBacking, bayCornice, bayTrimTop);
-
-    // Center-Top "PROJECTS BAY" Sign on Right Wall (Modern Dark-Glass)
+    // Center-Top "TECH MUSEUM" Sign on Right Wall (Modern Dark-Glass)
     const pSignC = document.createElement('canvas'); pSignC.width = 1536; pSignC.height = 280;
     const psctx = pSignC.getContext('2d');
     drawStudioCard(psctx, 1536, 280, '#38bdf8', true);
