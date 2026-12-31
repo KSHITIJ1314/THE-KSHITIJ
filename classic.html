@@ -663,24 +663,44 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <section class="ch" id="neurocom">
 <div class="wrap">
 <div class="cn">Chapter 4 &middot; Dec 2026</div>
-<h2>NeuroComm: a voice for the locked-in</h2>
+<h2>NeuroComm: where thought finds its voice</h2>
 <p class="lede">NeuroComm is a non-invasive Brain-Computer Interface (BCI) communication system for people with Locked-In Syndrome (LIS), combining scalp EEG, neural decoding, and language-model assistance with user-confirmed authorship and chosen emotional tone.</p>
 <div class="chips"><span class="chip">Research proposal &amp; system design</span><span class="chip glow">IRIS Public Choice Project 2024</span><span class="chip">Kshitij Kumar Singh and Syed Rayaan Alam</span></div>
+<div class="facts">
+<div class="fact"><b>250 Hz</b><span>Minimum scalp EEG sampling rate across 10&ndash;20 channels</span></div>
+<div class="fact"><b>0.5&ndash;30 Hz</b><span>Zero-phase band-pass window for P300 ERP extraction</span></div>
+<div class="fact"><b>+300 ms</b><span>Oddball P300 target latency with RSVP gaze-free fallback</span></div>
+<div class="fact"><b>100%</b><span>User-confirmed authorship &amp; explicit tone selection</span></div>
+</div>
 <div class="cols"><div>
+<div class="quote" style="margin-top:0">
+<p>In Locked-In Syndrome, the mind remains completely awake, aware, and full of things to say — yet the body cannot speak a single word.</p>
+<p>We asked: what if a non-invasive headset could let someone write and speak with dignity, without ever guessing their intent or emotion behind their back?</p>
+</div>
 <h3>The problem</h3>
 <p>People with Locked-In Syndrome (LIS) have preserved consciousness but little or no ability to speak or move. Early access methods such as blinks, eye-tracking, or partner-assisted spelling can suffer from fatigue and variable motor control. NeuroComm explores a non-invasive EEG route that depends less on muscle control.</p>
+</div><div>
 <h3>The idea</h3>
 <p>NeuroComm pairs a visual P300 event-related potential (ERP) interface with probabilistic EEG–language fusion and a strict authorship safeguard: the system suggests words separately, and <b>nothing is spoken or sent until the user confirms</b>. For emotional expression, users deliberately pick a tone (such as neutral, warm, happy, sad, frustrated, or urgent); the system never guesses emotion from brain signals.</p>
-</div><div>
-<h3>Proposed system and methodology</h3>
+<h3>Proposed system &amp; methodology</h3>
 <ul>
 <li><b>Signal acquisition &amp; preprocessing:</b> multichannel scalp EEG (&ge;250 Hz) using a visual P300 speller (with RSVP fallback for users who cannot shift gaze reliably), 0.5&ndash;30 Hz band-pass filtering, and blink/muscle/contact artifact checks.</li>
 <li><b>Neural decoding:</b> linear discriminant analysis (LDA) baseline compared against <b>EEGNet</b> (compact CNN), with user-specific calibration, transfer learning studies, and session-separated testing.</li>
 <li><b>Language &amp; EEG fusion:</b> Bayesian fusion combining EEG evidence with language-model probabilities, keeping rare words and names selectable.</li>
-<li><b>Staged evaluation plan:</b> 1) Offline on public P300 datasets &rarr; 2) Feasibility in adults without motor impairment &rarr; 3) Supervised pilot with classical/incomplete LIS &rarr; 4) Home study with caregivers.</li>
-<li><b>Ethics &amp; research integrity:</b> aligned with ICMR National Ethical Guidelines (2017) and UNESCO's Recommendation on the Ethics of Neurotechnology (Nov 2025), with accessible repeated consent, encrypted/pseudonymised neural data, and no claim of effectiveness in complete locked-in state.</li>
+<li><b>Staged evaluation &amp; ethics:</b> 4-stage clinical roadmap aligned with ICMR (2017) &amp; UNESCO Neurotechnology Ethics (Nov 2025), with repeated consent and no claim of effectiveness in complete locked-in state.</li>
 </ul>
 </div></div>
+
+<div class="tabs" role="tablist" aria-label="NeuroComm architecture">
+<button role="tab" aria-selected="true" data-p="nc1">Signal &amp; decoding</button>
+<button role="tab" aria-selected="false" data-p="nc2">Authorship &amp; tone</button>
+<button role="tab" aria-selected="false" data-p="nc3">4-stage evaluation</button>
+<button role="tab" aria-selected="false" data-p="nc4">Ethics &amp; governance</button>
+</div>
+<div class="panel" id="nc1"><h4>Signal acquisition &amp; neural decoding</h4><ul><li><b>Visual P300 + RSVP fallback:</b> Standard row-column P300 speller for users with reliable gaze, plus Rapid Serial Visual Presentation (RSVP) at fixation for users who cannot shift gaze reliably.</li><li><b>Preprocessing:</b> &ge;250 Hz scalp EEG, 0.5&ndash;30 Hz band-pass filtering, notch filtering, and automated blink, EMG, and electrode-impedance artifact checks (&lt; 5 k&Omega; target).</li><li><b>Decoding benchmark:</b> Shrinkage LDA baseline compared against compact CNN <b>EEGNet</b> with per-user calibration, cross-session transfer learning, and strict session-separated evaluation.</li></ul></div>
+<div class="panel" id="nc2" hidden><h4>Authorship safeguard &amp; deliberate emotional tone</h4><ul><li><b>Separated suggestion tray:</b> Language-model predictions are displayed in a distinct candidate buffer and never auto-appended into the spoken sentence.</li><li><b>Explicit confirm gate:</b> Nothing is committed to text output or neural TTS speech until the user triggers an intentional confirm selection.</li><li><b>User-chosen tone:</b> Users explicitly pick an expressive tone (neutral default, warm, happy, sad, frustrated, or urgent); emotion is never inferred passively from EEG.</li></ul></div>
+<div class="panel" id="nc3" hidden><h4>Four-stage validation protocol</h4><ul><li><b>Stage 1 — Offline benchmarks:</b> Cross-session accuracy, ITR (bits/min), and Bayesian EEG&ndash;LM fusion gains on public P300 datasets.</li><li><b>Stage 2 — Healthy adult feasibility:</b> End-to-end latency, confirm-gate error rate, and RSVP vs. matrix speller usability.</li><li><b>Stage 3 — Supervised LIS pilot:</b> Clinical feasibility with classical and incomplete Locked-In Syndrome participants under medical oversight.</li><li><b>Stage 4 — Caregiver home study:</b> Longitudinal setup time, electrode comfort, and daily communication independence.</li></ul></div>
+<div class="panel" id="nc4" hidden><h4>Ethics, consent &amp; scope boundaries</h4><ul><li><b>Standards alignment:</b> Designed around ICMR National Ethical Guidelines (2017) and UNESCO's Recommendation on the Ethics of Neurotechnology (Nov 2025).</li><li><b>Privacy &amp; consent:</b> Accessible repeated consent protocols, encrypted local buffering, and pseudonymised neural recordings.</li><li><b>Honest clinical scope:</b> Explicitly makes no claim of effectiveness in complete locked-in state (CLIS), focusing on classical and incomplete LIS.</li></ul></div>
 
 <div class="diag">
 <svg viewBox="0 0 960 190" role="img" aria-label="Proposed NeuroComm pipeline: EEG acquisition, Preprocessing, Neural decoding and language fusion, Language assistance, User edits picks a tone and confirms, and Output text and synthetic speech.">
@@ -717,7 +737,7 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 <p>NeuroComm is a research proposal and system design, with a staged evaluation protocol and ethical framework ready for offline P300 benchmarking and supervised pilot studies.</p>
 <p><b>Published in IRJET &amp; Zenodo:</b> <a href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">IRJET Vol. 13, Issue 12 (Dec 2026)</a> · <a href="https://doi.org/10.5281/zenodo.24725673" target="_blank" rel="noopener">Zenodo (DOI: 10.5281/zenodo.24725673)</a> · <a href="papers/NeuroComm-Research-Paper.pdf" target="_blank" rel="noopener">PDF (6 pages)</a></p>
 </div></div>
-<div class="gal "><figure><a href="images/full/n-1.jpg" data-cap="NeuroComm stall at IRIS National Fair 2024"><img src="images/thumb/n-1.jpg" alt="NeuroComm stall at IRIS National Fair 2024" loading="lazy"><figcaption>NeuroComm stall at IRIS National Fair 2024</figcaption></a></figure><figure><a href="images/full/n-2.jpg" data-cap="Most Public View Award 2024: school congratulation graphic"><img src="images/thumb/n-2.jpg" alt="Most Public View Award 2024: school congratulation graphic" loading="lazy"><figcaption>Most Public View Award 2024: school congratulation graphic</figcaption></a></figure><figure><a href="images/full/i-1.jpg" data-cap="At the IRIS National Fair 2024 entrance, Delhi"><img src="images/thumb/i-1.jpg" alt="At the IRIS National Fair 2024 entrance, Delhi" loading="lazy"><figcaption>At the IRIS National Fair 2024 entrance, Delhi</figcaption></a></figure><figure><a href="images/full/i-2.jpg" data-cap="Finalists wall at IRIS 2024"><img src="images/thumb/i-2.jpg" alt="Finalists wall at IRIS 2024" loading="lazy"><figcaption>Finalists wall at IRIS 2024</figcaption></a></figure><figure><a href="images/full/i-3.jpg" data-cap="IRIS 2024 finalist badge"><img src="images/thumb/i-3.jpg" alt="IRIS 2024 finalist badge" loading="lazy"><figcaption>IRIS 2024 finalist badge</figcaption></a></figure></div>
+<div class="gal "><figure><a href="images/full/n-1.jpg" data-cap="NeuroComm stall at IRIS National Fair 2024"><img src="images/thumb/n-1.jpg" alt="NeuroComm stall at IRIS National Fair 2024" loading="lazy"><figcaption>NeuroComm stall at IRIS National Fair 2024</figcaption></a></figure><figure><a href="images/full/n-2.jpg" data-cap="Most Public View Award 2024: school congratulation graphic"><img src="images/thumb/n-2.jpg" alt="Most Public View Award 2024: school congratulation graphic" loading="lazy"><figcaption>Most Public View Award 2024: school congratulation graphic</figcaption></a></figure><figure><a href="images/full/i-1.jpg" data-cap="At the IRIS National Fair 2024 entrance, Delhi"><img src="images/thumb/i-1.jpg" alt="At the IRIS National Fair 2024 entrance, Delhi" loading="lazy"><figcaption>At the IRIS National Fair 2024 entrance, Delhi</figcaption></a></figure><figure><a href="images/full/i-2.jpg" data-cap="Finalists wall at IRIS 2024"><img src="images/thumb/i-2.jpg" alt="Finalists wall at IRIS 2024" loading="lazy"><figcaption>Finalists wall at IRIS 2024</figcaption></a></figure><figure><a href="images/full/i-3.jpg" data-cap="IRIS 2024 finalist badge"><img src="images/thumb/i-3.jpg" alt="IRIS 2024 finalist badge" loading="lazy"><figcaption>IRIS 2024 finalist badge</figcaption></a></figure><figure><a href="images/full/iris-cert.jpg" data-cap="IRIS National Fair 2024 — Public Choice Project Award Certificate"><img src="images/thumb/iris-cert.jpg" alt="IRIS National Fair 2024 Public Choice Project Award Certificate" loading="lazy"><figcaption>IRIS 2024 Public Choice Project Award</figcaption></a></figure></div>
 </div>
 </section>
 
@@ -973,11 +993,15 @@ if('IntersectionObserver' in window){
 }else cs.forEach(function(c){c.textContent=c.dataset.n});
 
 /* tabs */
-var tb=$$('.tabs button');
-tb.forEach(function(b){b.addEventListener('click',function(){
- tb.forEach(function(x){x.setAttribute('aria-selected',x===b)});
- $$('.panel').forEach(function(p){p.hidden=p.id!==b.dataset.p});
-})});
+$$('.tabs').forEach(function(tl){
+ var sec=tl.closest('section,.drawer-body')||document;
+ var btns=$$('button',tl);
+ var panels=$$('.panel',sec);
+ btns.forEach(function(b){b.addEventListener('click',function(){
+  btns.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  panels.forEach(function(p){p.hidden=p.id!==b.dataset.p});
+ })});
+});
 
 /* awards filter */
 var fb=$$('.flt button'),gs=$$('.grp');
