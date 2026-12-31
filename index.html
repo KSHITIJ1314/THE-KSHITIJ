@@ -779,8 +779,11 @@
       entryGroup.add(pPillar, pLed);
     });
     const threshold = new THREE.Mesh(new RoundedBoxGeometry(2.42, 0.035, 0.34, 2, 0.008), trimMat); threshold.position.set(0, 0.018, 9.5);
+    const thresholdLed = new THREE.Mesh(new RoundedBoxGeometry(1.94, 0.012, 0.025, 1, 0.004), portalLedMat);
+    thresholdLed.position.set(0, 0.036, 9.56);
+    entryGroup.add(thresholdLed);
     // Exterior Vertical Wood-Slat Porch Accent Panels Flanking the Door
-    const extSlatMat = new THREE.MeshStandardMaterial({ color: 0x331f13, roughness: 0.62, metalness: 0.1 });
+    const extSlatMat = new THREE.MeshStandardMaterial({ color: 0x3b2416, roughness: 0.56, metalness: 0.12 });
     [-1, 1].forEach((side) => {
       for (let i = 0; i < 6; i++) {
         const sx = side * (1.38 + i * 0.18);
@@ -790,49 +793,73 @@
       }
     });
 
-    // Sleek "KSHITIJ // STUDIOS" Fascia Centered Above Portal (Modern Dark-Glass)
+    // Sleek "KSHITIJ STUDIO" Fascia + Overhead Soffit Canopy & Downlight Bar
     const entC = document.createElement('canvas'); entC.width = 1024; entC.height = 256;
     const ectx = entC.getContext('2d');
     drawStudioCard(ectx, 1024, 256, '#38bdf8', true);
     ectx.fillStyle = '#38bdf8'; ectx.font = 'bold 28px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
-    ectx.fillText('WELCOME TO', 512, 74);
+    ectx.fillText('ENTER STUDIO', 512, 74);
     ectx.fillStyle = '#f8fafc'; ectx.font = 'bold 88px Inter, sans-serif';
     ectx.fillText('KSHITIJ STUDIO', 512, 178);
     const entTex = crispTex(entC);
     const enterBox = new THREE.Mesh(new RoundedBoxGeometry(2.15, 0.48, 0.1, 2, 0.02), trimMat); enterBox.position.set(0, 3.64, 9.52);
     const enterSign = new THREE.Mesh(new THREE.PlaneGeometry(2.04, 0.4), new THREE.MeshStandardMaterial({ map: entTex, emissiveMap: entTex, emissive: 0xffffff, emissiveIntensity: 0.95 }));
     enterSign.position.set(0, 3.64, 9.575);
+    const canopy = new THREE.Mesh(new RoundedBoxGeometry(2.9, 0.10, 0.65, 2, 0.02), trimMat);
+    canopy.position.set(0, 4.08, 9.78);
+    const canopyLed = new THREE.Mesh(new RoundedBoxGeometry(2.5, 0.018, 0.06, 1, 0.005), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xe0f2fe, emissiveIntensity: 2.2 }));
+    canopyLed.position.set(0, 4.025, 9.86);
+    entryGroup.add(canopy, canopyLed);
 
-    // Sleek Architectural Studio Door (Matte Graphite + Brushed Inlays + Vertical Pull Bar)
+    // Redesigned Architectural Glass & Anodized Studio Door (Hinged RIGHT, Opening LEFT & INWARDS)
     const doorPivot = new THREE.Group();
-    doorPivot.position.set(-0.95, 0, 9.46);
-    doorPivot.rotation.y = -0.23;
-    const doorMat = new THREE.MeshStandardMaterial({ color: 0x141923, roughness: 0.36, metalness: 0.45 });
-    const inlayMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.22, metalness: 0.85 });
-    const doorLeaf = new THREE.Mesh(new RoundedBoxGeometry(1.9, 3.12, 0.1, 3, 0.02), doorMat);
-    doorLeaf.position.set(0.95, 1.56, 0); doorLeaf.castShadow = true;
-    doorPivot.add(doorLeaf);
-    [0.62, 1.24, 1.86, 2.48].forEach((iy) => {
-      const inlay = new THREE.Mesh(new RoundedBoxGeometry(1.66, 0.014, 0.106, 1, 0.004), inlayMat);
-      inlay.position.set(0.95, iy, 0); doorPivot.add(inlay);
+    doorPivot.position.set(0.95, 0, 9.46);
+    doorPivot.rotation.y = -0.10;
+    const doorMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.30, metalness: 0.62 });
+    const inlayMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.20, metalness: 0.88 });
+    const doorGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.12, transmission: 0.0, transparent: true, opacity: 0.42, clearcoat: 1.0, clearcoatRoughness: 0.08 });
+    // Solid right acoustic panel + perimeter stiles & rails around left glass vision slot
+    const doorRightPanel = new THREE.Mesh(new RoundedBoxGeometry(1.08, 3.12, 0.095, 3, 0.02), doorMat);
+    doorRightPanel.position.set(-0.54, 1.56, 0); doorRightPanel.castShadow = true;
+    const doorLeftStile = new THREE.Mesh(new RoundedBoxGeometry(0.24, 3.12, 0.095, 3, 0.02), doorMat);
+    doorLeftStile.position.set(-1.78, 1.56, 0); doorLeftStile.castShadow = true;
+    const doorTopRail = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.30, 0.095, 2, 0.015), doorMat);
+    doorTopRail.position.set(-1.37, 2.97, 0);
+    const doorBotRail = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.34, 0.095, 2, 0.015), doorMat);
+    doorBotRail.position.set(-1.37, 0.17, 0);
+    const doorGlass = new THREE.Mesh(new THREE.BoxGeometry(0.58, 2.48, 0.03), doorGlassMat);
+    doorGlass.position.set(-1.37, 1.58, 0);
+    const doorGlassFrame = new THREE.Mesh(new RoundedBoxGeometry(0.60, 2.50, 0.045, 1, 0.005), inlayMat);
+    doorGlassFrame.position.set(-1.37, 1.58, -0.02);
+    // Wait: don't occlude glass! Use thin vertical trim mullions instead of solid frame:
+    const glassTrimL = new THREE.Mesh(new RoundedBoxGeometry(0.02, 2.50, 0.102, 1, 0.004), portalLedMat);
+    glassTrimL.position.set(-1.66, 1.58, 0);
+    const glassTrimR = new THREE.Mesh(new RoundedBoxGeometry(0.02, 2.50, 0.102, 1, 0.004), inlayMat);
+    glassTrimR.position.set(-1.08, 1.58, 0);
+    doorPivot.add(doorRightPanel, doorLeftStile, doorTopRail, doorBotRail, doorGlass, glassTrimL, glassTrimR);
+    [0.68, 1.32, 1.96, 2.58].forEach((iy) => {
+      const inlay = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.016, 0.102, 1, 0.004), inlayMat);
+      inlay.position.set(-0.54, iy, 0); doorPivot.add(inlay);
     });
-    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.18, metalness: 0.92 });
-    const pullBar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.35, 16), steelMat);
-    pullBar.position.set(1.68, 1.52, 0.11);
-    [1.02, 2.02].forEach((sy) => {
-      const standoff = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.08, 12), steelMat);
-      standoff.rotation.x = Math.PI / 2; standoff.position.set(1.68, sy, 0.07);
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.16, metalness: 0.94 });
+    const pullBar = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 1.42, 16), steelMat);
+    pullBar.position.set(-1.76, 1.52, 0.115);
+    const pullBarIn = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.25, 16), steelMat);
+    pullBarIn.position.set(-1.76, 1.52, -0.105);
+    [1.00, 2.04].forEach((sy) => {
+      const standoff = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.22, 12), steelMat);
+      standoff.rotation.x = Math.PI / 2; standoff.position.set(-1.76, sy, 0.005);
       doorPivot.add(standoff);
     });
-    doorPivot.add(pullBar);
+    doorPivot.add(pullBar, pullBarIn);
     // Interior Door Frame & Exit Plaque on Inside of Front Wall (visible inside room!)
     const intJambL = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.22, 2, 0.02), trimMat); intJambL.position.set(-1.02, 1.62, 9.42);
     const intJambR = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.22, 2, 0.02), trimMat); intJambR.position.set(1.02, 1.62, 9.42);
     const intJambT = new THREE.Mesh(new RoundedBoxGeometry(2.18, 0.14, 0.24, 2, 0.02), trimMat); intJambT.position.set(0, 3.22, 9.42);
     const intDoorPanel = new THREE.Mesh(new RoundedBoxGeometry(1.9, 3.12, 0.08, 3, 0.02), doorMat);
-    intDoorPanel.position.set(0, 1.56, 9.45);
+    intDoorPanel.position.set(0, 1.56, 9.45); intDoorPanel.visible = false;
     const intHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.2, 16), steelMat);
-    intHandle.position.set(-0.72, 1.52, 9.36);
+    intHandle.position.set(-0.72, 1.52, 9.36); intHandle.visible = false;
     const exitC = document.createElement('canvas'); exitC.width = 1024; exitC.height = 256;
     const exctx = exitC.getContext('2d');
     drawStudioCard(exctx, 1024, 256, '#f59e0b', true);
@@ -844,21 +871,21 @@
     const intSign = new THREE.Mesh(new THREE.PlaneGeometry(2.04, 0.4), new THREE.MeshStandardMaterial({ map: exitTex, emissiveMap: exitTex, emissive: 0xffffff, emissiveIntensity: 0.75 }));
     intSign.rotation.y = Math.PI; intSign.position.set(0, 3.64, 9.41);
     scene.add(intJambL, intJambR, intJambT, intDoorPanel, intHandle, intSign);
-    const kickPlate = new THREE.Mesh(new RoundedBoxGeometry(1.86, 0.22, 0.11, 2, 0.01), trimMat);
-    kickPlate.position.set(0.95, 0.12, 0); doorPivot.add(kickPlate);
+    const kickPlate = new THREE.Mesh(new RoundedBoxGeometry(1.86, 0.22, 0.105, 2, 0.01), trimMat);
+    kickPlate.position.set(-0.95, 0.12, 0); doorPivot.add(kickPlate);
     const doorBrassMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.2, metalness: 0.9 });
     [0.5, 1.56, 2.62].forEach((hy) => {
       const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.12, 12), doorBrassMat);
-      hinge.position.set(0.02, hy, 0.05); doorPivot.add(hinge);
+      hinge.position.set(-0.02, hy, 0.05); doorPivot.add(hinge);
     });
 
-    // Natural Physical Studio Light Spilling Through Cracked Door (no boxy fake floor plane)
-    const doorSpot = new THREE.SpotLight(0xdbeafe, 68, 20, 0.36, 0.88, 1.5);
-    doorSpot.position.set(0.25, 2.35, 8.0);
-    doorSpot.target.position.set(0.75, 0.0, 14.2);
-    const porchLight = new THREE.SpotLight(0xe0f2fe, 22, 18, 0.78, 0.85, 1.3);
-    porchLight.position.set(0, 5.2, 13.0);
-    porchLight.target.position.set(0, 1.7, 9.4);
+    // Studio Light Spilling Out Through Left Opening + Overhead Porch Canopy Wash
+    const doorSpot = new THREE.SpotLight(0x7dd3fc, 85, 22, 0.42, 0.88, 1.4);
+    doorSpot.position.set(-0.45, 2.35, 7.8);
+    doorSpot.target.position.set(-0.90, 0.0, 14.5);
+    const porchLight = new THREE.SpotLight(0xeef6ff, 42, 20, 0.84, 0.85, 1.15);
+    porchLight.position.set(0, 4.4, 12.6);
+    porchLight.target.position.set(0, 1.6, 9.5);
     entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, doorSpot, doorSpot.target, porchLight, porchLight.target);
     scene.add(entryGroup);
     camera.position.copy(ENTRY_CAM_POS);
@@ -979,8 +1006,8 @@
         if (opts.onLoad) opts.onLoad(root);
       });
     }
-    registerInteractive(doorPivot, 'enterDoor', 'Open Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
-    registerInteractive(enterSign, 'enterDoor', 'Open Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
+    registerInteractive(doorPivot, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
+    registerInteractive(enterSign, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
 
     // Load Full Blender Architectural Studio Room (Coffered Ceiling, Corner Pilasters, Walnut Acoustic Slats, Diffusers & Motorized Desk)
@@ -2240,7 +2267,7 @@
       drawMonitorScreen(window._monCycle, t, window._wledAccent);
     }
       if (!enteredRoom) {
-        const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.32 : -0.23);
+        const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.58 : -0.10);
         doorPivot.rotation.y += (doorTargetRot - doorPivot.rotation.y) * 0.08;
         if (entryPhase === 1) {
           camGoalPos = new THREE.Vector3(0, 2.75, 7.4);
@@ -2249,6 +2276,8 @@
             extFloor.visible = false;
             doorSpot.visible = false;
             porchLight.visible = false;
+            intDoorPanel.visible = true;
+            intHandle.visible = true;
             enteredRoom = true;
             entryPhase = 2;
             camGoalPos = DEFAULT_CAM_POS.clone();
@@ -2304,7 +2333,7 @@
   </script>
 <iframe id="classic-2d-frame" title="Kshitij Portfolio 2D" class="fixed inset-0 w-full h-full border-0 z-40 hidden bg-[#0f1115]"></iframe>
 <div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next">&#8250;</button></div>
-<div id="entry-hint" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-full px-5 py-2 flex items-center gap-2.5 pointer-events-none"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span class="font-mono-tech text-xs tracking-wider text-slate-200 uppercase">Click the door to open studio</span></div>
+<div id="entry-hint" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-full px-5 py-2 flex items-center gap-2.5 pointer-events-none"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span class="font-mono-tech text-xs tracking-wider text-slate-200 uppercase">Click the door to enter studio</span></div>
 <script>
 (function(){
   const frame = document.getElementById("classic-2d-frame");
