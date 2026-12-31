@@ -1859,7 +1859,7 @@
     const pedMat = new THREE.MeshStandardMaterial({ color: 0x182030, roughness: 0.45, metalness: 0.28 });
     const techTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 9.6, 1, 0.01), trimMat);
     techTrack.position.set(4.8, 8.42, 1.2); scene.add(techTrack);
-    [-2.4, 0.1, 2.5, 4.8].forEach((bz) => {
+    [-2.4, 0.1, 2.5, 4.8].forEach((bz, bi) => {
       const alcove = new THREE.Mesh(
         new RoundedBoxGeometry(0.05, 4.5, 2.34, 2, 0.015),
         new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
