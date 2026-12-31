@@ -1114,8 +1114,8 @@
     calFace.position.set(0, 0.20, 0.092); calFace.rotation.x = -0.28;
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
-    const calClickMarker = makeClickMarker(0.26, 0.14, '#facc15');
-    calClickMarker.position.set(2.04, 1.74, DZ + 0.86);
+    const calClickMarker = makeClickMarker(0.34, 0.185, '#facc15');
+    calClickMarker.position.set(2.06, 1.74, DZ + 0.90);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.6, 2.35, DZ + 2.3), new THREE.Vector3(1.62, 1.74, DZ + 0.86));
@@ -1142,8 +1142,8 @@
     const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
-    const projClickMarker = makeClickMarker(0.26, 0.14, '#facc15');
-    projClickMarker.position.set(-0.54, 0.24, 0.02);
+    const projClickMarker = makeClickMarker(0.34, 0.185, '#facc15');
+    projClickMarker.position.set(-0.56, 0.24, 0.06);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
@@ -1563,6 +1563,7 @@
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
       sp.renderOrder = 10;
       sp.scale.set(scaleW, scaleH, 1);
+      sp.userData.baseScale = [scaleW, scaleH];
       return sp;
     }
 
@@ -2339,12 +2340,12 @@
       deskClickMarker.position.y = 1.32 + Math.sin(t * 3.0) * 0.025;
       wallClickMarker.position.y = 2.62 + Math.sin(t * 3.0 + 1.0) * 0.04;
       calClickMarker.position.y = 1.74 + Math.sin(t * 3.0 + 2.0) * 0.012;
-      projClickMarker.position.y = 0.62 + Math.sin(t * 3.0 + 3.0) * 0.015;
+      projClickMarker.position.y = 0.24 + Math.sin(t * 3.0 + 3.0) * 0.012;
       const pulseS = 1.0 + Math.sin(t * 4.0) * 0.045;
-      deskClickMarker.scale.setScalar(pulseS);
-      wallClickMarker.scale.setScalar(pulseS);
-      calClickMarker.scale.setScalar(pulseS);
-      projClickMarker.scale.setScalar(pulseS);
+      [deskClickMarker, wallClickMarker, calClickMarker, projClickMarker].forEach((m) => {
+        const bs = m.userData.baseScale;
+        if (bs) m.scale.set(bs[0] * pulseS, bs[1] * pulseS, 1);
+      });
       if (typeof studioMotes !== 'undefined') studioMotes.position.y = Math.sin(t * 0.55) * 0.08;
       if (typeof window._wasdTick === 'function') window._wasdTick();
       controls.update();
