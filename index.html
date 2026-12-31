@@ -879,13 +879,11 @@
     const bbRight = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 16), trimMat); bbRight.position.set(8.96, 0.09, 1.5);
     scene.add(bbBack, bbFront, bbLeft, bbRight);
 
-    // Overhead Studio Linear Fixture (z = -2.5) + Full 3-Point Studio & System Lighting
+    // Dual Overhead Studio Linear Fixtures (Front Key z = -2.5, Rear Soft Fill z = +2.5)
     [-2.5, 2.5].forEach((cz, ci) => {
       const cHousing = new THREE.Mesh(new RoundedBoxGeometry(6.8, 0.08, 0.42, 2, 0.015), trimMat);
       cHousing.position.set(0, 8.46, cz);
-      const diffMat = ci === 0
-        ? new THREE.MeshBasicMaterial({ color: 0xf1f5f9 })
-        : new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.4 });
+      const diffMat = new THREE.MeshBasicMaterial({ color: ci === 0 ? 0xf8fafc : 0x94a3b8 });
       const cDiffuser = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 0.28), diffMat);
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
@@ -898,9 +896,9 @@
     upperWhiteLight.shadow.bias = -0.0004;
     upperWhiteLight.shadow.normalBias = 0.02;
     upperWhiteLight.shadow.radius = 3.0;
-    const deskFillSpot = new THREE.SpotLight(0xe2e8f0, 16, 16, 0.88, 0.95, 1.35);
-    deskFillSpot.position.set(-4.5, 5.0, 3.0);
-    deskFillSpot.target.position.set(0, 1.6, -4.0);
+    const deskFillSpot = new THREE.SpotLight(0xe2e8f0, 18, 18, 0.92, 0.95, 1.35);
+    deskFillSpot.position.set(0, 8.2, 2.5);
+    deskFillSpot.target.position.set(0, 1.6, -3.5);
     const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 3.8, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
@@ -946,7 +944,7 @@
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=manq2', (gltf) => {
+      gltfLoader.load(url + '?v=manq3', (gltf) => {
         const root = gltf.scene;
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
@@ -1048,8 +1046,18 @@
     const deskNeonWallLight = new THREE.RectAreaLight(0x22d3ee, 2.6, 7.6, 0.18);
     deskNeonWallLight.position.set(0, 1.48, -5.92);
     deskNeonWallLight.lookAt(0, 3.6, -6.46);
-    const portraitSpot = new THREE.SpotLight(0xfff7ed, 18, 9.5, 0.62, 0.88, 1.35);
-    portraitSpot.position.set(0, 7.6, -3.2);
+    // Physical Gallery Picture Light Bar above KSHITIJ Portrait (source for portraitSpot)
+    const picArmL = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.03, 0.34, 1, 0.005), matMetal);
+    picArmL.position.set(-0.42, 6.72, -6.32);
+    const picArmR = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.03, 0.34, 1, 0.005), matMetal);
+    picArmR.position.set(0.42, 6.72, -6.32);
+    const picBar = new THREE.Mesh(new RoundedBoxGeometry(1.18, 0.045, 0.06, 2, 0.01), matMetal);
+    picBar.position.set(0, 6.72, -6.16);
+    const picDiffuser = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 0.035), new THREE.MeshBasicMaterial({ color: 0xfff7ed }));
+    picDiffuser.rotation.x = Math.PI / 2; picDiffuser.position.set(0, 6.695, -6.16);
+    scene.add(picArmL, picArmR, picBar, picDiffuser);
+    const portraitSpot = new THREE.SpotLight(0xfff7ed, 20, 8.5, 0.65, 0.88, 1.35);
+    portraitSpot.position.set(0, 6.68, -6.14);
     portraitSpot.target.position.set(0, 4.9, -6.45);
     scene.add(deskNeonWallLight, portraitSpot, portraitSpot.target);
     const wallPhotoFrame = new THREE.Mesh(new RoundedBoxGeometry(1.98, 2.22, 0.05, 3, 0.02), matChairBlack);
@@ -1788,17 +1796,23 @@
       scene.add(m);
     }
 
-    // 4 Architectural Display Alcoves & Overhead Museum Spotlights for Right Projects Bay
+    // 4 Architectural Display Alcoves + Ceiling Track Rail & Physical Spotlight Cans for Tech Museum
+    const techTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 9.6, 1, 0.01), trimMat);
+    techTrack.position.set(6.4, 5.15, 1.2); scene.add(techTrack);
     [-2.4, 0.1, 2.5, 4.8].forEach((bz) => {
       const alcove = new THREE.Mesh(
         new RoundedBoxGeometry(0.05, 4.5, 2.25, 2, 0.015),
         new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
       );
       alcove.position.set(8.95, 2.35, bz);
+      const can = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 0.20, 16), matChairBlack);
+      can.position.set(6.4, 5.02, bz); can.rotation.z = -0.22;
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.072, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
+      lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.22; lens.position.set(6.42, 4.92, bz);
       const baySpot = new THREE.SpotLight(0xf8fafc, 26, 8.5, 0.54, 0.88, 1.35);
-      baySpot.position.set(6.4, 4.9, bz);
+      baySpot.position.set(6.42, 4.90, bz);
       baySpot.target.position.set(6.95, 1.1, bz);
-      scene.add(alcove, baySpot, baySpot.target);
+      scene.add(alcove, can, lens, baySpot, baySpot.target);
     });
 
     // 1) MANZIL V2 SMART WHEELCHAIR (Right Wall Bay, z = -2.4 — Drives Around Podium!)
