@@ -946,7 +946,7 @@
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=neuro250', (gltf) => {
+      gltfLoader.load(url + '?v=pol250', (gltf) => {
         const root = gltf.scene;
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
@@ -1903,6 +1903,9 @@
     const pcGroup = new THREE.Group();
     const kbGroup = new THREE.Group();
     loadGLB('./models/keyboard.glb', kbGroup, pcGroup, { scale: 1.0, x: -0.2, y: 1.54, z: DZ + 0.56 });
+    const kbGlow = new THREE.Mesh(new RoundedBoxGeometry(0.82, 0.012, 0.28, 2, 0.005), matWledEmissive);
+    kbGlow.position.set(-0.2, 1.545, DZ + 0.56);
+    kbGroup.add(kbGlow);
     pcGroup.add(kbGroup);
     // Coiled Aviator Cable + Metallic GX16 Connector
     const cablePts = [];
