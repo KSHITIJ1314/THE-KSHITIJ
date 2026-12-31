@@ -817,7 +817,7 @@
     // Redesigned Architectural Glass & Anodized Studio Door (Hinged RIGHT, Opening LEFT & INWARDS)
     const doorPivot = new THREE.Group();
     doorPivot.position.set(0.95, 0, 9.46);
-    doorPivot.rotation.y = -0.10;
+    doorPivot.rotation.y = 0;
     const doorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.38, metalness: 0.35 });
     const inlayMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.20, metalness: 0.88 });
     const doorGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.12, transmission: 0.0, transparent: true, opacity: 0.42, clearcoat: 1.0, clearcoatRoughness: 0.08 });
@@ -2288,7 +2288,7 @@
       drawMonitorScreen(window._monCycle, t, window._wledAccent);
     }
       if (!enteredRoom) {
-        const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.58 : -0.10);
+        const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.58 : 0);
         if (Math.abs(doorTargetRot - doorPivot.rotation.y) > 0.002) renderer.shadowMap.needsUpdate = true;
         doorPivot.rotation.y += (doorTargetRot - doorPivot.rotation.y) * 0.08;
         if (entryPhase === 1) {
