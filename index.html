@@ -1002,12 +1002,18 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u14', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u15', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
           child.castShadow = true;
           child.receiveShadow = true;
+          if (child.material && child.material.name === 'Arch_SmokedGlass') {
+            child.material.transparent = true;
+            child.material.opacity = 0.16;
+            child.material.depthWrite = false;
+            child.castShadow = false;
+          }
         }
         if (child.isLight) {
           const n = child.name || '';
