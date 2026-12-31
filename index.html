@@ -1121,8 +1121,8 @@
     calFace.position.set(0, 0.20, 0.092); calFace.rotation.x = -0.28;
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
-    const calClickMarker = makeClickMarker(0.16, 0.09, '#facc15');
-    calClickMarker.position.set(1.62, 1.66, DZ + 1.16);
+    const calClickMarker = makeClickMarker(0.26, 0.14, '#facc15');
+    calClickMarker.position.set(2.04, 1.74, DZ + 0.86);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.6, 2.35, DZ + 2.3), new THREE.Vector3(1.62, 1.74, DZ + 0.86));
@@ -1152,8 +1152,8 @@
     const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
-    const projClickMarker = makeClickMarker(0.16, 0.09, '#facc15');
-    projClickMarker.position.set(-0.08, 0.14, 0.34);
+    const projClickMarker = makeClickMarker(0.26, 0.14, '#facc15');
+    projClickMarker.position.set(-0.54, 0.24, 0.02);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
@@ -2372,7 +2372,7 @@
       }
       deskClickMarker.position.y = 1.32 + Math.sin(t * 3.0) * 0.025;
       wallClickMarker.position.y = 2.62 + Math.sin(t * 3.0 + 1.0) * 0.04;
-      calClickMarker.position.y = 1.66 + Math.sin(t * 3.0 + 2.0) * 0.012;
+      calClickMarker.position.y = 1.74 + Math.sin(t * 3.0 + 2.0) * 0.012;
       projClickMarker.position.y = 0.62 + Math.sin(t * 3.0 + 3.0) * 0.015;
       const pulseS = 1.0 + Math.sin(t * 4.0) * 0.045;
       deskClickMarker.scale.setScalar(pulseS);
