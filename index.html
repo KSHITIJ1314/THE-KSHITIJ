@@ -353,7 +353,6 @@
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-    import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
     import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
     import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -659,12 +658,6 @@
     envScene.add(envCeiling, envCeilingRear, envWarm, envCyan, envMon, envFloor);
     scene.environment = pmremGen.fromScene(envScene, 0.03).texture;
     scene.environmentIntensity = 0.62;
-    new RGBELoader().load('./textures/studio_small_09_1k.hdr', (hdrTex) => {
-      hdrTex.mapping = THREE.EquirectangularReflectionMapping;
-      scene.environment = pmremGen.fromEquirectangular(hdrTex).texture;
-      scene.environmentIntensity = 0.72;
-      hdrTex.dispose();
-    });
     const composerTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 2, type: THREE.HalfFloatType });
     const composer = new EffectComposer(renderer, composerTarget);
     composer.setPixelRatio(renderer.getPixelRatio());
@@ -729,29 +722,32 @@
     /* =========================================================================
        3. BIG ARCHITECTURAL BOX ROOM (18m x 16m x 8.5m — 6-SIDED ENCLOSED)
        ========================================================================= */
-    // Real CC0 PBR Slate Floor & Woven Wall Normal Maps (Poly Haven)
-    const pbrLoader = new THREE.TextureLoader();
-    const loadRepTex = (url, rx, ry, srgb = false) => {
-      const t = pbrLoader.load(url);
-      t.wrapS = t.wrapT = THREE.RepeatWrapping;
-      t.repeat.set(rx, ry);
-      t.anisotropy = MAX_ANISO;
-      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-      return t;
-    };
-    const floorTex = loadRepTex('./textures/wood_diff.jpg', 7, 6, true);
-    const floorNor = loadRepTex('./textures/wood_nor.jpg', 7, 6, false);
-    const floorArm = loadRepTex('./textures/wood_arm.jpg', 7, 6, false);
-    const wallNor = loadRepTex('./textures/fabric_nor.jpg', 8, 4, false);
+    // Procedural PBR Canvas Textures (Sleek Matte Obsidian Architectural Slate)
+    const plankC = document.createElement('canvas'); plankC.width = 512; plankC.height = 512;
+    const pctx = plankC.getContext('2d');
+    pctx.fillStyle = '#1e293b'; pctx.fillRect(0, 0, 512, 512);
+    for (let ty = 0; ty < 512; ty += 128) {
+      for (let tx = 0; tx < 512; tx += 128) {
+        const shade = ((tx + ty) / 128) % 2 === 0 ? '#243248' : '#1b2538';
+        pctx.fillStyle = shade;
+        pctx.fillRect(tx + 2, ty + 2, 124, 124);
+      }
+    }
+    pctx.fillStyle = 'rgba(8, 12, 22, 0.75)';
+    for (let i = 0; i <= 512; i += 128) { pctx.fillRect(0, i, 512, 2); pctx.fillRect(i, 0, 2, 512); }
+    const floorTex = new THREE.CanvasTexture(plankC);
+    floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(9, 8);
+    floorTex.colorSpace = THREE.SRGBColorSpace;
+    floorTex.anisotropy = MAX_ANISO;
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshPhysicalMaterial({ color: 0x3b4454, map: floorTex, normalMap: floorNor, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: floorArm, aoMap: floorArm, roughness: 0.58, metalness: 0.08, clearcoat: 0.22, clearcoatRoughness: 0.36, envMapIntensity: 0.95 })
+      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.34, metalness: 0.14, clearcoat: 0.28, clearcoatRoughness: 0.38, envMapIntensity: 0.95 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
 
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x26334a, normalMap: wallNor, normalScale: new THREE.Vector2(0.18, 0.18), roughness: 0.74, metalness: 0.08 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x28354d, roughness: 0.64, metalness: 0.10 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.30, metalness: 0.60 });
 
     // Back Wall (z = -6.5, height 8.5m)
@@ -767,7 +763,7 @@
     const extWallMat = new THREE.MeshStandardMaterial({ color: 0x253047, roughness: 0.68, metalness: 0.14 });
     const extFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 10),
-      new THREE.MeshStandardMaterial({ color: 0x475569, map: floorTex, normalMap: floorNor, normalScale: new THREE.Vector2(0.5, 0.5), roughnessMap: floorArm, roughness: 0.68, metalness: 0.08 })
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.56, metalness: 0.14 })
     );
     extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 14.5); extFloor.receiveShadow = true;
     const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallL.position.set(-5.0, 4.25, 9.51); fWallL.receiveShadow = true;
@@ -1002,18 +998,12 @@
     }
 
     const _blenderWledLights = [];
-    gltfLoader.load('./models/studio_complete.glb?v=u15', (gltf) => {
+    gltfLoader.load('./models/studio_complete.glb?v=u11', (gltf) => {
       const root = gltf.scene;
       root.traverse((child) => {
         if (child.isMesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          if (child.material && child.material.name === 'Arch_SmokedGlass') {
-            child.material.transparent = true;
-            child.material.opacity = 0.16;
-            child.material.depthWrite = false;
-            child.castShadow = false;
-          }
         }
         if (child.isLight) {
           const n = child.name || '';
