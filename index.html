@@ -289,6 +289,7 @@
     body.mode-2d #classic-2d-frame { display: block !important; }
     body.mode-2d #top-right-hud { right: 4.5rem !important; }
     body.drawer-open #top-right-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s ease; }
+    #tooltip { position: fixed !important; top: auto !important; bottom: 78px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 35 !important; pointer-events: none !important; }
     #mode-toggle button.active { background: rgba(34, 211, 238, 0.2); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
     body.entered #entry-hint { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
     #entry-hint { transition: opacity .4s ease, transform .4s ease; }
@@ -933,7 +934,7 @@
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=manq3', (gltf) => {
+      gltfLoader.load(url + '?v=v3full', (gltf) => {
         const root = gltf.scene;
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
@@ -1114,7 +1115,7 @@
     projClickMarker.position.set(0, 0.62, 0);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
-    registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-3.8, 3.15, 1.2), new THREE.Vector3(8.8, 2.65, 1.2));
+    registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
     scene.add(deskGroup);
 
     /* =========================================================================
@@ -1622,12 +1623,13 @@
     const texLoader = new THREE.TextureLoader();
     wallCertData.forEach(([fname, title, ar], idx) => {
       let cy, cz, fw, fh;
+      let fw = 1.66, fh = 1.18;
       if (idx < 21) {
         const row = Math.floor(idx / 7);
         const col = idx % 7;
         cy = 6.24 - row * 1.38;
         cz = 6.96 - col * 1.82;
-        fw = 1.66; fh = 1.18;
+        fw = ar < 1.15 ? 1.18 * ar : 1.66; fh = 1.18;
       } else if (idx < 26) {
         const p = idx - 21;
         cy = 1.62; cz = 7.26 - p * 1.04; fw = 0.84; fh = 1.08;
@@ -1670,10 +1672,12 @@
     [-2.5, 1.5, 5.5].forEach((sz) => {
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
       can.position.set(-6.6, 8.28, sz); can.rotation.z = 0.48;
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xfff7ed }));
+      lens.rotation.x = Math.PI / 2; lens.rotation.y = 0.48; lens.position.set(-6.56, 8.18, sz);
       const gSpot = new THREE.SpotLight(0xfff7ed, 28, 13, 0.65, 0.90, 1.35);
       gSpot.position.set(-6.5, 8.18, sz);
       gSpot.target.position.set(-8.95, 4.2, sz);
-      scene.add(can, gSpot, gSpot.target);
+      scene.add(can, lens, gSpot, gSpot.target);
     });
 
     // Single Center Hero Trophy on Left Wall -> Anchored Architectural Display Ledge + Gold Underglow
@@ -1730,27 +1734,28 @@
       x.strokeStyle = accentCol; x.lineWidth = 2; x.strokeRect(232, 464, 560, 74);
       x.fillStyle = '#f8fafc'; x.font = 'bold 32px "JetBrains Mono", monospace'; x.fillText(badge, 512, 512);
       const tex = crispTex(c);
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.25), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.14), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
       m.rotation.y = -Math.PI / 2; m.position.set(px, py, pz);
       scene.add(m);
     }
 
     // 4 Architectural Display Alcoves + Ceiling-Mounted Track Rail & 4 Spotlight Cans for Tech Museum
+    const pedMat = new THREE.MeshStandardMaterial({ color: 0x182030, roughness: 0.45, metalness: 0.28 });
     const techTrack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.06, 9.6, 1, 0.01), trimMat);
-    techTrack.position.set(6.2, 8.42, 1.2); scene.add(techTrack);
+    techTrack.position.set(4.8, 8.42, 1.2); scene.add(techTrack);
     [-2.4, 0.1, 2.5, 4.8].forEach((bz) => {
       const alcove = new THREE.Mesh(
-        new RoundedBoxGeometry(0.05, 4.5, 2.25, 2, 0.015),
+        new RoundedBoxGeometry(0.05, 4.5, 2.34, 2, 0.015),
         new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
       );
       alcove.position.set(8.95, 2.35, bz);
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
-      can.position.set(6.2, 8.28, bz); can.rotation.z = -0.14;
+      can.position.set(4.8, 8.28, bz); can.rotation.z = -0.32;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
-      lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.14; lens.position.set(6.215, 8.17, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 38, 13, 0.44, 0.88, 1.35);
-      baySpot.position.set(6.22, 8.15, bz);
-      baySpot.target.position.set(6.95, 1.1, bz);
+      lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.32; lens.position.set(4.84, 8.17, bz);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 44, 15, 0.48, 0.88, 1.35);
+      baySpot.position.set(4.85, 8.15, bz);
+      baySpot.target.position.set(7.0, 1.0, bz);
       scene.add(alcove, can, lens, baySpot, baySpot.target);
     });
 
@@ -1783,7 +1788,7 @@
 
     // 2) AEROPATH AUTONOMOUS VTOL PLANE (Right Wall Bay, z = +0.1)
     const aeroGroup = new THREE.Group();
-    const aPed = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.95, 1.5, 3, 0.03), matDarkDesk);
+    const aPed = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.95, 1.5, 3, 0.03), pedMat);
     aPed.position.set(6.95, 0.475, 0.1); aeroGroup.add(aPed);
     const aRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.95 }));
     aRim.position.set(6.95, 0.93, 0.1); aeroGroup.add(aRim);
@@ -1832,7 +1837,7 @@
 
     // 4) SHAKTI SAFETY WEARABLE & SOS RIG (Right Wall Bay, z = +4.8)
     const shaktiBay = new THREE.Group();
-    const sPed = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.95, 1.5, 3, 0.03), matDarkDesk);
+    const sPed = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.95, 1.5, 3, 0.03), pedMat);
     sPed.position.set(6.95, 0.475, 4.8); shaktiBay.add(sPed);
     const sRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.95 }));
     sRim.position.set(6.95, 0.93, 4.8); shaktiBay.add(sRim);
@@ -1892,7 +1897,7 @@
       }
     });
     pcGroup.add(pcChassisGroup);
-    const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.46), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0.15 }));
+    const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.46), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.24, roughness: 0.05, metalness: 0.25 }));
     glassSide.rotation.y = -Math.PI / 2; glassSide.position.set(PX - 0.37, 2.38, PZ);
     pcGroup.add(glassSide);
     // Backpanel (+X): Full-Cabinet Framed Portrait Photo of Kshitij
@@ -1911,7 +1916,7 @@
     const underLedBar = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.035, 0.035, 2, 0.01), matWledEmissive);
     underLedBar.position.set(0, 1.35, DZ + 1.12); deskGroup.add(underLedBar);
     scene.add(pcGroup);
-    registerInteractive(pcGroup, 'pc', 'PC Rig, Connect & Profiles', new THREE.Vector3(4.15, 2.55, DZ + 2.55), new THREE.Vector3(2.85, 2.2, DZ));
+    registerInteractive(pcGroup, 'pc', 'PC Rig, Connect & Profiles', new THREE.Vector3(4.5, 2.6, DZ + 3.2), new THREE.Vector3(2.4, 2.1, DZ));
 
     /* =========================================================================
        10. LIVE WLED LIGHTING SWITCHER
