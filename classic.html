@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -122,9 +122,19 @@ p{margin:0 0 16px}
 @keyframes rv{to{opacity:1;transform:none}}
 
 /* recognised strip */
-.rec{border-block:1px solid #ffffff18;background:var(--night2)}
-.rec .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;padding-top:16px;padding-bottom:16px;color:#b8c6dd;font:500 .95rem var(--serif)}
-.rec span:first-child{font:500 .82rem var(--sans);color:var(--steel)}
+.rec{border-block:1px solid #ffffff14;background:linear-gradient(180deg,#090b0f,#0d1016);padding:20px 0;overflow:hidden}
+.rec-head{display:flex;align-items:center;justify-content:center;gap:14px;font:600 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7e889b;margin-bottom:14px}
+.rec-head::before,.rec-head::after{content:"";height:1px;width:72px;background:linear-gradient(90deg,transparent,#ffffff28,transparent)}
+.rec-rail{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.rec-track{display:flex;align-items:center;width:max-content;gap:22px;animation:rec-scroll 34s linear infinite}
+.rec-rail:hover .rec-track{animation-play-state:paused}
+.rec-set{display:flex;align-items:center;gap:22px;flex-shrink:0}
+.rec-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap;font:500 .98rem var(--serif);color:#dce4f3;letter-spacing:.01em;transition:color .2s}
+.rec-item:hover{color:#fff}
+.rec-item small{font:500 .72rem var(--sans);color:#7e889b;letter-spacing:.03em}
+.rec-sep{color:#60a5fa88;font-size:.58rem;line-height:1;user-select:none}
+@keyframes rec-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.rec-rail{-webkit-mask-image:none;mask-image:none}.rec-track{animation:none;width:100%;flex-wrap:wrap;justify-content:center}.rec-set[aria-hidden="true"]{display:none}}
 
 /* chapters */
 .ch{padding:72px 0;position:relative;scroll-margin-top:56px}
@@ -364,17 +374,18 @@ a{color:#dfe6f5}
 .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .hero-pills a{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:#ffffff0a;border:1px solid #ffffff24;color:#dce4f3;font:600 .8rem var(--sans);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
 .hero-pills a:hover{background:#ffffff1c;border-color:#ffffff55;transform:translateY(-2px);color:#fff}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px;padding:14px 16px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff1c;backdrop-filter:blur(10px)}
-.hero-stats div b{display:block;font:700 1.25rem/1.15 var(--serif);color:#fff}
-.hero-stats div span{display:block;margin-top:3px;font:500 .74rem/1.3 var(--sans);color:#9aa3b2}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border-radius:16px;background:linear-gradient(180deg,#ffffff0b,#ffffff04);border:1px solid #ffffff1e;box-shadow:inset 0 1px 0 #ffffff1a,0 16px 36px #0006;backdrop-filter:blur(12px);overflow:hidden}
+.hero-stats div{padding:14px 16px;position:relative;transition:background .2s}
+.hero-stats div:hover{background:#ffffff07}
+.hero-stats div+div::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:1px;background:linear-gradient(180deg,transparent,#ffffff1e,transparent)}
+.hero-stats div b{display:block;font:700 1.38rem/1.15 var(--serif);color:#fff;letter-spacing:-.01em}
+.hero-stats div span{display:block;margin-top:4px;font:500 .73rem/1.3 var(--sans);color:#9aa3b2}
 .scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;color:#8b909b;font:500 .78rem var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;opacity:.8;transition:color .2s,opacity .2s}
 .scroll-cue:hover{color:#fff;opacity:1}
 .scroll-cue span{display:inline-block;animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr);gap:12px 10px}.scroll-cue{display:none}}
+@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-stats div:nth-child(3)::before{display:none}.hero-stats div:nth-child(n+3){border-top:1px solid #ffffff16}.scroll-cue{display:none}}
 /* global redesign polish: glass cards, framed galleries, timeline cards, contact & footer */
-.rec .wrap{align-items:center}
-.rec .wrap span:not(:first-child){padding:4px 12px;border-radius:999px;background:#ffffff08;border:1px solid #ffffff18;font-size:.86rem;color:#dce4f3}
 .ch.mid{border-block:1px solid #ffffff12}
 .panel,.gens article,.press article,details,.diag{background:linear-gradient(145deg,#ffffff0c,#ffffff04)!important;backdrop-filter:blur(8px);border-color:#ffffff1c!important;box-shadow:0 12px 32px #0006}
 .papers>div{background:linear-gradient(145deg,#ffffff0c,#ffffff04);border:1px solid #ffffff1c;border-radius:16px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 12px 32px #0006;transition:transform .22s ease-out,border-color .25s,box-shadow .25s}
@@ -431,7 +442,31 @@ figure a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 30p
 </figure>
 </div></div>
 
-<div class="rec"><div class="wrap"><span>Published, selected or recognised by</span><span>IRJET</span><span>INSPIRE MANAK, Govt. of India</span><span>IRIS National Fair, DST and Broadcom</span><span>IIT Delhi</span><span>IIT BHU</span><span>CBSE</span><span>AFS Intercultural Programs</span></div></div>
+<section class="rec" aria-label="Recognition and publications">
+<div class="wrap"><div class="rec-head">Published, selected or recognised by</div></div>
+<div class="rec-rail"><div class="rec-track">
+<div class="rec-set">
+<span class="rec-item">IRJET <small>4 Papers</small></span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<span class="rec-item">INSPIRE MANAK <small>Govt. of India</small></span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<span class="rec-item">IRIS National Fair <small>DST &amp; Broadcom</small></span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<span class="rec-item">India &amp; Asia Records</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<span class="rec-item">IIT Delhi</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<span class="rec-item">IIT BHU</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<span class="rec-item">CBSE Nationals</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+<span class="rec-item">AFS Intercultural Programs</span><span class="rec-sep" aria-hidden="true">&#9670;</span>
+</div>
+<div class="rec-set" aria-hidden="true">
+<span class="rec-item">IRJET <small>4 Papers</small></span><span class="rec-sep">&#9670;</span>
+<span class="rec-item">INSPIRE MANAK <small>Govt. of India</small></span><span class="rec-sep">&#9670;</span>
+<span class="rec-item">IRIS National Fair <small>DST &amp; Broadcom</small></span><span class="rec-sep">&#9670;</span>
+<span class="rec-item">India &amp; Asia Records</span><span class="rec-sep">&#9670;</span>
+<span class="rec-item">IIT Delhi</span><span class="rec-sep">&#9670;</span>
+<span class="rec-item">IIT BHU</span><span class="rec-sep">&#9670;</span>
+<span class="rec-item">CBSE Nationals</span><span class="rec-sep">&#9670;</span>
+<span class="rec-item">AFS Intercultural Programs</span><span class="rec-sep">&#9670;</span>
+</div>
+</div></div>
+</section>
 
 <!-- CHAPTER 1: story -->
 <section class="ch" id="story">
