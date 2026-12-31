@@ -431,18 +431,18 @@
           { label: 'DECODING & SAFEGUARD', text: 'Visual P300 speller (+ RSVP fallback), LDA/EEGNet decoding, and an explicit confirm gate before any speech output.' },
           { label: 'PUBLICATION & AWARD', text: 'IRIS Public Choice Project 2024 · Published in IRJET Vol. 13 Issue 12 (Dec 2026) & Zenodo.' }
         ],
-        tags: ['150 Hz EEG', 'EMG Hybrid', 'P300 Speller', '98.4% Accuracy', 'IRJET Dec 2026'],
+        tags: ['250+ Hz EEG', 'P300 + RSVP', 'EEG-LM Fusion', 'IRIS 2024', 'IRJET Dec 2026'],
         link: { text: 'Read NeuroComm Paper (IRJET)', url: 'https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf' }
       },
       shakti: {
         eyebrow: 'MONITOR 04 & RIGHT BAY · PERSONAL SAFETY',
         title: 'SHAKTI: Safety Wearable & SOS',
-        summary: 'Wrist-worn GPS + GSM emergency transmitter executing sub-1.5s encrypted SOS dispatch with AES-128 hardware security and live responder tracking.',
+        summary: 'Discreet women’s safety system built around everyday wearables — GPS-enabled filigree necklace, heart-rate & SOS alert rig, twin 18650 units, and showcase briefcase.',
         highlights: [
-          { label: 'LATENCY & SECURITY', text: 'Sub-1.5 second SOS trigger via dedicated hardware interrupt & AES-128 payload.' },
+          { label: 'HARDWARE & ROLE', text: 'Hardware Lead & Co-Ideator: component integration, twin 18650 handheld modules & LED-lit prototype suitcase.' },
           { label: 'PUBLICATION', text: 'Published in IRJET Vol. 11, Issue 10 (Oct 2024) by Vedansh Pandey, Navya Mishra & Shreyansh Gupta.' }
         ],
-        tags: ['GPS + GSM', 'Sub-1.5s SOS', 'AES-128', 'Wearable Hardware', 'IRJET Oct 2024'],
+        tags: ['GPS Necklace', 'HR + SOS', '18650 Modules', 'Hardware Lead', 'IRJET Oct 2024'],
         link: { text: 'Read SHAKTI Paper (IRJET)', url: 'https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf' }
       },
       soon1: {
@@ -581,7 +581,7 @@
             <p><a class="paper-btn" href="https://www.irjet.net/archives/V13/i12/IRJET-V13I1252.pdf" target="_blank" rel="noopener">Read the paper ↗</a></p>
           </div>
           <div>
-            <a class="pp" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="First page of the SHAKTI research paper" loading="lazy"></a>
+            <figure><a class="pp" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener"><img src="images/thumb/paper-shakti.jpg" alt="First page of the SHAKTI research paper" loading="lazy"></a></figure>
             <h4>SHAKTI — Women Safety Device</h4>
             <p>Vol. 11, Issue 10, Oct 2024 · Vedansh Pandey, Navya Mishra &amp; Shreyansh Gupta</p>
             <p><a class="paper-btn" href="https://www.irjet.net/archives/V11/i10/IRJET-V11I1095.pdf" target="_blank" rel="noopener">Read the paper ↗</a></p>
@@ -1890,7 +1890,7 @@
     });
     neuroBay.add(neuroModelGroup);
     scene.add(neuroBay);
-    makePlaque('03 · NEUROCOMM BCI', '150 HZ P300 EEG + EMG', 'LOCKED-IN COMMUNICATION', 'IRJET DEC 2026', '#34d399', 8.91, 3.45, 2.5);
+    makePlaque('03 · NEUROCOMM BCI', '250+ HZ SCALP EEG P300', 'USER-CONFIRMED BCI + RSVP', 'IRIS PUBLIC CHOICE · IRJET', '#34d399', 8.91, 3.45, 2.5);
     registerInteractive(neuroBay, 'neurocom', 'NeuroComm BCI', new THREE.Vector3(3.4, 2.1, 2.5), new THREE.Vector3(6.95, 1.45, 2.5));
 
     // 4) SHAKTI SAFETY WEARABLE & SOS RIG (Right Wall Bay, z = +4.8)
@@ -2321,6 +2321,9 @@
       }
       pcFans.forEach((f) => { f.rotation.x += 0.18; });
       if (neuroHalo) neuroHalo.rotation.z += (hoveredKey === 'neurocom' ? 0.06 : 0.015);
+      aRim.material.emissiveIntensity += ((hoveredKey === 'aeropath' ? 2.1 : 0.95) - aRim.material.emissiveIntensity) * 0.12;
+      nRim.material.emissiveIntensity += ((hoveredKey === 'neurocom' ? 2.1 : 0.95) - nRim.material.emissiveIntensity) * 0.12;
+      sRim.material.emissiveIntensity += ((hoveredKey === 'shakti' ? 2.1 : 0.95) - sRim.material.emissiveIntensity) * 0.12;
       if (holoRing) { holoRing.rotation.z += (hoveredKey === 'projectsJump' ? 0.07 : 0.02); holoRing.position.y = 0.52 + Math.sin(t * 2.5) * 0.008; }
       const aeroTargetY = hoveredKey === 'aeropath' ? (2.55 + Math.sin(t * 2.5) * 0.06) : 1.56;
       droneBody.position.y += (aeroTargetY - droneBody.position.y) * 0.08;
