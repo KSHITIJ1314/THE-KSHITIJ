@@ -1297,8 +1297,8 @@
     calFace.position.set(0, 0.20, 0.092); calFace.rotation.x = -0.28;
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
-    const calClickMarker = makeClickMarker(0.48, 0.25, '#facc15', 'up');
-    calClickMarker.position.set(1.62, 1.43, DZ + 1.26);
+    const calClickMarker = makeClickMarker(0.44, 0.24, '#ffffff', 'down');
+    calClickMarker.position.set(1.62, 2.02, DZ + 0.86);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.6, 2.35, DZ + 2.3), new THREE.Vector3(1.62, 1.74, DZ + 0.86));
@@ -1328,8 +1328,8 @@
     const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
-    const projClickMarker = makeClickMarker(0.48, 0.25, '#facc15', 'up');
-    projClickMarker.position.set(0, -0.11, 0.40);
+    const projClickMarker = makeClickMarker(0.44, 0.24, '#ffffff', 'down');
+    projClickMarker.position.set(0, 0.48, 0.02);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
@@ -2718,8 +2718,8 @@
       }
       deskClickMarker.position.y = 1.14 + Math.sin(t * 3.0) * 0.025;
       wallClickMarker.position.y = 2.62 + Math.sin(t * 3.0 + 1.0) * 0.04;
-      calClickMarker.position.y = 1.43 + Math.sin(t * 3.0 + 2.0) * 0.010;
-      projClickMarker.position.y = -0.11 + Math.sin(t * 3.0 + 3.0) * 0.010;
+      calClickMarker.position.y = 2.02 + Math.sin(t * 3.0 + 2.0) * 0.014;
+      projClickMarker.position.y = 0.48 + Math.sin(t * 3.0 + 3.0) * 0.014;
       const pulseS = 1.0 + Math.sin(t * 4.0) * 0.045;
       [deskClickMarker, wallClickMarker, calClickMarker, projClickMarker].forEach((m) => {
         const [bw, bh] = m.userData.baseScale || [0.5, 0.28];
