@@ -631,7 +631,7 @@
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
     const DEFAULT_CAM_POS = new THREE.Vector3(2.6, 3.55, 6.2);
     const DEFAULT_TARGET = new THREE.Vector3(0, 2.05, -3.9);
-    const ENTRY_CAM_POS = new THREE.Vector3(0, 2.05, 18.0);
+    const ENTRY_CAM_POS = new THREE.Vector3(0, 2.05, (window.innerWidth / Math.max(window.innerHeight, 1)) < 1.35 ? 19.6 : 18.0);
     const ENTRY_TARGET = new THREE.Vector3(0, 1.90, 9.4);
     let enteredRoom = false, entryPhase = 0;
     camera.position.copy(DEFAULT_CAM_POS);
@@ -849,10 +849,10 @@
     const extMarbleTex = makeExtMarbleTex();
     const extWallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: slateTileTex, roughness: 0.72, metalness: 0.14 });
     const extFloor = new THREE.Mesh(
-      new THREE.PlaneGeometry(22, 12),
-      new THREE.MeshPhysicalMaterial({ color: 0x1d222b, map: extMarbleTex, roughness: 0.28, metalness: 0.14, clearcoat: 0.45, clearcoatRoughness: 0.22, envMapIntensity: 0.28 })
+      new THREE.PlaneGeometry(24, 14),
+      new THREE.MeshPhysicalMaterial({ color: 0x14161a, map: extMarbleTex, roughness: 0.34, metalness: 0.08, clearcoat: 0.25, clearcoatRoughness: 0.28, envMapIntensity: 0.12 })
     );
-    extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 15.5); extFloor.receiveShadow = true;
+    extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 16.5); extFloor.receiveShadow = true;
     const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 8.5), extWallMat); fWallL.position.set(-6.0, 4.25, 9.51); fWallL.receiveShadow = true;
     const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 8.5), extWallMat); fWallR.position.set(6.0, 4.25, 9.51); fWallR.receiveShadow = true;
     const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51); fWallT.receiveShadow = true;
@@ -863,16 +863,22 @@
     const jambT = new THREE.Mesh(new RoundedBoxGeometry(2.20, 0.16, 0.26, 2, 0.02), trimMat); jambT.position.set(0, 3.22, 9.48);
     const portalLedMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x22d3ee, emissiveIntensity: 1.5 });
     const archGlowMat = new THREE.MeshStandardMaterial({ color: 0xfff8ee, emissive: 0xfff0d8, emissiveIntensity: 1.85 });
-    const archHeader = new THREE.Mesh(new RoundedBoxGeometry(2.40, 0.24, 0.22, 2, 0.02), trimMat);
-    archHeader.position.set(0, 3.29, 9.52);
-    const archPath = new THREE.CurvePath();
+    const archHeader = new THREE.Mesh(new RoundedBoxGeometry(2.40, 0.24, 0.25, 2, 0.02), trimMat);
+    archHeader.position.set(0, 3.29, 9.50);
+    const archPts = [];
     const ar = 0.14, ax = 1.15, ayTop = 3.36;
-    archPath.add(new THREE.LineCurve3(new THREE.Vector3(-ax, 0.02, 9.63), new THREE.Vector3(-ax, ayTop - ar, 9.63)));
-    archPath.add(new THREE.QuadraticBezierCurve3(new THREE.Vector3(-ax, ayTop - ar, 9.63), new THREE.Vector3(-ax, ayTop, 9.63), new THREE.Vector3(-ax + ar, ayTop, 9.63)));
-    archPath.add(new THREE.LineCurve3(new THREE.Vector3(-ax + ar, ayTop, 9.63), new THREE.Vector3(ax - ar, ayTop, 9.63)));
-    archPath.add(new THREE.QuadraticBezierCurve3(new THREE.Vector3(ax - ar, ayTop, 9.63), new THREE.Vector3(ax, ayTop, 9.63), new THREE.Vector3(ax, ayTop - ar, 9.63)));
-    archPath.add(new THREE.LineCurve3(new THREE.Vector3(ax, ayTop - ar, 9.63), new THREE.Vector3(ax, 0.02, 9.63)));
-    const archTube = new THREE.Mesh(new THREE.TubeGeometry(archPath, 64, 0.024, 12, false), archGlowMat);
+    archPts.push(new THREE.Vector3(-ax, 0.02, 9.63));
+    for (let i = 0; i <= 10; i++) {
+      const a = Math.PI - (i / 10) * (Math.PI / 2);
+      archPts.push(new THREE.Vector3(-ax + ar + Math.cos(a) * ar, ayTop - ar + Math.sin(a) * ar, 9.63));
+    }
+    for (let i = 0; i <= 10; i++) {
+      const a = Math.PI / 2 - (i / 10) * (Math.PI / 2);
+      archPts.push(new THREE.Vector3(ax - ar + Math.cos(a) * ar, ayTop - ar + Math.sin(a) * ar, 9.63));
+    }
+    archPts.push(new THREE.Vector3(ax, 0.02, 9.63));
+    const archPath = new THREE.CatmullRomCurve3(archPts, false, 'centripetal', 0.25);
+    const archTube = new THREE.Mesh(new THREE.TubeGeometry(archPath, 160, 0.024, 12, false), archGlowMat);
     entryGroup.add(archHeader, archTube);
     [-1.15, 1.15].forEach((lx) => {
       const pPillar = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.40, 0.22, 2, 0.02), trimMat);
@@ -943,7 +949,7 @@
     doorPivot.rotation.y = 0;
     const doorMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.30, metalness: 0.62 });
     const inlayMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.20, metalness: 0.88 });
-    const doorGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.12, transmission: 0.0, transparent: true, opacity: 0.42, clearcoat: 1.0, clearcoatRoughness: 0.08 });
+    const doorGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x111827, roughness: 0.16, metalness: 0.10, transmission: 0.0, transparent: true, opacity: 0.48, clearcoat: 0.90, clearcoatRoughness: 0.12 });
     // Solid right acoustic panel + perimeter stiles & rails around left glass vision slot (clears 0.02m threshold, seals to 3.15m jamb)
     const doorRightPanel = new THREE.Mesh(new RoundedBoxGeometry(1.09, 3.125, 0.095, 3, 0.02), doorMat);
     doorRightPanel.position.set(-0.54, 1.585, 0); doorRightPanel.castShadow = true;
@@ -1013,7 +1019,7 @@
     const doorSpot = new THREE.SpotLight(0xfff2e0, 4, 14, 0.50, 0.92, 1.5);
     doorSpot.position.set(-0.45, 2.35, 7.8);
     doorSpot.target.position.set(-0.90, 0.0, 14.5);
-    const porchLight = new THREE.SpotLight(0xeef6ff, 10, 16, 0.90, 0.92, 1.4);
+    const porchLight = new THREE.SpotLight(0xfff1dc, 10, 16, 0.90, 0.92, 1.4);
     porchLight.position.set(0, 4.4, 12.6);
     porchLight.target.position.set(0, 1.8, 9.5);
     entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, doorSpot, doorSpot.target, porchLight, porchLight.target);
