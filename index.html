@@ -308,7 +308,7 @@
     body.entered nav, body.entered #reset-btn { opacity: 1; transition: opacity .6s ease; }
     body.mode-2d nav, body.mode-2d #reset-btn, body.mode-2d #entry-hint, body.mode-2d #drawer { display: none !important; }
     body.mode-2d #classic-2d-frame { display: block !important; }
-    body.mode-2d #top-right-hud { top: auto !important; bottom: 18px !important; left: 18px !important; right: auto !important; }
+    body.mode-2d #top-right-hud { top: auto !important; bottom: 18px !important; right: 24px !important; left: auto !important; }
     body.drawer-open #top-right-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s ease; }
     #tooltip { position: fixed !important; top: auto !important; bottom: 78px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 35 !important; pointer-events: none !important; }
     #mode-toggle button.active { background: rgba(34, 211, 238, 0.2); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
@@ -1192,7 +1192,16 @@
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
 
     // Load Full Blender Architectural Studio Room (Coffered Ceiling, Corner Pilasters, Walnut Acoustic Slats, Diffusers & Motorized Desk)
-    loadGLB('./models/studio_room.glb', scene, null, { scale: 1.0 });
+    loadGLB('./models/studio_room.glb', scene, null, {
+      scale: 1.0,
+      onLoad: (root) => {
+        root.traverse((c) => {
+          if (c.name && /^(AcousticCloud|CloudRod|Sofa|LoungeRug|LoungeTable|TableBook|TableBowl|Bench|PartsBin|Plant_|potted_plant|Stanchion|StepBlock|FloorLed)/i.test(c.name)) {
+            c.visible = false;
+          }
+        });
+      }
+    });
 
     // Vertical Neon Coves & RectAreaLights Flanking Acoustic Walnut Slats (z = -6.5)
     [-4.78, 4.78].forEach((cx) => {
