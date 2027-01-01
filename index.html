@@ -813,15 +813,15 @@
     const makeSlateTileTex = () => {
       const c = document.createElement('canvas'); c.width = 512; c.height = 512;
       const g = c.getContext('2d');
-      g.fillStyle = '#141820'; g.fillRect(0, 0, 512, 512);
+      g.fillStyle = '#1b212c'; g.fillRect(0, 0, 512, 512);
       for (let y = 0; y < 512; y += 128) {
         for (let x = 0; x < 512; x += 256) {
           const ox = (y / 128) % 2 === 1 ? 128 : 0;
-          g.fillStyle = ((x + y) % 256 === 0) ? '#1a1f29' : '#161b24';
-          g.fillRect((x + ox) % 512 + 2, y + 2, 252, 124);
+          g.fillStyle = ((x + y) % 256 === 0) ? '#252d3b' : '#1e2531';
+          g.fillRect((x + ox) % 512 + 3, y + 3, 248, 122);
         }
       }
-      g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 2;
+      g.strokeStyle = 'rgba(255,255,255,0.09)'; g.lineWidth = 2;
       for (let y = 0; y <= 512; y += 128) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(4, 3.5);
@@ -857,23 +857,27 @@
     const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallR.position.set(5.0, 4.25, 9.51); fWallR.receiveShadow = true;
     const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51); fWallT.receiveShadow = true;
 
-    // Door Jamb + Glowing Warm-White Arch Frame around Door Opening
-    const jambL = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambL.position.set(-1.02, 1.62, 9.48);
-    const jambR = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambR.position.set(1.02, 1.62, 9.48);
-    const jambT = new THREE.Mesh(new RoundedBoxGeometry(2.18, 0.14, 0.26, 2, 0.02), trimMat); jambT.position.set(0, 3.22, 9.48);
+    // Door Jamb + Seamless Rounded-Corner Glowing Arch Frame around Door Opening
+    const jambL = new THREE.Mesh(new RoundedBoxGeometry(0.16, 3.24, 0.24, 2, 0.02), trimMat); jambL.position.set(-1.02, 1.62, 9.48);
+    const jambR = new THREE.Mesh(new RoundedBoxGeometry(0.16, 3.24, 0.24, 2, 0.02), trimMat); jambR.position.set(1.02, 1.62, 9.48);
+    const jambT = new THREE.Mesh(new RoundedBoxGeometry(2.20, 0.16, 0.26, 2, 0.02), trimMat); jambT.position.set(0, 3.22, 9.48);
     const portalLedMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x22d3ee, emissiveIntensity: 1.5 });
     const archGlowMat = new THREE.MeshStandardMaterial({ color: 0xfff8ee, emissive: 0xfff0d8, emissiveIntensity: 1.85 });
     const archHeader = new THREE.Mesh(new RoundedBoxGeometry(2.40, 0.24, 0.22, 2, 0.02), trimMat);
     archHeader.position.set(0, 3.29, 9.52);
-    const archTop = new THREE.Mesh(new RoundedBoxGeometry(2.34, 0.044, 0.044, 2, 0.014), archGlowMat);
-    archTop.position.set(0, 3.36, 9.63);
-    entryGroup.add(archHeader, archTop);
+    const archPath = new THREE.CurvePath();
+    const ar = 0.14, ax = 1.15, ayTop = 3.36;
+    archPath.add(new THREE.LineCurve3(new THREE.Vector3(-ax, 0.02, 9.63), new THREE.Vector3(-ax, ayTop - ar, 9.63)));
+    archPath.add(new THREE.QuadraticBezierCurve3(new THREE.Vector3(-ax, ayTop - ar, 9.63), new THREE.Vector3(-ax, ayTop, 9.63), new THREE.Vector3(-ax + ar, ayTop, 9.63)));
+    archPath.add(new THREE.LineCurve3(new THREE.Vector3(-ax + ar, ayTop, 9.63), new THREE.Vector3(ax - ar, ayTop, 9.63)));
+    archPath.add(new THREE.QuadraticBezierCurve3(new THREE.Vector3(ax - ar, ayTop, 9.63), new THREE.Vector3(ax, ayTop, 9.63), new THREE.Vector3(ax, ayTop - ar, 9.63)));
+    archPath.add(new THREE.LineCurve3(new THREE.Vector3(ax, ayTop - ar, 9.63), new THREE.Vector3(ax, 0.02, 9.63)));
+    const archTube = new THREE.Mesh(new THREE.TubeGeometry(archPath, 64, 0.024, 12, false), archGlowMat);
+    entryGroup.add(archHeader, archTube);
     [-1.15, 1.15].forEach((lx) => {
       const pPillar = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.40, 0.22, 2, 0.02), trimMat);
       pPillar.position.set(lx, 1.70, 9.52);
-      const pLed = new THREE.Mesh(new RoundedBoxGeometry(0.044, 3.38, 0.044, 1, 0.014), archGlowMat);
-      pLed.position.set(lx * 1.00, 1.69, 9.63);
-      entryGroup.add(pPillar, pLed);
+      entryGroup.add(pPillar);
     });
     const threshold = new THREE.Mesh(new RoundedBoxGeometry(2.42, 0.035, 0.34, 2, 0.008), trimMat); threshold.position.set(0, 0.018, 9.5);
     const thresholdLed = new THREE.Mesh(new RoundedBoxGeometry(1.94, 0.010, 0.022, 1, 0.004), trimMat);
@@ -940,25 +944,26 @@
     const doorMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.30, metalness: 0.62 });
     const inlayMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.20, metalness: 0.88 });
     const doorGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.12, transmission: 0.0, transparent: true, opacity: 0.42, clearcoat: 1.0, clearcoatRoughness: 0.08 });
-    // Solid right acoustic panel + perimeter stiles & rails around left glass vision slot
-    const doorRightPanel = new THREE.Mesh(new RoundedBoxGeometry(1.08, 3.12, 0.095, 3, 0.02), doorMat);
-    doorRightPanel.position.set(-0.54, 1.56, 0); doorRightPanel.castShadow = true;
-    const doorLeftStile = new THREE.Mesh(new RoundedBoxGeometry(0.24, 3.12, 0.095, 3, 0.02), doorMat);
-    doorLeftStile.position.set(-1.78, 1.56, 0); doorLeftStile.castShadow = true;
-    const doorTopRail = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.30, 0.095, 2, 0.015), doorMat);
-    doorTopRail.position.set(-1.37, 2.97, 0);
+    // Solid right acoustic panel + perimeter stiles & rails around left glass vision slot (sealed flush to 3.15m jamb)
+    const doorRightPanel = new THREE.Mesh(new RoundedBoxGeometry(1.09, 3.15, 0.095, 3, 0.02), doorMat);
+    doorRightPanel.position.set(-0.54, 1.575, 0); doorRightPanel.castShadow = true;
+    const doorLeftStile = new THREE.Mesh(new RoundedBoxGeometry(0.25, 3.15, 0.095, 3, 0.02), doorMat);
+    doorLeftStile.position.set(-1.78, 1.575, 0); doorLeftStile.castShadow = true;
+    const doorTopRail = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.33, 0.095, 2, 0.015), doorMat);
+    doorTopRail.position.set(-1.37, 2.985, 0);
     const doorBotRail = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.34, 0.095, 2, 0.015), doorMat);
     doorBotRail.position.set(-1.37, 0.17, 0);
     const doorGlass = new THREE.Mesh(new THREE.BoxGeometry(0.58, 2.48, 0.03), doorGlassMat);
     doorGlass.position.set(-1.37, 1.58, 0);
-    const doorGlassFrame = new THREE.Mesh(new RoundedBoxGeometry(0.60, 2.50, 0.045, 1, 0.005), inlayMat);
-    doorGlassFrame.position.set(-1.37, 1.58, -0.02);
-    // Wait: don't occlude glass! Use thin vertical trim mullions instead of solid frame:
-    const glassTrimL = new THREE.Mesh(new RoundedBoxGeometry(0.02, 2.50, 0.102, 1, 0.004), portalLedMat);
+    const glassTrimL = new THREE.Mesh(new RoundedBoxGeometry(0.02, 2.50, 0.102, 1, 0.004), inlayMat);
     glassTrimL.position.set(-1.66, 1.58, 0);
     const glassTrimR = new THREE.Mesh(new RoundedBoxGeometry(0.02, 2.50, 0.102, 1, 0.004), inlayMat);
     glassTrimR.position.set(-1.08, 1.58, 0);
-    doorPivot.add(doorRightPanel, doorLeftStile, doorTopRail, doorBotRail, doorGlass, glassTrimL, glassTrimR);
+    const glassTrimT = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.02, 0.102, 1, 0.004), inlayMat);
+    glassTrimT.position.set(-1.37, 2.82, 0);
+    const glassTrimB = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.02, 0.102, 1, 0.004), inlayMat);
+    glassTrimB.position.set(-1.37, 0.34, 0);
+    doorPivot.add(doorRightPanel, doorLeftStile, doorTopRail, doorBotRail, doorGlass, glassTrimL, glassTrimR, glassTrimT, glassTrimB);
     [0.68, 1.32, 1.96, 2.58].forEach((iy) => {
       const inlay = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.016, 0.102, 1, 0.004), inlayMat);
       inlay.position.set(-0.54, iy, 0); doorPivot.add(inlay);
