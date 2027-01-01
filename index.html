@@ -1178,7 +1178,14 @@
         if (opts.onLoad) opts.onLoad(root);
       });
     }
+    const doorHitBox = new THREE.Mesh(
+      new THREE.BoxGeometry(2.20, 3.35, 0.40),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    doorHitBox.position.set(0, 1.68, 9.52);
+    entryGroup.add(doorHitBox);
     registerInteractive(doorPivot, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
+    registerInteractive(doorHitBox, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     registerInteractive(enterSign, 'enterDoor', 'Enter Studio', DEFAULT_CAM_POS, DEFAULT_TARGET);
     const DZ = -4.6; // Desk centered cleanly near back wall (z = -6.5)
 
@@ -2499,7 +2506,7 @@
         pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
         pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
-        const ch = raycaster.intersectObjects(enteredRoom ? interactables : [doorPivot], true);
+        const ch = raycaster.intersectObjects(enteredRoom ? interactables : [doorPivot, doorHitBox, enterSign], true);
         const ck = (ch.length > 0 && ch[0].object && ch[0].object.userData && ch[0].object.userData.interactiveRoot) ? ch[0].object.userData.interactiveRoot.userData.key : hoveredKey;
         if (ck && !(enteredRoom && ck === 'enterDoor')) focusAndOpen(ck);
       }
@@ -2532,7 +2539,7 @@
       if (t - window._lastRayT > 0.08) {
         window._lastRayT = t;
         raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(enteredRoom ? interactables : [doorPivot], true);
+      const hits = raycaster.intersectObjects(enteredRoom ? interactables : [doorPivot, doorHitBox, enterSign], true);
       if (hits.length > 0) {
         const root = hits[0].object && hits[0].object.userData ? hits[0].object.userData.interactiveRoot : null;
       if (root && !(enteredRoom && root.userData && root.userData.key === 'enterDoor')) {
