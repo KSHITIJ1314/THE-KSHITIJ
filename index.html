@@ -2302,7 +2302,7 @@
         pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
         pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
-        const ch = raycaster.intersectObjects(interactables, true);
+        const ch = raycaster.intersectObjects(enteredRoom ? interactables : [doorPivot], true);
         const ck = (ch.length > 0 && ch[0].object && ch[0].object.userData && ch[0].object.userData.interactiveRoot) ? ch[0].object.userData.interactiveRoot.userData.key : hoveredKey;
         if (ck && !(enteredRoom && ck === 'enterDoor')) focusAndOpen(ck);
       }
@@ -2335,13 +2335,17 @@
       if (t - window._lastRayT > 0.08) {
         window._lastRayT = t;
         raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(interactables, true);
+      const hits = raycaster.intersectObjects(enteredRoom ? interactables : [doorPivot], true);
       if (hits.length > 0) {
         const root = hits[0].object && hits[0].object.userData ? hits[0].object.userData.interactiveRoot : null;
       if (root && !(enteredRoom && root.userData && root.userData.key === 'enterDoor')) {
         hoveredKey = root.userData.key;
-        tooltipText.textContent = root.userData.label;
-        tooltip.classList.add('visible');
+        if (enteredRoom) {
+          tooltipText.textContent = root.userData.label;
+          tooltip.classList.add('visible');
+        } else {
+          tooltip.classList.remove('visible');
+        }
         container.classList.add('pointer');
       } else { hoveredKey = null; tooltip.classList.remove('visible'); container.classList.remove('pointer'); }
       } else {
