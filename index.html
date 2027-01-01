@@ -2176,21 +2176,12 @@
       decorGroup.add(m); return m;
     };
 
-    // 1) Coffered Ceiling Soffits, Cross-Ribs & 4 Suspended Walnut Acoustic Clouds
+    // 1) Coffered Ceiling Soffits & Cross-Ribs
     addDBox(18.0, 0.45, 1.2, 0, 8.28, -5.9, dSlate);
     addDBox(18.0, 0.45, 1.2, 0, 8.28,  8.9, dSlate);
     addDBox(1.2, 0.45, 13.6, -8.4, 8.28, 1.5, dSlate);
     addDBox(1.2, 0.45, 13.6,  8.4, 8.28, 1.5, dSlate);
     [-3.5, 0.5, 4.5, 7.2].forEach((cz) => addDBox(15.6, 0.16, 0.22, 0, 8.42, cz, trimMat));
-    [-2.5, 2.5].forEach((cx) => {
-      [-0.8, 4.2].forEach((cz) => {
-        addDBox(3.2, 0.09, 1.5, cx, 7.55, cz, dWalnut);
-        [-1.1, 1.1].forEach((rx) => {
-          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.92, 10), dAlu);
-          rod.position.set(cx + rx, 8.01, cz); decorGroup.add(rod);
-        });
-      });
-    });
 
     // 2) Structural Corner Pilasters
     [[-8.82, -6.32], [8.82, -6.32], [-8.82, 9.32], [8.82, 9.32]].forEach(([px, pz]) => {
