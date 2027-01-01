@@ -1931,7 +1931,7 @@
     psctx.fillText('MANZIL V2  ·  AEROPATH VTOL  ·  NEUROCOMM BCI  ·  SHAKTI SOS', 768, 224);
     const pSignTex = crispTex(pSignC);
     const pSign = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.92), new THREE.MeshStandardMaterial({ map: pSignTex, emissiveMap: pSignTex, emissive: 0xffffff, emissiveIntensity: 0.78 }));
-    pSign.rotation.y = -Math.PI / 2; pSign.position.set(8.94, 5.15, 1.2);
+    pSign.rotation.y = -Math.PI / 2; pSign.position.set(8.94, 5.45, 1.2);
     scene.add(pSign);
 
     function makePlaque(title, line1, line2, badge, accentCol, px, py, pz) {
@@ -1958,19 +1958,28 @@
     techTrack.position.set(4.8, 8.42, 1.2); scene.add(techTrack);
     [-2.4, 0.1, 2.5, 4.8].forEach((bz) => {
       const alcove = new THREE.Mesh(
-        new RoundedBoxGeometry(0.05, 4.5, 2.34, 2, 0.015),
-        new THREE.MeshStandardMaterial({ color: 0x0e1422, roughness: 0.55, metalness: 0.35 })
+        new RoundedBoxGeometry(0.05, 4.9, 2.34, 2, 0.015),
+        new THREE.MeshStandardMaterial({ color: 0x101726, roughness: 0.52, metalness: 0.35 })
       );
-      alcove.position.set(8.95, 2.35, bz);
+      alcove.position.set(8.95, 2.55, bz);
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 16), matChairBlack);
       can.position.set(4.8, 8.28, bz); can.rotation.z = -0.32;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.32; lens.position.set(4.84, 8.17, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 28, 15, 0.48, 0.88, 1.35);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 32, 15, 0.50, 0.88, 1.35);
       baySpot.position.set(4.85, 8.15, bz);
-      baySpot.target.position.set(7.0, 1.0, bz);
+      baySpot.target.position.set(7.0, 1.2, bz);
       scene.add(alcove, can, lens, baySpot, baySpot.target);
     });
+    // Brushed-Titanium Alcove Divider Ribs & Satin-Steel Museum Guard Rails
+    [-3.7, -1.15, 1.3, 3.65, 6.0].forEach((dz) => {
+      const divRib = new THREE.Mesh(new RoundedBoxGeometry(0.10, 4.9, 0.08, 2, 0.012), trimMat);
+      divRib.position.set(8.92, 2.55, dz);
+      scene.add(divRib);
+    });
+    const railBar = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 9.5, 12), matMetal);
+    railBar.rotation.x = Math.PI / 2; railBar.position.set(5.35, 0.72, 1.15);
+    scene.add(railBar);
 
     // 1) MANZIL V2 SMART WHEELCHAIR (Right Wall Bay, z = -2.4 — Drives Around Podium!)
     const manzilBay = new THREE.Group();
@@ -1983,17 +1992,17 @@
     manzilChairGroup.position.set(6.75, 0.14, -2.4);
     const manzilWheels = [];
     loadGLB('./models/manzil.glb', manzilChairGroup, manzilBay, {
-      scale: 0.92,
+      scale: 1.28,
       onLoad: (root) => {
         root.traverse((c) => { if (c.name && c.name.startsWith('WheelGroup_')) manzilWheels.push(c); });
       }
     });
     manzilBay.add(manzilChairGroup);
     const manzilHoverBox = new THREE.Mesh(
-      new THREE.BoxGeometry(2.65, 1.85, 2.55),
+      new THREE.BoxGeometry(2.65, 2.35, 2.55),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
     );
-    manzilHoverBox.position.set(6.75, 1.0, -2.4);
+    manzilHoverBox.position.set(6.75, 1.25, -2.4);
     manzilBay.add(manzilHoverBox);
     // Helper for Sleek Matte-Black Pedestal Front Project Labels
     function makePedLabel(label, accent, px, py, pz) {
@@ -2004,33 +2013,33 @@
       lx.fillStyle = '#f8fafc'; lx.font = 'bold 42px Inter, sans-serif'; lx.textAlign = 'center';
       lx.fillText(label, 256, 82);
       const ltex = crispTex(lc);
-      const lm = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.28), new THREE.MeshStandardMaterial({ map: ltex, emissiveMap: ltex, emissive: 0xffffff, emissiveIntensity: 0.9 }));
+      const lm = new THREE.Mesh(new THREE.PlaneGeometry(1.20, 0.30), new THREE.MeshStandardMaterial({ map: ltex, emissiveMap: ltex, emissive: 0xffffff, emissiveIntensity: 0.9 }));
       lm.rotation.y = -Math.PI / 2; lm.position.set(px, py, pz);
       scene.add(lm);
     }
     makePedLabel('MANZIL V2', '#22d3ee', 5.41, 0.42, -2.4);
-    makePedLabel('AEROPATH VTOL', '#f59e0b', 6.19, 0.50, 0.1);
-    makePedLabel('NEUROCOMM BCI', '#34d399', 6.14, 0.42, 2.5);
-    makePedLabel('SHAKTI SOS', '#f43f5e', 6.19, 0.50, 4.8);
+    makePedLabel('AEROPATH VTOL', '#f59e0b', 6.11, 0.50, 0.1);
+    makePedLabel('NEUROCOMM BCI', '#34d399', 6.01, 0.42, 2.5);
+    makePedLabel('SHAKTI SOS', '#f43f5e', 6.10, 0.50, 4.8);
 
     scene.add(manzilBay);
-    makePlaque('01 · MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.91, 3.45, -2.4);
+    makePlaque('01 · MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.91, 3.85, -2.4);
     registerInteractive(manzilBay, 'monitors', 'Manzil V2', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.75, 1.15, -2.4));
 
     // 2) AEROPATH AUTONOMOUS VTOL PLANE (Right Wall Bay, z = +0.1)
     const aeroGroup = new THREE.Group();
-    const aPed = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.95, 1.5, 3, 0.03), pedMat);
+    const aPed = new THREE.Mesh(new RoundedBoxGeometry(1.65, 0.95, 1.65, 3, 0.03), pedMat);
     aPed.position.set(6.95, 0.475, 0.1); aeroGroup.add(aPed);
-    const aRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.95 }));
+    const aRim = new THREE.Mesh(new RoundedBoxGeometry(1.67, 0.025, 1.67, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.95 }));
     aRim.position.set(6.95, 0.93, 0.1); aeroGroup.add(aRim);
-    const droneStand = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.055, 0.55, 20), matMetal);
-    droneStand.position.set(6.95, 1.22, 0.1); aeroGroup.add(droneStand);
+    const droneStand = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.062, 0.62, 20), matMetal);
+    droneStand.position.set(6.95, 1.26, 0.1); aeroGroup.add(droneStand);
 
     const droneBody = new THREE.Group();
-    droneBody.position.set(6.95, 1.56, 0.1); droneBody.rotation.y = -Math.PI / 2; droneBody.rotation.z = 0.14;
+    droneBody.position.set(6.95, 1.66, 0.1); droneBody.rotation.y = -Math.PI / 2; droneBody.rotation.z = 0.14;
     const droneRotors = [];
     loadGLB('./models/aeropath.glb', droneBody, aeroGroup, {
-      scale: 1.0,
+      scale: 1.42,
       onLoad: (root) => {
         root.traverse((c) => {
           if (c.name && c.name.startsWith('Rotor_')) droneRotors.push(c);
@@ -2038,54 +2047,54 @@
       }
     });
     const aeroHoverBox = new THREE.Mesh(
-      new THREE.BoxGeometry(1.9, 2.1, 1.9),
+      new THREE.BoxGeometry(2.2, 2.4, 2.2),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
     );
-    aeroHoverBox.position.set(6.95, 1.95, 0.1);
+    aeroHoverBox.position.set(6.95, 2.05, 0.1);
     aeroGroup.add(aeroHoverBox);
     aeroGroup.add(droneBody); scene.add(aeroGroup);
-    makePlaque('02 · AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.91, 3.45, 0.1);
+    makePlaque('02 · AEROPATH VTOL', '88 KM/H MEDICAL UAV', 'PIXHAWK + TILT ROTORS', 'AUTONOMOUS CORRIDOR', '#f59e0b', 8.91, 3.85, 0.1);
     registerInteractive(aeroGroup, 'aeropath', 'AEROPATH VTOL', new THREE.Vector3(3.1, 2.25, 0.1), new THREE.Vector3(6.95, 1.55, 0.1));
 
     // 3) NEUROCOMM NON-INVASIVE BCI STANDING MANNEQUIN (Right Wall Bay, z = +2.5, Low Floor Pad)
     const neuroBay = new THREE.Group();
-    const nPed = new THREE.Mesh(new RoundedBoxGeometry(1.6, 0.14, 1.6, 3, 0.03), matDarkDesk);
+    const nPed = new THREE.Mesh(new RoundedBoxGeometry(1.85, 0.14, 1.85, 3, 0.03), matDarkDesk);
     nPed.position.set(6.95, 0.07, 2.5); nPed.receiveShadow = true; neuroBay.add(nPed);
-    const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.64, 0.025, 1.64, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.95 }));
+    const nRim = new THREE.Mesh(new RoundedBoxGeometry(1.89, 0.025, 1.89, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.95 }));
     nRim.position.set(6.95, 0.025, 2.5); neuroBay.add(nRim);
     const neuroModelGroup = new THREE.Group();
     let neuroHalo = null;
     loadGLB('./models/neurocomm.glb', neuroModelGroup, neuroBay, {
-      scale: 1.1, x: 6.95, y: 0.14, z: 2.5, ry: -Math.PI / 2,
+      scale: 1.38, x: 6.95, y: 0.14, z: 2.5, ry: -Math.PI / 2,
       onLoad: (root) => {
         root.traverse((c) => { if (c.name && c.name.startsWith('NeuralHalo')) neuroHalo = c; });
       }
     });
     neuroBay.add(neuroModelGroup);
     scene.add(neuroBay);
-    makePlaque('03 · NEUROCOMM BCI', '250+ HZ SCALP EEG P300', 'USER-CONFIRMED BCI + RSVP', 'IRIS PUBLIC CHOICE · IRJET', '#34d399', 8.91, 3.45, 2.5);
+    makePlaque('03 · NEUROCOMM BCI', '250+ HZ SCALP EEG P300', 'USER-CONFIRMED BCI + RSVP', 'IRIS PUBLIC CHOICE · IRJET', '#34d399', 8.91, 3.85, 2.5);
     registerInteractive(neuroBay, 'neurocom', 'NeuroComm BCI', new THREE.Vector3(3.4, 2.1, 2.5), new THREE.Vector3(6.95, 1.45, 2.5));
 
     // 4) SHAKTI SAFETY WEARABLE & SOS RIG (Right Wall Bay, z = +4.8)
     const shaktiBay = new THREE.Group();
-    const sPed = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.95, 1.5, 3, 0.03), pedMat);
+    const sPed = new THREE.Mesh(new RoundedBoxGeometry(1.68, 0.95, 1.68, 3, 0.03), pedMat);
     sPed.position.set(6.95, 0.475, 4.8); shaktiBay.add(sPed);
-    const sRim = new THREE.Mesh(new RoundedBoxGeometry(1.52, 0.025, 1.52, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.95 }));
+    const sRim = new THREE.Mesh(new RoundedBoxGeometry(1.70, 0.025, 1.70, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.95 }));
     sRim.position.set(6.95, 0.93, 4.8); shaktiBay.add(sRim);
     const shaktiModelGroup = new THREE.Group();
-    loadGLB('./models/shakti.glb', shaktiModelGroup, shaktiBay, { scale: 1.15, x: 6.95, y: 0.95, z: 4.8, ry: -Math.PI / 2 });
+    loadGLB('./models/shakti.glb', shaktiModelGroup, shaktiBay, { scale: 1.48, x: 6.95, y: 0.95, z: 4.8, ry: -Math.PI / 2 });
     shaktiBay.add(shaktiModelGroup);
     const shaktiHoverBox = new THREE.Mesh(
-      new THREE.BoxGeometry(1.45, 1.55, 1.45),
+      new THREE.BoxGeometry(1.75, 1.95, 1.75),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
     );
-    shaktiHoverBox.position.set(6.95, 1.35, 4.8);
+    shaktiHoverBox.position.set(6.95, 1.50, 4.8);
     shaktiBay.add(shaktiHoverBox);
-    const shaktiWarmLight = new THREE.PointLight(0xffe4b5, 2.4, 2.8, 2.0);
-    shaktiWarmLight.position.set(6.85, 1.68, 4.8);
+    const shaktiWarmLight = new THREE.PointLight(0xffe4b5, 3.2, 3.2, 1.8);
+    shaktiWarmLight.position.set(6.85, 1.85, 4.8);
     shaktiBay.add(shaktiWarmLight);
     scene.add(shaktiBay);
-    makePlaque('04 · SHAKTI SOS', 'WEARABLE SAFETY RIG', 'GPS + GSM + HR TRIGGER', 'IRJET OCT 2024', '#f43f5e', 8.91, 3.45, 4.8);
+    makePlaque('04 · SHAKTI SOS', 'WEARABLE SAFETY RIG', 'GPS + GSM + HR TRIGGER', 'IRJET OCT 2024', '#f43f5e', 8.91, 3.85, 4.8);
     registerInteractive(shaktiBay, 'shakti', 'SHAKTI Wearable', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(6.95, 1.45, 4.8));
 
     /* =========================================================================
@@ -2659,7 +2668,7 @@
       nRim.material.emissiveIntensity += ((hoveredKey === 'neurocom' ? 2.1 : 0.95) - nRim.material.emissiveIntensity) * 0.12;
       sRim.material.emissiveIntensity += ((hoveredKey === 'shakti' ? 2.1 : 0.95) - sRim.material.emissiveIntensity) * 0.12;
       if (holoRing) { holoRing.rotation.z += (hoveredKey === 'projectsJump' ? 0.07 : 0.02); holoRing.position.y = 0.52 + Math.sin(t * 2.5) * 0.008; }
-      const aeroTargetY = hoveredKey === 'aeropath' ? (2.55 + Math.sin(t * 2.5) * 0.06) : 1.56;
+      const aeroTargetY = hoveredKey === 'aeropath' ? (2.65 + Math.sin(t * 2.5) * 0.06) : 1.66;
       droneBody.position.y += (aeroTargetY - droneBody.position.y) * 0.08;
       droneBody.rotation.x += ((hoveredKey === 'aeropath' ? Math.sin(t * 2.0) * 0.05 : 0) - droneBody.rotation.x) * 0.08;
       if (typeof window._wcPhase === 'undefined') window._wcPhase = 0;
