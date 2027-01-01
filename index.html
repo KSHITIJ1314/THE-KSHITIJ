@@ -304,6 +304,7 @@
     #lb .x { top: 18px; right: 18px; } #lb .pv { left: 18px; top: 50%; transform: translateY(-50%); } #lb .nx { right: 18px; top: 50%; transform: translateY(-50%); }
     body:not(.entered) nav { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
     body:not(.entered) #reset-btn { display: none !important; }
+    body:not(.entered):not(.mode-2d) #top-right-hud { top: auto !important; bottom: 28px !important; right: 28px !important; left: auto !important; }
     body.entered nav, body.entered #reset-btn { opacity: 1; transition: opacity .6s ease; }
     body.mode-2d nav, body.mode-2d #reset-btn, body.mode-2d #entry-hint, body.mode-2d #drawer { display: none !important; }
     body.mode-2d #classic-2d-frame { display: block !important; }
