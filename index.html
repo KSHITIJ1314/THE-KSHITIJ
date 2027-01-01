@@ -794,7 +794,7 @@
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 16),
-      new THREE.MeshPhysicalMaterial({ map: floorTex, roughness: 0.28, metalness: 0.18, clearcoat: 0.38, clearcoatRoughness: 0.24, envMapIntensity: 1.05 })
+      new THREE.MeshPhysicalMaterial({ color: 0x202633, map: floorTex, roughness: 0.44, metalness: 0.12, clearcoat: 0.24, clearcoatRoughness: 0.28, envMapIntensity: 0.28 })
     );
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1.5); floor.receiveShadow = true;
     scene.add(floor);
@@ -1288,8 +1288,8 @@
     calFace.position.set(0, 0.20, 0.092); calFace.rotation.x = -0.28;
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
-    const calClickMarker = makeClickMarker(0.44, 0.23, '#facc15');
-    calClickMarker.position.set(1.62, 2.04, DZ + 0.86);
+    const calClickMarker = makeClickMarker(0.32, 0.17, '#facc15');
+    calClickMarker.position.set(1.62, 1.48, DZ + 1.15);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.6, 2.35, DZ + 2.3), new THREE.Vector3(1.62, 1.74, DZ + 0.86));
@@ -1319,8 +1319,8 @@
     const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
-    const projClickMarker = makeClickMarker(0.44, 0.23, '#facc15');
-    projClickMarker.position.set(0, 0.62, 0);
+    const projClickMarker = makeClickMarker(0.32, 0.17, '#facc15');
+    projClickMarker.position.set(0, -0.05, 0.29);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
@@ -1995,6 +1995,24 @@
     );
     manzilHoverBox.position.set(6.75, 1.0, -2.4);
     manzilBay.add(manzilHoverBox);
+    // Helper for Sleek Matte-Black Pedestal Front Project Labels
+    function makePedLabel(label, accent, px, py, pz) {
+      const lc = document.createElement('canvas'); lc.width = 512; lc.height = 128;
+      const lx = lc.getContext('2d');
+      lx.fillStyle = '#0b0f17'; lx.fillRect(0, 0, 512, 128);
+      lx.fillStyle = accent; lx.fillRect(0, 0, 512, 6);
+      lx.fillStyle = '#f8fafc'; lx.font = 'bold 42px Inter, sans-serif'; lx.textAlign = 'center';
+      lx.fillText(label, 256, 82);
+      const ltex = crispTex(lc);
+      const lm = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.28), new THREE.MeshStandardMaterial({ map: ltex, emissiveMap: ltex, emissive: 0xffffff, emissiveIntensity: 0.9 }));
+      lm.rotation.y = -Math.PI / 2; lm.position.set(px, py, pz);
+      scene.add(lm);
+    }
+    makePedLabel('MANZIL V2', '#22d3ee', 5.41, 0.42, -2.4);
+    makePedLabel('AEROPATH VTOL', '#f59e0b', 6.19, 0.50, 0.1);
+    makePedLabel('NEUROCOMM BCI', '#34d399', 6.14, 0.42, 2.5);
+    makePedLabel('SHAKTI SOS', '#f43f5e', 6.19, 0.50, 4.8);
+
     scene.add(manzilBay);
     makePlaque('01 · MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.91, 3.45, -2.4);
     registerInteractive(manzilBay, 'monitors', 'Manzil V2', new THREE.Vector3(2.8, 1.9, -1.6), new THREE.Vector3(6.75, 1.15, -2.4));
@@ -2193,8 +2211,15 @@
       addDBox(0.68, 0.18, 0.02, -5.05, ky, -6.35, ki === 1 ? matWledEmissive : dPillow, -0.14, 0, 0);
     });
 
-    // 5) Right-Back Smoked-Glass Hardware Display Cabinet (x = +6.65, z = -6.18)
-    addDBox(1.75, 4.75, 0.52, 6.65, 2.38, -6.22, trimMat);
+    // 5) Right-Back Open-Front Illuminated Smoked-Glass Hardware Display Cabinet (x = +6.65, z = -6.18)
+    addDBox(1.76, 4.75, 0.06, 6.65, 2.38, -6.45, dSlate);
+    addDBox(0.06, 4.75, 0.52, 5.80, 2.38, -6.22, trimMat);
+    addDBox(0.06, 4.75, 0.52, 7.50, 2.38, -6.22, trimMat);
+    addDBox(1.76, 0.06, 0.52, 6.65, 4.72, -6.22, trimMat);
+    addDBox(1.76, 0.08, 0.52, 6.65, 0.04, -6.22, trimMat);
+    const cabLight = new THREE.PointLight(0xffebd2, 2.4, 3.8, 1.8);
+    cabLight.position.set(6.65, 3.20, -6.08);
+    decorGroup.add(cabLight);
     [0.85, 1.95, 3.05, 4.15].forEach((sy, si) => {
       addDBox(1.62, 0.035, 0.44, 6.65, sy, -6.20, dWalnut);
       addDBox(1.52, 0.015, 0.02, 6.65, sy + 0.03, -6.38, si % 2 === 0 ? dWarm : matWledEmissive);
@@ -2202,8 +2227,8 @@
       const cylProp = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.36, 16), si % 2 === 0 ? matGold : dPillow);
       cylProp.position.set(7.04, sy + 0.20, -6.18); decorGroup.add(cylProp);
     });
-    const cabGlass = new THREE.Mesh(new THREE.BoxGeometry(1.68, 4.60, 0.02), dGlass);
-    cabGlass.position.set(6.65, 2.38, -5.95); decorGroup.add(cabGlass);
+    const cabGlass = new THREE.Mesh(new THREE.BoxGeometry(1.64, 4.58, 0.02), new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.14, depthWrite: false }));
+    cabGlass.position.set(6.65, 2.38, -5.96); decorGroup.add(cabGlass);
 
     // 6) Front-Left Studio Lounge Corner (x = -6.2, z = +7.3)
     addDBox(4.2, 0.024, 3.6, -6.2, 0.012, 7.2, dRug);
@@ -2652,8 +2677,8 @@
       }
       deskClickMarker.position.y = 1.32 + Math.sin(t * 3.0) * 0.025;
       wallClickMarker.position.y = 2.62 + Math.sin(t * 3.0 + 1.0) * 0.04;
-      calClickMarker.position.y = 2.04 + Math.sin(t * 3.0 + 2.0) * 0.015;
-      projClickMarker.position.y = 0.62 + Math.sin(t * 3.0 + 3.0) * 0.015;
+      calClickMarker.position.y = 1.48 + Math.sin(t * 3.0 + 2.0) * 0.012;
+      projClickMarker.position.y = -0.05 + Math.sin(t * 3.0 + 3.0) * 0.012;
       const pulseS = 1.0 + Math.sin(t * 4.0) * 0.045;
       deskClickMarker.scale.setScalar(pulseS);
       wallClickMarker.scale.setScalar(pulseS);
