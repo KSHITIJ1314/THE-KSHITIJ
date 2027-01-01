@@ -924,17 +924,17 @@
     const sconceBodyMat = new THREE.MeshStandardMaterial({ color: 0x11151d, roughness: 0.24, metalness: 0.85 });
     const sconceWarmMat = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xffb366, emissiveIntensity: 2.3 });
     const extCrownBeam = new THREE.Mesh(new RoundedBoxGeometry(16.0, 0.32, 0.28, 2, 0.02), trimMat);
-    extCrownBeam.position.set(0, 5.48, 9.56);
+    extCrownBeam.position.set(0, 7.65, 9.56);
     entryGroup.add(extCrownBeam);
     const extSconceLights = [];
     [-1, 1].forEach((side) => {
-      const slatBack = new THREE.Mesh(new THREE.BoxGeometry(2.04, 5.36, 0.03), extSlatBackMat);
-      slatBack.position.set(side * 3.00, 2.68, 9.52);
+      const slatBack = new THREE.Mesh(new THREE.BoxGeometry(2.04, 7.60, 0.03), extSlatBackMat);
+      slatBack.position.set(side * 3.00, 3.80, 9.52);
       entryGroup.add(slatBack);
       for (let i = 0; i < 9; i++) {
         const sx = side * (2.12 + i * 0.22);
-        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.085, 5.36, 0.085, 2, 0.01), extSlatMat);
-        slat.position.set(sx, 2.68, 9.55);
+        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.085, 7.60, 0.085, 2, 0.01), extSlatMat);
+        slat.position.set(sx, 3.80, 9.55);
         slat.receiveShadow = true;
         entryGroup.add(slat);
       }
