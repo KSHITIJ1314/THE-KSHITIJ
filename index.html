@@ -2672,9 +2672,9 @@
           camGoalTarget = new THREE.Vector3(0, 2.2, -3.2);
           if (camera.position.z < 9.1) {
             extFloor.visible = false;
-            doorSpot.visible = false;
-            porchLight.visible = false;
-            extSconceLights.forEach((l) => { l.visible = false; });
+            doorSpot.intensity = 0;
+            porchLight.intensity = 0;
+            extSconceLights.forEach((l) => { l.intensity = 0; });
             enteredRoom = true;
             entryPhase = 2;
             camGoalPos = DEFAULT_CAM_POS.clone();
