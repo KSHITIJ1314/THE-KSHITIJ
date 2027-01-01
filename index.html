@@ -47,18 +47,6 @@
   }
 
     const sfxBtn = document.getElementById('sfx-btn');
-    (function(){
-      const ld = document.getElementById('studio-loader');
-      const lt = document.getElementById('studio-loader-txt');
-      if (ld && lt && typeof THREE !== 'undefined' && THREE.DefaultLoadingManager) {
-        const done = () => { ld.style.opacity = '0'; setTimeout(() => { ld.style.display = 'none'; }, 550); };
-        THREE.DefaultLoadingManager.onProgress = (_u, loaded, total) => {
-          if (total > 0) lt.textContent = 'Loading Studio 3D · ' + Math.round((loaded / total) * 100) + '%';
-        };
-        THREE.DefaultLoadingManager.onLoad = done;
-        setTimeout(done, 9000);
-      }
-    })();
     if (sfxBtn) {
       sfxBtn.addEventListener('click', () => {
         sfxOn = !sfxOn;
@@ -654,10 +642,21 @@
     renderer.shadowMap.autoUpdate = true;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMapping = THREE.AgXToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 0.96;
     container.appendChild(renderer.domElement);
+    (function(){
+      const ld = document.getElementById('studio-loader');
+      const lt = document.getElementById('studio-loader-txt');
+      if (ld && lt && THREE.DefaultLoadingManager) {
+        const done = () => { ld.style.opacity = '0'; setTimeout(() => { ld.style.display = 'none'; }, 550); };
+        THREE.DefaultLoadingManager.onProgress = (_u, loaded, total) => {
+          if (total > 0) lt.textContent = 'Loading Studio 3D · ' + Math.round((loaded / total) * 100) + '%';
+        };
+        THREE.DefaultLoadingManager.onLoad = done;
+        setTimeout(done, 6000);
+      }
+    })();
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -710,10 +709,10 @@
     envMon.position.set(0, 2.6, -5.5);
     envScene.add(envCeiling, envWarm, envCyan, envMon);
     scene.environment = pmremGen.fromScene(envScene, 0.035).texture;
-    scene.environmentIntensity = 0.62;
+    scene.environmentIntensity = 0.38;
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.20, 0.42, 0.91);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.14, 0.35, 0.93);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
     const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 4);
@@ -809,66 +808,133 @@
     const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 8.5), wallMat);
     frontWall.rotation.y = Math.PI; frontWall.position.set(0, 4.25, 9.5); scene.add(frontWall);
 
-    // Architectural Entrance Doorway (Recessed Titanium Portal + Vertical Jamb LEDs + Kickplate)
+    // Architectural Entrance Doorway (Matching Reference: Slate Stone Tiles + Walnut Slats + Up/Down Sconces + Glowing Arch + Cyan Sign)
     const entryGroup = new THREE.Group();
-    const extWallMat = new THREE.MeshStandardMaterial({ color: 0x0a0f18, roughness: 0.78, metalness: 0.22 });
+    const makeSlateTileTex = () => {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#141820'; g.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y += 128) {
+        for (let x = 0; x < 512; x += 256) {
+          const ox = (y / 128) % 2 === 1 ? 128 : 0;
+          g.fillStyle = ((x + y) % 256 === 0) ? '#1a1f29' : '#161b24';
+          g.fillRect((x + ox) % 512 + 2, y + 2, 252, 124);
+        }
+      }
+      g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 2;
+      for (let y = 0; y <= 512; y += 128) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(4, 3.5);
+      tex.anisotropy = MAX_ANISO; tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    };
+    const makeExtMarbleTex = () => {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+      const g = c.getContext('2d');
+      g.fillStyle = '#0c0f16'; g.fillRect(0, 0, 1024, 1024);
+      for (let i = 0; i < 16; i++) {
+        g.strokeStyle = i % 3 === 0 ? 'rgba(148,163,184,0.14)' : 'rgba(203,180,150,0.08)';
+        g.lineWidth = (i % 4 === 0) ? 2.0 : 1.0;
+        g.beginPath();
+        let x = (i * 103) % 1024, y = 0; g.moveTo(x, y);
+        for (let s = 1; s <= 12; s++) { x += Math.sin(s * 1.4 + i) * 58 + 18; y = (s / 12) * 1024; g.lineTo(x, y); }
+        g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 2);
+      tex.anisotropy = MAX_ANISO; tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    };
+    const slateTileTex = makeSlateTileTex();
+    const extMarbleTex = makeExtMarbleTex();
+    const extWallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: slateTileTex, roughness: 0.72, metalness: 0.14 });
     const extFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(18, 10),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.26, metalness: 0.45 })
+      new THREE.MeshPhysicalMaterial({ color: 0x3b4252, map: extMarbleTex, roughness: 0.24, metalness: 0.16, clearcoat: 0.60, clearcoatRoughness: 0.18, envMapIntensity: 0.45 })
     );
     extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 14.5); extFloor.receiveShadow = true;
-    const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallL.position.set(-5.0, 4.25, 9.51);
-    const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallR.position.set(5.0, 4.25, 9.51);
-    const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51);
-    // Brushed Steel Door Jamb Frame, Architectural Portal Pillars & Vertical Cyan Jamb LEDs
+    const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallL.position.set(-5.0, 4.25, 9.51); fWallL.receiveShadow = true;
+    const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 8.5), extWallMat); fWallR.position.set(5.0, 4.25, 9.51); fWallR.receiveShadow = true;
+    const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51); fWallT.receiveShadow = true;
+
+    // Door Jamb + Glowing Warm-White Arch Frame around Door Opening
     const jambL = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambL.position.set(-1.02, 1.62, 9.48);
     const jambR = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.24, 0.24, 2, 0.02), trimMat); jambR.position.set(1.02, 1.62, 9.48);
     const jambT = new THREE.Mesh(new RoundedBoxGeometry(2.18, 0.14, 0.26, 2, 0.02), trimMat); jambT.position.set(0, 3.22, 9.48);
-    const portalLedMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x22d3ee, emissiveIntensity: 1.4 });
-    [-1.08, 1.08].forEach((lx) => {
-      const pPillar = new THREE.Mesh(new RoundedBoxGeometry(0.22, 3.85, 0.34, 2, 0.02), trimMat);
-      pPillar.position.set(lx * 1.1, 1.925, 9.56);
-      const pLed = new THREE.Mesh(new RoundedBoxGeometry(0.025, 3.16, 0.025, 1, 0.005), portalLedMat);
-      pLed.position.set(lx * 0.96, 1.6, 9.61);
+    const portalLedMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x22d3ee, emissiveIntensity: 1.5 });
+    const archGlowMat = new THREE.MeshStandardMaterial({ color: 0xfff8ee, emissive: 0xfff0d8, emissiveIntensity: 1.85 });
+    const archTop = new THREE.Mesh(new RoundedBoxGeometry(2.38, 0.048, 0.048, 2, 0.015), archGlowMat);
+    archTop.position.set(0, 3.40, 9.65);
+    entryGroup.add(archTop);
+    [-1.14, 1.14].forEach((lx) => {
+      const pPillar = new THREE.Mesh(new RoundedBoxGeometry(0.14, 3.42, 0.22, 2, 0.02), trimMat);
+      pPillar.position.set(lx, 1.71, 9.53);
+      const pLed = new THREE.Mesh(new RoundedBoxGeometry(0.044, 3.42, 0.044, 1, 0.01), archGlowMat);
+      pLed.position.set(lx * 1.02, 1.70, 9.65);
       entryGroup.add(pPillar, pLed);
     });
     const threshold = new THREE.Mesh(new RoundedBoxGeometry(2.42, 0.035, 0.34, 2, 0.008), trimMat); threshold.position.set(0, 0.018, 9.5);
     const thresholdLed = new THREE.Mesh(new RoundedBoxGeometry(1.94, 0.012, 0.025, 1, 0.004), portalLedMat);
     thresholdLed.position.set(0, 0.036, 9.56);
     entryGroup.add(thresholdLed);
-    // Exterior Vertical Wood-Slat Porch Accent Panels Flanking the Door
-    const extSlatMat = new THREE.MeshStandardMaterial({ color: 0x3b2416, roughness: 0.56, metalness: 0.12 });
+
+    // Tall Warm Vertical Walnut Slat Panels + 4 Matte-Black Cylindrical Up/Down Wall Sconces
+    const extSlatMat = new THREE.MeshStandardMaterial({ color: 0x7c4a28, roughness: 0.48, metalness: 0.06 });
+    const extSlatBackMat = new THREE.MeshStandardMaterial({ color: 0x0b0e14, roughness: 0.92 });
+    const sconceBodyMat = new THREE.MeshStandardMaterial({ color: 0x11151d, roughness: 0.26, metalness: 0.80 });
+    const sconceWarmMat = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xffb366, emissiveIntensity: 2.2 });
+    const extSconceLights = [];
     [-1, 1].forEach((side) => {
-      for (let i = 0; i < 6; i++) {
-        const sx = side * (1.38 + i * 0.18);
-        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.08, 3.6, 0.08, 2, 0.01), extSlatMat);
-        slat.position.set(sx, 1.8, 9.54);
+      const slatBack = new THREE.Mesh(new THREE.BoxGeometry(2.45, 5.2, 0.03), extSlatBackMat);
+      slatBack.position.set(side * 3.38, 2.6, 9.52);
+      entryGroup.add(slatBack);
+      for (let i = 0; i < 11; i++) {
+        const sx = side * (2.28 + i * 0.22);
+        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.085, 5.16, 0.085, 2, 0.01), extSlatMat);
+        slat.position.set(sx, 2.6, 9.55);
+        slat.receiveShadow = true;
         entryGroup.add(slat);
       }
+      [3.38, 5.25].forEach((scx) => {
+        const sx = side * scx;
+        const scBody = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.36, 18), sconceBodyMat);
+        scBody.position.set(sx, 2.15, 9.65);
+        const scTop = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.054, 0.016, 16), sconceWarmMat);
+        scTop.position.set(sx, 2.335, 9.65);
+        const scBot = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.054, 0.016, 16), sconceWarmMat);
+        scBot.position.set(sx, 1.965, 9.65);
+        const upCone = new THREE.SpotLight(0xffc88a, 15.0, 5.5, 0.56, 0.90, 1.6);
+        upCone.position.set(sx, 2.34, 9.72);
+        upCone.target.position.set(sx, 4.60, 9.54);
+        const dnCone = new THREE.SpotLight(0xffc88a, 15.0, 5.5, 0.56, 0.90, 1.6);
+        dnCone.position.set(sx, 1.96, 9.72);
+        dnCone.target.position.set(sx, 0.15, 9.54);
+        extSconceLights.push(upCone, dnCone);
+        entryGroup.add(scBody, scTop, scBot, upCone, upCone.target, dnCone, dnCone.target);
+      });
     });
 
-    // Sleek "KSHITIJ STUDIO" Fascia + Overhead Soffit Canopy & Downlight Bar
+    // Sleek "KSHITIJ STUDIO" Matte-Black Signboard with Flanking Cyan Bars & Top Cyan Light Bar
     const entC = document.createElement('canvas'); entC.width = 1024; entC.height = 256;
     const ectx = entC.getContext('2d');
-    drawStudioCard(ectx, 1024, 256, '#38bdf8', true);
-    ectx.fillStyle = '#38bdf8'; ectx.font = 'bold 28px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
-    ectx.fillText('ENTER STUDIO', 512, 74);
-    ectx.fillStyle = '#f8fafc'; ectx.font = 'bold 88px Inter, sans-serif';
-    ectx.fillText('KSHITIJ STUDIO', 512, 178);
+    ectx.fillStyle = '#0c1018'; ectx.fillRect(0, 0, 1024, 256);
+    ectx.fillStyle = '#38bdf8';
+    ectx.fillRect(42, 122, 125, 12);
+    ectx.fillRect(857, 122, 125, 12);
+    ectx.fillStyle = '#f8fafc'; ectx.font = 'bold 74px Inter, sans-serif'; ectx.textAlign = 'center';
+    ectx.fillText('KSHITIJ STUDIO', 512, 152);
     const entTex = crispTex(entC);
-    const enterBox = new THREE.Mesh(new RoundedBoxGeometry(2.15, 0.48, 0.1, 2, 0.02), trimMat); enterBox.position.set(0, 3.64, 9.52);
-    const enterSign = new THREE.Mesh(new THREE.PlaneGeometry(2.04, 0.4), new THREE.MeshStandardMaterial({ map: entTex, emissiveMap: entTex, emissive: 0xffffff, emissiveIntensity: 0.95 }));
-    enterSign.position.set(0, 3.64, 9.575);
-    const canopy = new THREE.Mesh(new RoundedBoxGeometry(2.9, 0.10, 0.65, 2, 0.02), trimMat);
-    canopy.position.set(0, 4.08, 9.88);
-    const canopyLed = new THREE.Mesh(new RoundedBoxGeometry(2.5, 0.018, 0.06, 1, 0.005), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xe0f2fe, emissiveIntensity: 2.2 }));
-    canopyLed.position.set(0, 4.025, 9.94);
-    entryGroup.add(canopy, canopyLed);
+    const enterBox = new THREE.Mesh(new RoundedBoxGeometry(2.85, 0.56, 0.12, 2, 0.02), trimMat); enterBox.position.set(0, 3.88, 9.54);
+    const enterSign = new THREE.Mesh(new THREE.PlaneGeometry(2.74, 0.48), new THREE.MeshStandardMaterial({ map: entTex, emissiveMap: entTex, emissive: 0xffffff, emissiveIntensity: 1.05 }));
+    enterSign.position.set(0, 3.88, 9.605);
+    const topCyanBar = new THREE.Mesh(new RoundedBoxGeometry(2.78, 0.045, 0.045, 2, 0.012), new THREE.MeshStandardMaterial({ color: 0x67e8f9, emissive: 0x22d3ee, emissiveIntensity: 2.2 }));
+    topCyanBar.position.set(0, 4.24, 9.58);
+    entryGroup.add(topCyanBar);
 
     // Redesigned Architectural Glass & Anodized Studio Door (Hinged RIGHT, Opening LEFT & INWARDS)
     const doorPivot = new THREE.Group();
     doorPivot.position.set(0.95, 0, 9.46);
-    doorPivot.rotation.y = -0.10;
+    doorPivot.rotation.y = 0;
     const doorMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.30, metalness: 0.62 });
     const inlayMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.20, metalness: 0.88 });
     const doorGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.12, transmission: 0.0, transparent: true, opacity: 0.42, clearcoat: 1.0, clearcoatRoughness: 0.08 });
@@ -936,13 +1002,13 @@
       hinge.position.set(-0.02, hy, 0.05); doorPivot.add(hinge);
     });
 
-    // Studio Light Spilling Out Through Left Opening + Overhead Porch Canopy Wash
-    const doorSpot = new THREE.SpotLight(0x7dd3fc, 85, 22, 0.42, 0.88, 1.4);
+    // Soft Balanced Exterior Fill (No harsh glare)
+    const doorSpot = new THREE.SpotLight(0x7dd3fc, 14, 16, 0.50, 0.92, 1.5);
     doorSpot.position.set(-0.45, 2.35, 7.8);
     doorSpot.target.position.set(-0.90, 0.0, 14.5);
-    const porchLight = new THREE.SpotLight(0xeef6ff, 42, 20, 0.84, 0.85, 1.15);
+    const porchLight = new THREE.SpotLight(0xeef6ff, 12, 16, 0.90, 0.92, 1.4);
     porchLight.position.set(0, 4.4, 12.6);
-    porchLight.target.position.set(0, 1.6, 9.5);
+    porchLight.target.position.set(0, 1.8, 9.5);
     entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, doorSpot, doorSpot.target, porchLight, porchLight.target);
     scene.add(entryGroup);
     camera.position.copy(ENTRY_CAM_POS);
@@ -962,7 +1028,7 @@
       cDiffuser.rotation.x = Math.PI / 2; cDiffuser.position.set(0, 8.41, cz);
       scene.add(cHousing, cDiffuser);
     });
-    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 44, 20, 0.82, 0.92, 1.35);
+    const upperWhiteLight = new THREE.SpotLight(0xfff8f0, 28, 20, 0.82, 0.92, 1.35);
     upperWhiteLight.position.set(0, 8.2, -2.5);
     upperWhiteLight.target.position.set(0, 1.4, -3.2);
     upperWhiteLight.castShadow = true;
@@ -970,10 +1036,10 @@
     upperWhiteLight.shadow.bias = -0.0004;
     upperWhiteLight.shadow.normalBias = 0.02;
     upperWhiteLight.shadow.radius = 3.0;
-    const deskFillSpot = new THREE.SpotLight(0xe2e8f0, 18, 18, 0.92, 0.95, 1.35);
+    const deskFillSpot = new THREE.SpotLight(0xe2e8f0, 14, 18, 0.92, 0.95, 1.35);
     deskFillSpot.position.set(0, 8.2, 2.5);
     deskFillSpot.target.position.set(0, 1.6, -3.5);
-    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 4.2, 4.8, 1.9);
+    const monitorAreaLight = new THREE.RectAreaLight(0x7dd3fc, 2.6, 4.8, 1.9);
     monitorAreaLight.position.set(0, 2.58, -5.22);
     monitorAreaLight.lookAt(0, 1.75, -2.5);
     scene.add(upperWhiteLight, upperWhiteLight.target, deskFillSpot, deskFillSpot.target, monitorAreaLight);
@@ -1763,7 +1829,7 @@
       can.position.set(-6.6, 8.28, sz); can.rotation.z = 0.48;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xfff7ed }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = 0.48; lens.position.set(-6.56, 8.18, sz);
-      const gSpot = new THREE.SpotLight(0xfff7ed, 32, 13, 0.65, 0.90, 1.35);
+      const gSpot = new THREE.SpotLight(0xfff7ed, 24, 13, 0.65, 0.90, 1.35);
       gSpot.position.set(-6.5, 8.18, sz);
       gSpot.target.position.set(-8.95, 4.2, sz);
       scene.add(can, lens, gSpot, gSpot.target);
@@ -1842,7 +1908,7 @@
       can.position.set(4.8, 8.28, bz); can.rotation.z = -0.32;
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.075, 16), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
       lens.rotation.x = Math.PI / 2; lens.rotation.y = -0.32; lens.position.set(4.84, 8.17, bz);
-      const baySpot = new THREE.SpotLight(0xf8fafc, 44, 15, 0.48, 0.88, 1.35);
+      const baySpot = new THREE.SpotLight(0xf8fafc, 28, 15, 0.48, 0.88, 1.35);
       baySpot.position.set(4.85, 8.15, bz);
       baySpot.target.position.set(7.0, 1.0, bz);
       scene.add(alcove, can, lens, baySpot, baySpot.target);
@@ -2327,7 +2393,7 @@
       drawMonitorScreen(window._monCycle, t, window._wledAccent);
     }
       if (!enteredRoom) {
-        const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.58 : -0.10);
+        const doorTargetRot = entryPhase > 0 ? -1.55 : (hoveredKey === 'enterDoor' ? -0.58 : 0);
         doorPivot.rotation.y += (doorTargetRot - doorPivot.rotation.y) * 0.08;
         if (entryPhase === 1) {
           camGoalPos = new THREE.Vector3(0, 2.75, 7.4);
@@ -2336,6 +2402,7 @@
             extFloor.visible = false;
             doorSpot.visible = false;
             porchLight.visible = false;
+            extSconceLights.forEach((l) => { l.visible = false; });
             enteredRoom = true;
             entryPhase = 2;
             camGoalPos = DEFAULT_CAM_POS.clone();
