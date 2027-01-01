@@ -878,7 +878,7 @@
     const extWallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: slateTileTex, roughness: 0.68, metalness: 0.16 });
     const extFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(24, 14),
-      new THREE.MeshPhysicalMaterial({ color: 0x1a1d24, map: extMarbleTex, roughness: 0.36, metalness: 0.08, clearcoat: 0.22, clearcoatRoughness: 0.32, envMapIntensity: 0.10 })
+      new THREE.MeshStandardMaterial({ color: 0x181c24, map: extMarbleTex, roughness: 0.62, metalness: 0.06, envMapIntensity: 0.08 })
     );
     extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 16.5); extFloor.receiveShadow = true;
     const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 8.5), extWallMat); fWallL.position.set(-6.0, 4.25, 9.51); fWallL.receiveShadow = true;
@@ -923,18 +923,18 @@
     const extSlatBackMat = new THREE.MeshStandardMaterial({ color: 0x090b10, roughness: 0.92 });
     const sconceBodyMat = new THREE.MeshStandardMaterial({ color: 0x11151d, roughness: 0.24, metalness: 0.85 });
     const sconceWarmMat = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xffb366, emissiveIntensity: 2.3 });
-    const extCrownBeam = new THREE.Mesh(new RoundedBoxGeometry(16.0, 0.28, 0.26, 2, 0.02), trimMat);
-    extCrownBeam.position.set(0, 5.45, 9.56);
+    const extCrownBeam = new THREE.Mesh(new RoundedBoxGeometry(16.0, 0.32, 0.28, 2, 0.02), trimMat);
+    extCrownBeam.position.set(0, 5.48, 9.56);
     entryGroup.add(extCrownBeam);
     const extSconceLights = [];
     [-1, 1].forEach((side) => {
-      const slatBack = new THREE.Mesh(new THREE.BoxGeometry(2.04, 6.8, 0.03), extSlatBackMat);
-      slatBack.position.set(side * 3.00, 3.4, 9.52);
+      const slatBack = new THREE.Mesh(new THREE.BoxGeometry(2.04, 5.36, 0.03), extSlatBackMat);
+      slatBack.position.set(side * 3.00, 2.68, 9.52);
       entryGroup.add(slatBack);
       for (let i = 0; i < 9; i++) {
         const sx = side * (2.12 + i * 0.22);
-        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.085, 6.80, 0.085, 2, 0.01), extSlatMat);
-        slat.position.set(sx, 3.4, 9.55);
+        const slat = new THREE.Mesh(new RoundedBoxGeometry(0.085, 5.36, 0.085, 2, 0.01), extSlatMat);
+        slat.position.set(sx, 2.68, 9.55);
         slat.receiveShadow = true;
         entryGroup.add(slat);
       }
@@ -983,7 +983,7 @@
     const doorPivot = new THREE.Group();
     doorPivot.position.set(0.95, 0, 9.49);
     doorPivot.rotation.y = 0;
-    const doorMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.30, metalness: 0.62 });
+    const doorMat = new THREE.MeshStandardMaterial({ color: 0x1b2332, roughness: 0.36, metalness: 0.45 });
     const inlayMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.20, metalness: 0.88 });
     const doorGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x111827, roughness: 0.16, metalness: 0.10, transmission: 0.0, transparent: true, opacity: 0.48, clearcoat: 0.90, clearcoatRoughness: 0.12 });
     // Solid right acoustic panel + perimeter stiles & rails around left glass vision slot (clears 0.02m threshold, seals to 3.15m jamb)
@@ -1051,13 +1051,13 @@
       hinge.position.set(-0.02, hy, 0.05); doorPivot.add(hinge);
     });
 
-    // Soft Linear Porch Wash (RectAreaLight eliminates round floor specular hotspot)
-    const doorSpot = new THREE.SpotLight(0xfff2e0, 2.5, 14, 0.50, 0.92, 1.5);
+    // Soft Horizontal Wall-Wash (illuminates stone & door cleanly with zero floor glare)
+    const doorSpot = new THREE.SpotLight(0xfff2e0, 1.5, 12, 0.50, 0.92, 1.5);
     doorSpot.position.set(-0.45, 2.35, 7.8);
     doorSpot.target.position.set(-0.90, 0.0, 14.5);
-    const porchLight = new THREE.RectAreaLight(0xfff3e0, 3.8, 3.0, 0.25);
-    porchLight.position.set(0, 4.45, 10.6);
-    porchLight.lookAt(0, 2.1, 9.5);
+    const porchLight = new THREE.RectAreaLight(0xfff6eb, 2.8, 8.5, 2.2);
+    porchLight.position.set(0, 2.65, 12.8);
+    porchLight.lookAt(0, 2.4, 9.5);
     entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, doorSpot, doorSpot.target, porchLight);
     scene.add(entryGroup);
     camera.position.copy(ENTRY_CAM_POS);
