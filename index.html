@@ -2001,8 +2001,8 @@
     );
     manzilHoverBox.position.set(6.75, 1.25, -2.4);
     manzilBay.add(manzilHoverBox);
-    // Helper for Sleek Matte-Black Pedestal Front Project Labels
-    function makePedLabel(label, accent, px, py, pz) {
+    // Helper for Sleek Matte-Black Pedestal Front Project Labels (positioned cleanly below stanchion ropes)
+    function makePedLabel(label, accent, px, py, pz, tilt = 0) {
       const lc = document.createElement('canvas'); lc.width = 512; lc.height = 128;
       const lx = lc.getContext('2d');
       lx.fillStyle = '#0b0f17'; lx.fillRect(0, 0, 512, 128);
@@ -2010,14 +2010,23 @@
       lx.fillStyle = '#f8fafc'; lx.font = 'bold 42px Inter, sans-serif'; lx.textAlign = 'center';
       lx.fillText(label, 256, 82);
       const ltex = crispTex(lc);
-      const lm = new THREE.Mesh(new THREE.PlaneGeometry(1.20, 0.30), new THREE.MeshStandardMaterial({ map: ltex, emissiveMap: ltex, emissive: 0xffffff, emissiveIntensity: 0.9 }));
-      lm.rotation.y = -Math.PI / 2; lm.position.set(px, py, pz);
-      scene.add(lm);
+      const grp = new THREE.Group();
+      const lm = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 0.28), new THREE.MeshStandardMaterial({ map: ltex, emissiveMap: ltex, emissive: 0xffffff, emissiveIntensity: 0.9 }));
+      lm.rotation.y = -Math.PI / 2;
+      if (tilt !== 0) {
+        const back = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.30, 1.18, 1, 0.006), trimMat);
+        back.position.set(0.018, 0, 0);
+        grp.add(back);
+        grp.rotation.z = tilt;
+      }
+      grp.add(lm);
+      grp.position.set(px, py, pz);
+      scene.add(grp);
     }
-    makePedLabel('MANZIL V2', '#22d3ee', 5.41, 0.42, -2.4);
-    makePedLabel('AEROPATH VTOL', '#f59e0b', 6.11, 0.50, 0.1);
-    makePedLabel('NEUROCOMM BCI', '#34d399', 6.01, 0.42, 2.5);
-    makePedLabel('SHAKTI SOS', '#f43f5e', 6.10, 0.50, 4.8);
+    makePedLabel('MANZIL V2', '#22d3ee', 5.36, 0.20, -2.4, -0.45);
+    makePedLabel('AEROPATH VTOL', '#f59e0b', 6.11, 0.36, 0.1, 0);
+    makePedLabel('NEUROCOMM BCI', '#34d399', 5.96, 0.20, 2.5, -0.45);
+    makePedLabel('SHAKTI SOS', '#f43f5e', 6.10, 0.36, 4.8, 0);
 
     scene.add(manzilBay);
     makePlaque('01 · MANZIL V2', 'STM32F407 + ESP32-S3', 'ACTIVE TILT & LIDAR NAV', 'IBR & ABR RECORD', '#22d3ee', 8.91, 3.85, -2.4);
@@ -2292,26 +2301,27 @@
     addPlanter(-8.0, -5.6, 1.25); addPlanter(8.0, -5.6, 1.25);
     addPlanter(-2.2, 8.8, 1.15); addPlanter(2.2, 8.8, 1.15);
     addPlanter(8.0, 8.2, 1.2);
-    const stZ = [-3.6, -1.2, 1.3, 3.6, 5.9];
+    const stZ = [-3.75, -1.15, 1.30, 3.65, 5.95];
+    const stX = 5.08;
     const ropeMat = new THREE.MeshStandardMaterial({ color: 0x1a2638, roughness: 0.86, metalness: 0.04 });
     stZ.forEach((sz, idx) => {
-      const sb = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.025, 24), trimMat); sb.position.set(5.35, 0.0125, sz);
-      const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.13, 0.055, 24), trimMat); sc.position.set(5.35, 0.052, sz);
-      const sRingB = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.018, 20), matGold); sRingB.position.set(5.35, 0.088, sz);
-      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.74, 18), dAlu); sp.position.set(5.35, 0.45, sz);
-      const sCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.032, 18), matGold); sCollar.position.set(5.35, 0.73, sz);
-      const sNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.035, 18), matGold); sNeck.position.set(5.35, 0.80, sz);
-      const sFinial = new THREE.Mesh(new THREE.SphereGeometry(0.040, 20, 14), matGold); sFinial.position.set(5.35, 0.84, sz);
+      const sb = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.025, 24), trimMat); sb.position.set(stX, 0.0125, sz);
+      const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.13, 0.055, 24), trimMat); sc.position.set(stX, 0.052, sz);
+      const sRingB = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.018, 20), matGold); sRingB.position.set(stX, 0.088, sz);
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.86, 18), dAlu); sp.position.set(stX, 0.51, sz);
+      const sCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.032, 18), matGold); sCollar.position.set(stX, 0.86, sz);
+      const sNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.035, 18), matGold); sNeck.position.set(stX, 0.93, sz);
+      const sFinial = new THREE.Mesh(new THREE.SphereGeometry(0.040, 20, 14), matGold); sFinial.position.set(stX, 0.97, sz);
       [sb, sc, sp].forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
       decorGroup.add(sb, sc, sRingB, sp, sCollar, sNeck, sFinial);
       if (idx < stZ.length - 1) {
         const z1 = sz, z2 = stZ[idx + 1], zm = (z1 + z2) * 0.5;
         const ropeCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(5.35, 0.725, z1),
-          new THREE.Vector3(5.35, 0.60, z1 + (z2 - z1) * 0.25),
-          new THREE.Vector3(5.35, 0.56, zm),
-          new THREE.Vector3(5.35, 0.60, z1 + (z2 - z1) * 0.75),
-          new THREE.Vector3(5.35, 0.725, z2)
+          new THREE.Vector3(stX, 0.855, z1),
+          new THREE.Vector3(stX, 0.76, z1 + (z2 - z1) * 0.25),
+          new THREE.Vector3(stX, 0.73, zm),
+          new THREE.Vector3(stX, 0.76, z1 + (z2 - z1) * 0.75),
+          new THREE.Vector3(stX, 0.855, z2)
         ]);
         const rope = new THREE.Mesh(new THREE.TubeGeometry(ropeCurve, 28, 0.016, 10, false), ropeMat);
         rope.castShadow = true;
