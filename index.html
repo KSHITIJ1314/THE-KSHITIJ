@@ -1325,8 +1325,8 @@
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
     const calClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
-    calClickMarker.position.set(1.28, 2.12, DZ + 0.78);
-    calClickMarker.userData.adaptive = { baseY: 2.12, amp: 0.012, phase: 2.0, frontNormal: new THREE.Vector3(-0.27, 0, 0.96), key: 'calendar', refDist: 6.2 };
+    calClickMarker.position.set(1.28, 2.02, DZ + 0.78);
+    calClickMarker.userData.adaptive = { baseY: 2.02, amp: 0.012, phase: 2.0, frontNormal: new THREE.Vector3(-0.27, 0, 0.96), key: 'calendar', refDist: 6.2 };
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.28, 2.35, DZ + 2.3), new THREE.Vector3(1.28, 1.74, DZ + 0.78));
@@ -1357,8 +1357,8 @@
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
     const projClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
-    projClickMarker.position.set(0, 0.66, -0.03);
-    projClickMarker.userData.adaptive = { baseY: 0.66, amp: 0.012, phase: 3.0, frontNormal: new THREE.Vector3(0.27, 0, 0.96), key: 'projectsJump', refDist: 6.2 };
+    projClickMarker.position.set(0, 0.58, -0.03);
+    projClickMarker.userData.adaptive = { baseY: 0.58, amp: 0.012, phase: 3.0, frontNormal: new THREE.Vector3(0.27, 0, 0.96), key: 'projectsJump', refDist: 6.2 };
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
@@ -1769,18 +1769,12 @@
       const txtY = dir === 'up' ? 182 : 104;
       const chevBase = dir === 'up' ? 112 : 166;
       const chevTip = dir === 'up' ? 64 : 214;
-      if (col !== '#ffffff') {
-        x.strokeStyle = '#05080f'; x.lineWidth = 14; x.lineJoin = 'round';
-        x.strokeText('CLICK HERE', 256, txtY);
-      } else {
-        x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.strokeText('CLICK HERE', 256, txtY);
-      }
+      x.strokeStyle = 'rgba(5, 8, 15, 0.92)'; x.lineWidth = 14; x.lineJoin = 'round';
+      x.strokeText('CLICK HERE', 256, txtY);
       x.fillStyle = col; x.fillText('CLICK HERE', 256, txtY);
       x.lineCap = 'round'; x.lineJoin = 'round';
-      if (col !== '#ffffff') {
-        x.strokeStyle = '#05080f'; x.lineWidth = 28;
-        x.beginPath(); x.moveTo(210, chevBase); x.lineTo(256, chevTip); x.lineTo(302, chevBase); x.stroke();
-      }
+      x.strokeStyle = 'rgba(5, 8, 15, 0.92)'; x.lineWidth = 28;
+      x.beginPath(); x.moveTo(210, chevBase); x.lineTo(256, chevTip); x.lineTo(302, chevBase); x.stroke();
       x.strokeStyle = col; x.lineWidth = 18;
       x.beginPath(); x.moveTo(210, chevBase); x.lineTo(256, chevTip); x.lineTo(302, chevBase); x.stroke();
       const tex = crispTex(c);
@@ -1793,9 +1787,9 @@
 
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.28, 1.53, DZ + 0.62, 0.72);
-    const deskClickMarker = makeClickMarker(0.85, 0.46);
-    deskClickMarker.position.set(0, 1.48, 0);
-    deskClickMarker.userData.adaptive = { baseY: 1.48, amp: 0.020, phase: 0.0, frontNormal: null, key: 'wallJump', refDist: 6.2 };
+    const deskClickMarker = makeClickMarker(0.82, 0.44);
+    deskClickMarker.position.set(0, 1.38, 0);
+    deskClickMarker.userData.adaptive = { baseY: 1.38, amp: 0.020, phase: 0.0, frontNormal: null, key: 'wallJump', refDist: 6.2 };
     deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
@@ -1953,9 +1947,9 @@
     centerTrophy.rotation.y = Math.PI / 2;
     const trophyFrontFill = new THREE.PointLight(0xfff1dc, 2.4, 4.5, 1.6);
     trophyFrontFill.position.set(-7.2, 2.1, 1.5);
-    const wallClickMarker = makeClickMarker(0.92, 0.5);
-    wallClickMarker.position.set(-8.52, 3.05, 1.5);
-    wallClickMarker.userData.adaptive = { baseY: 3.05, amp: 0.035, phase: 1.0, frontNormal: new THREE.Vector3(1, 0, 0), key: 'wallOfFame', refDist: 8.5 };
+    const wallClickMarker = makeClickMarker(0.78, 0.42);
+    wallClickMarker.position.set(-8.52, 2.74, 1.5);
+    wallClickMarker.userData.adaptive = { baseY: 2.74, amp: 0.028, phase: 1.0, frontNormal: new THREE.Vector3(1, 0, 0), key: 'wallOfFame', refDist: 8.5 };
     wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, wofShelfGlow, centerTrophy, trophyFrontFill, wallClickMarker);
     scene.add(wallCenterTrophyGroup);
     registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
