@@ -1324,8 +1324,8 @@
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
     const calClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
-    calClickMarker.position.set(1.28, 2.04, DZ + 0.78);
-    calClickMarker.userData.adaptive = { baseY: 2.04, amp: 0.012, phase: 2.0, key: 'calendar', refDist: 6.2 };
+    calClickMarker.position.set(1.28, 1.95, DZ + 0.78);
+    calClickMarker.userData.adaptive = { baseY: 1.95, amp: 0.010, phase: 2.0, key: 'calendar', refDist: 6.2 };
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.28, 2.35, DZ + 2.3), new THREE.Vector3(1.28, 1.74, DZ + 0.78));
@@ -1356,8 +1356,8 @@
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
     const projClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
-    projClickMarker.position.set(0, 0.60, 0);
-    projClickMarker.userData.adaptive = { baseY: 0.60, amp: 0.012, phase: 3.0, key: 'projectsJump', refDist: 6.2 };
+    projClickMarker.position.set(0, 0.55, 0);
+    projClickMarker.userData.adaptive = { baseY: 0.55, amp: 0.010, phase: 3.0, key: 'projectsJump', refDist: 6.2 };
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
