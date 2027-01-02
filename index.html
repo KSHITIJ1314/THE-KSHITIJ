@@ -309,9 +309,9 @@
     body.drawer-open nav { left: 20px !important; transform: none !important; max-width: calc(100vw - 760px) !important; }
     @media (max-width: 1100px) { body.drawer-open nav { opacity: 0 !important; pointer-events: none !important; } }
     body:not(.entered) nav { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
-    body:not(.entered) #reset-btn { display: none !important; }
-    body.entered nav, body.entered #reset-btn { opacity: 1; transition: opacity .6s ease, left .3s ease; }
-    body.mode-2d nav, body.mode-2d #reset-btn, body.mode-2d #sfx-btn, body.mode-2d #entry-hint, body.mode-2d #drawer { display: none !important; }
+    body:not(.entered) #reset-btn, body:not(.entered) #tour-btn { display: none !important; }
+    body.entered nav, body.entered #reset-btn, body.entered #tour-btn { opacity: 1; transition: opacity .6s ease, left .3s ease; }
+    body.mode-2d nav, body.mode-2d #reset-btn, body.mode-2d #tour-btn, body.mode-2d #sfx-btn, body.mode-2d #entry-hint, body.mode-2d #drawer { display: none !important; }
     body.mode-2d #classic-2d-frame { display: block !important; }
     #tooltip { position: fixed !important; top: auto !important; bottom: 78px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 35 !important; pointer-events: none !important; }
     #mode-toggle button.active { background: rgba(34, 211, 238, 0.2); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
@@ -348,6 +348,7 @@
   <div id="top-right-hud" class="fixed top-4 right-4 sm:top-5 sm:right-6 z-50 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
     <div id="mode-toggle" class="glass-panel rounded-full p-1 flex items-center gap-0.5 font-mono-tech text-xs font-semibold border border-white/15" style="position:relative;z-index:60;"><button id="btn-2d" type="button" class="px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition-all cursor-pointer">2D</button><button id="btn-3d" type="button" class="px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition-all cursor-pointer active">3D</button></div>
     <button id="sfx-btn" type="button" aria-pressed="false" class="glass-panel rounded-full px-3 py-2 font-mono-tech text-xs font-semibold text-slate-300 hover:text-white border border-white/15 hover:border-cyan-400/70 transition-all cursor-pointer">SFX: OFF</button>
+    <button id="tour-btn" type="button" aria-pressed="false" class="glass-panel rounded-full px-3.5 py-2 font-mono-tech text-xs font-semibold text-slate-200 hover:text-white border border-white/15 hover:border-cyan-400/70 transition-all cursor-pointer">Tour</button>
     <button id="reset-btn" class="glass-panel rounded-full px-4 py-2 font-mono-tech text-xs font-semibold text-slate-200 hover:text-white border border-white/15 hover:border-cyan-400/70 transition-all cursor-pointer flex items-center gap-1.5">
       <svg class="w-3.5 h-3.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
       Reset View
@@ -2505,6 +2506,7 @@
     }
 
     function focusAndOpen(key) {
+      if (typeof stopTour === 'function') stopTour();
       setActiveNav(key);
       if (key === 'enterDoor') { enterStudio(); return; }
       if (key.startsWith('cert_')) {
@@ -2600,7 +2602,42 @@
       drawer.setAttribute('aria-hidden', 'true');
     }
 
+    let tourTimer = null, tourIdx = 0;
+    const tourBtn = document.getElementById('tour-btn');
+    const TOUR_STOPS = [
+      { key: 'wallOfFame' },
+      { key: 'projectsJump' },
+      { key: 'pc' },
+      { pos: DEFAULT_CAM_POS, tgt: DEFAULT_TARGET }
+    ];
+    function stopTour() {
+      if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+      if (tourBtn) { tourBtn.textContent = 'Tour'; tourBtn.setAttribute('aria-pressed', 'false'); tourBtn.classList.remove('text-cyan-300', 'accent-border'); }
+    }
+    function applyTourStop(s) {
+      if (s.key) {
+        const g = interactables.find((x) => x.userData.key === s.key);
+        if (g) { camGoalPos = g.userData.focusPos.clone(); camGoalTarget = g.userData.focusTarget.clone(); setActiveNav(s.key); }
+      } else {
+        camGoalPos = s.pos.clone(); camGoalTarget = s.tgt.clone(); setActiveNav('');
+      }
+    }
+    function startTour() {
+      if (!enteredRoom) return;
+      closeDrawer();
+      tourIdx = 0;
+      if (tourBtn) { tourBtn.textContent = 'Stop Tour'; tourBtn.setAttribute('aria-pressed', 'true'); tourBtn.classList.add('text-cyan-300', 'accent-border'); }
+      applyTourStop(TOUR_STOPS[tourIdx]);
+      tourTimer = setInterval(() => {
+        tourIdx++;
+        if (tourIdx >= TOUR_STOPS.length) { stopTour(); return; }
+        applyTourStop(TOUR_STOPS[tourIdx]);
+      }, 3600);
+    }
+    if (tourBtn) tourBtn.addEventListener('click', (e) => { e.stopPropagation(); tourTimer ? stopTour() : startTour(); });
+
     function resetView() {
+      stopTour();
       setActiveNav('');
       closeDrawer();
       camGoalPos = DEFAULT_CAM_POS.clone();
@@ -2615,6 +2652,7 @@
 
     // Stop camera lerp if user manually drags/zooms
     controls.addEventListener('start', () => {
+      stopTour();
       camGoalPos = null;
       camGoalTarget = null;
     });
