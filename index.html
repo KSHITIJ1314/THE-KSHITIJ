@@ -1357,7 +1357,7 @@
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
     const projClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
-    projClickMarker.position.set(0, 0.58, -0.03);
+    projClickMarker.position.set(0, 0.58, 0);
     projClickMarker.userData.adaptive = { baseY: 0.58, amp: 0.012, phase: 3.0, frontNormal: new THREE.Vector3(0.27, 0, 0.96), key: 'projectsJump', refDist: 6.2 };
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
@@ -1788,8 +1788,8 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.28, 1.53, DZ + 0.62, 0.72);
     const deskClickMarker = makeClickMarker(0.82, 0.44);
-    deskClickMarker.position.set(0, 1.38, 0);
-    deskClickMarker.userData.adaptive = { baseY: 1.38, amp: 0.020, phase: 0.0, frontNormal: null, key: 'wallJump', refDist: 6.2 };
+    deskClickMarker.position.set(0, 1.30, 0);
+    deskClickMarker.userData.adaptive = { baseY: 1.30, amp: 0.018, phase: 0.0, frontNormal: null, key: 'wallJump', refDist: 6.2 };
     deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
@@ -1948,8 +1948,8 @@
     const trophyFrontFill = new THREE.PointLight(0xfff1dc, 2.4, 4.5, 1.6);
     trophyFrontFill.position.set(-7.2, 2.1, 1.5);
     const wallClickMarker = makeClickMarker(0.78, 0.42);
-    wallClickMarker.position.set(-8.52, 2.74, 1.5);
-    wallClickMarker.userData.adaptive = { baseY: 2.74, amp: 0.028, phase: 1.0, frontNormal: new THREE.Vector3(1, 0, 0), key: 'wallOfFame', refDist: 8.5 };
+    wallClickMarker.position.set(-8.52, 2.62, 1.5);
+    wallClickMarker.userData.adaptive = { baseY: 2.62, amp: 0.025, phase: 1.0, frontNormal: new THREE.Vector3(1, 0, 0), key: 'wallOfFame', refDist: 8.5 };
     wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, wofShelfGlow, centerTrophy, trophyFrontFill, wallClickMarker);
     scene.add(wallCenterTrophyGroup);
     registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
