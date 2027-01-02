@@ -1787,8 +1787,8 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.28, 1.53, DZ + 0.62, 0.72);
     const deskClickMarker = makeClickMarker(0.82, 0.44);
-    deskClickMarker.position.set(0, 1.22, 0);
-    deskClickMarker.userData.adaptive = { baseY: 1.22, amp: 0.015, phase: 0.0, key: 'wallJump', refDist: 6.2 };
+    deskClickMarker.position.set(0, 1.12, 0);
+    deskClickMarker.userData.adaptive = { baseY: 1.12, amp: 0.012, phase: 0.0, key: 'wallJump', refDist: 6.2 };
     deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
@@ -1947,8 +1947,8 @@
     const trophyFrontFill = new THREE.PointLight(0xfff1dc, 2.4, 4.5, 1.6);
     trophyFrontFill.position.set(-7.2, 2.1, 1.5);
     const wallClickMarker = makeClickMarker(0.78, 0.42);
-    wallClickMarker.position.set(-8.52, 2.52, 1.5);
-    wallClickMarker.userData.adaptive = { baseY: 2.52, amp: 0.022, phase: 1.0, key: 'wallOfFame', refDist: 8.5 };
+    wallClickMarker.position.set(-8.52, 2.44, 1.5);
+    wallClickMarker.userData.adaptive = { baseY: 2.44, amp: 0.018, phase: 1.0, key: 'wallOfFame', refDist: 8.5 };
     wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, wofShelfGlow, centerTrophy, trophyFrontFill, wallClickMarker);
     scene.add(wallCenterTrophyGroup);
     registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
