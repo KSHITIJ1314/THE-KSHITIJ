@@ -884,12 +884,17 @@
     const extWallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: slateTileTex, roughness: 0.68, metalness: 0.16 });
     const extFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(24, 14),
-      new THREE.MeshStandardMaterial({ color: 0x181c24, map: extMarbleTex, roughness: 0.62, metalness: 0.06, envMapIntensity: 0.08 })
+      new THREE.MeshStandardMaterial({ color: 0x161a22, map: extMarbleTex, roughness: 0.88, metalness: 0.02, envMapIntensity: 0.03 })
     );
     extFloor.rotation.x = -Math.PI / 2; extFloor.position.set(0, 0.002, 16.5); extFloor.receiveShadow = true;
     const fWallL = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 8.5), extWallMat); fWallL.position.set(-6.0, 4.25, 9.51); fWallL.receiveShadow = true;
     const fWallR = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 8.5), extWallMat); fWallR.position.set(6.0, 4.25, 9.51); fWallR.receiveShadow = true;
-    const fWallT = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 5.25), extWallMat); fWallT.position.set(0, 5.875, 9.51); fWallT.receiveShadow = true;
+    const fWallTGeo = new THREE.PlaneGeometry(2.1, 5.25);
+    const fWallTUV = fWallTGeo.attributes.uv;
+    for (let ui = 0; ui < fWallTUV.count; ui++) {
+      fWallTUV.setXY(ui, fWallTUV.getX(ui) * (2.1 / 10.0), fWallTUV.getY(ui) * (5.25 / 8.5));
+    }
+    const fWallT = new THREE.Mesh(fWallTGeo, extWallMat); fWallT.position.set(0, 5.875, 9.51); fWallT.receiveShadow = true;
 
     // Door Jamb + Seamless Rounded-Corner Glowing Arch Frame around Door Opening
     const jambL = new THREE.Mesh(new RoundedBoxGeometry(0.16, 3.24, 0.24, 2, 0.02), trimMat); jambL.position.set(-1.02, 1.62, 9.48);
@@ -944,7 +949,7 @@
         slat.receiveShadow = true;
         entryGroup.add(slat);
       }
-      [3.00, 4.85].forEach((scx) => {
+      [1.62, 4.85].forEach((scx) => {
         const sx = side * scx;
         const scMount = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.14, 0.08, 1, 0.01), sconceBodyMat);
         scMount.position.set(sx, 2.15, 9.59);
@@ -1064,6 +1069,24 @@
     const porchLight = new THREE.RectAreaLight(0xfff6eb, 2.8, 8.5, 2.2);
     porchLight.position.set(0, 2.65, 12.8);
     porchLight.lookAt(0, 2.4, 9.5);
+    const porchMat = new THREE.Mesh(new RoundedBoxGeometry(2.36, 0.016, 0.95, 2, 0.006), new THREE.MeshStandardMaterial({ color: 0x0e121b, roughness: 0.92, metalness: 0.04 }));
+    porchMat.position.set(0, 0.01, 10.18); porchMat.receiveShadow = true;
+    entryGroup.add(porchMat);
+    [-1.62, 1.62].forEach((px) => {
+      const pPot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.19, 0.46, 20), new THREE.MeshStandardMaterial({ color: 0x1a2232, roughness: 0.42, metalness: 0.35 }));
+      pPot.position.set(px, 0.23, 10.05); pPot.castShadow = true; pPot.receiveShadow = true;
+      const pRim = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.03, 20), trimMat);
+      pRim.position.set(px, 0.45, 10.05);
+      entryGroup.add(pPot, pRim);
+      for (let li = 0; li < 7; li++) {
+        const ang = (li / 7) * Math.PI * 2;
+        const pLeaf = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.50, 5), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.62, metalness: 0.04 }));
+        pLeaf.position.set(px + Math.cos(ang) * 0.12, 0.56, 10.05 + Math.sin(ang) * 0.12);
+        pLeaf.rotation.set(Math.sin(ang) * 0.48, 0, -Math.cos(ang) * 0.48);
+        pLeaf.castShadow = true;
+        entryGroup.add(pLeaf);
+      }
+    });
     entryGroup.add(extFloor, fWallL, fWallR, fWallT, jambL, jambR, jambT, threshold, enterBox, enterSign, doorPivot, doorSpot, doorSpot.target, porchLight);
     scene.add(entryGroup);
     camera.position.copy(ENTRY_CAM_POS);
