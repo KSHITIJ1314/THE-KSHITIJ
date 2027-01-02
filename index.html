@@ -634,8 +634,8 @@
     scene.fog = new THREE.FogExp2('#06080d', 0.042);
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    const DEFAULT_CAM_POS = new THREE.Vector3(2.6, 3.95, 6.0);
-    const DEFAULT_TARGET = new THREE.Vector3(0, 2.05, -3.9);
+    const DEFAULT_CAM_POS = new THREE.Vector3(2.6, 3.92, 6.45);
+    const DEFAULT_TARGET = new THREE.Vector3(0, 2.22, -3.9);
     const ENTRY_CAM_POS = new THREE.Vector3(0, 2.05, (window.innerWidth / Math.max(window.innerHeight, 1)) < 1.35 ? 19.6 : 18.0);
     const ENTRY_TARGET = new THREE.Vector3(0, 1.90, 9.4);
     let enteredRoom = false, entryPhase = 0;
@@ -1222,7 +1222,7 @@
       scale: 1.0,
       onLoad: (root) => {
         root.traverse((c) => {
-          if (c.name && /^(AcousticCloud|CloudRod|Sofa|LoungeRug|LoungeTable|TableBook|TableBowl|Bench|PartsBin|Plant_|potted_plant|Stanchion|StepBlock|FloorLed)/i.test(c.name)) {
+          if (c.name && /^(AcousticCloud|CloudRod|Sofa|LoungeRug|LoungeTable|TableBook|TableBowl|Bench|PartsBin|Plant_|potted_plant|Stanchion|StepBlock|FloorLed|SecDesk|SecMon)/i.test(c.name)) {
             c.visible = false;
           }
         });
@@ -1974,17 +1974,17 @@
     scene.add(pSign);
 
     function makePlaque(title, line1, line2, badge, accentCol, px, py, pz) {
-      const c = document.createElement('canvas'); c.width = 1024; c.height = 610;
+      const c = document.createElement('canvas'); c.width = 1280; c.height = 760;
       const x = c.getContext('2d');
-      drawStudioCard(x, 1024, 610, accentCol, true);
-      x.fillStyle = accentCol; x.font = 'bold 34px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText(title.split(' · ')[0] + ' · PROTOTYPE', 512, 108);
-      x.fillStyle = '#ffffff'; x.font = 'bold 74px Inter, sans-serif'; x.fillText(title.split(' · ')[1] || title, 512, 206);
-      x.fillStyle = accentCol; x.fillRect(422, 240, 180, 5);
-      x.fillStyle = '#e2e8f0'; x.font = 'bold 38px "JetBrains Mono", monospace'; x.fillText(line1, 512, 326);
-      x.fillStyle = '#94a3b8'; x.font = '34px "JetBrains Mono", monospace'; x.fillText(line2, 512, 390);
-      x.fillStyle = 'rgba(255,255,255,0.06)'; x.fillRect(232, 464, 560, 74);
-      x.strokeStyle = accentCol; x.lineWidth = 2; x.strokeRect(232, 464, 560, 74);
-      x.fillStyle = '#f8fafc'; x.font = 'bold 32px "JetBrains Mono", monospace'; x.fillText(badge, 512, 512);
+      drawStudioCard(x, 1280, 760, accentCol, true);
+      x.fillStyle = accentCol; x.font = 'bold 42px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText(title.split(' · ')[0] + ' · PROTOTYPE', 640, 134);
+      x.fillStyle = '#ffffff'; x.font = 'bold 88px Inter, sans-serif'; x.fillText(title.split(' · ')[1] || title, 640, 252);
+      x.fillStyle = accentCol; x.fillRect(520, 294, 240, 6);
+      x.fillStyle = '#f1f5f9'; x.font = 'bold 46px "JetBrains Mono", monospace'; x.fillText(line1, 640, 400);
+      x.fillStyle = '#cbd5e1'; x.font = '40px "JetBrains Mono", monospace'; x.fillText(line2, 640, 480);
+      x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(280, 570, 720, 92);
+      x.strokeStyle = accentCol; x.lineWidth = 3; x.strokeRect(280, 570, 720, 92);
+      x.fillStyle = '#f8fafc'; x.font = 'bold 38px "JetBrains Mono", monospace'; x.fillText(badge, 640, 630);
       const tex = crispTex(c);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.14), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.85 }));
       m.rotation.y = -Math.PI / 2; m.position.set(px, py, pz);
@@ -2166,9 +2166,13 @@
       }
     });
     pcGroup.add(pcChassisGroup);
-    const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.46), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.24, roughness: 0.05, metalness: 0.25 }));
+    const glassSide = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.46), new THREE.MeshPhysicalMaterial({ color: 0x0f172a, transparent: true, opacity: 0.34, roughness: 0.04, metalness: 0.25, clearcoat: 1.0, clearcoatRoughness: 0.06 }));
     glassSide.rotation.y = -Math.PI / 2; glassSide.position.set(PX - 0.37, 2.38, PZ);
-    pcGroup.add(glassSide);
+    const pcGlassTrimT = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.03, 1.44, 1, 0.005), matMetal); pcGlassTrimT.position.set(PX - 0.375, 3.10, PZ);
+    const pcGlassTrimB = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.03, 1.44, 1, 0.005), matMetal); pcGlassTrimB.position.set(PX - 0.375, 1.66, PZ);
+    const pcGlassTrimF = new THREE.Mesh(new RoundedBoxGeometry(0.02, 1.46, 0.03, 1, 0.005), matMetal); pcGlassTrimF.position.set(PX - 0.375, 2.38, PZ + 0.71);
+    const pcGlassTrimR = new THREE.Mesh(new RoundedBoxGeometry(0.02, 1.46, 0.03, 1, 0.005), matMetal); pcGlassTrimR.position.set(PX - 0.375, 2.38, PZ - 0.71);
+    pcGroup.add(glassSide, pcGlassTrimT, pcGlassTrimB, pcGlassTrimF, pcGlassTrimR);
     // Backpanel (+X): Full-Cabinet Framed Portrait Photo of Kshitij
     const pcPhotoFrame = new THREE.Mesh(new RoundedBoxGeometry(0.028, 1.38, 1.06, 2, 0.015), matMetal);
     pcPhotoFrame.position.set(PX + 0.39, 2.37, PZ);
