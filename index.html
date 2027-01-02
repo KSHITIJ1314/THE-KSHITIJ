@@ -313,7 +313,6 @@
     body.mode-2d nav, body.mode-2d #reset-btn, body.mode-2d #entry-hint, body.mode-2d #drawer { display: none !important; }
     body.mode-2d #classic-2d-frame { display: block !important; }
     body.mode-2d #top-right-hud { top: auto !important; bottom: 18px !important; right: 24px !important; left: auto !important; }
-    body.drawer-open #top-right-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s ease; }
     #tooltip { position: fixed !important; top: auto !important; bottom: 78px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 35 !important; pointer-events: none !important; }
     #mode-toggle button.active { background: rgba(34, 211, 238, 0.2); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
     body.entered #entry-hint { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
@@ -2747,7 +2746,6 @@
       }
       const pulseS = 1.0 + Math.sin(t * 4.0) * 0.045;
       if (!window._mkPos) { window._mkPos = new THREE.Vector3(); window._mkDir = new THREE.Vector3(); }
-      const drawerOpen = drawer.classList.contains('open');
       [deskClickMarker, wallClickMarker, calClickMarker, projClickMarker].forEach((m) => {
         const ad = m.userData.adaptive;
         const [bw, bh] = m.userData.baseScale || [0.5, 0.28];
@@ -2756,7 +2754,7 @@
         m.getWorldPosition(window._mkPos);
         const dist = camera.position.distanceTo(window._mkPos);
         const distScale = THREE.MathUtils.clamp(dist / ad.refDist, 0.52, 1.18);
-        let targetOp = (enteredRoom && !drawerOpen && hoveredKey !== ad.key) ? 1.0 : 0.0;
+        let targetOp = enteredRoom ? 1.0 : 0.0;
         if (targetOp > 0 && ad.frontNormal) {
           const dot = window._mkDir.subVectors(camera.position, window._mkPos).normalize().dot(ad.frontNormal);
           if (dot < 0.08) targetOp = 0.0;
