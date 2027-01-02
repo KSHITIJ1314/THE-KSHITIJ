@@ -1947,8 +1947,8 @@
     const trophyFrontFill = new THREE.PointLight(0xfff1dc, 2.4, 4.5, 1.6);
     trophyFrontFill.position.set(-7.2, 2.1, 1.5);
     const wallClickMarker = makeClickMarker(0.78, 0.42);
-    wallClickMarker.position.set(-8.52, 2.44, 1.5);
-    wallClickMarker.userData.adaptive = { baseY: 2.44, amp: 0.018, phase: 1.0, key: 'wallOfFame', refDist: 8.5 };
+    wallClickMarker.position.set(-8.52, 2.34, 1.5);
+    wallClickMarker.userData.adaptive = { baseY: 2.34, amp: 0.014, phase: 1.0, key: 'wallOfFame', refDist: 8.5 };
     wallCenterTrophyGroup.add(wofShelf, wofShelfTrim, wofShelfGlow, centerTrophy, trophyFrontFill, wallClickMarker);
     scene.add(wallCenterTrophyGroup);
     registerInteractive(wallCenterTrophyGroup, 'wallOfFame', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
