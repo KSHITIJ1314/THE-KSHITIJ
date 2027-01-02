@@ -644,7 +644,7 @@
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
-    renderer.shadowMap.autoUpdate = true;
+    renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.AgXToneMapping;
@@ -655,6 +655,7 @@
       const lt = document.getElementById('studio-loader-txt');
       if (ld && lt && THREE.DefaultLoadingManager) {
         const done = () => {
+          renderer.shadowMap.needsUpdate = true;
           try { renderer.compile(scene, camera); } catch (_) {}
           ld.style.opacity = '0'; setTimeout(() => { ld.style.display = 'none'; }, 550);
         };
@@ -1163,9 +1164,16 @@
     matDarkDesk.roughness = 0.22;
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
+    const glbCache = new Map();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=shk5', (gltf) => {
-        const root = gltf.scene;
+      const fullUrl = url + '?v=shk5';
+      let p = glbCache.get(fullUrl);
+      if (!p) {
+        p = new Promise((resolve) => { gltfLoader.load(fullUrl, (gltf) => resolve(gltf.scene)); });
+        glbCache.set(fullUrl, p);
+      }
+      p.then((cachedScene) => {
+        const root = cachedScene.clone(true);
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
           let p = parent;
@@ -1227,6 +1235,11 @@
         root.traverse((c) => {
           if (c.name && /^(AcousticCloud|CloudRod|Sofa|LoungeRug|LoungeTable|TableBook|TableBowl|Bench|PartsBin|Plant_|potted_plant|Stanchion|StepBlock|FloorLed|SecDesk|SecMon)/i.test(c.name)) {
             c.visible = false;
+            if (c.geometry) c.geometry.dispose();
+            if (c.material) {
+              const mats = Array.isArray(c.material) ? c.material : [c.material];
+              mats.forEach((m) => m && m.dispose && m.dispose());
+            }
           }
         });
       }
@@ -2619,9 +2632,11 @@
        13. ANIMATION LOOP & RESPONSIVE RESIZE
        ========================================================================= */
     const clock = new THREE.Clock();
+    let _shTick = 0;
 
     function animate() {
       requestAnimationFrame(animate);
+      if (window._is2DMode) return;
       const t = clock.getElapsedTime();
 
       // Rainbow WLED chase effect
@@ -2711,9 +2726,9 @@
           camGoalTarget = new THREE.Vector3(0, 2.2, -3.2);
           if (camera.position.z < 9.1) {
             extFloor.visible = false;
-            doorSpot.intensity = 0;
-            porchLight.intensity = 0;
-            extSconceLights.forEach((l) => { l.intensity = 0; });
+            doorSpot.visible = false;
+            porchLight.visible = false;
+            extSconceLights.forEach((l) => { l.visible = false; });
             enteredRoom = true;
             entryPhase = 2;
             camGoalPos = DEFAULT_CAM_POS.clone();
@@ -2777,7 +2792,8 @@
         camera.position.y = THREE.MathUtils.clamp(camera.position.y, 0.55, 7.9);
         camera.position.z = THREE.MathUtils.clamp(camera.position.z, -5.9, 8.8);
       }
-      if (!window._is2DMode) composer.render();
+      if ((_shTick++ % 3) === 0) renderer.shadowMap.needsUpdate = true;
+      composer.render();
     }
 
     window.addEventListener('resize', () => {
