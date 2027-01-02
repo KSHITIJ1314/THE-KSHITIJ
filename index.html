@@ -2121,25 +2121,9 @@
     registerInteractive(shaktiBay, 'shakti', 'SHAKTI Wearable', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(6.95, 1.45, 4.8));
 
     /* =========================================================================
-       9. TEMPERED-GLASS PC TOWER + 70-KEY KEYBOARD + AVIATOR CABLE + MOUSE + MUG
+       9. TEMPERED-GLASS PC TOWER + COFFEE MUG
        ========================================================================= */
     const pcGroup = new THREE.Group();
-    const kbGroup = new THREE.Group();
-    loadGLB('./models/keyboard.glb', kbGroup, pcGroup, { scale: 1.0, x: -0.15, y: 1.54, z: DZ + 0.56 });
-    const kbGlow = new THREE.Mesh(new RoundedBoxGeometry(0.82, 0.012, 0.28, 2, 0.005), matWledEmissive);
-    kbGlow.position.set(-0.15, 1.545, DZ + 0.56);
-    kbGroup.add(kbGlow);
-    pcGroup.add(kbGroup);
-    // Coiled Aviator Cable + Metallic GX16 Connector
-    const cablePts = [];
-    for (let i = 0; i <= 48; i++) {
-      const u = i / 48;
-      cablePts.push(new THREE.Vector3(-0.15 + u * 0.36, 1.565 + Math.sin(u * Math.PI * 14) * 0.014, DZ + 0.28 + Math.cos(u * Math.PI * 14) * 0.016));
-    }
-    cablePts.push(new THREE.Vector3(0.33, 1.56, DZ + 0.04), new THREE.Vector3(0.41, 1.54, DZ - 0.36));
-    pcGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cablePts), 64, 0.011, 8, false), matWledEmissive));
-    const gx16 = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.09, 14), matMetal);
-    gx16.rotation.z = Math.PI / 2; gx16.position.set(0.25, 1.565, DZ + 0.16); pcGroup.add(gx16);
 
     // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Blender GLB + Tempered Glass + Full-Cabinet Right-Side Portrait)
     const PX = 3.55, PZ = DZ - 0.08;
