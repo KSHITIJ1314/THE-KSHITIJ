@@ -1297,8 +1297,8 @@
     calFace.position.set(0, 0.20, 0.092); calFace.rotation.x = -0.28;
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
-    const calClickMarker = makeClickMarker(0.44, 0.24, '#ffffff', 'down');
-    calClickMarker.position.set(1.35, 2.14, DZ + 0.78);
+    const calClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
+    calClickMarker.position.set(1.35, 2.02, DZ + 0.78);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.35, 2.35, DZ + 2.3), new THREE.Vector3(1.35, 1.74, DZ + 0.78));
@@ -1328,8 +1328,8 @@
     const dockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), new THREE.MeshStandardMaterial({ map: pdTex, emissiveMap: pdTex, emissive: 0xffffff, emissiveIntensity: 0.45 }));
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
-    const projClickMarker = makeClickMarker(0.44, 0.24, '#ffffff', 'down');
-    projClickMarker.position.set(0, 0.62, 0.02);
+    const projClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
+    projClickMarker.position.set(0, 0.56, -0.03);
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
@@ -1765,7 +1765,7 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.28, 1.53, DZ + 0.62, 0.72);
     const deskClickMarker = makeClickMarker(0.85, 0.46);
-    deskClickMarker.position.set(0, 1.14, 0);
+    deskClickMarker.position.set(0, 1.04, 0);
     deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
@@ -2716,10 +2716,10 @@
         manzilChairGroup.position.set(px, 0.14, pz);
         manzilChairGroup.rotation.y = Math.atan2(vx, vz);
       }
-      deskClickMarker.position.y = 1.14 + Math.sin(t * 3.0) * 0.025;
-      wallClickMarker.position.y = 2.62 + Math.sin(t * 3.0 + 1.0) * 0.04;
-      calClickMarker.position.y = 2.14 + Math.sin(t * 3.0 + 2.0) * 0.014;
-      projClickMarker.position.y = 0.62 + Math.sin(t * 3.0 + 3.0) * 0.014;
+      deskClickMarker.position.y = 1.04 + Math.sin(t * 3.0) * 0.02;
+      wallClickMarker.position.y = 2.52 + Math.sin(t * 3.0 + 1.0) * 0.035;
+      calClickMarker.position.y = 2.02 + Math.sin(t * 3.0 + 2.0) * 0.012;
+      projClickMarker.position.y = 0.56 + Math.sin(t * 3.0 + 3.0) * 0.012;
       const pulseS = 1.0 + Math.sin(t * 4.0) * 0.045;
       [deskClickMarker, wallClickMarker, calClickMarker, projClickMarker].forEach((m) => {
         const [bw, bh] = m.userData.baseScale || [0.5, 0.28];
