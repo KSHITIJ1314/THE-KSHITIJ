@@ -1356,8 +1356,8 @@
     dockScreen.position.z = 0.022;
     dockScreenGroup.add(dockScreen);
     const projClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
-    projClickMarker.position.set(0, 0.60, 0);
-    projClickMarker.userData.adaptive = { baseY: 0.60, amp: 0.012, phase: 3.0, key: 'projectsJump', refDist: 6.2 };
+    projClickMarker.position.set(0, 0.57, 0);
+    projClickMarker.userData.adaptive = { baseY: 0.57, amp: 0.012, phase: 3.0, key: 'projectsJump', refDist: 6.2 };
     projDockGroup.add(dockScreenGroup, projClickMarker);
     scene.add(projDockGroup);
     registerInteractive(projDockGroup, 'projectsJump', 'Tech Museum', new THREE.Vector3(-5.8, 3.25, 1.2), new THREE.Vector3(8.8, 2.35, 1.2));
