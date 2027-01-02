@@ -1284,7 +1284,7 @@
     // Modern A-Frame Spiral Flip Desk Calendar (Blender GLB + 2x Crisp Face)
     const calGroup = new THREE.Group();
     const calStandGroup = new THREE.Group();
-    calStandGroup.position.set(1.35, 1.535, DZ + 0.78); calStandGroup.rotation.y = -0.28;
+    calStandGroup.position.set(1.28, 1.535, DZ + 0.78); calStandGroup.rotation.y = -0.28;
     loadGLB('./models/calendar.glb', calStandGroup, calGroup, { scale: 1.0 });
     const calC = document.createElement('canvas'); calC.width = 1024; calC.height = 768;
     const cctx = calC.getContext('2d');
@@ -1298,10 +1298,10 @@
     calStandGroup.add(calFace);
     calGroup.add(calStandGroup);
     const calClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
-    calClickMarker.position.set(1.35, 2.02, DZ + 0.78);
+    calClickMarker.position.set(1.28, 2.02, DZ + 0.78);
     calGroup.add(calClickMarker);
     scene.add(calGroup);
-    registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.35, 2.35, DZ + 2.3), new THREE.Vector3(1.35, 1.74, DZ + 0.78));
+    registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.28, 2.35, DZ + 2.3), new THREE.Vector3(1.28, 1.74, DZ + 0.78));
 
     // Machined CNC Holo-Console ("TECH MUSEUM") on Left Side of Keyboard -> Equal distance as Calendar
     const projDockGroup = new THREE.Group();
@@ -2121,27 +2121,21 @@
        ========================================================================= */
     const pcGroup = new THREE.Group();
     const kbGroup = new THREE.Group();
-    loadGLB('./models/keyboard.glb', kbGroup, pcGroup, { scale: 1.0, x: -0.32, y: 1.54, z: DZ + 0.56 });
+    loadGLB('./models/keyboard.glb', kbGroup, pcGroup, { scale: 1.0, x: -0.15, y: 1.54, z: DZ + 0.56 });
     const kbGlow = new THREE.Mesh(new RoundedBoxGeometry(0.82, 0.012, 0.28, 2, 0.005), matWledEmissive);
-    kbGlow.position.set(-0.32, 1.545, DZ + 0.56);
+    kbGlow.position.set(-0.15, 1.545, DZ + 0.56);
     kbGroup.add(kbGlow);
     pcGroup.add(kbGroup);
     // Coiled Aviator Cable + Metallic GX16 Connector
     const cablePts = [];
     for (let i = 0; i <= 48; i++) {
       const u = i / 48;
-      cablePts.push(new THREE.Vector3(-0.32 + u * 0.36, 1.565 + Math.sin(u * Math.PI * 14) * 0.014, DZ + 0.28 + Math.cos(u * Math.PI * 14) * 0.016));
+      cablePts.push(new THREE.Vector3(-0.15 + u * 0.36, 1.565 + Math.sin(u * Math.PI * 14) * 0.014, DZ + 0.28 + Math.cos(u * Math.PI * 14) * 0.016));
     }
-    cablePts.push(new THREE.Vector3(0.16, 1.56, DZ + 0.04), new THREE.Vector3(0.24, 1.54, DZ - 0.36));
+    cablePts.push(new THREE.Vector3(0.33, 1.56, DZ + 0.04), new THREE.Vector3(0.41, 1.54, DZ - 0.36));
     pcGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cablePts), 64, 0.011, 8, false), matWledEmissive));
     const gx16 = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.09, 14), matMetal);
-    gx16.rotation.z = Math.PI / 2; gx16.position.set(0.08, 1.565, DZ + 0.16); pcGroup.add(gx16);
-
-    // Ergonomic High-Detail RGB Gaming Mouse (Blender GLB)
-    const mouseGroup = new THREE.Group();
-    mouseGroup.position.set(0.44, 1.55, DZ + 0.56);
-    loadGLB('./models/mouse.glb', mouseGroup, pcGroup, { scale: 1.55, ry: Math.PI });
-    pcGroup.add(mouseGroup);
+    gx16.rotation.z = Math.PI / 2; gx16.position.set(0.25, 1.565, DZ + 0.16); pcGroup.add(gx16);
 
     // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Blender GLB + Tempered Glass + Full-Cabinet Right-Side Portrait)
     const PX = 3.55, PZ = DZ - 0.08;
