@@ -2121,9 +2121,12 @@
     registerInteractive(shaktiBay, 'shakti', 'SHAKTI Wearable', new THREE.Vector3(3.4, 2.1, 4.8), new THREE.Vector3(6.95, 1.45, 4.8));
 
     /* =========================================================================
-       9. TEMPERED-GLASS PC TOWER + COFFEE MUG
+       9. TEMPERED-GLASS PC TOWER + 75% CUSTOM MECHANICAL KEYBOARD + COFFEE MUG
        ========================================================================= */
     const pcGroup = new THREE.Group();
+    const kbGroup = new THREE.Group();
+    loadGLB('./models/keyboard.glb', kbGroup, pcGroup, { scale: 1.0, x: -0.15, y: 1.54, z: DZ + 0.56, ry: Math.PI });
+    pcGroup.add(kbGroup);
 
     // Hyper-Detailed Panoramic Tempered-Glass PC Rig (Blender GLB + Tempered Glass + Full-Cabinet Right-Side Portrait)
     const PX = 3.55, PZ = DZ - 0.08;
