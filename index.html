@@ -1787,8 +1787,8 @@
     // Desk Trophy (Left side of desk -> pans camera smoothly to Left Wall of Fame!)
     const deskTrophy = buildTrophy(-3.28, 1.53, DZ + 0.62, 0.72);
     const deskClickMarker = makeClickMarker(0.82, 0.44);
-    deskClickMarker.position.set(0, 1.36, 0);
-    deskClickMarker.userData.adaptive = { baseY: 1.36, amp: 0.018, phase: 0.0, key: 'wallJump', refDist: 6.2 };
+    deskClickMarker.position.set(0, 1.22, 0);
+    deskClickMarker.userData.adaptive = { baseY: 1.22, amp: 0.015, phase: 0.0, key: 'wallJump', refDist: 6.2 };
     deskTrophy.add(deskClickMarker);
     scene.add(deskTrophy);
     registerInteractive(deskTrophy, 'wallJump', 'Wall of Fame', new THREE.Vector3(8.1, 4.35, 1.5), new THREE.Vector3(-8.9, 4.35, 1.5));
