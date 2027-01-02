@@ -1164,7 +1164,7 @@
     matDarkDesk.metalness = 0.32;
     const gltfLoader = new GLTFLoader();
     function loadGLB(url, parent, targetRoot, opts = {}) {
-      gltfLoader.load(url + '?v=shk4', (gltf) => {
+      gltfLoader.load(url + '?v=shk5', (gltf) => {
         const root = gltf.scene;
         let resolvedRoot = targetRoot;
         if (!resolvedRoot) {
@@ -1328,7 +1328,7 @@
     calGroup.add(calStandGroup);
     const calClickMarker = makeClickMarker(0.42, 0.22, '#ffffff', 'down');
     calClickMarker.position.set(1.28, 1.97, DZ + 0.78);
-    calClickMarker.userData.adaptive = { baseY: 1.97, amp: 0.012, phase: 2.0, key: 'calendar', refDist: 6.2 };
+    calClickMarker.userData.adaptive = { baseY: 2.0, amp: 0.012, phase: 2.0, key: 'calendar', refDist: 6.2 };
     calGroup.add(calClickMarker);
     scene.add(calGroup);
     registerInteractive(calGroup, 'calendar', '2022–2026 Timeline & Road Gallery', new THREE.Vector3(1.28, 2.35, DZ + 2.3), new THREE.Vector3(1.28, 1.74, DZ + 0.78));
